@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Livinhood</string>
+    <string name="logo">Logo Applicazione</string>
+    <string name="forgot_password">Password dimenticata?</string>
+    <string name="txt_or">O</string>
+    <string name="google_login">Login con Google</string>
+    <string name="new_account">Sei Nuovo?</string>
+    <string name="register">Registrati</string>
+    <string name="error_email">Inserisci un indirizzo email valido</string>
+    <string name="error_password">La password non può essere vuota</string>
+    <string name="check_login_data_message">Controlla i dati inseriti</string>
+    <string name="signup">Registrati</string>
+    <string name="name">Nome</string>
+    <string name="highlighted">In evidenza</string>
+    <string name="most_searched">Più cercati</string>
+    <string name="use_position">Usa poszione</string>
+    <string name="favorites">Preferiti</string>
+    <string name="search_hint">Cerca luoghi, immagini, ...</string>
+    <string name="next">Procedi</string>
+    <string name="fav_places">Luoghi preferiti</string>
+    <string name="city">Città di interesse</string>
+    <string name="mi">Milano</string>
+    <string name="na">Napoli</string>
+    <string name="ro">Roma</string>
+    <string name="to">Torino</string>
+    <string name="visited_places">luoghi visitati</string>
+    <string name="settings">Impostazioni</string>
+    <string name="delete">Cancella</string>
+    <string name="profile">Immagine profilo</string>
+    <string name="user_details">Gestisci password, sicurezza e dettagli personali</string>
+    <string name="your_account">Il tuo account</string>
+    <string name="your_places">I tuoi luoghi</string>
+    <string name="favorite_posts">Post preferiti</string>
+    <string name="published_posts">Post pubblicati</string>
+    <string name="visited_places_settings">Luoghi visitati</string>
+    <string name="your_reports">Le tue segnalazioni</string>
+    <string name="make_report">Segnala necessità manutezione quartiere</string>
+    <string name="logout">Esci</string>
+    <string name="weather">Meteo</string>
+    <string name="today">Oggi</string>
+    <string name="tuesday">Martedì</string>
+    <string name="wednesday">Mercoledì</string>
+    <string name="thursday">Giovedì</string>
+    <string name="friday">Venerdì</string>
+</resources>

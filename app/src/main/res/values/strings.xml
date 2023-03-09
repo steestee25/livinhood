@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Login & Register -->
+    <string name="app_name">LivinHood</string>
+    <string name="logo">Logo Application</string>
+    <string name="login" translatable="false">Login</string>
+    <string name="email" translatable="false">E-mail</string>
+    <string name="password" translatable="false">Password</string>
+    <string name="forgot_password">Forgot password?</string>
+    <string name="txt_or">OR</string>
+    <string name="google_login">Login with Google</string>
+    <string name="new_account">New to LivinHood?</string>
+    <string name="register">Register</string>
+    <string name="signup">Sign Up</string>
+    <string name="name">Name</string>
+
+    <!--    <string name="alert_text_country_of_interest">Choose at least one country of interest</string>-->
+    <string name="error_email">Insert a valid email address</string>
+    <string name="error_password">Password cannot be empty</string>
+    <string name="check_login_data_message">Check the data you inserted</string>
+
+    <!-- Favorite places -->
+    <string name="fav_places">Favorite places</string>
+    <string name="city">City of interest</string>
+
+    <string name="mi">Milan</string>
+    <string name="na">Naples</string>
+    <string name="ro">Rome</string>
+    <string name="to">Turin</string>
+
+    <string-array name="city_array">
+        <item>@string/mi</item>
+        <item>@string/na</item>
+        <item>@string/ro</item>
+        <item>@string/to</item>
+    </string-array>
+
+    <string name="bicocca" translatable="false">Bicocca</string>
+    <string name="duomo" translatable="false">Duomo</string>
+    <string name="isola" translatable="false">Isola</string>
+
+    <!-- Bottom navigation -->
+    <string name="home" translatable="false">Home</string>
+    <string name="discover" translatable="false">Discover</string>
+    <string name="video" translatable="false">Video</string>
+    <string name="account" translatable="false">Account</string>
+
+    <!-- Home -->
+    <string name="list_size_message" translatable="false">List size:\u0020</string> <!-- \u0020 adds a space-->
+    <string name="data_read_from_local_database" translatable="false">Data read from the local database</string>
+    <string name="news_list_item_author" translatable="false">Author Post</string>
+    <string name="news_list_item_title" translatable="false">Title Post</string>
+    <string name="news_list_item_date" translatable="false">25–11–2022 12:27 PM</string>
+    <string name="content_description" translatable="false">Read post details</string>
+    <string name="content_description_fav_delete" translatable="false">Remove the news from the favorite list</string>
+    <string name="content_description_news_cover_image" translatable="false">News cover image</string>
+
+    <!-- Discover -->
+    <string name="search_hint">Search places, pictures, ...</string>
+    <string name="highlighted">Highlighted</string>
+    <string name="most_searched">Most searched</string>
+    <string name="use_position">Use position</string>
+    <string name="favorites">Favorites</string>
+
+    <!-- Video -->
+
+    <!-- Account -->
+    <string name="profile">Profile Image</string>
+    <string name="post" translatable="false">post</string>
+    <string name="follower" translatable="false">follower</string>
+    <string name="visited_places">visited \nplaces</string>
+    <string name="num_post_tmp" translatable="false">9</string>
+    <string name="num_tmp" translatable="false">42</string>
+
+    <!-- Settings -->
+    <string name="user" translatable="false">mike22</string>
+    <string name="user_details">Manage password, privacy and personal details</string>
+    <string name="your_account">Your account</string>
+    <string name="your_places">Your Places</string>
+    <string name="published_posts">Published posts</string>
+    <string name="favorite_posts">Favorite posts</string>
+    <string name="visited_places_settings">Visited places</string>
+    <string name="your_reports">Your reports</string>
+    <string name="make_report">Report neighborhood maintenance needs</string>
+    <string name="logout">Log out</string>
+
+    <!-- SearchHood -->
+    <string name="weather">Weather</string>
+    <string name="today">Today</string>
+    <string name="tuesday">Tuesday</string>
+    <string name="wednesday">Wednesday</string>
+    <string name="thursday">Thursday</string>
+    <string name="friday">Friday</string>
+
+    <!-- Button -->
+    <string name="next">Next</string>
+
+    <!-- Toolbar -->
+    <string name="settings">Settings</string>
+
+    <!-- Miscellaneous -->
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment" translatable="false">Hello blank fragment</string>
+    <string name="frase_tmp" translatable="false">Lorem Ipsum</string>
+    <string name="delete">Delete</string>
+
+</resources>

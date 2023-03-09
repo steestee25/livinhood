@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main_nav_graph"
+    app:startDestination="@id/fragment_home">
+
+    <fragment
+        android:id="@+id/fragment_home"
+        android:name="it.unimib.livinhood.ui.main.HomeFragment"
+        android:label="homeFragment"
+        tools:layout="@layout/fragment_home" >
+        <action
+            android:id="@+id/action_fragment_home_to_detailsHomeFragment"
+            app:destination="@id/detailsHomeFragment" />
+        <argument
+            android:name="post"
+            app:argType="it.unimib.livinhood.model.News" />
+    </fragment>
+    <fragment
+        android:id="@+id/fragment_discover"
+        android:name="it.unimib.livinhood.ui.main.DiscoverFragment"
+        android:label="fragment_discover"
+        tools:layout="@layout/fragment_discover" >
+        <action
+            android:id="@+id/action_fragment_discover_to_searchHoodFragment"
+            app:destination="@id/searchHoodFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/fragment_account"
+        android:name="it.unimib.livinhood.ui.main.AccountFragment"
+        android:label="fragment_account"
+        tools:layout="@layout/fragment_account" >
+        <action
+            android:id="@+id/action_fragment_account_to_settingsFragment2"
+            app:destination="@id/settingsFragment2" />
+    </fragment>
+    <fragment
+        android:id="@+id/fragment_video"
+        android:name="it.unimib.livinhood.ui.main.VideoFragment"
+        android:label="fragment_video"
+        tools:layout="@layout/fragment_video" />
+
+    <include app:graph="@navigation/welcome_nav_graph" />
+    <fragment
+        android:id="@+id/settingsFragment2"
+        android:name="it.unimib.livinhood.ui.settings.SettingsFragment"
+        android:label="fragment_settings"
+        tools:layout="@layout/fragment_settings" >
+        <action
+            android:id="@+id/action_settingsFragment2_to_welcomeActivity"
+            app:destination="@id/welcomeActivity" />
+    </fragment>
+    <fragment
+        android:id="@+id/searchHoodFragment"
+        android:name="it.unimib.livinhood.ui.discover.SearchHoodFragment"
+        android:label="SearchHoodFragment" />
+    <fragment
+        android:id="@+id/detailsHomeFragment"
+        android:name="it.unimib.livinhood.ui.home.DetailsHomeFragment"
+        android:label="fragment_details_home"
+        tools:layout="@layout/fragment_details_home" />
+    <activity
+        android:id="@+id/welcomeActivity"
+        android:name="it.unimib.livinhood.ui.welcome.WelcomeActivity"
+        android:label="activity_welcome"
+        tools:layout="@layout/activity_welcome" />
+
+</navigation>
+
