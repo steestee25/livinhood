@@ -24,13 +24,24 @@ public class MainActivityWithBottomNavigationView extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main_with_bottom_navigation_view);
 
+        Toolbar toolbar = findViewById(R.id.top_appbar);
+        setSupportActionBar(toolbar);
+
         NavHostFragment navHostFragment = (NavHostFragment) getSupportFragmentManager().
                 findFragmentById(R.id.nav_host_fragment);
         NavController navController = navHostFragment.getNavController();
         BottomNavigationView bottomNav = findViewById(R.id.bottom_navigation);
 
+        AppBarConfiguration appBarConfiguration = new AppBarConfiguration.Builder(
+                R.id.fragment_home, R.id.fragment_discover,
+                R.id.fragment_video, R.id.fragment_account).build();
+
+        // For the Toolbar
+        NavigationUI.setupActionBarWithNavController(this, navController, appBarConfiguration);
+
         // For the BottomNavigationView
         NavigationUI.setupWithNavController(bottomNav, navController);
+        Intent intent = getIntent();
 
     }
 

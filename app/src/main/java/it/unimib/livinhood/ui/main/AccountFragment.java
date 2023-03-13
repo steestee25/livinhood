@@ -1,11 +1,9 @@
 package it.unimib.livinhood.ui.main;
 
-import android.accounts.Account;
 import android.os.Bundle;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.view.MenuProvider;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.Lifecycle;
@@ -23,7 +21,6 @@ import android.widget.ImageView;
 import com.google.android.material.snackbar.Snackbar;
 
 import it.unimib.livinhood.R;
-import it.unimib.livinhood.ui.welcome.LoginFragment;
 
 
 public class AccountFragment extends Fragment {
@@ -54,17 +51,17 @@ public class AccountFragment extends Fragment {
         return inflater.inflate(R.layout.fragment_account, container, false);
     }
 
+
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
-
-        imageViewProfile = view.findViewById(R.id.profile);
+        //setupMenu(view);
 
         // fa comparire il simbolo delle impostazioni nella toolbar
         requireActivity().addMenuProvider(new MenuProvider() {
             @Override
             public void onCreateMenu(@NonNull Menu menu, @NonNull MenuInflater menuInflater) {
-                menu.clear();
+                //menu.clear();
                 // It adds the menu item in the toolbar
                 menuInflater.inflate(R.menu.top_app_bar, menu);
             }
@@ -73,20 +70,18 @@ public class AccountFragment extends Fragment {
             public boolean onMenuItemSelected(@NonNull MenuItem menuItem) {
                 if (menuItem.getItemId() == R.id.settings) {
                     Log.d(TAG, "Settings menu item pressed");
-                    /*Navigation.findNavController().navigate(
-                            R.id.action_fragment_account_to_settingsFragment);*/
+                    Navigation.findNavController(view).navigate(
+                            R.id.action_fragment_account_to_settingsFragment2);
                 }
                 return false;
             }
             // Use getViewLifecycleOwner() to avoid that the listener
             // associated with a menu icon is called twice
         }, getViewLifecycleOwner(), Lifecycle.State.RESUMED);
-
-        imageViewProfile.setOnClickListener(v -> {
-            Navigation.findNavController(v).navigate(
-                    R.id.action_fragment_account_to_settingsFragment2);
-        });
     }
 
+    /*private void setupMenu(@NonNull View view){
+
+    }*/
 
 }

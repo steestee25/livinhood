@@ -8,8 +8,8 @@
     <fragment
         android:id="@+id/fragment_home"
         android:name="it.unimib.livinhood.ui.main.HomeFragment"
-        android:label="homeFragment"
-        tools:layout="@layout/fragment_home" >
+        android:label="@string/home"
+        tools:layout="@layout/fragment_home">
         <action
             android:id="@+id/action_fragment_home_to_detailsHomeFragment"
             app:destination="@id/detailsHomeFragment" />
@@ -20,8 +20,8 @@
     <fragment
         android:id="@+id/fragment_discover"
         android:name="it.unimib.livinhood.ui.main.DiscoverFragment"
-        android:label="fragment_discover"
-        tools:layout="@layout/fragment_discover" >
+        android:label="@string/discover"
+        tools:layout="@layout/fragment_discover">
         <action
             android:id="@+id/action_fragment_discover_to_searchHoodFragment"
             app:destination="@id/searchHoodFragment" />
@@ -29,8 +29,8 @@
     <fragment
         android:id="@+id/fragment_account"
         android:name="it.unimib.livinhood.ui.main.AccountFragment"
-        android:label="fragment_account"
-        tools:layout="@layout/fragment_account" >
+        android:label="@string/account"
+        tools:layout="@layout/fragment_account">
         <action
             android:id="@+id/action_fragment_account_to_settingsFragment2"
             app:destination="@id/settingsFragment2" />
@@ -38,15 +38,15 @@
     <fragment
         android:id="@+id/fragment_video"
         android:name="it.unimib.livinhood.ui.main.VideoFragment"
-        android:label="fragment_video"
+        android:label="@string/video"
         tools:layout="@layout/fragment_video" />
 
     <include app:graph="@navigation/welcome_nav_graph" />
     <fragment
         android:id="@+id/settingsFragment2"
         android:name="it.unimib.livinhood.ui.settings.SettingsFragment"
-        android:label="fragment_settings"
-        tools:layout="@layout/fragment_settings" >
+        android:label="@string/settings"
+        tools:layout="@layout/fragment_settings">
         <action
             android:id="@+id/action_settingsFragment2_to_welcomeActivity"
             app:destination="@id/welcomeActivity" />

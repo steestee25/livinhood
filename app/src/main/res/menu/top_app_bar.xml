@@ -7,4 +7,10 @@
         app:iconTint="@color/white"
         android:title="@string/settings"
         app:showAsAction="ifRoom" />
+    <item
+        android:id="@+id/add"
+        android:icon="@drawable/ic_baseline_add_circle_outline_24"
+        app:iconTint="@color/white"
+        android:title="@string/settings"
+        app:showAsAction="ifRoom" />
 </menu>

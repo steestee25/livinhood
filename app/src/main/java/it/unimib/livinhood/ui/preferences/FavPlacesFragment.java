@@ -51,6 +51,8 @@ public class FavPlacesFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
+        // TODO non mostrare navigateUp
+
         final Button buttonNext = view.findViewById(R.id.button_next);
 
         buttonNext.setOnClickListener(v -> {
