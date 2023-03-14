@@ -66,11 +66,18 @@ public class SettingsFragment extends Fragment {
             }
         }, getViewLifecycleOwner(), Lifecycle.State.RESUMED);
 
+        final ImageView addReport = view.findViewById(R.id.d);
+        addReport.setOnClickListener(v -> {
+            Navigation.findNavController(v).navigate(
+                    R.id.action_settingsFragment2_to_addReportFragment);
+        });
+
         // TODO sistemare logout
         /*final ImageView buttonLogout = view.findViewById(R.id.imageview_logout);
         buttonLogout.setOnClickListener(v -> {
             Navigation.findNavController(v).navigate(
                     R.id.action_settingsFragment2_to_welcomeActivity);
         });*/
+
     }
 }

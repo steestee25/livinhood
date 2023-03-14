@@ -41,7 +41,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="24dp"
                 android:text="@string/signup"
-                android:textColor="?android:textColorPrimary"
+                android:textColor="?attr/colorPrimary"
                 android:textSize="34sp"
                 android:textStyle="bold"
                 app:layout_constraintStart_toStartOf="parent"
@@ -120,14 +120,14 @@
                 android:layout_marginStart="24dp"
                 android:layout_marginTop="24dp"
                 android:layout_marginEnd="24dp"
-                android:backgroundTint="@color/yellow_500"
+                android:backgroundTint="?attr/colorPrimary"
                 android:text="@string/register"
-                android:textColor="@color/white"
+                android:textColor="?attr/colorOnPrimary"
                 android:textSize="14sp"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/text_input_layout_password"
-                app:rippleColor="@color/yellow_200" />
+                app:rippleColor="?attr/colorPrimaryContainer" />
 
         </androidx.constraintlayout.widget.ConstraintLayout>
     </ScrollView>

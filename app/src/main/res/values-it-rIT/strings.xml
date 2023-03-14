@@ -43,4 +43,9 @@
     <string name="wednesday">Mercoledì</string>
     <string name="thursday">Giovedì</string>
     <string name="friday">Venerdì</string>
+    <string name="add_post">Aggiungi post</string>
+    <string name="save_post">Salva post</string>
+    <string name="addImage">Aggiungi immagine</string>
+    <string name="addReport">Aggiungi segnalazione</string>
+    <string name="save_report">Salva report</string>
 </resources>

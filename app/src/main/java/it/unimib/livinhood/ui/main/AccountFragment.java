@@ -18,9 +18,12 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
 
+import com.google.android.material.bottomsheet.BottomSheetDialog;
+import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
 import com.google.android.material.snackbar.Snackbar;
 
 import it.unimib.livinhood.R;
+import it.unimib.livinhood.ui.bottomSheet.BottomSheetAccountFragment;
 
 
 public class AccountFragment extends Fragment {
@@ -72,6 +75,12 @@ public class AccountFragment extends Fragment {
                     Log.d(TAG, "Settings menu item pressed");
                     Navigation.findNavController(view).navigate(
                             R.id.action_fragment_account_to_settingsFragment2);
+                }
+                if (menuItem.getItemId() == R.id.add) {
+                    Log.d(TAG, "Add menu item pressed");
+                    Navigation.findNavController(view).navigate(
+                            R.id.action_fragment_account_to_addPostFragment);
+
                 }
                 return false;
             }

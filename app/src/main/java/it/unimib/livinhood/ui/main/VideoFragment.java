@@ -13,6 +13,7 @@ import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
 
 import it.unimib.livinhood.R;
 import it.unimib.livinhood.ui.welcome.LoginFragment;
@@ -40,7 +41,7 @@ public class VideoFragment extends Fragment {
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
         // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_maps_discover, container, false);
+        return inflater.inflate(R.layout.fragment_video, container, false);
     }
 
     @Override
@@ -57,5 +58,7 @@ public class VideoFragment extends Fragment {
                 return false;
             }
         });
+
     }
+
 }

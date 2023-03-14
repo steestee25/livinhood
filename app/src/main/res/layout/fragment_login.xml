@@ -41,7 +41,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="24dp"
                 android:text="@string/login"
-                android:textColor="?android:textColorPrimary"
+                android:textColor="?attr/colorPrimary"
                 android:textSize="34sp"
                 android:textStyle="bold"
                 app:layout_constraintStart_toStartOf="parent"
@@ -93,13 +93,12 @@
 
             <Button
                 android:id="@+id/button_forgot_password"
-                style="@style/Widget.App.Button.TextButton"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="18dp"
                 android:layout_marginEnd="24dp"
                 android:text="@string/forgot_password"
-                app:rippleColor="@color/yellow_200"
+                app:rippleColor="?attr/colorPrimaryContainer"
                 android:textSize="14sp"
                 app:textAllCaps="false"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -112,10 +111,10 @@
                 android:layout_marginStart="24dp"
                 android:layout_marginTop="24dp"
                 android:layout_marginEnd="24dp"
-                android:backgroundTint="@color/yellow_500"
-                app:rippleColor="@color/yellow_200"
+                android:backgroundTint="?attr/colorPrimary"
+                app:rippleColor="?attr/colorPrimaryContainer"
                 android:text="@string/login"
-                android:textColor="@color/white"
+                android:textColor="?attr/colorOnPrimary"
                 android:textSize="14sp"
                 style="@style/Widget.Material3.Button.ElevatedButton"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -138,7 +137,7 @@
                     android:layout_centerVertical="true"
                     android:layout_marginStart="24dp"
                     android:layout_toStartOf="@id/textview_or"
-                    android:background="@color/grey_separator" />
+                    android:background="?attr/colorSecondary" />
 
                 <TextView
                     android:id="@+id/textview_or"
@@ -155,7 +154,7 @@
                     android:layout_centerVertical="true"
                     android:layout_marginEnd="24dp"
                     android:layout_toEndOf="@id/textview_or"
-                    android:background="@color/grey_separator" />
+                    android:background="?attr/colorSecondary" />
 
             </RelativeLayout>
 
@@ -168,8 +167,8 @@
                 android:layout_marginEnd="24dp"
                 android:text="@string/google_login"
                 android:textSize="14sp"
-                android:textColor="@color/google_login_text"
-                app:backgroundTint="@color/google_login_button"
+                android:textColor="?attr/colorPrimary"
+                app:backgroundTint="?attr/colorPrimary"
                 app:icon="@drawable/googleg_standard_color_18"
                 app:iconGravity="textStart"
                 app:iconTint="@null"
@@ -192,11 +191,10 @@
 
             <Button
                 android:id="@+id/button_register"
-                style="@style/Widget.App.Button.TextButton"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/register"
-                app:rippleColor="@color/yellow_200"
+                app:rippleColor="?attr/colorPrimaryContainer"
                 android:textSize="14sp"
                 app:layout_constraintBaseline_toBaselineOf="@+id/textview_new_account"
                 app:layout_constraintEnd_toEndOf="parent"

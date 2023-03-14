@@ -4,13 +4,13 @@
     <item
         android:id="@+id/settings"
         android:icon="@drawable/ic_baseline_settings_24"
-        app:iconTint="@color/white"
+        app:iconTint="?attr/colorPrimary"
         android:title="@string/settings"
         app:showAsAction="ifRoom" />
     <item
         android:id="@+id/add"
         android:icon="@drawable/ic_baseline_add_circle_outline_24"
-        app:iconTint="@color/white"
+        app:iconTint="?attr/colorPrimary"
         android:title="@string/settings"
         app:showAsAction="ifRoom" />
 </menu>

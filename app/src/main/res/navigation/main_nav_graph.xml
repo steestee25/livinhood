@@ -34,6 +34,9 @@
         <action
             android:id="@+id/action_fragment_account_to_settingsFragment2"
             app:destination="@id/settingsFragment2" />
+        <action
+            android:id="@+id/action_fragment_account_to_addPostFragment"
+            app:destination="@id/addPostFragment" />
     </fragment>
     <fragment
         android:id="@+id/fragment_video"
@@ -50,6 +53,9 @@
         <action
             android:id="@+id/action_settingsFragment2_to_welcomeActivity"
             app:destination="@id/welcomeActivity" />
+        <action
+            android:id="@+id/action_settingsFragment2_to_addReportFragment"
+            app:destination="@id/addReportFragment" />
     </fragment>
     <fragment
         android:id="@+id/searchHoodFragment"
@@ -65,6 +71,14 @@
         android:name="it.unimib.livinhood.ui.welcome.WelcomeActivity"
         android:label="activity_welcome"
         tools:layout="@layout/activity_welcome" />
+    <fragment
+        android:id="@+id/addPostFragment"
+        android:name="it.unimib.livinhood.ui.addContent.AddPostFragment"
+        android:label="@string/add_post" />
+    <fragment
+        android:id="@+id/addReportFragment"
+        android:name="it.unimib.livinhood.ui.addContent.AddReportFragment"
+        android:label="@string/addReport" />
 
 </navigation>
 

@@ -12,7 +12,6 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:fillViewport="true"
-        android:layout_marginBottom="?attr/actionBarSize"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent">
@@ -20,6 +19,7 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginBottom="?attr/actionBarSize"
             android:orientation="vertical">
 
             <com.google.android.material.card.MaterialCardView
@@ -28,7 +28,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="35dp"
-                app:cardBackgroundColor="?attr/colorSurfaceVariant">
+                app:cardBackgroundColor="?attr/colorSurface">
 
                 <LinearLayout
                     android:layout_width="wrap_content"
@@ -53,7 +53,7 @@
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:layout_marginLeft="85dp"
+                    android:layout_marginStart="85dp"
                     android:layout_marginTop="40dp"
                     android:gravity="center"
                     android:orientation="horizontal">
@@ -69,7 +69,7 @@
                             android:gravity="center"
                             android:includeFontPadding="false"
                             android:text="@string/num_post_tmp"
-                            android:textSize="20dp"
+                            android:textSize="20sp"
                             android:textStyle="bold" />
 
                         <TextView
@@ -78,7 +78,7 @@
                             android:gravity="center"
                             android:includeFontPadding="false"
                             android:text="@string/post"
-                            android:textSize="18dp" />
+                            android:textSize="18sp" />
                     </LinearLayout>
 
 
@@ -93,7 +93,7 @@
                             android:gravity="center"
                             android:includeFontPadding="false"
                             android:text="@string/num_tmp"
-                            android:textSize="20dp"
+                            android:textSize="20sp"
                             android:textStyle="bold" />
 
                         <TextView
@@ -102,7 +102,7 @@
                             android:gravity="center"
                             android:includeFontPadding="false"
                             android:text="@string/follower"
-                            android:textSize="18dp" />
+                            android:textSize="18sp" />
                     </LinearLayout>
 
                     <LinearLayout
@@ -116,7 +116,7 @@
                             android:gravity="center"
                             android:includeFontPadding="false"
                             android:text="@string/num_tmp"
-                            android:textSize="20dp"
+                            android:textSize="20sp"
                             android:textStyle="bold" />
 
                         <TextView
@@ -125,7 +125,7 @@
                             android:gravity="center"
                             android:includeFontPadding="false"
                             android:text="@string/visited_places"
-                            android:textSize="18dp" />
+                            android:textSize="18sp" />
                     </LinearLayout>
                 </LinearLayout>
 
@@ -133,11 +133,11 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="10dp"
-                    android:layout_marginLeft="10dp"
+                    android:layout_marginStart="10dp"
                     android:layout_marginTop="5dp"
                     android:includeFontPadding="false"
                     android:text="@string/user"
-                    android:textSize="25dp"
+                    android:textSize="25sp"
                     android:textStyle="bold" />
             </com.google.android.material.card.MaterialCardView>
 
@@ -147,7 +147,7 @@
                 android:layout_marginBottom="10dp"
                 android:includeFontPadding="false"
                 android:text="@string/post"
-                android:textSize="30dp"
+                android:textSize="30sp"
                 android:textStyle="bold" />
 
             <com.google.android.material.card.MaterialCardView
@@ -155,7 +155,7 @@
                 style="?attr/materialCardViewElevatedStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:cardBackgroundColor="?attr/colorSurfaceVariant">
+                app:cardBackgroundColor="?attr/colorSurface">
 
 
                 <GridLayout

@@ -84,6 +84,15 @@
     <string name="make_report">Report neighborhood maintenance needs</string>
     <string name="logout">Log out</string>
 
+    <!-- AddPost -->
+    <string name="add_post">Add post</string>
+    <string name="addImage">Add image</string>
+    <string name="save_post">Save post</string>
+
+    <!-- AddReport -->
+    <string name="addReport">Add report</string>
+    <string name="save_report">Save report</string>
+
     <!-- SearchHood -->
     <string name="weather">Weather</string>
     <string name="today">Today</string>
