@@ -16,8 +16,12 @@
 
     <!--    <string name="alert_text_country_of_interest">Choose at least one country of interest</string>-->
     <string name="error_email">Insert a valid email address</string>
-    <string name="error_password">Password cannot be empty</string>
+    <string name="error_password">Password should be at least 6 characters</string>
     <string name="check_login_data_message">Check the data you inserted</string>
+    <string name="error_login_user_message">There is no user record corresponding to this identifier</string>
+    <string name="error_login_password_message">The password is invalid</string>
+    <string name="error_user_collision_message">The email address is already in use by another account</string>
+    <string name="error_no_google_account_found_message">No Google accounts have been found</string>
 
     <!-- Favorite places -->
     <string name="fav_places">Favorite places</string>
@@ -112,5 +116,10 @@
     <string name="hello_blank_fragment" translatable="false">Hello blank fragment</string>
     <string name="frase_tmp" translatable="false">Lorem Ipsum</string>
     <string name="delete">Delete</string>
+
+    <!-- Error Description Strings-->
+    <string name="error_retrieving_news">Error in retrieving the news</string>
+    <string name="api_key_error">API Key not valid or maximum number of requests reached</string>
+    <string name="unexpected_error">Unexpected error</string>
 
 </resources>

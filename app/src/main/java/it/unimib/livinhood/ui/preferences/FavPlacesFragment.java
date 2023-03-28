@@ -24,7 +24,7 @@ import it.unimib.livinhood.ui.welcome.RegisterFragment;
 
 public class FavPlacesFragment extends Fragment {
 
-    private static final String TAG = LoginFragment.class.getSimpleName();
+    private static final String TAG = FavPlacesFragment.class.getSimpleName();
     private static final boolean USE_NAVIGATION_COMPONENT = true;
 
     public FavPlacesFragment() {

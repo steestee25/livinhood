@@ -48,4 +48,11 @@
     <string name="addImage">Aggiungi immagine</string>
     <string name="addReport">Aggiungi segnalazione</string>
     <string name="save_report">Salva report</string>
+    <string name="error_retrieving_news">Errore nel recupero delle news</string>
+    <string name="api_key_error">API Key non valida o numero massimo di richieste raggiunto</string>
+    <string name="unexpected_error">Errore imprevisto</string>
+    <string name="error_login_user_message">Non è stato trovato alcun utente corrispondente ai dati inseriti</string>
+    <string name="error_login_password_message">La password non è corretta</string>
+    <string name="error_user_collision_message">L\'indirizzo email è già in uso</string>
+    <string name="error_no_google_account_found_message">Non è stato trovato alcun account Google</string>
 </resources>

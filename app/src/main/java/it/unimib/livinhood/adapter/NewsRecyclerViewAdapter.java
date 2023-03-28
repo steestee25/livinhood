@@ -88,13 +88,13 @@ public class NewsRecyclerViewAdapter extends
 
             // IMPORTANTE
             // settare il listener NEL COSTRUTTORE
-            // così da non crearne uno nuovo ogni volta che viene chiamato bind 
+            // così da non crearne uno nuovo ogni volta che viene chiamato bind
             // per aggiornare i dati
             itemView.setOnClickListener(this);
 //            buttonDelete.setOnClickListener(this);
         }
 
-        // quando poi vengono caricate nuove news, non vengono creati nuovi NewsViewHolder 
+        // quando poi vengono caricate nuove news, non vengono creati nuovi NewsViewHolder
         // ma vengono riciclati ed daggiornati con le informazioni definite nel metodo bind
         // (chiamato in automatica dalla onBindViewHolder)
 

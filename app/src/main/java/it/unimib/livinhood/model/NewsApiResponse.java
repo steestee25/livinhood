@@ -79,7 +79,7 @@ public class NewsApiResponse implements Parcelable {
         this.articles = in.createTypedArrayList(News.CREATOR);
     }
 
-    public static final Creator<NewsApiResponse> CREATOR = new Creator<NewsApiResponse>() {
+    public static final Parcelable.Creator<NewsApiResponse> CREATOR = new Parcelable.Creator<NewsApiResponse>() {
         @Override
         public NewsApiResponse createFromParcel(Parcel source) {
             return new NewsApiResponse(source);

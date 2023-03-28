@@ -3,6 +3,8 @@ package it.unimib.livinhood.model;
 import android.os.Parcel;
 import android.os.Parcelable;
 
+import java.util.Objects;
+
 /**
  * Class to represent the source of news of NewsAPI.org (https://newsapi.org).
  */
@@ -19,6 +21,19 @@ public class NewsSource implements Parcelable {
 
     public void setName(String name) {
         this.name = name;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        NewsSource that = (NewsSource) o;
+        return Objects.equals(name, that.name);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(name);
     }
 
     @Override
@@ -46,7 +61,7 @@ public class NewsSource implements Parcelable {
         this.name = in.readString();
     }
 
-    public static final Creator<NewsSource> CREATOR = new Creator<NewsSource>() {
+    public static final Parcelable.Creator<NewsSource> CREATOR = new Parcelable.Creator<NewsSource>() {
         @Override
         public NewsSource createFromParcel(Parcel source) {
             return new NewsSource(source);

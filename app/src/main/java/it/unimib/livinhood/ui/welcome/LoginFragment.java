@@ -81,8 +81,8 @@ public class LoginFragment extends Fragment {
             if (!dataEncryptionUtil.readSecretDataOnFile(ENCRYPTED_DATA_FILE_NAME).isEmpty()) {
                 SharedPreferencesUtil sharedPreferencesUtil = new SharedPreferencesUtil(requireContext());
 
-                    startActivityBasedOnCondition(MainActivityWithBottomNavigationView.class,
-                            R.id.navigate_to_mainActivityWithBottomNavigationView);
+                startActivityBasedOnCondition(MainActivityWithBottomNavigationView.class,
+                        R.id.navigate_to_mainActivityWithBottomNavigationView);
             }
         } catch (GeneralSecurityException | IOException e) {
             e.printStackTrace();
