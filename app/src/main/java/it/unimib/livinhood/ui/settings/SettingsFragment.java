@@ -14,9 +14,17 @@ import androidx.annotation.Nullable;
 import androidx.core.view.MenuProvider;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.Lifecycle;
+import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.Navigation;
 
+import com.google.android.material.snackbar.Snackbar;
+
 import it.unimib.livinhood.R;
+import it.unimib.livinhood.data.repository.user.IUserRepository;
+import it.unimib.livinhood.databinding.FragmentSettingsBinding;
+import it.unimib.livinhood.ui.welcome.UserViewModel;
+import it.unimib.livinhood.ui.welcome.UserViewModelFactory;
+import it.unimib.livinhood.util.ServiceLocator;
 
 
 public class SettingsFragment extends Fragment {
@@ -24,24 +32,41 @@ public class SettingsFragment extends Fragment {
     private static final String TAG = SettingsFragment.class.getSimpleName();
     private static final boolean USE_NAVIGATION_COMPONENT = true;
 
+    private FragmentSettingsBinding fragmentSettingsBinding;
+
     public SettingsFragment() {
         // Required empty public constructor
     }
 
+    /**
+     * Use this factory method to create a new instance of
+     * this fragment.
+     *
+     * @return A new instance of fragment SettingsFragment.
+     */
     public static SettingsFragment newInstance() {
         return new SettingsFragment();
     }
 
+    private UserViewModel userViewModel;
+
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
+        IUserRepository userRepository = ServiceLocator.getInstance().
+                getUserRepository(requireActivity().getApplication());
+        userViewModel = new ViewModelProvider(
+                requireActivity(),
+                new UserViewModelFactory(userRepository)).get(UserViewModel.class);
     }
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
         // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_settings, container, false);
+        fragmentSettingsBinding = FragmentSettingsBinding.inflate(inflater, container, false);
+        return fragmentSettingsBinding.getRoot();
     }
 
     @Override
@@ -69,12 +94,23 @@ public class SettingsFragment extends Fragment {
                     R.id.action_settingsFragment2_to_addReportFragment);
         });
 
-        // TODO sistemare logout
-        /*final ImageView buttonLogout = view.findViewById(R.id.imageview_logout);
-        buttonLogout.setOnClickListener(v -> {
-            Navigation.findNavController(v).navigate(
-                    R.id.action_settingsFragment2_to_welcomeActivity);
-        });*/
+        fragmentSettingsBinding.cardviewLogout.setOnClickListener(v -> {
+            userViewModel.logout().observe(getViewLifecycleOwner(), result -> {
+                if (result.isSuccess()) {
+                    Navigation.findNavController(view).navigate(
+                            R.id.action_settingsFragment2_to_welcomeActivity);
+                } else {
+                    Snackbar.make(view,
+                            requireActivity().getString(R.string.unexpected_error),
+                            Snackbar.LENGTH_SHORT).show();
+                }
+            });
+        });
+    }
 
+    @Override
+    public void onDestroyView() {
+        super.onDestroyView();
+        fragmentSettingsBinding = null;
     }
 }

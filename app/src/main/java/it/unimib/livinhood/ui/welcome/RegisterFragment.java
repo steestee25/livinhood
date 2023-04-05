@@ -1,5 +1,14 @@
 package it.unimib.livinhood.ui.welcome;
 
+import static it.unimib.livinhood.util.Constants.EMAIL_ADDRESS;
+import static it.unimib.livinhood.util.Constants.ENCRYPTED_DATA_FILE_NAME;
+import static it.unimib.livinhood.util.Constants.ENCRYPTED_SHARED_PREFERENCES_FILE_NAME;
+import static it.unimib.livinhood.util.Constants.ID_TOKEN;
+import static it.unimib.livinhood.util.Constants.MINIMUM_PASSWORD_LENGTH;
+import static it.unimib.livinhood.util.Constants.PASSWORD;
+import static it.unimib.livinhood.util.Constants.USER_COLLISION_ERROR;
+import static it.unimib.livinhood.util.Constants.WEAK_PASSWORD_ERROR;
+
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.Menu;
@@ -13,9 +22,21 @@ import androidx.annotation.Nullable;
 import androidx.core.view.MenuProvider;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.Lifecycle;
+import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.Navigation;
 
+import com.google.android.material.snackbar.Snackbar;
+
+import org.apache.commons.validator.routines.EmailValidator;
+
+import java.io.IOException;
+import java.security.GeneralSecurityException;
+
 import it.unimib.livinhood.R;
+import it.unimib.livinhood.databinding.FragmentRegisterBinding;
+import it.unimib.livinhood.model.Result;
+import it.unimib.livinhood.model.User;
+import it.unimib.livinhood.util.DataEncryptionUtil;
 
 /**
  * Fragment that allows user to sign up.
@@ -25,6 +46,9 @@ public class RegisterFragment extends Fragment {
     private static final String TAG = RegisterFragment.class.getSimpleName();
     private static final boolean USE_NAVIGATION_COMPONENT = true;
 
+    private FragmentRegisterBinding binding;
+    private UserViewModel userViewModel;
+    private DataEncryptionUtil dataEncryptionUtil;
 
     public RegisterFragment() {
         // Required empty public constructor
@@ -37,13 +61,18 @@ public class RegisterFragment extends Fragment {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        userViewModel = new ViewModelProvider(requireActivity()).get(UserViewModel.class);
+        userViewModel.setAuthenticationError(false);
+        dataEncryptionUtil = new DataEncryptionUtil(requireActivity().getApplication());
     }
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
         // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_register, container, false);
+        binding = FragmentRegisterBinding.inflate(inflater, container, false);
+
+        return binding.getRoot();
     }
 
     @Override
@@ -67,6 +96,113 @@ public class RegisterFragment extends Fragment {
             }
         }, getViewLifecycleOwner(), Lifecycle.State.RESUMED);
 
+        binding.buttonRegister.setOnClickListener(v -> {
+            String email = binding.textInputEditTextEmail.getText().toString().trim();
+            String password = binding.textInputEditTextPassword.getText().toString().trim();
 
+            if (isEmailOk(email) & isPasswordOk(password)) {
+                //binding.progressBar.setVisibility(View.VISIBLE);
+                if (!userViewModel.isAuthenticationError()) {
+                    userViewModel.getUserMutableLiveData(email, password, false).observe(
+                            getViewLifecycleOwner(), result -> {
+                                if (result.isSuccess()) {
+                                    User user = ((Result.UserResponseSuccess) result).getData();
+                                    saveLoginData(email, password, user.getIdToken());
+                                    userViewModel.setAuthenticationError(false);
+                                    Navigation.findNavController(view).navigate(
+                                            R.id.action_registerFragment_to_newsPreferencesActivity);
+                                } else {
+                                    userViewModel.setAuthenticationError(true);
+                                    Snackbar.make(requireActivity().findViewById(android.R.id.content),
+                                            getErrorMessage(((Result.Error) result).getMessage()),
+                                            Snackbar.LENGTH_SHORT).show();
+                                }
+                            });
+                } else {
+                    userViewModel.getUser(email, password, false);
+                }
+                //binding.progressBar.setVisibility(View.GONE);
+            } else {
+                userViewModel.setAuthenticationError(true);
+                Snackbar.make(requireActivity().findViewById(android.R.id.content),
+                        R.string.check_login_data_message, Snackbar.LENGTH_SHORT).show();
+            }
+        });
+    }
+
+    private String getErrorMessage(String message) {
+        switch (message) {
+            case WEAK_PASSWORD_ERROR:
+                return requireActivity().getString(R.string.error_password);
+            case USER_COLLISION_ERROR:
+                return requireActivity().getString(R.string.error_user_collision_message);
+            default:
+                return requireActivity().getString(R.string.unexpected_error);
+        }
+    }
+
+    /**
+     * Checks if the email address has a correct format.
+     *
+     * @param email The email address to be validated
+     * @return true if the email address is valid, false otherwise
+     */
+    private boolean isEmailOk(String email) {
+        // Check if the email is valid through the use of this library:
+        // https://commons.apache.org/proper/commons-validator/
+        if (!EmailValidator.getInstance().isValid((email))) {
+            binding.textInputLayoutEmail.setError(getString(R.string.error_email));
+            return false;
+        } else {
+            binding.textInputLayoutEmail.setError(null);
+            return true;
+        }
+    }
+
+    /**
+     * Checks if the password is not empty.
+     *
+     * @param password The password to be checked
+     * @return True if the password has at least 6 characters, false otherwise
+     */
+    private boolean isPasswordOk(String password) {
+        // Check if the password length is correct
+        if (password.isEmpty() || password.length() < MINIMUM_PASSWORD_LENGTH) {
+            binding.textInputLayoutPassword.setError(getString(R.string.error_password));
+            return false;
+        } else {
+            binding.textInputLayoutPassword.setError(null);
+            return true;
+        }
+    }
+
+    /**
+     * Encrypts login data using DataEncryptionUtil class.
+     *
+     * @param email    The email address to be encrypted and saved
+     * @param password The password to be encrypted and saved
+     * @param idToken  The token associated with the account
+     */
+    private void saveLoginData(String email, String password, String idToken) {
+        try {
+            dataEncryptionUtil.writeSecretDataWithEncryptedSharedPreferences(
+                    ENCRYPTED_SHARED_PREFERENCES_FILE_NAME, EMAIL_ADDRESS, email);
+            dataEncryptionUtil.writeSecretDataWithEncryptedSharedPreferences(
+                    ENCRYPTED_SHARED_PREFERENCES_FILE_NAME, PASSWORD, password);
+            dataEncryptionUtil.writeSecretDataWithEncryptedSharedPreferences(
+                    ENCRYPTED_SHARED_PREFERENCES_FILE_NAME, ID_TOKEN, idToken);
+            dataEncryptionUtil.writeSecreteDataOnFile(ENCRYPTED_DATA_FILE_NAME,
+                    email.concat(":").concat(password));
+        } catch (GeneralSecurityException | IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    @Override
+    public void onDestroyView() {
+        super.onDestroyView();
+        binding = null;
     }
 }
+
+

@@ -98,11 +98,11 @@
                 android:layout_marginTop="18dp"
                 android:layout_marginEnd="24dp"
                 android:text="@string/forgot_password"
-                app:rippleColor="?attr/colorPrimaryContainer"
                 android:textSize="14sp"
                 app:textAllCaps="false"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/text_input_layout_password" />
+                app:layout_constraintTop_toBottomOf="@+id/text_input_layout_password"
+                style="@style/Widget.App.Button.TextButton"/>
 
             <Button
                 android:id="@+id/button_login"
@@ -111,12 +111,9 @@
                 android:layout_marginStart="24dp"
                 android:layout_marginTop="24dp"
                 android:layout_marginEnd="24dp"
-                android:backgroundTint="?attr/colorPrimary"
-                app:rippleColor="?attr/colorPrimaryContainer"
                 android:text="@string/login"
-                android:textColor="?attr/colorOnPrimary"
                 android:textSize="14sp"
-                style="@style/Widget.Material3.Button.ElevatedButton"
+                style="@style/Widget.App.Button"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/button_forgot_password" />
@@ -167,8 +164,6 @@
                 android:layout_marginEnd="24dp"
                 android:text="@string/google_login"
                 android:textSize="14sp"
-                android:textColor="?attr/colorOnPrimary"
-                app:backgroundTint="?attr/colorPrimary"
                 app:icon="@drawable/googleg_standard_color_18"
                 app:iconGravity="textStart"
                 app:iconTint="@null"
@@ -182,6 +177,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="24dp"
+                android:layout_marginRight="5dp"
                 android:text="@string/new_account"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toStartOf="@+id/button_register"
@@ -194,13 +190,13 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/register"
-                app:rippleColor="?attr/colorPrimaryContainer"
                 android:textSize="14sp"
                 app:layout_constraintBaseline_toBaselineOf="@+id/textview_new_account"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintHorizontal_chainStyle="packed"
                 app:layout_constraintStart_toEndOf="@+id/textview_new_account"
-                app:textAllCaps="false" />
+                app:textAllCaps="false"
+                style="@style/Widget.Material3.Button.ElevatedButton"/>
 
         </androidx.constraintlayout.widget.ConstraintLayout>
     </ScrollView>
