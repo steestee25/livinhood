@@ -25,13 +25,14 @@ import it.unimib.livinhood.util.ServiceLocator;
 public class NewsMockRepository implements INewsRepository {
 
     private final Application application;
-    private final ResponseCallback responseCallback;
+    private final NewsResponseCallback newsResponseCallback;
     private final NewsDao newsDao;
-    private final JsonParserType jsonParserType;
+    private final JSONParserUtil.JsonParserType jsonParserType;
 
-    public NewsMockRepository(Application application, ResponseCallback responseCallback, JsonParserType jsonParserType) {
+    public NewsMockRepository(Application application, NewsResponseCallback newsResponseCallback,
+                              JSONParserUtil.JsonParserType jsonParserType) {
         this.application = application;
-        this.responseCallback = responseCallback;
+        this.newsResponseCallback = newsResponseCallback;
         NewsRoomDatabase newsRoomDatabase = ServiceLocator.getInstance().getNewsDao(application);
         this.newsDao = newsRoomDatabase.newsDao();
         this.jsonParserType = jsonParserType;
@@ -66,32 +67,43 @@ public class NewsMockRepository implements INewsRepository {
                 }
                 break;
             case JSON_ERROR:
-                responseCallback.onFailure(application.getString(R.string.error_retrieving_news));
+                newsResponseCallback.onFailure(application.getString(R.string.error_retrieving_news));
                 break;
         }
 
         if (newsApiResponse != null) {
-            saveDataInDatabase(newsApiResponse.getArticles());
+            saveDataInDatabase(newsApiResponse.getNewsList());
         } else {
-            responseCallback.onFailure(application.getString(R.string.error_retrieving_news));
+            newsResponseCallback.onFailure(application.getString(R.string.error_retrieving_news));
         }
     }
 
+    /**
+     * Update the news changing the status of "favorite"
+     * in the local database.
+     * @param news The news to be updated.
+     */
     @Override
     public void updateNews(News news) {
         NewsRoomDatabase.databaseWriteExecutor.execute(() -> {
             newsDao.updateSingleFavoriteNews(news);
-            responseCallback.onNewsFavoriteStatusChanged(news);
+            newsResponseCallback.onNewsFavoriteStatusChanged(news);
         });
     }
 
+    /**
+     * Gets the list of favorite news from the local database.
+     */
     @Override
     public void getFavoriteNews() {
         NewsRoomDatabase.databaseWriteExecutor.execute(() -> {
-            responseCallback.onSuccess(newsDao.getFavoriteNews(), System.currentTimeMillis());
+            newsResponseCallback.onSuccess(newsDao.getFavoriteNews(), System.currentTimeMillis());
         });
     }
 
+    /**
+     * Marks the favorite news as not favorite.
+     */
     @Override
     public void deleteFavoriteNews() {
         NewsRoomDatabase.databaseWriteExecutor.execute(() -> {
@@ -100,14 +112,14 @@ public class NewsMockRepository implements INewsRepository {
                 news.setFavorite(false);
             }
             newsDao.updateListFavoriteNews(favoriteNews);
-            responseCallback.onSuccess(newsDao.getFavoriteNews(), System.currentTimeMillis());
+            newsResponseCallback.onSuccess(newsDao.getFavoriteNews(), System.currentTimeMillis());
         });
     }
 
     /**
      * Saves the news in the local database.
-     * The method is executed in a Runnable because the database access
-     * cannot been executed in the main thread.
+     * The method is executed with an ExecutorService defined in NewsRoomDatabase class
+     * because the database access cannot been executed in the main thread.
      * @param newsList the list of news to be written in the local database.
      */
     private void saveDataInDatabase(List<News> newsList) {
@@ -140,18 +152,18 @@ public class NewsMockRepository implements INewsRepository {
                 newsList.get(i).setId(insertedNewsIds.get(i));
             }
 
-            responseCallback.onSuccess(newsList, System.currentTimeMillis());
+            newsResponseCallback.onSuccess(newsList, System.currentTimeMillis());
         });
     }
 
     /**
      * Gets the news from the local database.
-     * The method is executed in a Runnable because the database access
-     * cannot been executed in the main thread.
+     * The method is executed with an ExecutorService defined in NewsRoomDatabase class
+     * because the database access cannot been executed in the main thread.
      */
     private void readDataFromDatabase(long lastUpdate) {
         NewsRoomDatabase.databaseWriteExecutor.execute(() -> {
-            responseCallback.onSuccess(newsDao.getAll(), lastUpdate);
+            newsResponseCallback.onSuccess(newsDao.getAll(), lastUpdate);
         });
     }
 }

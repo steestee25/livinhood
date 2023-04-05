@@ -26,8 +26,8 @@
             <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:layout_marginTop="7dp"
                 android:layout_marginLeft="7dp"
+                android:layout_marginTop="7dp"
                 android:layout_marginRight="7dp"
                 app:cardCornerRadius="8dp">
 
@@ -50,12 +50,11 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="16dp"
-            android:layout_marginTop="12dp"
             android:textAppearance="?attr/textAppearanceTitleSmall"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/layout_image"
-            tools:text="@string/news_list_item_author"
-            tools:ignore="NotSibling" />
+            tools:ignore="NotSibling"
+            tools:text="@string/news_list_item_author" />
 
         <TextView
             android:id="@+id/textview_title"
@@ -81,6 +80,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="16dp"
                 android:layout_marginTop="8dp"
+                android:layout_marginBottom="15dp"
                 android:textAppearance="?attr/textAppearanceBodySmall"
                 android:textColor="?attr/colorSecondary"
                 app:layout_constraintEnd_toStartOf="@+id/imageview_favorite_news"

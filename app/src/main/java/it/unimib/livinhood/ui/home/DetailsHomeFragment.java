@@ -1,18 +1,15 @@
 package it.unimib.livinhood.ui.home;
 
 import android.os.Bundle;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
-import android.view.LayoutInflater;
-import android.view.View;
-import android.view.ViewGroup;
-
 import it.unimib.livinhood.R;
-import it.unimib.livinhood.ui.welcome.LoginFragment;
-import it.unimib.livinhood.ui.welcome.RegisterFragment;
 
 
 public class DetailsHomeFragment extends Fragment {

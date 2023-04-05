@@ -1,60 +1,87 @@
 package it.unimib.livinhood.adapter;
 
+import android.app.Application;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Button;
 import android.widget.ImageView;
+import android.widget.ProgressBar;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
+import androidx.appcompat.content.res.AppCompatResources;
 import androidx.recyclerview.widget.RecyclerView;
+
+import com.bumptech.glide.Glide;
 
 import java.util.List;
 
 import it.unimib.livinhood.R;
 import it.unimib.livinhood.model.News;
+import it.unimib.livinhood.util.DateTimeUtil;
 
 /**
  * Custom adapter that extends RecyclerView.Adapter to show an ArrayList of News
  * with a RecyclerView.
  */
-public class NewsRecyclerViewAdapter extends
-        RecyclerView.Adapter<NewsRecyclerViewAdapter.NewViewHolder> {
+public class NewsRecyclerViewAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
+
+    private static final int NEWS_VIEW_TYPE = 0;
+    private static final int LOADING_VIEW_TYPE = 1;
 
     /**
      * Interface to associate a click listener with
      * a RecyclerView item.
      */
     public interface OnItemClickListener {
-        // definisco i metodi da imlpementare
-        // ed elementi da passare
         void onNewsItemClick(News news);
-
-        void onDeleteButtonPressed(int position);
+        void onFavoriteButtonPressed(int position);
     }
 
     private final List<News> newsList;
+    private final Application application;
     private final OnItemClickListener onItemClickListener;
 
-    // nel costruttore specifico l'elemento di tipo interfaccia "OnItemClickListener"
-    public NewsRecyclerViewAdapter(List<News> newsList, OnItemClickListener onItemClickListener) {
+    public NewsRecyclerViewAdapter(List<News> newsList, Application application,
+                                   OnItemClickListener onItemClickListener) {
         this.newsList = newsList;
+        this.application = application;
         this.onItemClickListener = onItemClickListener;
+    }
+
+    @Override
+    public int getItemViewType(int position) {
+        if (newsList.get(position) == null) {
+            return LOADING_VIEW_TYPE;
+        } else {
+            return NEWS_VIEW_TYPE;
+        }
     }
 
     @NonNull
     @Override
-    public NewViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        View view = LayoutInflater.from(parent.getContext()).
-                inflate(R.layout.news_list_item, parent, false);
+    public RecyclerView.ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+        // Create a new view, which defines the UI of the list item
+        View view = null;
 
-        return new NewViewHolder(view);
+        if (viewType == NEWS_VIEW_TYPE) {
+            view = LayoutInflater.from(parent.getContext()).
+                    inflate(R.layout.news_list_item, parent, false);
+            return new NewsViewHolder(view);
+        } else {
+            view = LayoutInflater.from(parent.getContext()).
+                    inflate(R.layout.news_loading_item, parent, false);
+            return new LoadingNewsViewHolder(view);
+        }
     }
 
     @Override
-    public void onBindViewHolder(@NonNull NewViewHolder holder, int position) {
-        holder.bind(newsList.get(position));
+    public void onBindViewHolder(@NonNull RecyclerView.ViewHolder holder, int position) {
+        if (holder instanceof NewsViewHolder) {
+            ((NewsViewHolder) holder).bind(newsList.get(position));
+        } else if (holder instanceof LoadingNewsViewHolder) {
+            ((LoadingNewsViewHolder) holder).activate();
+        }
     }
 
     @Override
@@ -68,54 +95,66 @@ public class NewsRecyclerViewAdapter extends
     /**
      * Custom ViewHolder to bind data to the RecyclerView items.
      */
-    // classe che gestisce il singolo elemento della RecyclerView e che implementa l'interfaccia
-    public class NewViewHolder extends RecyclerView.ViewHolder implements View.OnClickListener {
+    public class NewsViewHolder extends RecyclerView.ViewHolder implements View.OnClickListener{
 
-        private final TextView textviewAuthor;
         private final TextView textViewTitle;
-        private final TextView textviewDate;
-        private final TextView textviewTime;
+        private final TextView textViewDate;
         private final ImageView imageViewNewsCoverImage;
+        //private final ImageView imageViewFavoriteNews;
 
-        public NewViewHolder(@NonNull View itemView) {
+        public NewsViewHolder(@NonNull View itemView) {
             super(itemView);
-            textviewAuthor = itemView.findViewById(R.id.textview_author);
             textViewTitle = itemView.findViewById(R.id.textview_title);
-            textviewDate = itemView.findViewById(R.id.textview_date);
-            textviewTime = itemView.findViewById(R.id.textview_time);
+            textViewDate = itemView.findViewById(R.id.textview_date);
             imageViewNewsCoverImage = itemView.findViewById(R.id.imageview_news_cover_image);
-//            Button buttonDelete = itemView.findViewById(R.id.button_delete);
-
-            // IMPORTANTE
-            // settare il listener NEL COSTRUTTORE
-            // così da non crearne uno nuovo ogni volta che viene chiamato bind
-            // per aggiornare i dati
+            //imageViewFavoriteNews = itemView.findViewById(R.id.imageview_favorite_news);
             itemView.setOnClickListener(this);
-//            buttonDelete.setOnClickListener(this);
+            //imageViewFavoriteNews.setOnClickListener(this);
         }
 
-        // quando poi vengono caricate nuove news, non vengono creati nuovi NewsViewHolder
-        // ma vengono riciclati ed daggiornati con le informazioni definite nel metodo bind
-        // (chiamato in automatica dalla onBindViewHolder)
-
         public void bind(News news) {
-            textviewAuthor.setText(news.getAuthor());
             textViewTitle.setText(news.getTitle());
-            textviewDate.setText(news.getDate().substring(0, news.getDate().indexOf("T")));
-            textviewTime.setText(news.getDate().substring(news.getDate().indexOf("T")+1, news.getDate().lastIndexOf(":")));
+            textViewDate.setText(DateTimeUtil.getDate(news.getDate()));
+            setImageViewFavoriteNews(newsList.get(getAdapterPosition()).isFavorite());
+            Glide.with(application)
+                    .load(news.getUrlToImage())
+                    .placeholder(R.drawable.ic_baseline_cloud_download_24)
+                    .into(imageViewNewsCoverImage);
         }
 
         @Override
         public void onClick(View v) {
-            if (v.getId() == R.id.button_delete) {
-                newsList.remove(getAdapterPosition());
-                // Call this method to refresh the UI after the deletion of an item
-                // and update the content of RecyclerView
-                notifyItemRemoved(getAdapterPosition());
-                onItemClickListener.onDeleteButtonPressed(getAdapterPosition());
+            if (v.getId() == R.id.imageview_favorite_news) {
+                setImageViewFavoriteNews(!newsList.get(getAdapterPosition()).isFavorite());
+                onItemClickListener.onFavoriteButtonPressed(getAdapterPosition());
             } else {
                 onItemClickListener.onNewsItemClick(newsList.get(getAdapterPosition()));
             }
+        }
+
+        private void setImageViewFavoriteNews(boolean isFavorite) {
+            if (isFavorite) {
+                /*imageViewFavoriteNews.setImageDrawable(
+                        AppCompatResources.getDrawable(application,
+                                R.drawable.ic_baseline_favorite_24));*/
+            } else {
+                /*imageViewFavoriteNews.setImageDrawable(
+                        AppCompatResources.getDrawable(application,
+                                R.drawable.ic_baseline_favorite_border_24));*/
+            }
+        }
+    }
+
+    public static class LoadingNewsViewHolder extends RecyclerView.ViewHolder {
+        private final ProgressBar progressBar;
+
+        LoadingNewsViewHolder(View view) {
+            super(view);
+            progressBar = view.findViewById(R.id.progressbar_loading_news);
+        }
+
+        public void activate() {
+            progressBar.setIndeterminate(true);
         }
     }
 }

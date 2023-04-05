@@ -19,5 +19,6 @@ public interface NewsApiService {
     Call<NewsApiResponse> getNews(
             @Query(TOP_HEADLINES_COUNTRY_PARAMETER) String country,
             @Query(TOP_HEADLINES_PAGE_SIZE_PARAMETER) int pageSize,
+            @Query(TOP_HEADLINES_PAGE_PARAMETER) int page,
             @Header("Authorization") String apiKey);
 }

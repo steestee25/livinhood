@@ -167,7 +167,7 @@
                 android:layout_marginEnd="24dp"
                 android:text="@string/google_login"
                 android:textSize="14sp"
-                android:textColor="?attr/colorPrimary"
+                android:textColor="?attr/colorOnPrimary"
                 app:backgroundTint="?attr/colorPrimary"
                 app:icon="@drawable/googleg_standard_color_18"
                 app:iconGravity="textStart"

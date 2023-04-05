@@ -3,6 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main_nav_graph"
+    android:label="@string/post"
     app:startDestination="@id/fragment_home">
 
     <fragment
@@ -11,11 +12,13 @@
         android:label="@string/home"
         tools:layout="@layout/fragment_home">
         <action
-            android:id="@+id/action_fragment_home_to_detailsHomeFragment"
-            app:destination="@id/detailsHomeFragment" />
-        <argument
-            android:name="post"
-            app:argType="it.unimib.livinhood.model.News" />
+            android:id="@+id/action_fragment_home_to_newsDetailFragment"
+            app:destination="@id/newsDetailFragment"
+            app:enterAnim="@anim/nav_default_enter_anim"
+            app:exitAnim="@anim/nav_default_exit_anim"
+            app:popEnterAnim="@anim/nav_default_pop_enter_anim"
+            app:popExitAnim="@anim/nav_default_pop_exit_anim"
+            app:popUpTo="@id/fragment_home" />/>
     </fragment>
     <fragment
         android:id="@+id/fragment_discover"
@@ -61,11 +64,7 @@
         android:id="@+id/searchHoodFragment"
         android:name="it.unimib.livinhood.ui.discover.SearchHoodFragment"
         android:label="SearchHoodFragment" />
-    <fragment
-        android:id="@+id/detailsHomeFragment"
-        android:name="it.unimib.livinhood.ui.home.DetailsHomeFragment"
-        android:label="fragment_details_home"
-        tools:layout="@layout/fragment_details_home" />
+
     <activity
         android:id="@+id/welcomeActivity"
         android:name="it.unimib.livinhood.ui.welcome.WelcomeActivity"
@@ -79,6 +78,14 @@
         android:id="@+id/addReportFragment"
         android:name="it.unimib.livinhood.ui.addContent.AddReportFragment"
         android:label="@string/addReport" />
+    <fragment
+        android:id="@+id/newsDetailFragment"
+        android:name="it.unimib.livinhood.ui.home.NewsDetailFragment"
+        android:label="NewsDetailFragment">
+        <argument
+            android:name="news"
+            app:argType="it.unimib.livinhood.model.News" />
+    </fragment>
 
 </navigation>
 

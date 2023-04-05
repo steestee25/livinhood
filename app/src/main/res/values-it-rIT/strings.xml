@@ -55,4 +55,6 @@
     <string name="error_login_password_message">La password non è corretta</string>
     <string name="error_user_collision_message">L\'indirizzo email è già in uso</string>
     <string name="error_no_google_account_found_message">Non è stato trovato alcun account Google</string>
+    <string name="alert_text_country_of_interest">Scegli almeno una città di interesse</string>
+    <string name="alert_text_topic_of_interest">Scegli almeno un quartiere di interesse</string>
 </resources>

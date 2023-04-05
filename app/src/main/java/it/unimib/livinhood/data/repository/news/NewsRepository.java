@@ -13,9 +13,9 @@ import java.util.List;
 import it.unimib.livinhood.R;
 import it.unimib.livinhood.data.database.NewsDao;
 import it.unimib.livinhood.data.database.NewsRoomDatabase;
+import it.unimib.livinhood.data.service.NewsApiService;
 import it.unimib.livinhood.model.News;
 import it.unimib.livinhood.model.NewsApiResponse;
-import it.unimib.livinhood.data.service.NewsApiService;
 import it.unimib.livinhood.util.ResponseCallback;
 import it.unimib.livinhood.util.ServiceLocator;
 import retrofit2.Call;
@@ -33,14 +33,14 @@ public class NewsRepository implements INewsRepository {
     private final Application application;
     private final NewsApiService newsApiService;
     private final NewsDao newsDao;
-    private final ResponseCallback responseCallback;
+    private final NewsResponseCallback newsResponseCallback;
 
-    public NewsRepository(Application application, ResponseCallback responseCallback) {
+    public NewsRepository(Application application, NewsResponseCallback newsResponseCallback) {
         this.application = application;
         this.newsApiService = ServiceLocator.getInstance().getNewsApiService();
         NewsRoomDatabase newsRoomDatabase = ServiceLocator.getInstance().getNewsDao(application);
         this.newsDao = newsRoomDatabase.newsDao();
-        this.responseCallback = responseCallback;
+        this.newsResponseCallback = newsResponseCallback;
     }
 
     @Override
@@ -52,7 +52,7 @@ public class NewsRepository implements INewsRepository {
         // of the news has been performed more than FRESH_TIMEOUT value ago
         if (currentTime - lastUpdate > FRESH_TIMEOUT) {
             Call<NewsApiResponse> newsResponseCall = newsApiService.getNews(country,
-                    TOP_HEADLINES_PAGE_SIZE_VALUE, application.getString(R.string.news_api_key));
+                    TOP_HEADLINES_PAGE_SIZE_VALUE, page, application.getString(R.string.news_api_key));
 
             newsResponseCall.enqueue(new Callback<NewsApiResponse>() {
                 @Override
@@ -61,16 +61,16 @@ public class NewsRepository implements INewsRepository {
 
                     if (response.body() != null && response.isSuccessful() &&
                             !response.body().getStatus().equals("error")) {
-                        List<News> newsList = response.body().getArticles();
+                        List<News> newsList = response.body().getNewsList();
                         saveDataInDatabase(newsList);
                     } else {
-                        responseCallback.onFailure(application.getString(R.string.error_retrieving_news));
+                        newsResponseCallback.onFailure(application.getString(R.string.error_retrieving_news));
                     }
                 }
 
                 @Override
                 public void onFailure(@NonNull Call<NewsApiResponse> call, @NonNull Throwable t) {
-                    responseCallback.onFailure(t.getMessage());
+                    newsResponseCallback.onFailure(t.getMessage());
                 }
             });
         } else {
@@ -79,6 +79,9 @@ public class NewsRepository implements INewsRepository {
         }
     }
 
+    /**
+     * Marks the favorite news as not favorite.
+     */
     @Override
     public void deleteFavoriteNews() {
         NewsRoomDatabase.databaseWriteExecutor.execute(() -> {
@@ -87,7 +90,7 @@ public class NewsRepository implements INewsRepository {
                 news.setFavorite(false);
             }
             newsDao.updateListFavoriteNews(favoriteNews);
-            responseCallback.onSuccess(newsDao.getFavoriteNews(), System.currentTimeMillis());
+            newsResponseCallback.onSuccess(newsDao.getFavoriteNews(), System.currentTimeMillis());
         });
     }
 
@@ -96,26 +99,28 @@ public class NewsRepository implements INewsRepository {
      * in the local database.
      * @param news The news to be updated.
      */
+    @Override
     public void updateNews(News news) {
         NewsRoomDatabase.databaseWriteExecutor.execute(() -> {
             newsDao.updateSingleFavoriteNews(news);
-            responseCallback.onNewsFavoriteStatusChanged(news);
+            newsResponseCallback.onNewsFavoriteStatusChanged(news);
         });
     }
 
     /**
      * Gets the list of favorite news from the local database.
      */
+    @Override
     public void getFavoriteNews() {
         NewsRoomDatabase.databaseWriteExecutor.execute(() -> {
-            responseCallback.onSuccess(newsDao.getFavoriteNews(), System.currentTimeMillis());
+            newsResponseCallback.onSuccess(newsDao.getFavoriteNews(), System.currentTimeMillis());
         });
     }
 
     /**
      * Saves the news in the local database.
-     * The method is executed in a Runnable because the database access
-     * cannot been executed in the main thread.
+     * The method is executed with an ExecutorService defined in NewsRoomDatabase class
+     * because the database access cannot been executed in the main thread.
      * @param newsList the list of news to be written in the local database.
      */
     private void saveDataInDatabase(List<News> newsList) {
@@ -148,18 +153,18 @@ public class NewsRepository implements INewsRepository {
                 newsList.get(i).setId(insertedNewsIds.get(i));
             }
 
-            responseCallback.onSuccess(newsList, System.currentTimeMillis());
+            newsResponseCallback.onSuccess(newsList, System.currentTimeMillis());
         });
     }
 
     /**
      * Gets the news from the local database.
-     * The method is executed in a Runnable because the database access
-     * cannot been executed in the main thread.
+     * The method is executed with an ExecutorService defined in NewsRoomDatabase class
+     * because the database access cannot been executed in the main thread.
      */
     private void readDataFromDatabase(long lastUpdate) {
         NewsRoomDatabase.databaseWriteExecutor.execute(() -> {
-            responseCallback.onSuccess(newsDao.getAll(), lastUpdate);
+            newsResponseCallback.onSuccess(newsDao.getAll(), lastUpdate);
         });
     }
 }

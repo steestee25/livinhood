@@ -2,24 +2,18 @@ package it.unimib.livinhood.ui.preferences;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.Button;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.navigation.Navigation;
 
-import android.util.Log;
-import android.view.LayoutInflater;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.Button;
-
-import com.google.android.material.snackbar.Snackbar;
-
 import it.unimib.livinhood.R;
 import it.unimib.livinhood.ui.main.MainActivityWithBottomNavigationView;
-import it.unimib.livinhood.ui.welcome.LoginFragment;
-import it.unimib.livinhood.ui.welcome.RegisterFragment;
 
 
 public class FavPlacesFragment extends Fragment {
