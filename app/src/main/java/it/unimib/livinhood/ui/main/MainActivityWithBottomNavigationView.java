@@ -2,6 +2,7 @@ package it.unimib.livinhood.ui.main;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
@@ -13,17 +14,23 @@ import androidx.navigation.ui.NavigationUI;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 import it.unimib.livinhood.R;
+import it.unimib.livinhood.databinding.ActivityMainWithBottomNavigationViewBinding;
 
 public class MainActivityWithBottomNavigationView extends AppCompatActivity {
     private static final String TAG = MainActivityWithBottomNavigationView.class.getSimpleName();
 
+    private ActivityMainWithBottomNavigationViewBinding binding;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_main_with_bottom_navigation_view);
 
-        Toolbar toolbar = findViewById(R.id.top_appbar);
-        setSupportActionBar(toolbar);
+        binding = ActivityMainWithBottomNavigationViewBinding.inflate(getLayoutInflater());
+
+        View view = binding.getRoot();
+        setContentView(view);
+
+        setSupportActionBar(binding.topAppbar);
 
         NavHostFragment navHostFragment = (NavHostFragment) getSupportFragmentManager().
                 findFragmentById(R.id.nav_host_fragment);

@@ -154,9 +154,9 @@ public class HomeFragment extends Fragment {
                     @Override
                     public void onNewsItemClick(News news) {
                         // TODO HOME
-                        /*CountryNewsFragmentDirections.ActionCountryNewsFragmentToNewsDetailFragment action =
-                                CountryNewsFragmentDirections.actionCountryNewsFragmentToNewsDetailFragment(news);
-                        Navigation.findNavController(view).navigate(action);*/
+                        HomeFragmentDirections.ActionFragmentHomeToNewsDetailFragment action =
+                                HomeFragmentDirections.actionFragmentHomeToNewsDetailFragment(news);
+                        Navigation.findNavController(view).navigate(action);
                     }
 
                     @Override

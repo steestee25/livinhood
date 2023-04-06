@@ -99,6 +99,7 @@ public class SettingsFragment extends Fragment {
                 if (result.isSuccess()) {
                     Navigation.findNavController(view).navigate(
                             R.id.action_settingsFragment2_to_welcomeActivity);
+
                 } else {
                     Snackbar.make(view,
                             requireActivity().getString(R.string.unexpected_error),

@@ -55,7 +55,8 @@
         tools:layout="@layout/fragment_settings">
         <action
             android:id="@+id/action_settingsFragment2_to_welcomeActivity"
-            app:destination="@id/welcomeActivity" />
+            app:destination="@id/welcomeActivity"
+            app:launchSingleTop="true" />
         <action
             android:id="@+id/action_settingsFragment2_to_addReportFragment"
             app:destination="@id/addReportFragment" />

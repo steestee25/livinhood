@@ -13,7 +13,10 @@ import androidx.annotation.Nullable;
 import androidx.core.view.MenuProvider;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.Lifecycle;
+import androidx.navigation.NavBackStackEntry;
 import androidx.navigation.Navigation;
+
+import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 import it.unimib.livinhood.R;
 
@@ -62,5 +65,15 @@ public class SearchHoodFragment extends Fragment {
             }
         }, getViewLifecycleOwner(), Lifecycle.State.RESUMED);
 
+        NavBackStackEntry navBackStackEntry = Navigation.
+                findNavController(view).getPreviousBackStackEntry();
+
+        // Logic to highlight the correct tab in BottomNavigationView when the user
+        // goes to SearchHoodFragment from a tab which is not DiscoverFragment
+        if (navBackStackEntry != null &&
+                navBackStackEntry.getDestination().getId() == R.id.fragment_discover) {
+            ((BottomNavigationView) requireActivity().findViewById(R.id.bottom_navigation)).
+                    getMenu().findItem(R.id.fragment_discover).setChecked(true);
+        }
     }
 }
