@@ -15,8 +15,10 @@ import androidx.core.view.MenuProvider;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.Lifecycle;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.navigation.NavBackStackEntry;
 import androidx.navigation.Navigation;
 
+import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.snackbar.Snackbar;
 
 import it.unimib.livinhood.R;
@@ -107,11 +109,17 @@ public class SettingsFragment extends Fragment {
                 }
             });
         });
-    }
 
-    @Override
-    public void onDestroyView() {
-        super.onDestroyView();
-        fragmentSettingsBinding = null;
+        NavBackStackEntry navBackStackEntry = Navigation.
+                findNavController(view).getPreviousBackStackEntry();
+
+        // Logic to highlight the correct tab in BottomNavigationView when the user
+        // goes to SettingsFragment from a tab which is not AccountFragment
+        if (navBackStackEntry != null &&
+                navBackStackEntry.getDestination().getId() == R.id.fragment_account) {
+            ((BottomNavigationView) requireActivity().findViewById(R.id.bottom_navigation)).
+                    getMenu().findItem(R.id.fragment_account).setChecked(true);
+        }
+
     }
 }
