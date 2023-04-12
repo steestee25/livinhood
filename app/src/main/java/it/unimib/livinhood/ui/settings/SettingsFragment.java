@@ -90,10 +90,78 @@ public class SettingsFragment extends Fragment {
             }
         }, getViewLifecycleOwner(), Lifecycle.State.RESUMED);
 
-        final ImageView addReport = view.findViewById(R.id.d);
-        addReport.setOnClickListener(v -> {
-            Navigation.findNavController(v).navigate(
-                    R.id.action_settingsFragment2_to_addReportFragment);
+        // TODO sistemare impostare fragment corretto a cui navigare
+
+        fragmentSettingsBinding.cardviewAccount.setOnClickListener(v -> {
+            userViewModel.logout().observe(getViewLifecycleOwner(), result -> {
+                if (result.isSuccess()) {
+                    Navigation.findNavController(view).navigate(
+                            R.id.action_settingsFragment2_to_addReportFragment);
+
+                } else {
+                    Snackbar.make(view,
+                            requireActivity().getString(R.string.unexpected_error),
+                            Snackbar.LENGTH_SHORT).show();
+                }
+            });
+        });
+
+        fragmentSettingsBinding.cardviewPublishedPosts.setOnClickListener(v -> {
+            userViewModel.logout().observe(getViewLifecycleOwner(), result -> {
+                if (result.isSuccess()) {
+                    Navigation.findNavController(view).navigate(
+                            R.id.action_settingsFragment2_to_addReportFragment);
+
+                } else {
+                    Snackbar.make(view,
+                            requireActivity().getString(R.string.unexpected_error),
+                            Snackbar.LENGTH_SHORT).show();
+                }
+            });
+        });
+
+        fragmentSettingsBinding.cardviewFavoritePosts.setOnClickListener(v -> {
+            userViewModel.logout().observe(getViewLifecycleOwner(), result -> {
+                if (result.isSuccess()) {
+                    Navigation.findNavController(view).navigate(
+                            R.id.action_settingsFragment2_to_addReportFragment);
+
+                } else {
+                    Snackbar.make(view,
+                            requireActivity().getString(R.string.unexpected_error),
+                            Snackbar.LENGTH_SHORT).show();
+                }
+            });
+        });
+
+        fragmentSettingsBinding.cardviewVisitedPlaces.setOnClickListener(v -> {
+            userViewModel.logout().observe(getViewLifecycleOwner(), result -> {
+                if (result.isSuccess()) {
+                    Navigation.findNavController(view).navigate(
+                            R.id.action_settingsFragment2_to_addReportFragment);
+
+                } else {
+                    Snackbar.make(view,
+                            requireActivity().getString(R.string.unexpected_error),
+                            Snackbar.LENGTH_SHORT).show();
+                }
+            });
+        });
+
+        ////////////////////////////////////////////////////////////////////////////////////
+
+        fragmentSettingsBinding.cardviewReports.setOnClickListener(v -> {
+            userViewModel.logout().observe(getViewLifecycleOwner(), result -> {
+                if (result.isSuccess()) {
+                    Navigation.findNavController(view).navigate(
+                            R.id.action_settingsFragment2_to_addReportFragment);
+
+                } else {
+                    Snackbar.make(view,
+                            requireActivity().getString(R.string.unexpected_error),
+                            Snackbar.LENGTH_SHORT).show();
+                }
+            });
         });
 
         fragmentSettingsBinding.cardviewLogout.setOnClickListener(v -> {
