@@ -20,7 +20,7 @@ import androidx.navigation.Navigation;
 import it.unimib.livinhood.R;
 
 
-public class AccountFragment extends Fragment {
+public class AccountFragment extends Fragment implements ItemListDialogFragment.Listener {
 
     private static final String TAG = AccountFragment.class.getSimpleName();
     private static final boolean USE_NAVIGATION_COMPONENT = true;
@@ -72,19 +72,35 @@ public class AccountFragment extends Fragment {
                 }
                 if (menuItem.getItemId() == R.id.add) {
                     Log.d(TAG, "Add menu item pressed");
-                    Navigation.findNavController(view).navigate(
-                            R.id.action_fragment_account_to_addPostFragment);
+                    /*Navigation.findNavController(view).navigate(
+                            R.id.action_fragment_account_to_addPostFragment);*/
 
+                    String positionsData[] = {getString(R.string.add_post), getString(R.string.add_report)};
+                    ItemListDialogFragment.newInstance(positionsData).show(getChildFragmentManager(), ItemListDialogFragment.class.getName());
                 }
                 return false;
             }
             // Use getViewLifecycleOwner() to avoid that the listener
             // associated with a menu icon is called twice
         }, getViewLifecycleOwner(), Lifecycle.State.RESUMED);
+
     }
 
-    /*private void setupMenu(@NonNull View view){
-
-    }*/
-
+    @Override
+    public void onItemClicked(int position) {
+        switch (position) {
+            // TODO capire perchè funziona sia con requireView che con getView
+            case 0:
+                Navigation.findNavController(getView()).navigate(
+                        R.id.action_fragment_account_to_addPostFragment);
+                //Log.d(TAG, "post");
+                break;
+            case 1:
+                Navigation.findNavController(getView()).navigate(
+                        R.id.action_fragment_account_to_addReportFragment);
+                //Log.d(TAG, "report");
+                break;
+            default:
+        }
+    }
 }

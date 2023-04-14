@@ -92,11 +92,11 @@
 
     <!-- AddPost -->
     <string name="add_post">Add post</string>
-    <string name="addImage">Add image</string>
+    <string name="add_image">Add image</string>
     <string name="save_post">Save post</string>
 
     <!-- AddReport -->
-    <string name="addReport">Add report</string>
+    <string name="add_report">Add report</string>
     <string name="save_report">Save report</string>
 
     <!-- SearchHood -->

@@ -51,7 +51,7 @@
                         android:layout_marginBottom="10dp"
                         android:gravity="center"
                         android:includeFontPadding="false"
-                        android:text="@string/addImage"
+                        android:text="@string/add_image"
                         android:textSize="18dp" />
                 </LinearLayout>
 

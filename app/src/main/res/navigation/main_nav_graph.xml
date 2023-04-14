@@ -40,6 +40,9 @@
         <action
             android:id="@+id/action_fragment_account_to_addPostFragment"
             app:destination="@id/addPostFragment" />
+        <action
+            android:id="@+id/action_fragment_account_to_addReportFragment"
+            app:destination="@id/addReportFragment" />
     </fragment>
     <fragment
         android:id="@+id/fragment_video"
@@ -60,6 +63,9 @@
         <action
             android:id="@+id/action_settingsFragment2_to_addReportFragment"
             app:destination="@id/addReportFragment" />
+        <action
+            android:id="@+id/action_settingsFragment2_self"
+            app:destination="@id/settingsFragment2" />
     </fragment>
     <fragment
         android:id="@+id/searchHoodFragment"
@@ -78,7 +84,7 @@
     <fragment
         android:id="@+id/addReportFragment"
         android:name="it.unimib.livinhood.ui.addContent.AddReportFragment"
-        android:label="@string/addReport" />
+        android:label="@string/add_report" />
     <fragment
         android:id="@+id/newsDetailFragment"
         android:name="it.unimib.livinhood.ui.home.NewsDetailFragment"

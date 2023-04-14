@@ -12,11 +12,12 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.view.MenuProvider;
 import androidx.fragment.app.Fragment;
+import androidx.navigation.Navigation;
 
 import it.unimib.livinhood.R;
 
 
-public class VideoFragment extends Fragment {
+public class VideoFragment extends Fragment{
 
     private static final String TAG = VideoFragment.class.getSimpleName();
     private static final boolean USE_NAVIGATION_COMPONENT = true;
@@ -55,8 +56,6 @@ public class VideoFragment extends Fragment {
                 return false;
             }
         });
-        ItemListDialogFragment.newInstance(8).show(getChildFragmentManager(), ItemListDialogFragment.class.getName());
 
     }
-
 }

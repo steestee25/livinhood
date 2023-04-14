@@ -45,8 +45,8 @@
     <string name="friday">Venerdì</string>
     <string name="add_post">Aggiungi post</string>
     <string name="save_post">Salva post</string>
-    <string name="addImage">Aggiungi immagine</string>
-    <string name="addReport">Aggiungi segnalazione</string>
+    <string name="add_image">Aggiungi immagine</string>
+    <string name="add_report">Aggiungi segnalazione</string>
     <string name="save_report">Salva report</string>
     <string name="error_retrieving_news">Errore nel recupero delle news</string>
     <string name="api_key_error">API Key non valida o numero massimo di richieste raggiunto</string>
