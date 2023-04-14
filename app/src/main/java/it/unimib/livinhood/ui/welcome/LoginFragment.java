@@ -179,6 +179,7 @@ public class LoginFragment extends Fragment {
             SharedPreferencesUtil sharedPreferencesUtil =
                     new SharedPreferencesUtil(requireActivity().getApplication());
 
+            // TODO sistemare l'activity/frament a cui puntare verificando i dati salvati
             if (sharedPreferencesUtil.readStringData(SHARED_PREFERENCES_FILE_NAME,
                     SHARED_PREFERENCES_COUNTRY_OF_INTEREST) != null &&
                     sharedPreferencesUtil.readStringSetData(SHARED_PREFERENCES_FILE_NAME,

@@ -1,17 +1,22 @@
 package it.unimib.livinhood.ui.main;
 
+import android.app.UiModeManager;
+import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.app.AppCompatDelegate;
 import androidx.appcompat.widget.Toolbar;
+import com.google.android.material.color.DynamicColors;
 import androidx.navigation.NavController;
 import androidx.navigation.fragment.NavHostFragment;
 import androidx.navigation.ui.AppBarConfiguration;
 import androidx.navigation.ui.NavigationUI;
 
 import com.google.android.material.bottomnavigation.BottomNavigationView;
+import com.google.android.material.elevation.SurfaceColors;
 
 import it.unimib.livinhood.R;
 import it.unimib.livinhood.databinding.ActivityMainWithBottomNavigationViewBinding;
@@ -24,6 +29,15 @@ public class MainActivityWithBottomNavigationView extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
+        Context context = getApplicationContext();
+        UiModeManager uiModeManager = (UiModeManager) context.getSystemService(Context.UI_MODE_SERVICE);
+        int mode = uiModeManager.getNightMode();
+        if (mode == UiModeManager.MODE_NIGHT_YES) {
+            getWindow().setNavigationBarColor(getResources().getColor(R.color.md_theme_light_onSecondaryContainer));
+        } else if (mode == UiModeManager.MODE_NIGHT_NO) {
+            getWindow().setNavigationBarColor(SurfaceColors.SURFACE_2.getColor(this));
+        }
 
         binding = ActivityMainWithBottomNavigationViewBinding.inflate(getLayoutInflater());
 

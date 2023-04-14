@@ -55,6 +55,7 @@ public class VideoFragment extends Fragment {
                 return false;
             }
         });
+        ItemListDialogFragment.newInstance(8).show(getChildFragmentManager(), ItemListDialogFragment.class.getName());
 
     }
 
