@@ -7,7 +7,7 @@ users:
 
 posts:
 - postId
-- author
+- author (userId)
 - title
 - description
 - urlToImage
