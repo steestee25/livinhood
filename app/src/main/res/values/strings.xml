@@ -78,6 +78,10 @@
     <string name="num_post_tmp" translatable="false">9</string>
     <string name="num_tmp" translatable="false">42</string>
 
+    <!-- ManageAccount -->
+    <string name="manage_account">Manage account</string>
+    <string name="your_data">Your data</string>
+
     <!-- Settings -->
     <string name="user" translatable="false">mike22</string>
     <string name="user_details">Manage password, privacy and personal details</string>

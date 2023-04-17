@@ -18,6 +18,9 @@ import android.widget.ProgressBar;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.appcompat.app.ActionBar;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.Toolbar;
 import androidx.core.view.MenuProvider;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.MutableLiveData;
@@ -68,6 +71,8 @@ public class HomeFragment extends Fragment {
     // Look at the if condition at line 237 to see how it is used
     private final int threshold = 1;
 
+    private Toolbar toolbar;
+
     public HomeFragment() {
         // Required empty public constructor
     }
@@ -111,6 +116,10 @@ public class HomeFragment extends Fragment {
                              Bundle savedInstanceState) {
         // Inflate the layout for this fragment
         fragmentHomeBinding = FragmentHomeBinding.inflate(inflater, container, false);
+
+        toolbar = getActivity().findViewById(R.id.top_appbar);
+        toolbar.setVisibility(View.GONE);
+
         return fragmentHomeBinding.getRoot();
     }
 
@@ -278,11 +287,12 @@ public class HomeFragment extends Fragment {
     /**
      * Checks if the device is connected to Internet.
      * See: https://developer.android.com/training/monitoring-device-state/connectivity-status-type#DetermineConnection
+     *
      * @return true if the device is connected to Internet; false otherwise.
      */
     private boolean isConnected() {
         ConnectivityManager cm =
-                (ConnectivityManager)requireActivity().getSystemService(Context.CONNECTIVITY_SERVICE);
+                (ConnectivityManager) requireActivity().getSystemService(Context.CONNECTIVITY_SERVICE);
 
         NetworkInfo activeNetwork = cm.getActiveNetworkInfo();
         return activeNetwork != null && activeNetwork.isConnectedOrConnecting();
@@ -298,6 +308,7 @@ public class HomeFragment extends Fragment {
     @Override
     public void onDestroyView() {
         super.onDestroyView();
+        toolbar.setVisibility(View.VISIBLE); // ripristina la toolbar
         fragmentHomeBinding = null;
     }
 }

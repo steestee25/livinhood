@@ -9,7 +9,6 @@
     <fragment
         android:id="@+id/fragment_home"
         android:name="it.unimib.livinhood.ui.main.HomeFragment"
-        android:label="@string/home"
         tools:layout="@layout/fragment_home">
         <action
             android:id="@+id/action_fragment_home_to_newsDetailFragment"
@@ -64,8 +63,8 @@
             android:id="@+id/action_settingsFragment2_to_addReportFragment"
             app:destination="@id/addReportFragment" />
         <action
-            android:id="@+id/action_settingsFragment2_self"
-            app:destination="@id/settingsFragment2" />
+            android:id="@+id/action_settingsFragment2_to_manageAccountFragment"
+            app:destination="@id/manageAccountFragment" />
     </fragment>
     <fragment
         android:id="@+id/searchHoodFragment"
@@ -93,6 +92,11 @@
             android:name="news"
             app:argType="it.unimib.livinhood.model.News" />
     </fragment>
+    <fragment
+        android:id="@+id/manageAccountFragment"
+        android:name="it.unimib.livinhood.ui.settings.ManageAccountFragment"
+        android:label="@string/manage_account"
+        tools:layout="@layout/fragment_manage_account" />
 
 </navigation>
 

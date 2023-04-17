@@ -1,0 +1,36 @@
+users:
+- userId
+- email
+- name
+- lastAccess
+- favoritePlaces
+
+posts:
+- postId
+- author
+- title
+- description
+- urlToImage
+- publishedAt
+- likeCount
+[- commentCount]
+
+posts/likes:
+- userId
+- whenLiked
+
+followers:
+- userId
+- followedId
+
+[posts/comments:
+- userId
+- comment
+- whenCommented
+]
+
+[savedPosts:
+- userId
+- postId    
+]
+

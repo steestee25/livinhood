@@ -57,4 +57,6 @@
     <string name="error_no_google_account_found_message">Non è stato trovato alcun account Google</string>
     <string name="alert_text_country_of_interest">Scegli almeno una città di interesse</string>
     <string name="alert_text_topic_of_interest">Scegli almeno un quartiere di interesse</string>
+    <string name="manage_account">Gestisci account</string>
+    <string name="your_data">I tuoi dati</string>
 </resources>

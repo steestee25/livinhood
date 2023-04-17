@@ -96,7 +96,7 @@ public class SettingsFragment extends Fragment {
             userViewModel.logout().observe(getViewLifecycleOwner(), result -> {
                 if (result.isSuccess()) {
                     Navigation.findNavController(view).navigate(
-                            R.id.action_settingsFragment2_to_addReportFragment);
+                            R.id.action_settingsFragment2_to_manageAccountFragment);
 
                 } else {
                     Snackbar.make(view,
