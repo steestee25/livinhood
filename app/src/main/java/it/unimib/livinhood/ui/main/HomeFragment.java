@@ -71,7 +71,7 @@ public class HomeFragment extends Fragment {
     // Look at the if condition at line 237 to see how it is used
     private final int threshold = 1;
 
-    private Toolbar toolbar;
+    //private Toolbar toolbar;
 
     public HomeFragment() {
         // Required empty public constructor
@@ -117,9 +117,9 @@ public class HomeFragment extends Fragment {
         // Inflate the layout for this fragment
         fragmentHomeBinding = FragmentHomeBinding.inflate(inflater, container, false);
 
-        toolbar = getActivity().findViewById(R.id.top_appbar);
+        /*toolbar = getActivity().findViewById(R.id.top_appbar);
         toolbar.setVisibility(View.GONE);
-
+*/
         return fragmentHomeBinding.getRoot();
     }
 
@@ -308,7 +308,7 @@ public class HomeFragment extends Fragment {
     @Override
     public void onDestroyView() {
         super.onDestroyView();
-        toolbar.setVisibility(View.VISIBLE); // ripristina la toolbar
+        //toolbar.setVisibility(View.VISIBLE); // ripristina la toolbar
         fragmentHomeBinding = null;
     }
 }
