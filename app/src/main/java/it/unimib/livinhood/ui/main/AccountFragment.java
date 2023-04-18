@@ -20,7 +20,7 @@ import androidx.navigation.Navigation;
 import it.unimib.livinhood.R;
 
 
-public class AccountFragment extends Fragment implements ItemListDialogFragment.Listener {
+public class AccountFragment extends Fragment{
 
     private static final String TAG = AccountFragment.class.getSimpleName();
     private static final boolean USE_NAVIGATION_COMPONENT = true;
@@ -75,8 +75,14 @@ public class AccountFragment extends Fragment implements ItemListDialogFragment.
                     /*Navigation.findNavController(view).navigate(
                             R.id.action_fragment_account_to_addPostFragment);*/
 
-                    String positionsData[] = {getString(R.string.add_post), getString(R.string.add_report)};
-                    ItemListDialogFragment.newInstance(positionsData).show(getChildFragmentManager(), ItemListDialogFragment.class.getName());
+                    BottomSheetFragment bottomSheetFragment = new BottomSheetFragment();
+                    Bundle args = new Bundle();
+                    args.putInt("imgAddPost", R.drawable.ic_baseline_add_24);
+                    args.putString("textAddPost", getString(R.string.add_post));
+                    args.putInt("imgAddReport", R.drawable.ic_baseline_add_24);
+                    args.putString("textAddReport", getString(R.string.add_report));
+                    bottomSheetFragment.setArguments(args);
+                    bottomSheetFragment.show(getActivity().getSupportFragmentManager(), "bottomSheet");
                 }
                 return false;
             }
@@ -84,23 +90,5 @@ public class AccountFragment extends Fragment implements ItemListDialogFragment.
             // associated with a menu icon is called twice
         }, getViewLifecycleOwner(), Lifecycle.State.RESUMED);
 
-    }
-
-    @Override
-    public void onItemClicked(int position) {
-        switch (position) {
-            // TODO capire perchè funziona sia con requireView che con getView
-            case 0:
-                Navigation.findNavController(getView()).navigate(
-                        R.id.action_fragment_account_to_addPostFragment);
-                //Log.d(TAG, "post");
-                break;
-            case 1:
-                Navigation.findNavController(getView()).navigate(
-                        R.id.action_fragment_account_to_addReportFragment);
-                //Log.d(TAG, "report");
-                break;
-            default:
-        }
     }
 }

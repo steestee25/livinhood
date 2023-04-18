@@ -18,24 +18,35 @@ import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
 import it.unimib.livinhood.R;
 
 public class BottomSheetFragment extends BottomSheetDialogFragment {
-    private ImageView imageView;
-    private TextView textView;
+    private ImageView imageViewAddPost;
+    private TextView textViewAddPost;
+    private ImageView imageViewAddReport;
+    private TextView textViewAddReport;
 
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_bottom_sheet, container, false);
-        imageView = view.findViewById(R.id.bottom_sheet_image);
-        textView = view.findViewById(R.id.bottom_sheet_text);
+        //imageViewAddPost = view.findViewById(R.id.image_add_post);
+        textViewAddPost = view.findViewById(R.id.text_add_post);
+        //imageViewAddReport = view.findViewById(R.id.image_add_report);
+        textViewAddReport = view.findViewById(R.id.text_add_report);
+        Drawable drawable;
 
         Bundle bundle = getArguments();
         if (bundle != null) {
-            int imageResourceId = bundle.getInt("imageResourceId");
-            Drawable drawable = getResources().getDrawable(imageResourceId);
-            imageView.setImageDrawable(drawable);
+            /*int imgAddPost = bundle.getInt("imgAddPost");
+            drawable = getResources().getDrawable(imgAddPost);
+            imageViewAddPost.setImageDrawable(drawable);
 
-            String text = bundle.getString("text");
-            textView.setText(text);
+            int imgAddReport = bundle.getInt("imgAddReport");
+            drawable = getResources().getDrawable(imgAddReport);
+            imageViewAddReport.setImageDrawable(drawable);*/
+
+            String textAddPost = bundle.getString("textAddPost");
+            textViewAddPost.setText(textAddPost);
+            String textAddReport = bundle.getString("textAddReport");
+            textViewAddReport.setText(textAddReport);
         }
 
         return view;

@@ -56,11 +56,6 @@ public class VideoFragment extends Fragment{
                 return false;
             }
         });
-        BottomSheetFragment bottomSheetFragment = new BottomSheetFragment();
-        Bundle args = new Bundle();
-        args.putInt("imageResourceId", R.drawable.ic_baseline_add_24);
-        args.putString("text", "Testo del bottom sheet modal");
-        bottomSheetFragment.setArguments(args);
-        bottomSheetFragment.show(getActivity().getSupportFragmentManager(), "bottomSheet");
+
     }
 }
