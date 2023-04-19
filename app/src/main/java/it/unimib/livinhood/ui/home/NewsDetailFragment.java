@@ -1,6 +1,7 @@
 package it.unimib.livinhood.ui.home;
 
 import android.os.Bundle;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.Menu;
 import android.view.MenuInflater;
@@ -81,6 +82,8 @@ public class NewsDetailFragment extends Fragment {
 
         News news = NewsDetailFragmentArgs.fromBundle(getArguments()).getNews();
 
+        //Log.d(TAG, String.valueOf(news.getAuthor()));
+
         Glide.with(fragmentNewsDetailBinding.imageviewNews.getContext()).
                 load(news.getUrlToImage()).
                 placeholder(R.drawable.img_news).
@@ -106,10 +109,9 @@ public class NewsDetailFragment extends Fragment {
 
         BottomSheetNewsDetailFragment bottomSheetFragment = new BottomSheetNewsDetailFragment();
         Bundle args = new Bundle();
-        args.putInt("imgAddPost", R.drawable.ic_baseline_add_24);
-        args.putString("textAuthor", getString(R.string.author));
-        args.putInt("imgAddReport", R.drawable.ic_baseline_add_24);
-        args.putString("textTitle", getString(R.string.title));
+        args.putString("textAuthor", String.valueOf(news.getAuthor()));
+        args.putString("textTitle", String.valueOf(news.getTitle()));
+        args.putString("textDescription", String.valueOf(news.getDescription()));
         bottomSheetFragment.setArguments(args);
         bottomSheetFragment.show(getActivity().getSupportFragmentManager(), "bottomSheet");
 

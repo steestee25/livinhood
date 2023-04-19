@@ -29,6 +29,8 @@ public class BottomSheetNewsDetailFragment extends BottomSheetDialogFragment {
     private TextView textViewTitle;
     private CardView cardViewAddReport;
 
+    private TextView textViewDescription;
+
     public BottomSheetNewsDetailFragment() {
         // Required empty public constructor
     }
@@ -57,6 +59,8 @@ public class BottomSheetNewsDetailFragment extends BottomSheetDialogFragment {
         textViewAuthor = view.findViewById(R.id.text_author);
         //imageViewAddReport = view.findViewById(R.id.image_add_report);
         textViewTitle = view.findViewById(R.id.text_title);
+        textViewDescription = view.findViewById(R.id.text_description);
+
         Drawable drawable;
 
         Bundle bundle = getArguments();
@@ -69,10 +73,12 @@ public class BottomSheetNewsDetailFragment extends BottomSheetDialogFragment {
             drawable = getResources().getDrawable(imgAddReport);
             imageViewAddReport.setImageDrawable(drawable);*/
 
-            String textAddPost = bundle.getString("textAuthor");
-            textViewAuthor.setText(textAddPost);
-            String textAddReport = bundle.getString("textTitle");
-            textViewTitle.setText(textAddReport);
+            String textAuthor = bundle.getString("textAuthor");
+            textViewAuthor.setText(textAuthor);
+            String textTitle = bundle.getString("textTitle");
+            textViewTitle.setText(textTitle);
+            String textDescription = bundle.getString("textDescription");
+            textViewDescription.setText(textDescription);
         }
 
     }

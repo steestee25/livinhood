@@ -15,5 +15,5 @@
         android:adjustViewBounds="true"
         android:contentDescription="@string/content_description_news_cover_image"
         android:scaleType="fitCenter"
-        android:background="@drawable/img_news" />
+        app:srcCompat="@drawable/img_news" />
 </com.google.android.material.card.MaterialCardView>
