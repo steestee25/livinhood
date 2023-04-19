@@ -1,0 +1,79 @@
+package it.unimib.livinhood.ui.home;
+
+import android.graphics.drawable.Drawable;
+import android.os.Bundle;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.cardview.widget.CardView;
+import androidx.navigation.fragment.NavHostFragment;
+
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ImageView;
+import android.widget.TextView;
+
+import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
+
+import it.unimib.livinhood.R;
+
+public class BottomSheetNewsDetailFragment extends BottomSheetDialogFragment {
+    private static final String TAG = BottomSheetNewsDetailFragment.class.getSimpleName();
+
+    private ImageView imageViewAddPost;
+    private TextView textViewAuthor;
+    private CardView cardViewAddPost;
+
+    private ImageView imageViewAddReport;
+    private TextView textViewTitle;
+    private CardView cardViewAddReport;
+
+    public BottomSheetNewsDetailFragment() {
+        // Required empty public constructor
+    }
+
+    public static BottomSheetNewsDetailFragment newInstance() {
+        return new BottomSheetNewsDetailFragment();
+    }
+
+    @Override
+    public void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+    }
+
+    @Override
+    public View onCreateView(LayoutInflater inflater, ViewGroup container,
+                             Bundle savedInstanceState) {
+        // Inflate the layout for this fragment
+        return inflater.inflate(R.layout.fragment_bottom_sheet_news_detail, container, false);
+    }
+
+    @Override
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+
+        //imageViewAddPost = view.findViewById(R.id.image_add_post);
+        textViewAuthor = view.findViewById(R.id.text_author);
+        //imageViewAddReport = view.findViewById(R.id.image_add_report);
+        textViewTitle = view.findViewById(R.id.text_title);
+        Drawable drawable;
+
+        Bundle bundle = getArguments();
+        if (bundle != null) {
+            /*int imgAddPost = bundle.getInt("imgAddPost");
+            drawable = getResources().getDrawable(imgAddPost);
+            imageViewAddPost.setImageDrawable(drawable);
+
+            int imgAddReport = bundle.getInt("imgAddReport");
+            drawable = getResources().getDrawable(imgAddReport);
+            imageViewAddReport.setImageDrawable(drawable);*/
+
+            String textAddPost = bundle.getString("textAuthor");
+            textViewAuthor.setText(textAddPost);
+            String textAddReport = bundle.getString("textTitle");
+            textViewTitle.setText(textAddReport);
+        }
+
+    }
+}

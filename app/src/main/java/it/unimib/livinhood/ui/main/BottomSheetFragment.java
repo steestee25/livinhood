@@ -6,26 +6,17 @@ import android.os.Bundle;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.cardview.widget.CardView;
-import androidx.core.view.MenuProvider;
-import androidx.fragment.app.Fragment;
-import androidx.navigation.Navigation;
 import androidx.navigation.fragment.NavHostFragment;
 
-import android.util.Log;
 import android.view.LayoutInflater;
-import android.view.Menu;
-import android.view.MenuInflater;
-import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.TextView;
 
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
 
 import it.unimib.livinhood.R;
-import it.unimib.livinhood.ui.welcome.UserViewModel;
 
 public class BottomSheetFragment extends BottomSheetDialogFragment {
     private static final String TAG = BottomSheetFragment.class.getSimpleName();
@@ -63,9 +54,9 @@ public class BottomSheetFragment extends BottomSheetDialogFragment {
         super.onViewCreated(view, savedInstanceState);
 
         //imageViewAddPost = view.findViewById(R.id.image_add_post);
-        textViewAddPost = view.findViewById(R.id.text_add_post);
+        textViewAddPost = view.findViewById(R.id.text_author);
         //imageViewAddReport = view.findViewById(R.id.image_add_report);
-        textViewAddReport = view.findViewById(R.id.text_add_report);
+        textViewAddReport = view.findViewById(R.id.text_title);
         Drawable drawable;
 
         Bundle bundle = getArguments();
@@ -84,13 +75,14 @@ public class BottomSheetFragment extends BottomSheetDialogFragment {
             textViewAddReport.setText(textAddReport);
         }
 
-        cardViewAddPost = view.findViewById(R.id.cardview_bottom_sheet_add_post);
+        // TODO verificare se conviene usare live data per comunicare click
+        cardViewAddPost = view.findViewById(R.id.cardview_bottom_sheet_author);
         cardViewAddPost.setOnClickListener(v -> {
             NavHostFragment.findNavController(this).navigate(R.id.action_fragment_account_to_addPostFragment);
             dismiss();
         });
 
-        cardViewAddReport = view.findViewById(R.id.cardview_bottom_sheet_add_report);
+        cardViewAddReport = view.findViewById(R.id.cardview_bottom_sheet_post);
         cardViewAddReport.setOnClickListener(v -> {
             NavHostFragment.findNavController(this).navigate(R.id.action_fragment_account_to_addReportFragment);
             dismiss();

@@ -4,6 +4,7 @@ users:
 - name
 - lastAccess
 - favoritePlaces
+- posts (list with posts'id)
 
 posts:
 - postId
@@ -13,6 +14,8 @@ posts:
 - urlToImage
 - publishedAt
 - likeCount
+- latitude
+- longitude
 [- commentCount]
 
 posts/likes:

@@ -8,7 +8,7 @@
     android:background="@drawable/rounded_corner">
 
     <com.google.android.material.card.MaterialCardView
-        android:id="@+id/cardview_bottom_sheet_add_post"
+        android:id="@+id/cardview_bottom_sheet_author"
         style="?attr/materialCardViewElevatedStyle"
         android:layout_width="match_parent"
         android:layout_height="55dp"
@@ -22,7 +22,7 @@
 
             <!-- TODO rendere responsive i 340dp-->
             <TextView
-                android:id="@+id/text_add_post"
+                android:id="@+id/text_author"
                 android:layout_width="340dp"
                 android:layout_height="match_parent"
                 android:includeFontPadding="false"
@@ -47,7 +47,7 @@
     </com.google.android.material.card.MaterialCardView>
 
     <com.google.android.material.card.MaterialCardView
-        android:id="@+id/cardview_bottom_sheet_add_report"
+        android:id="@+id/cardview_bottom_sheet_post"
         style="?attr/materialCardViewElevatedStyle"
         android:layout_width="match_parent"
         android:layout_height="55dp"
@@ -60,7 +60,7 @@
 
             <!-- TODO rendere responsive i 340dp-->
             <TextView
-                android:id="@+id/text_add_report"
+                android:id="@+id/text_title"
                 android:layout_width="340dp"
                 android:layout_height="match_parent"
                 android:includeFontPadding="false"

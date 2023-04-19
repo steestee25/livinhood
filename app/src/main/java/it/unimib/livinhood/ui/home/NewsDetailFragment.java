@@ -22,6 +22,7 @@ import com.google.android.material.bottomnavigation.BottomNavigationView;
 import it.unimib.livinhood.R;
 import it.unimib.livinhood.databinding.FragmentNewsDetailBinding;
 import it.unimib.livinhood.model.News;
+import it.unimib.livinhood.ui.main.BottomSheetFragment;
 
 /**
  * Fragment that shows the news content.
@@ -82,12 +83,11 @@ public class NewsDetailFragment extends Fragment {
 
         Glide.with(fragmentNewsDetailBinding.imageviewNews.getContext()).
                 load(news.getUrlToImage()).
-                placeholder(R.drawable.ic_baseline_cloud_download_24).
+                placeholder(R.drawable.img_news).
                 into(fragmentNewsDetailBinding.imageviewNews);
 
-        fragmentNewsDetailBinding.textviewNewsTitle.setText(news.getTitle());
-        fragmentNewsDetailBinding.textviewNewsContent.setText(news.getContent());
-
+        /*fragmentNewsDetailBinding.textviewNewsTitle.setText(news.getTitle());
+        fragmentNewsDetailBinding.textviewNewsContent.setText(news.getContent());*/
         NavBackStackEntry navBackStackEntry = Navigation.
                 findNavController(view).getPreviousBackStackEntry();
 
@@ -103,6 +103,16 @@ public class NewsDetailFragment extends Fragment {
             ((BottomNavigationView) requireActivity().findViewById(R.id.bottom_navigation)).
                     getMenu().findItem(R.id.fragment_favorite_news).setChecked(true);
         }*/
+
+        BottomSheetNewsDetailFragment bottomSheetFragment = new BottomSheetNewsDetailFragment();
+        Bundle args = new Bundle();
+        args.putInt("imgAddPost", R.drawable.ic_baseline_add_24);
+        args.putString("textAuthor", getString(R.string.author));
+        args.putInt("imgAddReport", R.drawable.ic_baseline_add_24);
+        args.putString("textTitle", getString(R.string.title));
+        bottomSheetFragment.setArguments(args);
+        bottomSheetFragment.show(getActivity().getSupportFragmentManager(), "bottomSheet");
+
     }
 
     @Override
