@@ -30,19 +30,18 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginBottom="10dp"
-        app:cardBackgroundColor="?attr/colorOnSurfaceInverse"
-        android:minHeight="60dp">
+        android:minHeight="60dp"
+        app:cardBackgroundColor="?attr/colorOnSurfaceInverse">
         >
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:orientation="horizontal">
+            android:orientation="vertical">
 
-            <!-- TODO rendere responsive i 340dp-->
             <TextView
                 android:id="@+id/text_author"
-                android:layout_width="340dp"
+                android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:layout_gravity="center"
                 android:layout_marginLeft="8dp"
@@ -53,28 +52,17 @@
                 android:textStyle="bold"
                 tools:text="Author" />
 
-        </LinearLayout>
-
-    </com.google.android.material.card.MaterialCardView>
-
-    <com.google.android.material.card.MaterialCardView
-        android:id="@+id/cardview_bottom_sheet_title"
-        style="?attr/materialCardViewElevatedStyle"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="10dp"
-        app:cardBackgroundColor="?attr/colorOnSurfaceInverse"
-        android:minHeight="60dp">
-        >
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:orientation="horizontal">
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginLeft="10dp"
+                android:layout_marginRight="10dp"
+                android:layout_marginTop="10dp"
+                android:background="?attr/colorTertiary"/>
 
             <TextView
                 android:id="@+id/text_title"
-                android:layout_width="340dp"
+                android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:layout_gravity="center"
                 android:layout_marginLeft="8dp"
@@ -84,37 +72,25 @@
                 android:textStyle="bold"
                 tools:text="Title" />
 
-            <!-- TODO affiungere testo per descrizione-->
-        </LinearLayout>
-
-    </com.google.android.material.card.MaterialCardView>
-
-    <com.google.android.material.card.MaterialCardView
-        android:id="@+id/cardview_bottom_sheet_description"
-        style="?attr/materialCardViewElevatedStyle"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        app:cardBackgroundColor="?attr/colorOnSurfaceInverse"
-        android:minHeight="60dp">
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:orientation="horizontal">
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginLeft="10dp"
+                android:layout_marginRight="10dp"
+                android:layout_marginTop="10dp"
+                android:background="?attr/colorTertiary"/>
 
             <TextView
                 android:id="@+id/text_description"
-                android:layout_width="340dp"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
-                android:layout_marginLeft="8dp"
-                android:layout_marginTop="3dp"
+                android:layout_marginLeft="13dp"
+                android:layout_marginRight="13dp"
+                android:layout_marginTop="10dp"
                 android:layout_marginBottom="3dp"
-                android:includeFontPadding="false"
                 android:textSize="20dp"
                 tools:text="Description" />
-
-            <!-- TODO affiungere testo per descrizione-->
         </LinearLayout>
 
     </com.google.android.material.card.MaterialCardView>
@@ -125,8 +101,8 @@
         android:layout_width="match_parent"
         android:layout_height="200dp"
         android:layout_marginTop="10dp"
-        app:cardCornerRadius="8dp"
-        app:cardBackgroundColor="?attr/colorOnSurfaceInverse">
+        app:cardBackgroundColor="?attr/colorOnSurfaceInverse"
+        app:cardCornerRadius="8dp">
 
         <LinearLayout
             android:layout_width="match_parent"

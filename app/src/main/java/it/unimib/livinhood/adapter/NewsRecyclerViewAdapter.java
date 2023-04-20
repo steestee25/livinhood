@@ -96,7 +96,7 @@ public class NewsRecyclerViewAdapter extends RecyclerView.Adapter<RecyclerView.V
      * Custom ViewHolder to bind data to the RecyclerView items.
      */
     public class NewsViewHolder extends RecyclerView.ViewHolder implements View.OnClickListener{
-
+        private final TextView textViewAuthor;
         private final TextView textViewTitle;
         private final TextView textViewDate;
         private final ImageView imageViewNewsCoverImage;
@@ -104,6 +104,7 @@ public class NewsRecyclerViewAdapter extends RecyclerView.Adapter<RecyclerView.V
 
         public NewsViewHolder(@NonNull View itemView) {
             super(itemView);
+            textViewAuthor = itemView.findViewById(R.id.textview_author);
             textViewTitle = itemView.findViewById(R.id.textview_title);
             textViewDate = itemView.findViewById(R.id.textview_date);
             imageViewNewsCoverImage = itemView.findViewById(R.id.imageview_news_cover_image);
@@ -113,6 +114,7 @@ public class NewsRecyclerViewAdapter extends RecyclerView.Adapter<RecyclerView.V
         }
 
         public void bind(News news) {
+            textViewAuthor.setText(news.getAuthor());
             textViewTitle.setText(news.getTitle());
             textViewDate.setText(DateTimeUtil.getDate(news.getDate()));
             setImageViewFavoriteNews(newsList.get(getAdapterPosition()).isFavorite());
