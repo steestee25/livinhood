@@ -32,7 +32,8 @@ public class User implements Parcelable {
         this.email = email;
     }
 
-    // non viene mandato in scrittura
+    // usando @Exclude non viene mandato in scrittura
+    // getIdToken = metodo di accesso ad idToken
     @Exclude
     public String getIdToken() {
         return idToken;

@@ -9,12 +9,16 @@ import it.unimib.livinhood.model.User;
 public abstract class BaseUserAuthenticationRemoteDataSource {
     protected UserResponseCallback userResponseCallback;
 
+    // callback per notificare il repository quando un'operazione è andata a termine
     public void setUserResponseCallback(UserResponseCallback userResponseCallback) {
         this.userResponseCallback = userResponseCallback;
     }
+
+    // metodi da offrire all'esterno
     public abstract User getLoggedUser();
     public abstract void logout();
     public abstract void signUp(String email, String password);
     public abstract void signIn(String email, String password);
+    // genera in automatica il profilo sul database
     public abstract void signInWithGoogle(String idToken);
 }

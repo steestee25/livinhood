@@ -287,7 +287,9 @@ public class NewsPreferencesActivity extends AppCompatActivity {
 
         DataEncryptionUtil dataEncryptionUtil = new DataEncryptionUtil(getApplication());
 
+
         String idToken = null;
+        // recupero idToken
         try {
             idToken = dataEncryptionUtil.readSecretDataWithEncryptedSharedPreferences(
                     ENCRYPTED_SHARED_PREFERENCES_FILE_NAME, ID_TOKEN);
@@ -295,6 +297,7 @@ public class NewsPreferencesActivity extends AppCompatActivity {
             e.printStackTrace();
         }
 
+        // salvo preferenze
         userViewModel.saveUserPreferences(countryShortName, topics, idToken);
     }
 

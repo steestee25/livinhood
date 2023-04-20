@@ -72,6 +72,7 @@ public class LoginFragment extends Fragment {
     private TextInputLayout textInputLayoutPassword;
     private LinearProgressIndicator progressIndicator;
 
+    // oggetti dell'SDK
     private SignInClient oneTapClient;
     private BeginSignInRequest signInRequest;
 
@@ -103,6 +104,7 @@ public class LoginFragment extends Fragment {
                 new UserViewModelFactory(userRepository)).get(UserViewModel.class);
         dataEncryptionUtil = new DataEncryptionUtil(requireActivity().getApplication());
 
+        // codice da documentazione
         oneTapClient = Identity.getSignInClient(requireActivity());
         signInRequest = BeginSignInRequest.builder()
                 .setPasswordRequestOptions(BeginSignInRequest.PasswordRequestOptions.builder()
@@ -111,6 +113,7 @@ public class LoginFragment extends Fragment {
                 .setGoogleIdTokenRequestOptions(BeginSignInRequest.GoogleIdTokenRequestOptions.builder()
                         .setSupported(true)
                         // Your server's client ID, not your Android client ID.
+                        // TODO nascondere ServerClientId
                         .setServerClientId("193636219127-s3sae0q4b22tcbpml9n9rs2q5fveo46l.apps.googleusercontent.com")
                         // Only show accounts previously used to sign in.
                         .setFilterByAuthorizedAccounts(false)
@@ -129,6 +132,9 @@ public class LoginFragment extends Fragment {
                     String idToken = credential.getGoogleIdToken();
                     if (idToken != null) {
                         // Got an ID token from Google. Use it to authenticate with Firebase.
+                        /* se autenticazione va a buon fine, ottengo il token
+                          e, poi, entra in gioco il viewmodel per venire notificati quando
+                         operazione è andata a buon fine oppure no*/
                         userViewModel.getGoogleUserMutableLiveData(idToken).observe(getViewLifecycleOwner(), authenticationResult -> {
                             if (authenticationResult.isSuccess()) {
                                 User user = ((Result.UserResponseSuccess) authenticationResult).getData();
@@ -261,7 +267,7 @@ public class LoginFragment extends Fragment {
                         IntentSenderRequest intentSenderRequest =
                                 new IntentSenderRequest.Builder(result.getPendingIntent()).build();
                         activityResultLauncher.launch(intentSenderRequest);
-                    }
+                   }
                 })
                 .addOnFailureListener(requireActivity(), new OnFailureListener() {
                     @Override
@@ -289,6 +295,7 @@ public class LoginFragment extends Fragment {
 
     /**
      * Returns the text to be shown to the user based on the type of error.
+     *
      * @param errorType The type of error.
      * @return The message to be shown to the user.
      */
@@ -305,8 +312,9 @@ public class LoginFragment extends Fragment {
 
     /**
      * Starts another Activity using Intent or NavigationComponent.
+     *
      * @param destinationActivity The class of Activity to start.
-     * @param destination The ID associated with the action defined in welcome_nav_graph.xml.
+     * @param destination         The ID associated with the action defined in welcome_nav_graph.xml.
      */
     private void startActivityBasedOnCondition(Class<?> destinationActivity, int destination) {
         if (USE_NAVIGATION_COMPONENT) {
@@ -320,6 +328,7 @@ public class LoginFragment extends Fragment {
 
     /**
      * Checks if the email address has a correct format.
+     *
      * @param email The email address to be validated
      * @return true if the email address is valid, false otherwise
      */
@@ -337,6 +346,7 @@ public class LoginFragment extends Fragment {
 
     /**
      * Checks if the password is not empty.
+     *
      * @param password The password to be checked
      * @return True if the password is not empty, false otherwise
      */
@@ -353,9 +363,10 @@ public class LoginFragment extends Fragment {
 
     /**
      * Encrypts login data using DataEncryptionUtil class.
-     * @param email The email address to be encrypted and saved
+     *
+     * @param email    The email address to be encrypted and saved
      * @param password The password to be encrypted and saved
-     * @param idToken The token associated with the account
+     * @param idToken  The token associated with the account
      */
     private void saveLoginData(String email, String password, String idToken) {
         try {

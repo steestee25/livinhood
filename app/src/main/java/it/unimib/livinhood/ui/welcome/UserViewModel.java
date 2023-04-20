@@ -89,6 +89,7 @@ public class UserViewModel extends ViewModel {
     }
 
     private void getUserData(String email, String password, boolean isUserRegistered) {
+        // invoca getUser di UserRepository per fare signIn o signUp
         userMutableLiveData = userRepository.getUser(email, password, isUserRegistered);
     }
 

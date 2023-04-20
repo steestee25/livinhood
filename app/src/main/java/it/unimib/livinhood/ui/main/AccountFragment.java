@@ -1,5 +1,8 @@
 package it.unimib.livinhood.ui.main;
 
+import static it.unimib.livinhood.util.Constants.ENCRYPTED_SHARED_PREFERENCES_FILE_NAME;
+import static it.unimib.livinhood.util.Constants.ID_TOKEN;
+
 import android.os.Bundle;
 import android.util.Log;
 import android.view.LayoutInflater;
@@ -9,22 +12,36 @@ import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.view.MenuProvider;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.Lifecycle;
+import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.Navigation;
 
+import java.io.IOException;
+import java.security.GeneralSecurityException;
+
 import it.unimib.livinhood.R;
+import it.unimib.livinhood.data.repository.user.IUserRepository;
+import it.unimib.livinhood.ui.welcome.UserViewModel;
+import it.unimib.livinhood.ui.welcome.UserViewModelFactory;
+import it.unimib.livinhood.util.DataEncryptionUtil;
+import it.unimib.livinhood.util.ServiceLocator;
 
 
 public class AccountFragment extends Fragment{
 
     private static final String TAG = AccountFragment.class.getSimpleName();
     private static final boolean USE_NAVIGATION_COMPONENT = true;
-    ;
+
+    private UserViewModel userViewModel;
+    DataEncryptionUtil dataEncryptionUtil;
+    private TextView textViewUsername;
+
     private ImageView imageViewProfile;
 
     public AccountFragment() {
@@ -39,6 +56,13 @@ public class AccountFragment extends Fragment{
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
+        IUserRepository userRepository = ServiceLocator.getInstance().
+                getUserRepository(requireActivity().getApplication());
+        userViewModel = new ViewModelProvider(
+                requireActivity(),
+                new UserViewModelFactory(userRepository)).get(UserViewModel.class);
+        dataEncryptionUtil = new DataEncryptionUtil(requireActivity().getApplication());
     }
 
     @Override
@@ -53,6 +77,20 @@ public class AccountFragment extends Fragment{
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
         //setupMenu(view);
+
+
+        // TODO recuperare username
+        /*String idToken = null;
+        // recupero idToken
+        try {
+            idToken = dataEncryptionUtil.readSecretDataWithEncryptedSharedPreferences(
+                    ENCRYPTED_SHARED_PREFERENCES_FILE_NAME, ID_TOKEN);
+        } catch (GeneralSecurityException | IOException e) {
+            e.printStackTrace();
+        }*/
+
+        //textViewUsername = view.findViewById(R.id.text_username);
+        //textViewUsername.setText();
 
         // fa comparire il simbolo delle impostazioni nella toolbar
         requireActivity().addMenuProvider(new MenuProvider() {

@@ -11,7 +11,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_gravity="center"
-        android:layout_marginBottom="10dp">
+        android:layout_marginBottom="15dp">
 
         <View
             android:layout_width="50dp"
@@ -58,7 +58,7 @@
                 android:layout_marginLeft="10dp"
                 android:layout_marginRight="10dp"
                 android:layout_marginTop="10dp"
-                android:background="?attr/colorTertiary"/>
+                android:background="@color/md_theme_bottom_sheet_separator"/>
 
             <TextView
                 android:id="@+id/text_title"
@@ -78,7 +78,7 @@
                 android:layout_marginLeft="10dp"
                 android:layout_marginRight="10dp"
                 android:layout_marginTop="10dp"
-                android:background="?attr/colorTertiary"/>
+                android:background="@color/md_theme_bottom_sheet_separator"/>
 
             <TextView
                 android:id="@+id/text_description"

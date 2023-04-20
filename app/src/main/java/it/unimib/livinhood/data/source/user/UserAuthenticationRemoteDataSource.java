@@ -24,12 +24,14 @@ import it.unimib.livinhood.model.User;
 /**
  * Class that manages the user authentication using Firebase Authentication.
  */
+// classe concreta (BaseUserAuth...DataSource è quella astratta) che utilizza effettivamente Firebase
 public class UserAuthenticationRemoteDataSource extends BaseUserAuthenticationRemoteDataSource {
 
     private static final String TAG = UserAuthenticationRemoteDataSource.class.getSimpleName();
 
     private final FirebaseAuth firebaseAuth;
 
+    // ottengo istanza dell'oggetto senza doverlo ricreare ogni volta
     public UserAuthenticationRemoteDataSource() {
         firebaseAuth = FirebaseAuth.getInstance();
     }
@@ -42,6 +44,9 @@ public class UserAuthenticationRemoteDataSource extends BaseUserAuthenticationRe
         } else {
             return new User(firebaseUser.getDisplayName(), firebaseUser.getEmail(), firebaseUser.getUid());
         }
+
+        // NOTA: non servono callback perchè i metodi chiamati restituiscono effettivamente dei valori
+
     }
 
     @Override
@@ -64,8 +69,11 @@ public class UserAuthenticationRemoteDataSource extends BaseUserAuthenticationRe
     public void signUp(String email, String password) {
         firebaseAuth.createUserWithEmailAndPassword(email, password).addOnCompleteListener(task -> {
             if (task.isSuccessful()) {
+                // in caso di successo ottengo le info dello user che stava provando a loggarsi
                 FirebaseUser firebaseUser = firebaseAuth.getCurrentUser();
                 if (firebaseUser != null) {
+                    // uso callback per informare il repository che la creazione è andata bene
+                    // istanzio oggetto del mio User passando nome, email, userId
                     userResponseCallback.onSuccessFromAuthentication(new User(
                             firebaseUser.getDisplayName(), email, firebaseUser.getUid()));
                 } else {
@@ -96,9 +104,8 @@ public class UserAuthenticationRemoteDataSource extends BaseUserAuthenticationRe
 
     @Override
     public void signInWithGoogle(String idToken) {
-        if (idToken !=  null) {
-            // Got an ID token from Google. Use it to authenticate
-            // with Firebase.
+        if (idToken != null) {
+            // Got an ID token from Google. Use it to authenticate with Firebase.
             AuthCredential firebaseCredential = GoogleAuthProvider.getCredential(idToken, null);
             firebaseAuth.signInWithCredential(firebaseCredential).addOnCompleteListener(task -> {
                 if (task.isSuccessful()) {

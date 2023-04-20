@@ -41,6 +41,8 @@ public class UserDataRemoteDataSource extends BaseUserDataRemoteDataSource {
     private final SharedPreferencesUtil sharedPreferencesUtil;
 
     public UserDataRemoteDataSource(SharedPreferencesUtil sharedPreferencesUtil) {
+        // ho un riferimento a database su Realtime Database (interagisco con esso)
+        // passo indirizzo db (FIREBASE_REALTIME_DATABASE) se non sceglo America come location
         FirebaseDatabase firebaseDatabase = FirebaseDatabase.getInstance(FIREBASE_REALTIME_DATABASE);
         databaseReference = firebaseDatabase.getReference().getRef();
         this.sharedPreferencesUtil = sharedPreferencesUtil;
@@ -48,9 +50,15 @@ public class UserDataRemoteDataSource extends BaseUserDataRemoteDataSource {
 
     @Override
     public void saveUserData(User user) {
+        // FIREBASE_USERS_COLLECTION = nome collection
+        // child(user.getIdToken()). crea un nuovo record
+        /* aggiungo listener con addListenerForSingleValueEvent se voglio avere un listener
+        che mi notifichi che l'operazione è andata a buon fine oppure no */
         databaseReference.child(FIREBASE_USERS_COLLECTION).child(user.getIdToken()).addListenerForSingleValueEvent(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
+                // controllo se esiste il record
+                // senza il controllo andrei a sovrascrivere le vecchie info
                 if (snapshot.exists()) {
                     Log.d(TAG, "User already present in Firebase Realtime Database");
                     userResponseCallback.onSuccessFromRemoteDatabase(user);
@@ -143,9 +151,13 @@ public class UserDataRemoteDataSource extends BaseUserDataRemoteDataSource {
     @Override
     public void saveUserPreferences(String favoriteCountry, Set<String> favoriteTopics, String idToken) {
         //TODO Add listeners to manage error cases
+
+        // con SHARED_PREFERENCES_COUNTRY_OF_INTEREST indico il nome da dare alla collection su firebase
         databaseReference.child(FIREBASE_USERS_COLLECTION).child(idToken).
                 child(SHARED_PREFERENCES_COUNTRY_OF_INTEREST).setValue(favoriteCountry);
 
+        // firebase non supporta direttamente un set o un array ma ha bisogno di una lista
+        // quindi converto in Arraylist dichiarandone una nuova e passando come argomento il set      
         databaseReference.child(FIREBASE_USERS_COLLECTION).child(idToken).
                 child(SHARED_PREFERENCES_TOPICS_OF_INTEREST).setValue(new ArrayList<>(favoriteTopics));
     }

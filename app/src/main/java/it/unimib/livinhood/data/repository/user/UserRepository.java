@@ -28,6 +28,7 @@ public class UserRepository implements IUserRepository, UserResponseCallback, Ne
     private final MutableLiveData<Result> userFavoriteNewsMutableLiveData;
     private final MutableLiveData<Result> userPreferencesMutableLiveData;
 
+    // i parametri sono le classi che può usare come sorgenti
     public UserRepository(BaseUserAuthenticationRemoteDataSource userRemoteDataSource,
                           BaseUserDataRemoteDataSource userDataRemoteDataSource,
                           BaseNewsLocalDataSource newsLocalDataSource) {
@@ -44,9 +45,12 @@ public class UserRepository implements IUserRepository, UserResponseCallback, Ne
 
     @Override
     public MutableLiveData<Result> getUser(String email, String password, boolean isUserRegistered) {
+        // mi permette di capire se sono arrivato da LoginFragment o RegisterFragment
         if (isUserRegistered) {
+            // se sono in LoginFragment faccio signIn
             signIn(email, password);
         } else {
+            // se sono in RegisterFragment faccio signUp
             signUp(email, password);
         }
         return userMutableLiveData;

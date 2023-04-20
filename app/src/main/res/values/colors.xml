@@ -60,4 +60,9 @@
     <color name="md_theme_dark_surfaceTint">#67DBB1</color>
     <color name="md_theme_dark_outlineVariant">#404944</color>
     <color name="md_theme_dark_scrim">#000000</color>
+
+
+    <!-- extra color: not contained in the original palette -->
+    <!-- TODO inserire colore nel tema per differenziarlo tra light e darkv -->
+    <color name="md_theme_bottom_sheet_separator">#c9c9c9</color>
 </resources>

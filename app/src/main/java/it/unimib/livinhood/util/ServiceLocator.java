@@ -108,6 +108,8 @@ public class ServiceLocator {
             return null;
         }
 
+        /* quando viene richiesto un NewsRepository getNewsRepository(...), esso viene istanziato
+           con le 3 classi */
         return new NewsRepositoryWithLiveData(newsRemoteDataSource,
                 newsLocalDataSource, favoriteNewsDataSource);
     }
@@ -116,6 +118,7 @@ public class ServiceLocator {
      * Creates an instance of IUserRepository.
      * @return An instance of IUserRepository.
      */
+    // stessa cosa fatta per le News viene fatta per User
     public IUserRepository getUserRepository(Application application) {
         SharedPreferencesUtil sharedPreferencesUtil = new SharedPreferencesUtil(application);
 

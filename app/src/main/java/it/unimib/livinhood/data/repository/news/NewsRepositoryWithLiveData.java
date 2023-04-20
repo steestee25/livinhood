@@ -31,6 +31,12 @@ public class NewsRepositoryWithLiveData implements INewsRepositoryWithLiveData, 
     private final BaseNewsLocalDataSource newsLocalDataSource;
     private final BaseFavoriteNewsDataSource backupDataSource;
 
+    /*
+     BaseNewsRemoteDataSource si occupa della chiamata all'API
+     BaseNewsLocalDataSource si occupa di andare a scrivere sul db in locale
+     BaseFavoriteNewsDataSource si occupa dell'interazione con Firebase Realtime Database
+    */
+
     public NewsRepositoryWithLiveData(BaseNewsRemoteDataSource newsRemoteDataSource,
                                       BaseNewsLocalDataSource newsLocalDataSource,
                                       BaseFavoriteNewsDataSource favoriteNewsDataSource) {
@@ -104,7 +110,7 @@ public class NewsRepositoryWithLiveData implements INewsRepositoryWithLiveData, 
     @Override
     public void onSuccessFromLocal(NewsApiResponse newsApiResponse) {
         if (allNewsMutableLiveData.getValue() != null && allNewsMutableLiveData.getValue().isSuccess()) {
-            List<News> newsList = ((Result.NewsResponseSuccess)allNewsMutableLiveData.getValue()).getData().getNewsList();
+            List<News> newsList = ((Result.NewsResponseSuccess) allNewsMutableLiveData.getValue()).getData().getNewsList();
             newsList.addAll(newsApiResponse.getNewsList());
             newsApiResponse.setNewsList(newsList);
             Result.NewsResponseSuccess result = new Result.NewsResponseSuccess(newsApiResponse);
@@ -127,7 +133,7 @@ public class NewsRepositoryWithLiveData implements INewsRepositoryWithLiveData, 
         Result allNewsResult = allNewsMutableLiveData.getValue();
 
         if (allNewsResult != null && allNewsResult.isSuccess()) {
-            List<News> oldAllNews = ((Result.NewsResponseSuccess)allNewsResult).getData().getNewsList();
+            List<News> oldAllNews = ((Result.NewsResponseSuccess) allNewsResult).getData().getNewsList();
             if (oldAllNews.contains(news)) {
                 oldAllNews.set(oldAllNews.indexOf(news), news);
                 allNewsMutableLiveData.postValue(allNewsResult);
@@ -159,7 +165,7 @@ public class NewsRepositoryWithLiveData implements INewsRepositoryWithLiveData, 
         Result allNewsResult = allNewsMutableLiveData.getValue();
 
         if (allNewsResult != null && allNewsResult.isSuccess()) {
-            List<News> oldAllNews = ((Result.NewsResponseSuccess)allNewsResult).getData().getNewsList();
+            List<News> oldAllNews = ((Result.NewsResponseSuccess) allNewsResult).getData().getNewsList();
             for (News news : favoriteNews) {
                 if (oldAllNews.contains(news)) {
                     oldAllNews.set(oldAllNews.indexOf(news), news);

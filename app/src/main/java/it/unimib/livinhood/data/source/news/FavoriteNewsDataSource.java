@@ -46,12 +46,15 @@ public class FavoriteNewsDataSource extends BaseFavoriteNewsDataSource {
                     Log.d(TAG, "Successful read: " + task.getResult().getValue());
 
                     List<News> newsList = new ArrayList<>();
+                    // ottengo tutti i figli di un certo elemento
                     for(DataSnapshot ds : task.getResult().getChildren()) {
                         News news = ds.getValue(News.class);
                         news.setSynchronized(true);
                         newsList.add(news);
                     }
 
+                    /* notifica per avvisare che è stata caricata la lista e, quindi, può essere
+                       aggiornata la schermata dei preferiti */
                     newsCallback.onSuccessFromCloudReading(newsList);
                 }
             });
@@ -60,6 +63,8 @@ public class FavoriteNewsDataSource extends BaseFavoriteNewsDataSource {
     @Override
     public void addFavoriteNews(News news) {
         databaseReference.child(FIREBASE_USERS_COLLECTION).child(idToken).
+            // String.valueOf(news.hashCode()) va a scrivere nella collection relativa a quella news
+            // altrimenti uso push() dell'sdk che genera in automatico una chiave
             child(FIREBASE_FAVORITE_NEWS_COLLECTION).child(String.valueOf(news.hashCode())).setValue(news)
             .addOnSuccessListener(new OnSuccessListener<Void>() {
                 @Override
