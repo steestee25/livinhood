@@ -16,6 +16,9 @@
             android:id="@+id/action_loginFragment_to_registerFragment"
             app:destination="@id/registerFragment" />
         <action
+            android:id="@+id/action_loginFragment_to_insertUsernameFragment"
+            app:destination="@id/insertUsernameFragment" />
+        <action
             android:id="@+id/action_loginFragment_to_newsPreferencesActivity"
             app:destination="@id/newsPreferencesActivity" />
     </fragment>
@@ -30,13 +33,21 @@
         android:label="@string/register"
         tools:layout="@layout/fragment_register">
         <action
-            android:id="@+id/action_registerFragment_to_newsPreferencesActivity"
-            app:destination="@id/newsPreferencesActivity" />
+            android:id="@+id/action_registerFragment_to_insertUsernameFragment"
+            app:destination="@id/insertUsernameFragment" />
     </fragment>
     <activity
         android:id="@+id/newsPreferencesActivity"
         android:name="it.unimib.livinhood.ui.preferences.NewsPreferencesActivity"
         android:label="@string/fav_places"
         tools:layout="@layout/activity_news_preferences_constraint_layout" />
+    <fragment
+        android:id="@+id/insertUsernameFragment"
+        android:name="it.unimib.livinhood.ui.welcome.InsertUsernameFragment"
+        android:label="InsertUsernameFragment" >
+        <action
+            android:id="@+id/action_insertUsernameFragment_to_newsPreferencesActivity"
+            app:destination="@id/newsPreferencesActivity" />
+    </fragment>
 
 </navigation>

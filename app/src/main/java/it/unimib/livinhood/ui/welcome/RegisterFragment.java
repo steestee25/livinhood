@@ -110,7 +110,7 @@ public class RegisterFragment extends Fragment {
                                     saveLoginData(email, password, user.getIdToken());
                                     userViewModel.setAuthenticationError(false);
                                     Navigation.findNavController(view).navigate(
-                                            R.id.action_registerFragment_to_newsPreferencesActivity);
+                                            R.id.action_registerFragment_to_insertUsernameFragment);
                                 } else {
                                     userViewModel.setAuthenticationError(true);
                                     Snackbar.make(requireActivity().findViewById(android.R.id.content),

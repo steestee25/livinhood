@@ -138,9 +138,13 @@ public class LoginFragment extends Fragment {
                         userViewModel.getGoogleUserMutableLiveData(idToken).observe(getViewLifecycleOwner(), authenticationResult -> {
                             if (authenticationResult.isSuccess()) {
                                 User user = ((Result.UserResponseSuccess) authenticationResult).getData();
+                                Log.d(TAG, "onCreate: " + user);
                                 saveLoginData(user.getEmail(), null, user.getIdToken());
                                 userViewModel.setAuthenticationError(false);
-                                retrieveUserInformationAndStartActivity(user, R.id.action_loginFragment_to_newsPreferencesActivity);
+                                /* TODO usare user (not) present in Firebase Realtime Database
+                                per decidere dove "navigare"*/
+                                Navigation.findNavController(getView()).navigate(
+                                        R.id.action_loginFragment_to_insertUsernameFragment);
                             } else {
                                 userViewModel.setAuthenticationError(true);
                                 //progressIndicator.setVisibility(View.GONE);
@@ -185,7 +189,7 @@ public class LoginFragment extends Fragment {
             SharedPreferencesUtil sharedPreferencesUtil =
                     new SharedPreferencesUtil(requireActivity().getApplication());
 
-            // TODO sistemare l'activity/frament a cui puntare verificando i dati salvati
+            // TODO sistemare l'activity/fragment a cui puntare verificando i dati salvati
             if (sharedPreferencesUtil.readStringData(SHARED_PREFERENCES_FILE_NAME,
                     SHARED_PREFERENCES_COUNTRY_OF_INTEREST) != null &&
                     sharedPreferencesUtil.readStringSetData(SHARED_PREFERENCES_FILE_NAME,
@@ -195,7 +199,8 @@ public class LoginFragment extends Fragment {
                         R.id.navigate_to_mainActivityWithBottomNavigationView);
             } else {
                 startActivityBasedOnCondition(NewsPreferencesActivity.class,
-                        R.id.action_loginFragment_to_newsPreferencesActivity);
+                        R.id.action_loginFragment_to_insertUsernameFragment);
+
             }
         }
 

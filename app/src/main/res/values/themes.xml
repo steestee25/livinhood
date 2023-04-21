@@ -1,4 +1,5 @@
 <resources>
+
     <style name="Theme.LivinHood" parent="Theme.Material3.Light.NoActionBar">
         <item name="colorPrimary">@color/md_theme_light_primary</item>
         <item name="colorOnPrimary">@color/md_theme_light_onPrimary</item>
@@ -52,5 +53,14 @@
         <item name="android:textColor">?attr/colorPrimary</item>
         <item name="rippleColor">?attr/colorPrimaryContainer</item>
     </style>
+
+    <style name="Theme.LivinHood.NoActionBar">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+    </style>
+
+    <style name="Theme.LivinHood.AppBarOverlay" parent="ThemeOverlay.AppCompat.Dark.ActionBar" />
+
+    <style name="Theme.LivinHood.PopupOverlay" parent="ThemeOverlay.AppCompat.Light" />
 
 </resources>

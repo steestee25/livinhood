@@ -25,6 +25,10 @@
     <string name="error_user_collision_message">The email address is already in use by another account</string>
     <string name="error_no_google_account_found_message">No Google accounts have been found</string>
 
+    <!-- InsertUsernameFragment -->
+    <string name="insert_username">Insert your username</string>
+    <string name="username" translatable="false">Username</string>
+
     <!-- Favorite places -->
     <string name="fav_places">Favorite places</string>
     <string name="city">City of interest</string>
@@ -132,5 +136,13 @@
     <string name="error_retrieving_news">Error in retrieving the news</string>
     <string name="api_key_error">API Key not valid or maximum number of requests reached</string>
     <string name="unexpected_error">Unexpected error</string>
+    <string name="title_activity_insert_username">InsertUsernameActivity</string>
+    <!-- Strings used for fragments for navigation -->
+    <string name="first_fragment_label">First Fragment</string>
+    <string name="second_fragment_label">Second Fragment</string>
+    <string name="previous">Previous</string>
+
+    <string name="hello_first_fragment">Hello first fragment</string>
+    <string name="hello_second_fragment">Hello second fragment. Arg: %1$s</string>
 
 </resources>

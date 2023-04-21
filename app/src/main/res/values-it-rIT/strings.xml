@@ -59,4 +59,5 @@
     <string name="alert_text_topic_of_interest">Scegli almeno un quartiere di interesse</string>
     <string name="manage_account">Gestisci account</string>
     <string name="your_data">I tuoi dati</string>
+    <string name="insert_username">Inserisci uno username</string>
 </resources>
