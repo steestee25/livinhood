@@ -33,9 +33,12 @@ public interface NewsDao {
     @Insert
     void insertAll(News... news);
 
+    // se ritorna 1 è corretto perchè stavo aggiornando singola notizia
+    // se 0 c'è stato un problema
     @Update
     int updateSingleFavoriteNews(News news);
 
+    // sto aggiornando più di una notizia, mi aspetto valore = a dimensione lista che sto modficiando
     @Update
     int updateListFavoriteNews(List<News> news);
 

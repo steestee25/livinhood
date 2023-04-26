@@ -4,9 +4,13 @@ package it.unimib.livinhood.model;
  * Class that represents the result of an action that requires
  * the use of a Web Service or a local database.
  */
+// classe astratta che rappresenta il risultato.
+// Non voglio che venga istanziata (uso costruttore privato).
+// Voglio che vengano inizializzate le classi Success o Error
 public abstract class Result {
     private Result() {}
 
+    // controllo se è istanza di Success o Error
     public boolean isSuccess() {
         if (this instanceof NewsResponseSuccess || this instanceof UserResponseSuccess) {
             return true;

@@ -18,9 +18,16 @@ import it.unimib.livinhood.model.NewsApiResponse;
 import it.unimib.livinhood.model.NewsResponse;
 import it.unimib.livinhood.model.Result;
 
+/*
+siccome NewsRepository...Data implementa NewsCallback è registrato per ricevere le notifiche quando
+i metodi vengono usati
+ */
+
 /**
  * Repository class to get the news from local or from a remote source.
  */
+// non contiene più la logica concreta per andare a fare il recupero delle informazioni ma questa
+// cosa viene delegata alle classi DataSource che riceverà in ingresso come argomento nel costruttore
 public class NewsRepositoryWithLiveData implements INewsRepositoryWithLiveData, NewsCallback {
 
     private static final String TAG = NewsRepositoryWithLiveData.class.getSimpleName();
@@ -46,6 +53,7 @@ public class NewsRepositoryWithLiveData implements INewsRepositoryWithLiveData, 
         this.newsRemoteDataSource = newsRemoteDataSource;
         this.newsLocalDataSource = newsLocalDataSource;
         this.backupDataSource = favoriteNewsDataSource;
+        // le DataSource settano la callback con il repository che mi ritrovo
         this.newsRemoteDataSource.setNewsCallback(this);
         this.newsLocalDataSource.setNewsCallback(this);
         this.backupDataSource.setNewsCallback(this);
@@ -114,6 +122,8 @@ public class NewsRepositoryWithLiveData implements INewsRepositoryWithLiveData, 
             newsList.addAll(newsApiResponse.getNewsList());
             newsApiResponse.setNewsList(newsList);
             Result.NewsResponseSuccess result = new Result.NewsResponseSuccess(newsApiResponse);
+            // posto risultato ed observer viene notificato
+            // uso postvalue() per notificare i LiveData
             allNewsMutableLiveData.postValue(result);
         } else {
             Result.NewsResponseSuccess result = new Result.NewsResponseSuccess(newsApiResponse);

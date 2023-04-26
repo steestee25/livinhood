@@ -7,6 +7,7 @@ import com.google.gson.annotations.SerializedName;
 
 import java.util.List;
 
+// classe con lista di notizie
 public class NewsResponse implements Parcelable {
 
     private boolean isLoading;

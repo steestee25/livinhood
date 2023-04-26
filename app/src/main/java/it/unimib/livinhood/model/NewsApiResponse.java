@@ -9,6 +9,7 @@ import java.util.List;
  * Class to represent the API response of NewsAPI.org (https://newsapi.org)
  * associated with the endpoint "Top headlines" - /v2/top-headlines.
  */
+// classe che estende NewsResponse aggiungendo i parametri ricevuti nel caso di chiamata ad API
 public class NewsApiResponse extends NewsResponse {
     private String status;
     private int totalResults;

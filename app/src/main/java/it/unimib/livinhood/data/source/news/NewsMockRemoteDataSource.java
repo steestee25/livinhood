@@ -26,6 +26,8 @@ public class NewsMockRemoteDataSource extends BaseNewsRemoteDataSource {
         this.jsonParserType = jsonParserType;
     }
 
+    // fa parsing del file JSON
+    // il metodo da usare è definito in JSONParserUtil
     @Override
     public void getNews(String country, int page) {
         NewsApiResponse newsApiResponse = null;

@@ -107,6 +107,7 @@ public class NewsLocalDataSource extends BaseNewsLocalDataSource {
      */
     @Override
     public void insertNews(NewsApiResponse newsApiResponse) {
+        // tramite execute faccio chiamata in un thread separato
         NewsRoomDatabase.databaseWriteExecutor.execute(() -> {
             // Reads the news from the database
             List<News> allNews = newsDao.getAll();
@@ -139,9 +140,13 @@ public class NewsLocalDataSource extends BaseNewsLocalDataSource {
                     newsList.get(i).setId(insertedNewsIds.get(i));
                 }
 
+                // salvo che le notizie sono appena state scaricate andando a vedere che ore sono ed il giorno
                 sharedPreferencesUtil.writeStringData(SHARED_PREFERENCES_FILE_NAME,
                         LAST_UPDATE, String.valueOf(System.currentTimeMillis()));
 
+                // onSuccessFromLocal() fa si che si attivi il rispettivo metodo (onSuccessFromLocal)
+                // nel NewsRepository...Data ed ora sono pronto per notificare, attraverso il livedata,
+                // i fragment che stanno osservando le evoluzioni (i cambiamenti) sul dato
                 newsCallback.onSuccessFromLocal(newsApiResponse);
             }
         });

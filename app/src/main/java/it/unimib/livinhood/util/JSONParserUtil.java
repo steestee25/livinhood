@@ -31,6 +31,7 @@ public class JSONParserUtil {
 
     private static final String TAG = JSONParserUtil.class.getSimpleName();
 
+    // enum con le varie tipologie di parsings
     public enum JsonParserType {
         JSON_READER,
         JSON_OBJECT_ARRAY,
@@ -53,6 +54,8 @@ public class JSONParserUtil {
     private final String contentParameter = "content";
     private final String nameParameter = "name";
 
+
+    // istanzio con Application perchè legge direttamente dal file JSON della cartella Assets
     public JSONParserUtil(Application application) {
         this.application = application;
     }

@@ -16,6 +16,7 @@ public abstract class BaseNewsLocalDataSource {
         this.newsCallback = newsCallback;
     }
 
+    // operazioni da effettuare in locale
     public abstract void getNews();
     public abstract void getFavoriteNews();
     public abstract void updateNews(News news);

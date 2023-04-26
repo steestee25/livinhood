@@ -23,6 +23,8 @@ public class NewsRemoteDataSource extends BaseNewsRemoteDataSource {
 
     public NewsRemoteDataSource(String apiKey) {
         this.apiKey = apiKey;
+
+        // istanzio logica che mi serve per fare la chiamata con retrofit
         this.newsApiService = ServiceLocator.getInstance().getNewsApiService();
     }
 
@@ -31,6 +33,7 @@ public class NewsRemoteDataSource extends BaseNewsRemoteDataSource {
         Call<NewsApiResponse> newsResponseCall = newsApiService.getNews(country,
                 TOP_HEADLINES_PAGE_SIZE_VALUE, page, apiKey);
 
+        // Retrofit, usando enqueue, fa chiamata a nuovo thread in background
         newsResponseCall.enqueue(new Callback<NewsApiResponse>() {
             @Override
             public void onResponse(@NonNull Call<NewsApiResponse> call,
@@ -38,13 +41,17 @@ public class NewsRemoteDataSource extends BaseNewsRemoteDataSource {
 
                 if (response.body() != null && response.isSuccessful() &&
                         !response.body().getStatus().equals("error")) {
+                    // ho accesso a callback perchè NewsRemoteDataSource estende BaseNewsRemoteDataSource
+                    // e, essendo, newsCallback dichiarata protected,posso accedervi
                     newsCallback.onSuccessFromRemote(response.body(), System.currentTimeMillis());
 
                 } else {
+                    // errore segnalato se mi viene tornato qualcosa di strano dal repository
                     newsCallback.onFailureFromRemote(new Exception(API_KEY_ERROR));
                 }
             }
 
+            // se fallisce proprio la chiamata
             @Override
             public void onFailure(@NonNull Call<NewsApiResponse> call, @NonNull Throwable t) {
                 newsCallback.onFailureFromRemote(new Exception(RETROFIT_ERROR));

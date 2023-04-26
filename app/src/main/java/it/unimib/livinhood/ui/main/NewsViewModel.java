@@ -20,6 +20,8 @@ public class NewsViewModel extends ViewModel {
     private int totalResults;
     private boolean isLoading;
     private boolean firstLoading;
+
+    // Result perchè: operazione potrebbe andare a buon fine oppure dovrei mostrare errore
     private MutableLiveData<Result> newsListLiveData;
     private MutableLiveData<Result> favoriteNewsListLiveData;
 
@@ -39,6 +41,9 @@ public class NewsViewModel extends ViewModel {
         if (newsListLiveData == null) {
             fetchNews(country, lastUpdate);
         }
+
+        /* dato che chiamata è in background, non è detto che siano subito pronti i dati,
+        quindi in HomeFragment devo fare getNews(...).observe(...)*/
         return newsListLiveData;
     }
 
