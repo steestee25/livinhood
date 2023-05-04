@@ -15,13 +15,22 @@ import androidx.core.view.MenuProvider;
 import androidx.fragment.app.Fragment;
 import androidx.navigation.Navigation;
 
+import com.google.android.gms.maps.CameraUpdateFactory;
+import com.google.android.gms.maps.GoogleMap;
+import com.google.android.gms.maps.OnMapReadyCallback;
+import com.google.android.gms.maps.SupportMapFragment;
+import com.google.android.gms.maps.model.LatLng;
+import com.google.android.gms.maps.model.MarkerOptions;
+
 import it.unimib.livinhood.R;
 
 
-public class DiscoverFragment extends Fragment {
+public class DiscoverFragment extends Fragment implements OnMapReadyCallback {
 
     private static final String TAG = DiscoverFragment.class.getSimpleName();
     private static final boolean USE_NAVIGATION_COMPONENT = true;
+
+    private GoogleMap mMap;
 
     public DiscoverFragment() {
         // Required empty public constructor
@@ -36,12 +45,18 @@ public class DiscoverFragment extends Fragment {
         super.onCreate(savedInstanceState);
     }
 
-    @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
         // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_discover, container, false);
+        View view = inflater.inflate(R.layout.fragment_discover, container, false);
+        SupportMapFragment mapFragment = (SupportMapFragment) getChildFragmentManager()
+                .findFragmentById(R.id.map);
+        if (mapFragment != null) {
+            mapFragment.getMapAsync(this);
+        }
+        return view;
     }
+
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
@@ -58,10 +73,22 @@ public class DiscoverFragment extends Fragment {
             }
         });
 
-        final Button buttonNextDiscover = view.findViewById(R.id.button_next_discover);
+        /*final Button buttonNextDiscover = view.findViewById(R.id.button_next_discover);
         buttonNextDiscover.setOnClickListener(v -> {
             Navigation.findNavController(v).navigate(
                     R.id.action_fragment_discover_to_searchHoodFragment);
-        });
+        });*/
+    }
+
+    @Override
+    public void onMapReady(GoogleMap googleMap) {
+        mMap = googleMap;
+
+        // Add a marker and move the camera.
+        LatLng latLng = new LatLng(45.518270, 9.213830);
+        mMap.addMarker(new MarkerOptions().position(latLng).title("Marker in Sydney"));
+
+        float zoomLevel = 20.0f;
+        mMap.moveCamera(CameraUpdateFactory.newLatLngZoom(latLng, zoomLevel));
     }
 }

@@ -14,11 +14,17 @@ import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.TextView;
 
+import com.google.android.gms.maps.CameraUpdateFactory;
+import com.google.android.gms.maps.GoogleMap;
+import com.google.android.gms.maps.OnMapReadyCallback;
+import com.google.android.gms.maps.SupportMapFragment;
+import com.google.android.gms.maps.model.LatLng;
+import com.google.android.gms.maps.model.MarkerOptions;
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
 
 import it.unimib.livinhood.R;
 
-public class BottomSheetNewsDetailFragment extends BottomSheetDialogFragment {
+public class BottomSheetNewsDetailFragment extends BottomSheetDialogFragment implements OnMapReadyCallback {
     private static final String TAG = BottomSheetNewsDetailFragment.class.getSimpleName();
 
     private ImageView imageViewAddPost;
@@ -30,6 +36,8 @@ public class BottomSheetNewsDetailFragment extends BottomSheetDialogFragment {
     private CardView cardViewAddReport;
 
     private TextView textViewDescription;
+
+    private GoogleMap mMap;
 
     public BottomSheetNewsDetailFragment() {
         // Required empty public constructor
@@ -48,8 +56,13 @@ public class BottomSheetNewsDetailFragment extends BottomSheetDialogFragment {
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
         // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_bottom_sheet_news_detail, container, false);
-    }
+        View view = inflater.inflate(R.layout.fragment_bottom_sheet_news_detail, container, false);
+        SupportMapFragment mapFragment = (SupportMapFragment) getChildFragmentManager()
+                .findFragmentById(R.id.map_bottom_sheet);
+        if (mapFragment != null) {
+            mapFragment.getMapAsync(this);
+        }
+        return view;}
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
@@ -80,6 +93,17 @@ public class BottomSheetNewsDetailFragment extends BottomSheetDialogFragment {
             String textDescription = bundle.getString("textDescription");
             textViewDescription.setText(textDescription);
         }
+    }
 
+    @Override
+    public void onMapReady(GoogleMap googleMap) {
+        mMap = googleMap;
+
+        // Add a marker and move the camera.
+        LatLng latLng = new LatLng(45.518270, 9.213830);
+        mMap.addMarker(new MarkerOptions().position(latLng).title("Marker in Sydney"));
+
+        float zoomLevel = 20.0f;
+        mMap.moveCamera(CameraUpdateFactory.newLatLngZoom(latLng, zoomLevel));
     }
 }

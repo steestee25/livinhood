@@ -18,15 +18,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.LivinHood"
         tools:targetApi="31">
-        <activity
-            android:name=".InsertUsernameActivity"
-            android:exported="false"
-            android:label="@string/title_activity_insert_username"
-            android:theme="@style/Theme.LivinHood.NoActionBar">
-            <meta-data
-                android:name="android.app.lib_name"
-                android:value="" />
-        </activity>
+
         <activity
             android:name=".ui.main.MainActivityWithBottomNavigationView"
             android:exported="false"
@@ -68,7 +60,7 @@
         -->
         <meta-data
             android:name="com.google.android.geo.API_KEY"
-            android:value="YOUR_API_KEY" />
+            android:value="${MAPS_API_KEY}" />
     </application>
 
 </manifest>

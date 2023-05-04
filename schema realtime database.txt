@@ -6,20 +6,32 @@ users:
 - favoritePlaces
 - posts (list with posts'id)
 
+
+poi:	
+- name
+- address
+- description
+- image
+- poiAuthor
+- poiId
+- latitude
+- longitude
+
 posts:
 - postId
+- poiId
 - author (userId)
 - title
 - description
 - urlToImage
 - publishedAt
 - likeCount
-- latitude
-- longitude
 [- commentCount]
+
 
 posts/likes:
 - userId
+- postId
 - whenLiked
 
 followers:

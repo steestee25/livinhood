@@ -123,6 +123,9 @@
     <!-- Button -->
     <string name="next">Next</string>
 
+    <!-- Toolbar Home -->
+    <string name="explore" translatable="false">Explore</string>
+
     <!-- Toolbar -->
     <string name="settings">Settings</string>
 
