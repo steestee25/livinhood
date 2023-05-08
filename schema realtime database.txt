@@ -6,7 +6,6 @@ users:
 - favoritePlaces
 - posts (list with posts'id)
 
-
 poi:	
 - name
 - address

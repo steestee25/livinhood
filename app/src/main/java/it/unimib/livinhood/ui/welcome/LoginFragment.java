@@ -14,7 +14,6 @@ import static it.unimib.livinhood.util.Constants.SHARED_PREFERENCES_TOPICS_OF_IN
 import android.app.Activity;
 import android.content.Intent;
 import android.os.Bundle;
-import android.os.StrictMode;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -98,12 +97,6 @@ public class LoginFragment extends Fragment {
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        // TODO fix error
-        // https://wh0.github.io/2020/08/12/closeguard.html
-        /*StrictMode.setVmPolicy(new StrictMode.VmPolicy.Builder(StrictMode.getVmPolicy())
-                .detectLeakedClosableObjects()
-                .build());*/
-
         IUserRepository userRepository = ServiceLocator.getInstance().
                 getUserRepository(requireActivity().getApplication());
         userViewModel = new ViewModelProvider(
@@ -145,13 +138,9 @@ public class LoginFragment extends Fragment {
                         userViewModel.getGoogleUserMutableLiveData(idToken).observe(getViewLifecycleOwner(), authenticationResult -> {
                             if (authenticationResult.isSuccess()) {
                                 User user = ((Result.UserResponseSuccess) authenticationResult).getData();
-                                Log.d(TAG, "onCreate: " + user);
                                 saveLoginData(user.getEmail(), null, user.getIdToken());
                                 userViewModel.setAuthenticationError(false);
-                                /* TODO usare user (not) present in Firebase Realtime Database
-                                per decidere dove "navigare"*/
-                                Navigation.findNavController(getView()).navigate(
-                                        R.id.action_loginFragment_to_insertUsernameFragment);
+                                retrieveUserInformationAndStartActivity(user, R.id.action_loginFragment_to_newsPreferencesActivity);
                             } else {
                                 userViewModel.setAuthenticationError(true);
                                 //progressIndicator.setVisibility(View.GONE);
@@ -196,7 +185,7 @@ public class LoginFragment extends Fragment {
             SharedPreferencesUtil sharedPreferencesUtil =
                     new SharedPreferencesUtil(requireActivity().getApplication());
 
-            // TODO sistemare l'activity/fragment a cui puntare verificando i dati salvati
+            // TODO sistemare l'activity/frament a cui puntare verificando i dati salvati
             if (sharedPreferencesUtil.readStringData(SHARED_PREFERENCES_FILE_NAME,
                     SHARED_PREFERENCES_COUNTRY_OF_INTEREST) != null &&
                     sharedPreferencesUtil.readStringSetData(SHARED_PREFERENCES_FILE_NAME,
@@ -206,8 +195,7 @@ public class LoginFragment extends Fragment {
                         R.id.navigate_to_mainActivityWithBottomNavigationView);
             } else {
                 startActivityBasedOnCondition(NewsPreferencesActivity.class,
-                        R.id.action_loginFragment_to_insertUsernameFragment);
-
+                        R.id.action_loginFragment_to_newsPreferencesActivity);
             }
         }
 
@@ -279,7 +267,7 @@ public class LoginFragment extends Fragment {
                         IntentSenderRequest intentSenderRequest =
                                 new IntentSenderRequest.Builder(result.getPendingIntent()).build();
                         activityResultLauncher.launch(intentSenderRequest);
-                   }
+                    }
                 })
                 .addOnFailureListener(requireActivity(), new OnFailureListener() {
                     @Override

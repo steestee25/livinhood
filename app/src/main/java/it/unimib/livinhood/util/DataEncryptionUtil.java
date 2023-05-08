@@ -152,6 +152,9 @@ public class DataEncryptionUtil {
             }
 
             byte[] plaintext = byteArrayOutputStream.toByteArray();
+            inputStream.close();
+            byteArrayOutputStream.flush();
+            byteArrayOutputStream.close();
             return new String(plaintext, StandardCharsets.UTF_8);
         }
         return null;
