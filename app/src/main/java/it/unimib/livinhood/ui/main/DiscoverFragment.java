@@ -73,11 +73,11 @@ public class DiscoverFragment extends Fragment implements OnMapReadyCallback {
             }
         });
 
-        /*final Button buttonNextDiscover = view.findViewById(R.id.button_next_discover);
+        final Button buttonNextDiscover = view.findViewById(R.id.button_next_discover);
         buttonNextDiscover.setOnClickListener(v -> {
             Navigation.findNavController(v).navigate(
                     R.id.action_fragment_discover_to_searchHoodFragment);
-        });*/
+        });
     }
 
     @Override

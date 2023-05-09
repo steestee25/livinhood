@@ -2,9 +2,17 @@ package it.unimib.livinhood.ui.main;
 
 import android.os.Bundle;
 import android.view.LayoutInflater;
+import android.view.Menu;
+import android.view.MenuInflater;
+import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.core.view.MenuProvider;
 import androidx.fragment.app.Fragment;
+
 import com.google.android.gms.maps.CameraUpdateFactory;
 import com.google.android.gms.maps.GoogleMap;
 import com.google.android.gms.maps.OnMapReadyCallback;
@@ -34,6 +42,29 @@ public class VideoFragment extends Fragment implements OnMapReadyCallback {
         }
         return view;
     }
+
+    @Override
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+        requireActivity().addMenuProvider(new MenuProvider() {
+            @Override
+            public void onCreateMenu(@NonNull Menu menu, @NonNull MenuInflater menuInflater) {
+                menu.clear();
+            }
+
+            @Override
+            public boolean onMenuItemSelected(@NonNull MenuItem menuItem) {
+                return false;
+            }
+        });
+
+        /*final Button buttonNextDiscover = view.findViewById(R.id.button_next_discover);
+        buttonNextDiscover.setOnClickListener(v -> {
+            Navigation.findNavController(v).navigate(
+                    R.id.action_fragment_discover_to_searchHoodFragment);
+        });*/
+    }
+
 
     @Override
     public void onMapReady(GoogleMap googleMap) {

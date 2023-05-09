@@ -96,7 +96,7 @@ public class AccountFragment extends Fragment{
         requireActivity().addMenuProvider(new MenuProvider() {
             @Override
             public void onCreateMenu(@NonNull Menu menu, @NonNull MenuInflater menuInflater) {
-                //menu.clear();
+                menu.clear();
                 // It adds the menu item in the toolbar
                 menuInflater.inflate(R.menu.top_app_bar, menu);
             }
