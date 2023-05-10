@@ -2,6 +2,7 @@ package it.unimib.livinhood.data.repository.user;
 
 import androidx.lifecycle.MutableLiveData;
 
+import java.util.Map;
 import java.util.Set;
 
 import it.unimib.livinhood.model.Result;
@@ -18,4 +19,6 @@ public interface IUserRepository {
     void signIn(String email, String password);
     void signInWithGoogle(String token);
     void saveUserPreferences(String favoriteCountry, Set<String> favoriteTopics, String idToken);
+
+    void saveUserData(Map<String, Object> userFirestore);
 }

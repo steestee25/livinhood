@@ -20,10 +20,12 @@ import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.ValueEventListener;
+import com.google.firebase.firestore.FirebaseFirestore;
 
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 import it.unimib.livinhood.model.News;
@@ -38,6 +40,7 @@ public class UserDataRemoteDataSource extends BaseUserDataRemoteDataSource {
     private static final String TAG = UserDataRemoteDataSource.class.getSimpleName();
 
     private final DatabaseReference databaseReference;
+    FirebaseFirestore db = null;
     private final SharedPreferencesUtil sharedPreferencesUtil;
 
     public UserDataRemoteDataSource(SharedPreferencesUtil sharedPreferencesUtil) {
@@ -45,6 +48,7 @@ public class UserDataRemoteDataSource extends BaseUserDataRemoteDataSource {
         // passo indirizzo db (FIREBASE_REALTIME_DATABASE) se non sceglo America come location
         FirebaseDatabase firebaseDatabase = FirebaseDatabase.getInstance(FIREBASE_REALTIME_DATABASE);
         databaseReference = firebaseDatabase.getReference().getRef();
+        db = FirebaseFirestore.getInstance();
         this.sharedPreferencesUtil = sharedPreferencesUtil;
     }
 
@@ -85,6 +89,26 @@ public class UserDataRemoteDataSource extends BaseUserDataRemoteDataSource {
                 userResponseCallback.onFailureFromRemoteDatabase(error.getMessage());
             }
         });
+    }
+
+    @Override
+    public void saveUserData(Map<String, Object> userFirestore) {
+        // Add a new document with a generated ID
+        db.collection("users")
+                .document(String.valueOf(userFirestore.get("userId")))  // <== Specify the Doc ID here
+                .set(userFirestore)
+                .addOnSuccessListener(new OnSuccessListener<Void>() {
+                    @Override
+                    public void onSuccess(Void aVoid) {
+                        Log.d(TAG, "DocumentSnapshot successfully written!");
+                    }
+                })
+                .addOnFailureListener(new OnFailureListener() {
+                    @Override
+                    public void onFailure(@NonNull Exception e) {
+                        Log.w(TAG, "Error writing document", e);
+                    }
+                });
     }
 
     @Override
@@ -161,4 +185,4 @@ public class UserDataRemoteDataSource extends BaseUserDataRemoteDataSource {
         databaseReference.child(FIREBASE_USERS_COLLECTION).child(idToken).
                 child(SHARED_PREFERENCES_TOPICS_OF_INTEREST).setValue(new ArrayList<>(favoriteTopics));
     }
-}
+    }

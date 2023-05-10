@@ -10,6 +10,7 @@ import static it.unimib.livinhood.util.Constants.USER_COLLISION_ERROR;
 import static it.unimib.livinhood.util.Constants.WEAK_PASSWORD_ERROR;
 
 import android.os.Bundle;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.Menu;
 import android.view.MenuInflater;
@@ -107,6 +108,7 @@ public class RegisterFragment extends Fragment {
                             getViewLifecycleOwner(), result -> {
                                 if (result.isSuccess()) {
                                     User user = ((Result.UserResponseSuccess) result).getData();
+                                    Log.d(TAG, String.valueOf(user));
                                     saveLoginData(email, password, user.getIdToken());
                                     userViewModel.setAuthenticationError(false);
                                     Navigation.findNavController(view).navigate(

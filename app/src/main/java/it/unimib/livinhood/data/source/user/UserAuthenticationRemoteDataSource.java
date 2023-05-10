@@ -6,10 +6,16 @@ import static it.unimib.livinhood.util.Constants.UNEXPECTED_ERROR;
 import static it.unimib.livinhood.util.Constants.USER_COLLISION_ERROR;
 import static it.unimib.livinhood.util.Constants.WEAK_PASSWORD_ERROR;
 
+import android.app.Application;
 import android.util.Log;
+import android.view.View;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 
+import com.google.android.gms.tasks.OnFailureListener;
+import com.google.android.gms.tasks.OnSuccessListener;
+import com.google.firebase.Timestamp;
 import com.google.firebase.auth.AuthCredential;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseAuthInvalidCredentialsException;
@@ -18,6 +24,16 @@ import com.google.firebase.auth.FirebaseAuthUserCollisionException;
 import com.google.firebase.auth.FirebaseAuthWeakPasswordException;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.auth.GoogleAuthProvider;
+import com.google.firebase.database.core.Context;
+import com.google.firebase.firestore.DocumentReference;
+import com.google.firebase.firestore.FirebaseFirestore;
+
+import java.time.Instant;
+import java.time.LocalDateTime;
+import java.time.OffsetDateTime;
+import java.time.ZoneOffset;
+import java.util.HashMap;
+import java.util.Map;
 
 import it.unimib.livinhood.model.User;
 
@@ -31,9 +47,12 @@ public class UserAuthenticationRemoteDataSource extends BaseUserAuthenticationRe
 
     private final FirebaseAuth firebaseAuth;
 
+    private final FirebaseFirestore db;
+
     // ottengo istanza dell'oggetto senza doverlo ricreare ogni volta
     public UserAuthenticationRemoteDataSource() {
         firebaseAuth = FirebaseAuth.getInstance();
+        db = FirebaseFirestore.getInstance();
     }
 
     @Override

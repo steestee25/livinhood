@@ -3,6 +3,7 @@ package it.unimib.livinhood.ui.welcome;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 
+import java.util.Map;
 import java.util.Set;
 
 import it.unimib.livinhood.data.repository.user.IUserRepository;
@@ -95,5 +96,11 @@ public class UserViewModel extends ViewModel {
 
     private void getUserData(String token) {
         userMutableLiveData = userRepository.getGoogleUser(token);
+    }
+
+    public void saveUserData(Map<String, Object> userFirestore) {
+        if (userFirestore.get("userId") != null) {
+            userRepository.saveUserData(userFirestore);
+        }
     }
 }

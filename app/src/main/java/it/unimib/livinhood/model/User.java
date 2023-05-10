@@ -6,22 +6,22 @@ import android.os.Parcelable;
 import com.google.firebase.database.Exclude;
 
 public class User implements Parcelable {
-    private String name;
+    private String username;
     private String email;
     private String idToken;
 
     public User(String name, String email, String idToken) {
-        this.name = name;
+        this.username = name;
         this.email = email;
         this.idToken = idToken;
     }
 
-    public String getName() {
-        return name;
+    public String getUsername() {
+        return username;
     }
 
-    public void setName(String name) {
-        this.name = name;
+    public void setUsername(String username) {
+        this.username = username;
     }
 
     public String getEmail() {
@@ -46,7 +46,7 @@ public class User implements Parcelable {
     @Override
     public String toString() {
         return "User{" +
-                "name='" + name + '\'' +
+                "name='" + username + '\'' +
                 ", email='" + email + '\'' +
                 ", idToken='" + idToken + '\'' +
                 '}';
@@ -59,19 +59,19 @@ public class User implements Parcelable {
 
     @Override
     public void writeToParcel(Parcel dest, int flags) {
-        dest.writeString(this.name);
+        dest.writeString(this.username);
         dest.writeString(this.email);
         dest.writeString(this.idToken);
     }
 
     public void readFromParcel(Parcel source) {
-        this.name = source.readString();
+        this.username = source.readString();
         this.email = source.readString();
         this.idToken = source.readString();
     }
 
     protected User(Parcel in) {
-        this.name = in.readString();
+        this.username = in.readString();
         this.email = in.readString();
         this.idToken = in.readString();
     }

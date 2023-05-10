@@ -14,6 +14,7 @@ public class Constants {
     // Constants for EncryptedSharedPreferences
     // Constants for EncryptedSharedPreferences
     public static final String ENCRYPTED_SHARED_PREFERENCES_FILE_NAME = "it.unimib.livinhood.encrypted_preferences";
+    public static final String USERNAME = "username";
     public static final String EMAIL_ADDRESS = "email_address";
     public static final String PASSWORD = "password";
     public static final String ID_TOKEN = "google_token";

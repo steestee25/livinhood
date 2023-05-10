@@ -1,11 +1,13 @@
 package it.unimib.livinhood.ui.preferences;
 
+import static it.unimib.livinhood.util.Constants.EMAIL_ADDRESS;
 import static it.unimib.livinhood.util.Constants.ENCRYPTED_SHARED_PREFERENCES_FILE_NAME;
 import static it.unimib.livinhood.util.Constants.ID_TOKEN;
 import static it.unimib.livinhood.util.Constants.SHARED_PREFERENCES_COUNTRY_OF_INTEREST;
 import static it.unimib.livinhood.util.Constants.SHARED_PREFERENCES_FILE_NAME;
 import static it.unimib.livinhood.util.Constants.SHARED_PREFERENCES_FIRST_LOADING;
 import static it.unimib.livinhood.util.Constants.SHARED_PREFERENCES_TOPICS_OF_INTEREST;
+import static it.unimib.livinhood.util.Constants.USERNAME;
 
 import android.Manifest;
 import android.content.Intent;
@@ -28,10 +30,12 @@ import com.google.android.gms.location.FusedLocationProviderClient;
 import com.google.android.gms.location.LocationServices;
 import com.google.android.material.progressindicator.LinearProgressIndicator;
 import com.google.android.material.snackbar.Snackbar;
+import com.google.firebase.Timestamp;
 
 import java.io.IOException;
 import java.security.GeneralSecurityException;
 import java.util.GregorianCalendar;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
@@ -110,10 +114,10 @@ public class NewsPreferencesActivity extends AppCompatActivity {
         linearProgressIndicator.setVisibility(View.VISIBLE);
 
         userViewModel.getUserPreferences(userViewModel.getLoggedUser().getIdToken()).
-            observe(this, result -> {
-                linearProgressIndicator.setVisibility(View.GONE);
-                setViewsChecked();
-            });
+                observe(this, result -> {
+                    linearProgressIndicator.setVisibility(View.GONE);
+                    setViewsChecked();
+                });
 
         // Doc is here: https://developer.android.com/training/location/retrieve-current
         fusedLocationClient = LocationServices.getFusedLocationProviderClient(this);
@@ -184,7 +188,7 @@ public class NewsPreferencesActivity extends AppCompatActivity {
 
         boolean singlePermissionsStatus =
                 ActivityCompat.checkSelfPermission(this,
-                Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED;
+                        Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED;
 
         boolean multiplePermissionsStatus =
                 ActivityCompat.checkSelfPermission(this,
@@ -288,14 +292,33 @@ public class NewsPreferencesActivity extends AppCompatActivity {
         DataEncryptionUtil dataEncryptionUtil = new DataEncryptionUtil(getApplication());
 
 
+        String email = null;
+        String username = null;
         String idToken = null;
+
         // recupero idToken
         try {
+            email = dataEncryptionUtil.readSecretDataWithEncryptedSharedPreferences(
+                    ENCRYPTED_SHARED_PREFERENCES_FILE_NAME, EMAIL_ADDRESS);
+            username = dataEncryptionUtil.readSecretDataWithEncryptedSharedPreferences(
+                    ENCRYPTED_SHARED_PREFERENCES_FILE_NAME, USERNAME);
             idToken = dataEncryptionUtil.readSecretDataWithEncryptedSharedPreferences(
                     ENCRYPTED_SHARED_PREFERENCES_FILE_NAME, ID_TOKEN);
         } catch (GeneralSecurityException | IOException e) {
             e.printStackTrace();
         }
+
+
+        // Create a new user with a first and last name
+        Map<String, Object> userFirestore = new HashMap<>();
+        userFirestore.put("email", email);
+        userFirestore.put("username", username);
+        userFirestore.put("userId", idToken);
+        Timestamp dateTime = null;
+        dateTime = Timestamp.now();
+        userFirestore.put("lastAccess", dateTime);
+
+        userViewModel.saveUserData(userFirestore);
 
         // salvo preferenze
         userViewModel.saveUserPreferences(countryShortName, topics, idToken);

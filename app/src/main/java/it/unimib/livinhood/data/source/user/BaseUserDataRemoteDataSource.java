@@ -1,5 +1,6 @@
 package it.unimib.livinhood.data.source.user;
 
+import java.util.Map;
 import java.util.Set;
 
 import it.unimib.livinhood.data.repository.user.UserResponseCallback;
@@ -24,4 +25,5 @@ public abstract class  BaseUserDataRemoteDataSource {
     public abstract void getUserPreferences(String idToken);
     // salvo preferenze dell'utente
     public abstract void saveUserPreferences(String favoriteCountry, Set<String> favoriteTopics, String idToken);
+    public abstract void saveUserData(Map<String, Object> userFirestore);
 }

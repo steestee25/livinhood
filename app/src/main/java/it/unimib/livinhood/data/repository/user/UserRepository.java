@@ -3,6 +3,7 @@ package it.unimib.livinhood.data.repository.user;
 import androidx.lifecycle.MutableLiveData;
 
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 import it.unimib.livinhood.data.source.news.BaseNewsLocalDataSource;
@@ -103,6 +104,11 @@ public class UserRepository implements IUserRepository, UserResponseCallback, Ne
     @Override
     public void saveUserPreferences(String favoriteCountry, Set<String> favoriteTopics, String idToken) {
         userDataRemoteDataSource.saveUserPreferences(favoriteCountry, favoriteTopics, idToken);
+    }
+
+    @Override
+    public void saveUserData(Map<String, Object> userFirestore) {
+        userDataRemoteDataSource.saveUserData(userFirestore);
     }
 
     @Override
