@@ -6,7 +6,6 @@ import android.os.Bundle;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.cardview.widget.CardView;
-import androidx.navigation.fragment.NavHostFragment;
 
 import android.view.LayoutInflater;
 import android.view.View;
@@ -69,9 +68,9 @@ public class BottomSheetNewsDetailFragment extends BottomSheetDialogFragment imp
         super.onViewCreated(view, savedInstanceState);
 
         //imageViewAddPost = view.findViewById(R.id.image_add_post);
-        textViewAuthor = view.findViewById(R.id.text_author);
+        textViewAuthor = view.findViewById(R.id.text_add_post);
         //imageViewAddReport = view.findViewById(R.id.image_add_report);
-        textViewTitle = view.findViewById(R.id.text_title);
+        textViewTitle = view.findViewById(R.id.text_add_report);
         textViewDescription = view.findViewById(R.id.text_description);
 
         Drawable drawable;

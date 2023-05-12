@@ -80,12 +80,14 @@ public class RegisterFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
-        // TODO far funzionare navigateUp
+        Log.d(TAG, "Register");
 
+        // TODO far funzionare navigateUp
         requireActivity().addMenuProvider(new MenuProvider() {
             @Override
             public void onCreateMenu(@NonNull Menu menu, @NonNull MenuInflater menuInflater) {
                 menu.clear();
+                Log.d(TAG, "menu");
             }
 
             @Override
@@ -93,9 +95,11 @@ public class RegisterFragment extends Fragment {
                 if (menuItem.getItemId() == android.R.id.home) {
                     Navigation.findNavController(requireView()).navigateUp();
                 }
+                Log.d(TAG, String.valueOf(menuItem.getItemId()));
                 return false;
             }
         }, getViewLifecycleOwner(), Lifecycle.State.RESUMED);
+
 
         binding.buttonRegister.setOnClickListener(v -> {
             String email = binding.textInputEditTextEmail.getText().toString().trim();

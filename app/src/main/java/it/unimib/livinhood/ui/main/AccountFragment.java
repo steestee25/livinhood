@@ -115,6 +115,8 @@ public class AccountFragment extends Fragment{
 
                     BottomSheetFragment bottomSheetFragment = new BottomSheetFragment();
                     Bundle args = new Bundle();
+                    args.putInt("imgAddPoi", R.drawable.ic_baseline_add_24);
+                    args.putString("textAddPoi", getString(R.string.add_poi));
                     args.putInt("imgAddPost", R.drawable.ic_baseline_add_24);
                     args.putString("textAddPost", getString(R.string.add_post));
                     args.putInt("imgAddReport", R.drawable.ic_baseline_add_24);

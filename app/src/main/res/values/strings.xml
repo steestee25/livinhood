@@ -106,6 +106,10 @@
     <string name="make_report">Report neighborhood maintenance needs</string>
     <string name="logout">Log out</string>
 
+    <!-- AddPoi -->
+    <string name="add_poi">Add POI</string>
+    <string name="save_poi">Save POI</string>
+
     <!-- AddPost -->
     <string name="add_post">Add post</string>
     <string name="add_image">Add image</string>

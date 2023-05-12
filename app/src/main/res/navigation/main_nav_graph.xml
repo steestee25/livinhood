@@ -43,6 +43,9 @@
         <action
             android:id="@+id/action_fragment_account_to_addReportFragment"
             app:destination="@id/addReportFragment" />
+        <action
+            android:id="@+id/action_fragment_account_to_addPoiFragment"
+            app:destination="@id/addPoiFragment" />
     </fragment>
     <fragment
         android:id="@+id/fragment_video"
@@ -98,6 +101,10 @@
         android:name="it.unimib.livinhood.ui.settings.ManageAccountFragment"
         android:label="@string/manage_account"
         tools:layout="@layout/fragment_manage_account" />
+    <fragment
+        android:id="@+id/addPoiFragment"
+        android:name="it.unimib.livinhood.ui.addContent.AddPoiFragment"
+        android:label="@string/add_poi" />
 
 </navigation>
 

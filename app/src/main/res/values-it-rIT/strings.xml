@@ -60,4 +60,6 @@
     <string name="manage_account">Gestisci account</string>
     <string name="your_data">I tuoi dati</string>
     <string name="insert_username">Inserisci uno username</string>
+    <string name="add_poi">Aggiungi POI</string>
+    <string name="save_poi">Salva POI</string>
 </resources>
