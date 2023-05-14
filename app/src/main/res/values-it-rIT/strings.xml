@@ -62,4 +62,8 @@
     <string name="insert_username">Inserisci uno username</string>
     <string name="add_poi">Aggiungi POI</string>
     <string name="save_poi">Salva POI</string>
+    <string name="poi_name">Nome del POI</string>
+    <string name="poi_description">Descrizione del POI</string>
+    <string name="poi_get_area">Ottieni la posizione</string>
+    <string name="poi_address">Indirizzo del POI</string>
 </resources>

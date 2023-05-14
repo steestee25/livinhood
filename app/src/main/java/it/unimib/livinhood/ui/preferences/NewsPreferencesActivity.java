@@ -309,7 +309,7 @@ public class NewsPreferencesActivity extends AppCompatActivity {
         }
 
 
-        // Create a new user with a first and last name
+        // Create a new user
         Map<String, Object> userFirestore = new HashMap<>();
         userFirestore.put("email", email);
         userFirestore.put("username", username);

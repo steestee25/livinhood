@@ -108,6 +108,10 @@
 
     <!-- AddPoi -->
     <string name="add_poi">Add POI</string>
+    <string name="poi_name">Name of the POI</string>
+    <string name="poi_description">Description of the POI</string>
+    <string name="poi_get_area">Get position</string>
+    <string name="poi_address">Address of the POI</string>
     <string name="save_poi">Save POI</string>
 
     <!-- AddPost -->

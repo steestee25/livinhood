@@ -103,4 +103,9 @@ public class UserViewModel extends ViewModel {
             userRepository.saveUserData(userFirestore);
         }
     }
+
+    public void addPoi(Map<String, Object> poiFirestore) {
+        // TODO aggiungere controlli
+        userRepository.addPoi(poiFirestore);
+    }
 }

@@ -14,8 +14,7 @@
         android:fillViewport="true"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        >
+        app:layout_constraintStart_toStartOf="parent">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -27,7 +26,7 @@
                 android:id="@+id/cardview_add_poi"
                 style="?attr/materialCardViewElevatedStyle"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="200dp"
                 app:cardBackgroundColor="?attr/colorSurface">
 
 
@@ -40,6 +39,7 @@
                         android:id="@+id/imageview_addPoi"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
+                        android:layout_marginTop="50dp"
                         android:layout_marginBottom="5dp"
                         android:contentDescription="@string/add_poi"
                         android:gravity="center"
@@ -58,9 +58,9 @@
             </com.google.android.material.card.MaterialCardView>
 
             <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/text_input_layout_poi_description"
+                android:id="@+id/text_input_layout_poi_name"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="65dp"
                 android:layout_marginTop="12dp"
                 app:endIconMode="clear_text"
                 app:errorEnabled="true"
@@ -68,19 +68,74 @@
                 app:layout_constraintTop_toBottomOf="@+id/cardview_add_poi">
 
                 <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/text_input_edit_text_poi_description"
+                    android:id="@+id/text_input_edit_text_poi_name"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="@string/add_poi"
+                    android:hint="@string/poi_name"
                     android:inputType="textMultiLine" />
             </com.google.android.material.textfield.TextInputLayout>
 
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/text_input_layout_poi_description"
+                android:layout_width="match_parent"
+                android:layout_height="65dp"
+                android:layout_marginTop="10dp"
+                app:endIconMode="clear_text"
+                app:errorEnabled="true"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/text_input_layout_poi_name">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/text_input_edit_text_poi_description"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/poi_description"
+                    android:inputType="textMultiLine" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:orientation="horizontal"
+                app:layout_constraintTop_toBottomOf="@+id/text_input_layout_poi_description">
+
+                <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
+                    android:id="@+id/extended_fab_area"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="bottom|start"
+                    android:contentDescription="@string/poi_get_area"
+                    android:text="@string/poi_get_area"
+                    app:icon="@drawable/ic_baseline_place_24" />
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/text_input_layout_poi_address"
+                    android:layout_width="237dp"
+                    android:layout_height="@dimen/design_fab_size_normal"
+                    android:layout_marginLeft="10dp"
+                    app:endIconMode="clear_text"
+                    app:errorEnabled="true"
+                    app:layout_constraintEnd_toEndOf="parent">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/text_input_edit_text_poi_address"
+                        android:layout_width="236dp"
+                        android:layout_height="match_parent"
+                        android:hint="@string/poi_address"
+                        android:includeFontPadding="false"
+                        android:focusable="false"
+                        android:inputType="textMultiLine" />
+                </com.google.android.material.textfield.TextInputLayout>
+            </LinearLayout>
+
             <Button
-                android:id="@+id/button_next_discover"
+                android:id="@+id/button_save_poi"
                 style="@style/Widget.Material3.Button.ElevatedButton"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="bottom|end"
+                android:layout_marginTop="10dp"
                 android:backgroundTint="?attr/colorPrimary"
                 android:text="@string/save_poi"
                 android:textColor="?attr/colorOnPrimary"

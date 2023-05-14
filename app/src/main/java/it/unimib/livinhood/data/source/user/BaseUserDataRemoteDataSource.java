@@ -26,4 +26,6 @@ public abstract class  BaseUserDataRemoteDataSource {
     // salvo preferenze dell'utente
     public abstract void saveUserPreferences(String favoriteCountry, Set<String> favoriteTopics, String idToken);
     public abstract void saveUserData(Map<String, Object> userFirestore);
+
+    public abstract void addPoi(Map<String, Object> poiFirestore);
 }
