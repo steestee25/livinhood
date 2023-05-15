@@ -1,9 +1,18 @@
 package it.unimib.livinhood.ui.addContent;
 
+import static it.unimib.livinhood.util.Constants.EMAIL_ADDRESS;
+import static it.unimib.livinhood.util.Constants.ENCRYPTED_SHARED_PREFERENCES_FILE_NAME;
+import static it.unimib.livinhood.util.Constants.ID_TOKEN;
+import static it.unimib.livinhood.util.Constants.USERNAME;
+
 import android.Manifest;
 import android.app.Activity;
 import android.app.Application;
+import android.content.Intent;
+import android.graphics.Bitmap;
+import android.graphics.drawable.BitmapDrawable;
 import android.location.Location;
+import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 
@@ -17,6 +26,7 @@ import androidx.lifecycle.Lifecycle;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.Navigation;
 
+import android.provider.MediaStore;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.Menu;
@@ -24,14 +34,24 @@ import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
 
 import com.google.android.gms.location.FusedLocationProviderClient;
 import com.google.android.gms.location.LocationServices;
+import com.google.android.gms.tasks.OnFailureListener;
 import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.firebase.Timestamp;
+import com.google.firebase.firestore.GeoPoint;
+import com.google.firebase.storage.FirebaseStorage;
+import com.google.firebase.storage.StorageReference;
+import com.google.firebase.storage.UploadTask;
 
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.security.GeneralSecurityException;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.UUID;
 import java.util.concurrent.Executor;
 
 import it.unimib.livinhood.R;
@@ -42,6 +62,7 @@ import it.unimib.livinhood.ui.welcome.LoginFragment;
 import it.unimib.livinhood.ui.welcome.RegisterFragment;
 import it.unimib.livinhood.ui.welcome.UserViewModel;
 import it.unimib.livinhood.ui.welcome.UserViewModelFactory;
+import it.unimib.livinhood.util.DataEncryptionUtil;
 import it.unimib.livinhood.util.ServiceLocator;
 
 
@@ -65,11 +86,15 @@ public class AddPoiFragment extends Fragment {
             Manifest.permission.ACCESS_COARSE_LOCATION
     };
 
+    private ImageView chosenImage;
+    private ActivityResultLauncher<Intent> galleryLauncher;
+
     private FusedLocationProviderClient fusedLocationClient;
 
     private Double lat = null;
     private Double lng = null;
     private String address = null;
+    private String imageUrl = null;
 
     public AddPoiFragment() {
         // Required empty public constructor
@@ -93,6 +118,58 @@ public class AddPoiFragment extends Fragment {
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
         binding = FragmentAddPoiBinding.inflate(inflater, container, false);
+
+        galleryLauncher = registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
+            if (result.getResultCode() == Activity.RESULT_OK) {
+                Intent data = result.getData();
+                if (data != null) {
+                    Uri selectedImageUri = data.getData();
+                    //  visualizza immagine scelta trmite l'URI dell'immagine selezionata
+                    binding.imageviewAddPoi.setImageURI(selectedImageUri);
+
+                    FirebaseStorage storage = FirebaseStorage.getInstance();
+
+                    // Create a storage reference from our app
+                    StorageReference storageRef = storage.getReference();
+
+                    // Create a reference to "mountains.jpg"
+                    //StorageReference mountainsRef = storageRef.child("mountains.jpg");
+
+                    String imageId = UUID.randomUUID().toString();
+
+                    // Create a reference to 'images/mountains.jpg'
+                    StorageReference mountainImagesRef = storageRef.child("pointOfInterests/"+imageId+".jpg");
+
+                    // Get the data from an ImageView as bytes
+                    binding.imageviewAddPoi.setDrawingCacheEnabled(true);
+                    binding.imageviewAddPoi.buildDrawingCache();
+                    Bitmap bitmap = ((BitmapDrawable) binding.imageviewAddPoi.getDrawable()).getBitmap();
+                    ByteArrayOutputStream baos = new ByteArrayOutputStream();
+                    bitmap.compress(Bitmap.CompressFormat.JPEG, 100, baos);
+                    byte[] dataImage = baos.toByteArray();
+
+                    UploadTask uploadTask = mountainImagesRef.putBytes(dataImage);
+                    uploadTask.addOnFailureListener(new OnFailureListener() {
+                        @Override
+                        public void onFailure(@NonNull Exception exception) {
+                            // Handle unsuccessful uploads
+                        }
+                    }).addOnSuccessListener(new OnSuccessListener<UploadTask.TaskSnapshot>() {
+                        @Override
+                        public void onSuccess(UploadTask.TaskSnapshot taskSnapshot) {
+                            // taskSnapshot.getMetadata() contains file metadata such as size, content-type, etc.
+                            // ...
+                        }
+                    });
+
+                    imageUrl = "https://firebasestorage.googleapis.com/v0/b/livinhood-e6dab.appspot.com/o/pointOfInterests%2F"+imageId+".jpg?alt=media&token=210e6820-cf72-4e32-a241-d52d1c3bf123";
+
+                }
+            }
+        });
+
+        binding.cardviewAddPoi.setOnClickListener(v -> openGallery());
+
 
         ActivityResultLauncher<String[]> locationPermissionRequest =
                 registerForActivityResult(new ActivityResultContracts
@@ -180,17 +257,40 @@ public class AddPoiFragment extends Fragment {
             // Create a new poi
             Map<String, Object> poiFirestore = new HashMap<>();
             poiFirestore.put("address", address);
+            poiFirestore.put("area", new GeoPoint(lat, lng));
             poiFirestore.put("description", String.valueOf(binding.textInputEditTextPoiDescription.getText()));
+            poiFirestore.put("image", imageUrl);
             poiFirestore.put("name", String.valueOf(binding.textInputEditTextPoiName.getText()));
 
             Timestamp dateTime = null;
             dateTime = Timestamp.now();
             poiFirestore.put("creationDate", dateTime);
 
-            // TODO ottenere poiId e poiAuthor
+            poiFirestore.put("poiAuthor", getPoiAuthor());
 
             userViewModel.addPoi(poiFirestore);
         });
+    }
 
+    private String getPoiAuthor() {
+        // TODO ottenere poiId e poiAuthor
+        DataEncryptionUtil dataEncryptionUtil = new DataEncryptionUtil(getActivity().getApplication());
+
+        String idToken = null;
+
+        // recupero idToken
+        try {
+            idToken = dataEncryptionUtil.readSecretDataWithEncryptedSharedPreferences(
+                    ENCRYPTED_SHARED_PREFERENCES_FILE_NAME, ID_TOKEN);
+        } catch (GeneralSecurityException | IOException e) {
+            e.printStackTrace();
+        }
+
+        return idToken;
+    }
+
+    private void openGallery() {
+        Intent intent = new Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
+        galleryLauncher.launch(intent);
     }
 }

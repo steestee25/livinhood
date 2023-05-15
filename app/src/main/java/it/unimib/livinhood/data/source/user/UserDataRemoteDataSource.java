@@ -101,13 +101,13 @@ public class UserDataRemoteDataSource extends BaseUserDataRemoteDataSource {
                 .addOnSuccessListener(new OnSuccessListener<Void>() {
                     @Override
                     public void onSuccess(Void aVoid) {
-                        Log.d(TAG, "DocumentSnapshot successfully written!");
+                        Log.d(TAG, "User data successfully saved!");
                     }
                 })
                 .addOnFailureListener(new OnFailureListener() {
                     @Override
                     public void onFailure(@NonNull Exception e) {
-                        Log.w(TAG, "Error writing document", e);
+                        Log.w(TAG, "Error saving user data", e);
                     }
                 });
     }
@@ -115,18 +115,23 @@ public class UserDataRemoteDataSource extends BaseUserDataRemoteDataSource {
     @Override
     public void addPoi(Map<String, Object> poiFirestore) {
         // Add a new document with a generated ID
-        db.collection("pointOfInterests")
-                .add(poiFirestore)
-                .addOnSuccessListener(new OnSuccessListener<DocumentReference>() {
+        DocumentReference newPOIRef = db.collection("pointOfInterests").document();
+
+        poiFirestore.put("poiId", newPOIRef.getId());
+
+        // TODO controllare se esiste già poi uguale (controllare se coordinate area sono le stesse) e ritornare oggetto/risultato
+
+        newPOIRef.set(poiFirestore)
+                .addOnSuccessListener(new OnSuccessListener<Void>() {
                     @Override
-                    public void onSuccess(DocumentReference documentReference) {
-                        Log.d(TAG, "DocumentSnapshot added with ID: " + documentReference.getId());
+                    public void onSuccess(Void aVoid) {
+                        Log.d(TAG, "POI successfully created!");
                     }
                 })
                 .addOnFailureListener(new OnFailureListener() {
                     @Override
                     public void onFailure(@NonNull Exception e) {
-                        Log.w(TAG, "Error adding document", e);
+                        Log.w(TAG, "Error creating POI", e);
                     }
                 });
     }
