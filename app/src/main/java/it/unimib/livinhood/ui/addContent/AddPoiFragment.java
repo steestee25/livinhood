@@ -11,6 +11,8 @@ import android.app.Application;
 import android.content.Intent;
 import android.graphics.Bitmap;
 import android.graphics.drawable.BitmapDrawable;
+import android.location.Address;
+import android.location.Geocoder;
 import android.location.Location;
 import android.net.Uri;
 import android.os.Build;
@@ -50,6 +52,8 @@ import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.security.GeneralSecurityException;
 import java.util.HashMap;
+import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.Executor;
@@ -95,6 +99,7 @@ public class AddPoiFragment extends Fragment {
     private Double lng = null;
     private String address = null;
     private String imageUrl = null;
+    private Map<String, Object> addressFirestore = new HashMap<>();
 
     public AddPoiFragment() {
         // Required empty public constructor
@@ -112,6 +117,7 @@ public class AddPoiFragment extends Fragment {
                 getUserRepository(getActivity().getApplication());
         userViewModel = new ViewModelProvider(
                 this, new UserViewModelFactory(userRepository)).get(UserViewModel.class);
+
     }
 
     @Override
@@ -124,45 +130,42 @@ public class AddPoiFragment extends Fragment {
                 Intent data = result.getData();
                 if (data != null) {
                     Uri selectedImageUri = data.getData();
-                    //  visualizza immagine scelta trmite l'URI dell'immagine selezionata
-                    binding.imageviewAddPoi.setImageURI(selectedImageUri);
+                    // show chosen image using URI
+                    binding.imageviewChosenImage.setImageURI(selectedImageUri);
+
+                    // hide icon to add an image
+                    binding.imageviewAddPoi.setVisibility(View.GONE);
+
+                    // hide address textview
+                    binding.textInputLayoutPoiAddress.setVisibility(View.GONE);
 
                     FirebaseStorage storage = FirebaseStorage.getInstance();
 
-                    // Create a storage reference from our app
+                    // Create a storage reference from app
                     StorageReference storageRef = storage.getReference();
 
-                    // Create a reference to "mountains.jpg"
-                    //StorageReference mountainsRef = storageRef.child("mountains.jpg");
-
+                    // generate an imageId
                     String imageId = UUID.randomUUID().toString();
 
-                    // Create a reference to 'images/mountains.jpg'
-                    StorageReference mountainImagesRef = storageRef.child("pointOfInterests/"+imageId+".jpg");
+                    // Create a reference to 'pointOfInterests/{imageId}.jpg'
+                    StorageReference pointOfInterestsRef = storageRef.child("pointOfInterests/" + imageId + ".jpg");
 
                     // Get the data from an ImageView as bytes
-                    binding.imageviewAddPoi.setDrawingCacheEnabled(true);
-                    binding.imageviewAddPoi.buildDrawingCache();
-                    Bitmap bitmap = ((BitmapDrawable) binding.imageviewAddPoi.getDrawable()).getBitmap();
+                    binding.imageviewChosenImage.setDrawingCacheEnabled(true);
+                    binding.imageviewChosenImage.buildDrawingCache();
+                    Bitmap bitmap = ((BitmapDrawable) binding.imageviewChosenImage.getDrawable()).getBitmap();
                     ByteArrayOutputStream baos = new ByteArrayOutputStream();
                     bitmap.compress(Bitmap.CompressFormat.JPEG, 100, baos);
                     byte[] dataImage = baos.toByteArray();
 
-                    UploadTask uploadTask = mountainImagesRef.putBytes(dataImage);
-                    uploadTask.addOnFailureListener(new OnFailureListener() {
-                        @Override
-                        public void onFailure(@NonNull Exception exception) {
-                            // Handle unsuccessful uploads
-                        }
-                    }).addOnSuccessListener(new OnSuccessListener<UploadTask.TaskSnapshot>() {
-                        @Override
-                        public void onSuccess(UploadTask.TaskSnapshot taskSnapshot) {
-                            // taskSnapshot.getMetadata() contains file metadata such as size, content-type, etc.
-                            // ...
-                        }
+                    UploadTask uploadTask = pointOfInterestsRef.putBytes(dataImage);
+                    uploadTask.addOnFailureListener(exception -> {
+                        // Handle unsuccessful uploads
+                    }).addOnSuccessListener(taskSnapshot -> {
+                        imageUrl = "https://firebasestorage.googleapis.com/v0/b/livinhood-e6dab.appspot.com/o/pointOfInterests%2F" + imageId + ".jpg?alt=media&token=210e6820-cf72-4e32-a241-d52d1c3bf123";
+                        Log.d(TAG, "Image URL: " + imageUrl);
                     });
 
-                    imageUrl = "https://firebasestorage.googleapis.com/v0/b/livinhood-e6dab.appspot.com/o/pointOfInterests%2F"+imageId+".jpg?alt=media&token=210e6820-cf72-4e32-a241-d52d1c3bf123";
 
                 }
             }
@@ -170,7 +173,7 @@ public class AddPoiFragment extends Fragment {
 
         binding.cardviewAddPoi.setOnClickListener(v -> openGallery());
 
-
+        // get permission
         ActivityResultLauncher<String[]> locationPermissionRequest =
                 registerForActivityResult(new ActivityResultContracts
                                 .RequestMultiplePermissions(), result -> {
@@ -201,7 +204,6 @@ public class AddPoiFragment extends Fragment {
 
         fusedLocationClient = LocationServices.getFusedLocationProviderClient(getContext());
 
-        // TODO rendere visibile quando si ottiene la posizione
         binding.buttonSavePoi.setVisibility(View.GONE);
         binding.textInputLayoutPoiAddress.setVisibility(View.GONE);
 
@@ -232,31 +234,30 @@ public class AddPoiFragment extends Fragment {
                     .addOnSuccessListener((Activity) getContext(), new OnSuccessListener<Location>() {
                         @Override
                         public void onSuccess(Location location) {
-                            // Got last known location. In some rare situations this can be null.
-                            lat = 45.5236;
-                            lng = 9.2197;
-                            address = "Milano - Viale Sarca, 336";
-                            Log.d(TAG, String.valueOf(lat));
-                            Log.d(TAG, String.valueOf(lng));
                             binding.buttonSavePoi.setVisibility(View.VISIBLE);
                             binding.textInputLayoutPoiAddress.setVisibility(View.VISIBLE);
-                            binding.textInputEditTextPoiAddress.setText(address);
 
                             if (location != null) {
-                                Log.d(TAG, Double.toString(location.getLongitude()));
-                                Log.d(TAG, Double.toString(location.getLatitude()));
+
+                                lng = location.getLongitude();
+                                lat = location.getLatitude();
+                                /*Log.d(TAG, "LNG real:" + lng);
+                                Log.d(TAG, "LAT real:" + lat);*/
+
+                                makeAddress(lat, lng);
                             }
                         }
                     });
         });
 
         binding.buttonSavePoi.setOnClickListener(v -> {
-            Log.d(TAG, String.valueOf(binding.textInputEditTextPoiName.getText()));
-            Log.d(TAG, String.valueOf(binding.textInputEditTextPoiDescription.getText()));
-            Log.d(TAG, address);
-            // Create a new poi
+            /*Log.d(TAG, String.valueOf(binding.textInputEditTextPoiName.getText()));*/
+            /*Log.d(TAG, String.valueOf(binding.textInputEditTextPoiDescription.getText()));*/
+            /*Log.d(TAG, address);*/
+
+            // Create a new POI
             Map<String, Object> poiFirestore = new HashMap<>();
-            poiFirestore.put("address", address);
+            poiFirestore.put("address", addressFirestore);
             poiFirestore.put("area", new GeoPoint(lat, lng));
             poiFirestore.put("description", String.valueOf(binding.textInputEditTextPoiDescription.getText()));
             poiFirestore.put("image", imageUrl);
@@ -272,6 +273,38 @@ public class AddPoiFragment extends Fragment {
         });
     }
 
+    // convert geocode into an address
+    private void makeAddress(Double lat, Double lng) {
+        Geocoder geocoder = new Geocoder(getActivity(), Locale.getDefault());
+        try {
+            List<Address> addresses = geocoder.getFromLocation(lat, lng, 1);
+            if (addresses.size() > 0) {
+                Address address = addresses.get(0);
+
+                // Città
+                String city = address.getLocality();
+                // Indirizzo
+                String addressLine = address.getAddressLine(0);
+
+                // rimuovo virgola e spazio (non è ancora il numero finale)
+                String number = addressLine.substring(addressLine.indexOf(',')+2);
+
+                addressFirestore.put("city", city);
+                addressFirestore.put("address", addressLine.substring(0, addressLine.indexOf(',')));
+                addressFirestore.put("number", number.substring(0, number.indexOf(',')));
+                addressFirestore.put("fullAddress", addressLine);
+
+                String textViewAddress = city + " - " + addressLine.substring(0, addressLine.indexOf(',')) + ", " + number.substring(0, number.indexOf(','));
+                Log.d(TAG, textViewAddress);
+                binding.textInputEditTextPoiAddress.setText(textViewAddress);
+
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    // read DataEncriptionUtil to obtain userId
     private String getPoiAuthor() {
         // TODO ottenere poiId e poiAuthor
         DataEncryptionUtil dataEncryptionUtil = new DataEncryptionUtil(getActivity().getApplication());
@@ -289,6 +322,7 @@ public class AddPoiFragment extends Fragment {
         return idToken;
     }
 
+    // show pictures stored on the device
     private void openGallery() {
         Intent intent = new Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
         galleryLauncher.launch(intent);
