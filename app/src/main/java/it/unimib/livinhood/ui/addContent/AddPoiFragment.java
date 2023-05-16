@@ -1,13 +1,10 @@
 package it.unimib.livinhood.ui.addContent;
 
-import static it.unimib.livinhood.util.Constants.EMAIL_ADDRESS;
 import static it.unimib.livinhood.util.Constants.ENCRYPTED_SHARED_PREFERENCES_FILE_NAME;
 import static it.unimib.livinhood.util.Constants.ID_TOKEN;
-import static it.unimib.livinhood.util.Constants.USERNAME;
 
 import android.Manifest;
 import android.app.Activity;
-import android.app.Application;
 import android.content.Intent;
 import android.graphics.Bitmap;
 import android.graphics.drawable.BitmapDrawable;
@@ -40,7 +37,6 @@ import android.widget.ImageView;
 
 import com.google.android.gms.location.FusedLocationProviderClient;
 import com.google.android.gms.location.LocationServices;
-import com.google.android.gms.tasks.OnFailureListener;
 import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.firebase.Timestamp;
 import com.google.firebase.firestore.GeoPoint;
@@ -56,14 +52,9 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.UUID;
-import java.util.concurrent.Executor;
 
-import it.unimib.livinhood.R;
 import it.unimib.livinhood.data.repository.user.IUserRepository;
 import it.unimib.livinhood.databinding.FragmentAddPoiBinding;
-import it.unimib.livinhood.databinding.FragmentRegisterBinding;
-import it.unimib.livinhood.ui.welcome.LoginFragment;
-import it.unimib.livinhood.ui.welcome.RegisterFragment;
 import it.unimib.livinhood.ui.welcome.UserViewModel;
 import it.unimib.livinhood.ui.welcome.UserViewModelFactory;
 import it.unimib.livinhood.util.DataEncryptionUtil;
@@ -75,7 +66,7 @@ public class AddPoiFragment extends Fragment {
     private static final String TAG = AddPoiFragment.class.getSimpleName();
     private static final boolean USE_NAVIGATION_COMPONENT = true;
 
-    private FragmentAddPoiBinding binding;
+    private FragmentAddPoiBinding fragmentAddPoiBinding;
 
     private ActivityResultLauncher<String> singlePermissionLauncher;
     private ActivityResultContracts.RequestPermission singlePermissionContract;
@@ -122,7 +113,7 @@ public class AddPoiFragment extends Fragment {
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
-        binding = FragmentAddPoiBinding.inflate(inflater, container, false);
+        fragmentAddPoiBinding = FragmentAddPoiBinding.inflate(inflater, container, false);
 
         galleryLauncher = registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
             if (result.getResultCode() == Activity.RESULT_OK) {
@@ -130,13 +121,13 @@ public class AddPoiFragment extends Fragment {
                 if (data != null) {
                     Uri selectedImageUri = data.getData();
                     // show chosen image using URI
-                    binding.imageviewChosenImage.setImageURI(selectedImageUri);
+                    fragmentAddPoiBinding.imageviewChosenImage.setImageURI(selectedImageUri);
 
                     // hide icon to add an image
-                    binding.imageviewAddPoi.setVisibility(View.GONE);
+                    fragmentAddPoiBinding.imageviewAddPoi.setVisibility(View.GONE);
 
                     // hide address textview
-                    binding.textInputLayoutPoiAddress.setVisibility(View.GONE);
+                    fragmentAddPoiBinding.textInputLayoutPoiAddress.setVisibility(View.GONE);
 
                     FirebaseStorage storage = FirebaseStorage.getInstance();
 
@@ -150,9 +141,9 @@ public class AddPoiFragment extends Fragment {
                     StorageReference pointOfInterestsRef = storageRef.child("pointOfInterests/" + imageId + ".jpg");
 
                     // Get the data from an ImageView as bytes
-                    binding.imageviewChosenImage.setDrawingCacheEnabled(true);
-                    binding.imageviewChosenImage.buildDrawingCache();
-                    Bitmap bitmap = ((BitmapDrawable) binding.imageviewChosenImage.getDrawable()).getBitmap();
+                    fragmentAddPoiBinding.imageviewChosenImage.setDrawingCacheEnabled(true);
+                    fragmentAddPoiBinding.imageviewChosenImage.buildDrawingCache();
+                    Bitmap bitmap = ((BitmapDrawable) fragmentAddPoiBinding.imageviewChosenImage.getDrawable()).getBitmap();
                     ByteArrayOutputStream baos = new ByteArrayOutputStream();
                     bitmap.compress(Bitmap.CompressFormat.JPEG, 100, baos);
                     byte[] dataImage = baos.toByteArray();
@@ -172,7 +163,7 @@ public class AddPoiFragment extends Fragment {
             }
         });
 
-        binding.cardviewAddPoi.setOnClickListener(v -> openGallery());
+        fragmentAddPoiBinding.cardviewAddPoi.setOnClickListener(v -> openGallery());
 
         // get permission
         ActivityResultLauncher<String[]> locationPermissionRequest =
@@ -205,10 +196,10 @@ public class AddPoiFragment extends Fragment {
 
         fusedLocationClient = LocationServices.getFusedLocationProviderClient(getContext());
 
-        binding.buttonSavePoi.setVisibility(View.GONE);
-        binding.textInputLayoutPoiAddress.setVisibility(View.GONE);
+        fragmentAddPoiBinding.buttonSavePoi.setVisibility(View.GONE);
+        fragmentAddPoiBinding.textInputLayoutPoiAddress.setVisibility(View.GONE);
 
-        return binding.getRoot();
+        return fragmentAddPoiBinding.getRoot();
     }
 
     @Override
@@ -230,13 +221,13 @@ public class AddPoiFragment extends Fragment {
             }
         }, getViewLifecycleOwner(), Lifecycle.State.RESUMED);
 
-        binding.extendedFabArea.setOnClickListener(v -> {
+        fragmentAddPoiBinding.extendedFabArea.setOnClickListener(v -> {
             fusedLocationClient.getLastLocation()
                     .addOnSuccessListener((Activity) getContext(), new OnSuccessListener<Location>() {
                         @Override
                         public void onSuccess(Location location) {
-                            binding.buttonSavePoi.setVisibility(View.VISIBLE);
-                            binding.textInputLayoutPoiAddress.setVisibility(View.VISIBLE);
+                            fragmentAddPoiBinding.buttonSavePoi.setVisibility(View.VISIBLE);
+                            fragmentAddPoiBinding.textInputLayoutPoiAddress.setVisibility(View.VISIBLE);
 
                             if (location != null) {
 
@@ -251,7 +242,7 @@ public class AddPoiFragment extends Fragment {
                     });
         });
 
-        binding.buttonSavePoi.setOnClickListener(v -> {
+        fragmentAddPoiBinding.buttonSavePoi.setOnClickListener(v -> {
             /*Log.d(TAG, String.valueOf(binding.textInputEditTextPoiName.getText()));*/
             /*Log.d(TAG, String.valueOf(binding.textInputEditTextPoiDescription.getText()));*/
             /*Log.d(TAG, address);*/
@@ -260,9 +251,9 @@ public class AddPoiFragment extends Fragment {
             Map<String, Object> poiFirestore = new HashMap<>();
             poiFirestore.put("address", addressFirestore);
             poiFirestore.put("area", new GeoPoint(lat, lng));
-            poiFirestore.put("description", String.valueOf(binding.textInputEditTextPoiDescription.getText()));
+            poiFirestore.put("description", String.valueOf(fragmentAddPoiBinding.textInputEditTextPoiDescription.getText()));
             poiFirestore.put("image", imageUrl);
-            poiFirestore.put("name", String.valueOf(binding.textInputEditTextPoiName.getText()));
+            poiFirestore.put("name", String.valueOf(fragmentAddPoiBinding.textInputEditTextPoiName.getText()));
 
             Timestamp dateTime = null;
             dateTime = Timestamp.now();
@@ -297,7 +288,7 @@ public class AddPoiFragment extends Fragment {
 
                 String textViewAddress = city + " - " + addressLine.substring(0, addressLine.indexOf(',')) + ", " + number.substring(0, number.indexOf(','));
                 Log.d(TAG, textViewAddress);
-                binding.textInputEditTextPoiAddress.setText(textViewAddress);
+                fragmentAddPoiBinding.textInputEditTextPoiAddress.setText(textViewAddress);
 
             }
         } catch (IOException e) {
@@ -327,5 +318,12 @@ public class AddPoiFragment extends Fragment {
     private void openGallery() {
         Intent intent = new Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
         galleryLauncher.launch(intent);
+    }
+
+    @Override
+    public void onDestroyView() {
+        super.onDestroyView();
+        //toolbar.setVisibility(View.VISIBLE); // ripristina la toolbar
+        fragmentAddPoiBinding = null;
     }
 }

@@ -65,13 +65,7 @@ public class AddPostFragment extends Fragment {
     private static final String TAG = AddPostFragment.class.getSimpleName();
     private static final boolean USE_NAVIGATION_COMPONENT = true;
 
-    private FragmentAddPostBinding binding;
-
-    private ActivityResultLauncher<String> singlePermissionLauncher;
-    private ActivityResultContracts.RequestPermission singlePermissionContract;
-
-    private ActivityResultLauncher<String[]> multiplePermissionLauncher;
-    private ActivityResultContracts.RequestMultiplePermissions multiplePermissionsContract;
+    private FragmentAddPostBinding fragmentAddPostBinding;
 
     private UserViewModel userViewModel;
 
@@ -80,7 +74,6 @@ public class AddPostFragment extends Fragment {
             Manifest.permission.ACCESS_COARSE_LOCATION
     };
 
-    private ImageView chosenImage;
     private ActivityResultLauncher<Intent> galleryLauncher;
 
     private FusedLocationProviderClient fusedLocationClient;
@@ -112,7 +105,7 @@ public class AddPostFragment extends Fragment {
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
-        binding = FragmentAddPostBinding.inflate(inflater, container, false);
+        fragmentAddPostBinding = FragmentAddPostBinding.inflate(inflater, container, false);
 
         galleryLauncher = registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
             if (result.getResultCode() == Activity.RESULT_OK) {
@@ -120,13 +113,13 @@ public class AddPostFragment extends Fragment {
                 if (data != null) {
                     Uri selectedImageUri = data.getData();
                     // show chosen image using URI
-                    binding.imageviewChosenImage.setImageURI(selectedImageUri);
+                    fragmentAddPostBinding.imageviewChosenImage.setImageURI(selectedImageUri);
 
                     // hide icon to add an image
-                    binding.imageviewAddPost.setVisibility(View.GONE);
+                    fragmentAddPostBinding.imageviewAddPost.setVisibility(View.GONE);
 
                     // hide address textview
-                    binding.textInputLayoutPostAddress.setVisibility(View.GONE);
+                    fragmentAddPostBinding.textInputLayoutPostAddress.setVisibility(View.GONE);
 
                     FirebaseStorage storage = FirebaseStorage.getInstance();
 
@@ -140,9 +133,9 @@ public class AddPostFragment extends Fragment {
                     StorageReference postsRef = storageRef.child("posts/" + imageId + ".jpg");
 
                     // Get the data from an ImageView as bytes
-                    binding.imageviewChosenImage.setDrawingCacheEnabled(true);
-                    binding.imageviewChosenImage.buildDrawingCache();
-                    Bitmap bitmap = ((BitmapDrawable) binding.imageviewChosenImage.getDrawable()).getBitmap();
+                    fragmentAddPostBinding.imageviewChosenImage.setDrawingCacheEnabled(true);
+                    fragmentAddPostBinding.imageviewChosenImage.buildDrawingCache();
+                    Bitmap bitmap = ((BitmapDrawable) fragmentAddPostBinding.imageviewChosenImage.getDrawable()).getBitmap();
                     ByteArrayOutputStream baos = new ByteArrayOutputStream();
                     bitmap.compress(Bitmap.CompressFormat.JPEG, 100, baos);
                     byte[] dataImage = baos.toByteArray();
@@ -162,7 +155,7 @@ public class AddPostFragment extends Fragment {
             }
         });
 
-        binding.cardviewAddPost.setOnClickListener(v -> openGallery());
+        fragmentAddPostBinding.cardviewAddPost.setOnClickListener(v -> openGallery());
 
         // get permission
         ActivityResultLauncher<String[]> locationPermissionRequest =
@@ -195,10 +188,10 @@ public class AddPostFragment extends Fragment {
 
         fusedLocationClient = LocationServices.getFusedLocationProviderClient(getContext());
 
-        binding.buttonSavePoi.setVisibility(View.GONE);
-        binding.textInputLayoutPostAddress.setVisibility(View.GONE);
+        fragmentAddPostBinding.buttonSavePoi.setVisibility(View.GONE);
+        fragmentAddPostBinding.textInputLayoutPostAddress.setVisibility(View.GONE);
 
-        return binding.getRoot();
+        return fragmentAddPostBinding.getRoot();
     }
 
     @Override
@@ -220,13 +213,13 @@ public class AddPostFragment extends Fragment {
             }
         }, getViewLifecycleOwner(), Lifecycle.State.RESUMED);
 
-        binding.extendedFabArea.setOnClickListener(v -> {
+        fragmentAddPostBinding.extendedFabArea.setOnClickListener(v -> {
             fusedLocationClient.getLastLocation()
                     .addOnSuccessListener((Activity) getContext(), new OnSuccessListener<Location>() {
                         @Override
                         public void onSuccess(Location location) {
-                            binding.buttonSavePoi.setVisibility(View.VISIBLE);
-                            binding.textInputLayoutPostAddress.setVisibility(View.VISIBLE);
+                            fragmentAddPostBinding.buttonSavePoi.setVisibility(View.VISIBLE);
+                            fragmentAddPostBinding.textInputLayoutPostAddress.setVisibility(View.VISIBLE);
 
                             if (location != null) {
 
@@ -241,7 +234,7 @@ public class AddPostFragment extends Fragment {
                     });
         });
 
-        binding.buttonSavePoi.setOnClickListener(v -> {
+        fragmentAddPostBinding.buttonSavePoi.setOnClickListener(v -> {
             /*Log.d(TAG, String.valueOf(binding.textInputEditTextPoiName.getText()));*/
             /*Log.d(TAG, String.valueOf(binding.textInputEditTextPoiDescription.getText()));*/
             /*Log.d(TAG, address);*/
@@ -250,9 +243,9 @@ public class AddPostFragment extends Fragment {
             Map<String, Object> postFirestore = new HashMap<>();
             postFirestore.put("address", addressFirestore);
             postFirestore.put("area", new GeoPoint(lat, lng));
-            postFirestore.put("description", String.valueOf(binding.textInputEditTextPostDescription.getText()));
+            postFirestore.put("description", String.valueOf(fragmentAddPostBinding.textInputEditTextPostDescription.getText()));
             postFirestore.put("image", imageUrl);
-            postFirestore.put("name", String.valueOf(binding.textInputEditTextPostName.getText()));
+            postFirestore.put("name", String.valueOf(fragmentAddPostBinding.textInputEditTextPostName.getText()));
 
             Timestamp dateTime = null;
             dateTime = Timestamp.now();
@@ -287,7 +280,7 @@ public class AddPostFragment extends Fragment {
 
                 String textViewAddress = city + " - " + addressLine.substring(0, addressLine.indexOf(',')) + ", " + number.substring(0, number.indexOf(','));
                 Log.d(TAG, textViewAddress);
-                binding.textInputEditTextPostAddress.setText(textViewAddress);
+                fragmentAddPostBinding.textInputEditTextPostAddress.setText(textViewAddress);
 
             }
         } catch (IOException e) {
@@ -316,5 +309,12 @@ public class AddPostFragment extends Fragment {
     private void openGallery() {
         Intent intent = new Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
         galleryLauncher.launch(intent);
+    }
+
+    @Override
+    public void onDestroyView() {
+        super.onDestroyView();
+        //toolbar.setVisibility(View.VISIBLE); // ripristina la toolbar
+        fragmentAddPostBinding = null;
     }
 }
