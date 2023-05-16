@@ -61,36 +61,16 @@ import it.unimib.livinhood.util.DataEncryptionUtil;
 import it.unimib.livinhood.util.ServiceLocator;
 
 
-public class AddPoiFragment extends Fragment {
+public class AddPoiFragment extends AddContentFragment {
 
     private static final String TAG = AddPoiFragment.class.getSimpleName();
     private static final boolean USE_NAVIGATION_COMPONENT = true;
 
     private FragmentAddPoiBinding fragmentAddPoiBinding;
 
-    private ActivityResultLauncher<String> singlePermissionLauncher;
-    private ActivityResultContracts.RequestPermission singlePermissionContract;
-
-    private ActivityResultLauncher<String[]> multiplePermissionLauncher;
-    private ActivityResultContracts.RequestMultiplePermissions multiplePermissionsContract;
-
     private UserViewModel userViewModel;
 
-    private final String[] PERMISSIONS = {
-            Manifest.permission.SEND_SMS,
-            Manifest.permission.ACCESS_COARSE_LOCATION
-    };
-
-    private ImageView chosenImage;
-    private ActivityResultLauncher<Intent> galleryLauncher;
-
     private FusedLocationProviderClient fusedLocationClient;
-
-    private Double lat = null;
-    private Double lng = null;
-    private String address = null;
-    private String imageUrl = null;
-    private Map<String, Object> addressFirestore = new HashMap<>();
 
     public AddPoiFragment() {
         // Required empty public constructor
@@ -236,8 +216,9 @@ public class AddPoiFragment extends Fragment {
                                 /*Log.d(TAG, "LNG real:" + lng);
                                 Log.d(TAG, "LAT real:" + lat);*/
 
-                                makeAddress(lat, lng);
-                            }
+                                String textViewAddress = makeAddress(lat, lng);
+
+                                fragmentAddPoiBinding.textInputEditTextPoiAddress.setText(textViewAddress);                            }
                         }
                     });
         });
@@ -259,65 +240,11 @@ public class AddPoiFragment extends Fragment {
             dateTime = Timestamp.now();
             poiFirestore.put("creationDate", dateTime);
 
-            poiFirestore.put("poiAuthor", getPoiAuthor());
+            poiFirestore.put("poiAuthor", getAuthor());
 
+            // TODO mettere osservatore che fa tornare ad accountFragment se operazione è andata a buon fine
             userViewModel.addPoi(poiFirestore);
         });
-    }
-
-    // convert geocode into an address
-    private void makeAddress(Double lat, Double lng) {
-        Geocoder geocoder = new Geocoder(getActivity(), Locale.getDefault());
-        try {
-            List<Address> addresses = geocoder.getFromLocation(lat, lng, 1);
-            if (addresses.size() > 0) {
-                Address address = addresses.get(0);
-
-                // Città
-                String city = address.getLocality();
-                // Indirizzo
-                String addressLine = address.getAddressLine(0);
-
-                // rimuovo virgola e spazio (non è ancora il numero finale)
-                String number = addressLine.substring(addressLine.indexOf(',')+2);
-
-                addressFirestore.put("city", city);
-                addressFirestore.put("address", addressLine.substring(0, addressLine.indexOf(',')));
-                addressFirestore.put("number", number.substring(0, number.indexOf(',')));
-                addressFirestore.put("fullAddress", addressLine);
-
-                String textViewAddress = city + " - " + addressLine.substring(0, addressLine.indexOf(',')) + ", " + number.substring(0, number.indexOf(','));
-                Log.d(TAG, textViewAddress);
-                fragmentAddPoiBinding.textInputEditTextPoiAddress.setText(textViewAddress);
-
-            }
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-    }
-
-    // read DataEncriptionUtil to obtain userId
-    private String getPoiAuthor() {
-        // TODO ottenere poiId e poiAuthor
-        DataEncryptionUtil dataEncryptionUtil = new DataEncryptionUtil(getActivity().getApplication());
-
-        String idToken = null;
-
-        // recupero idToken
-        try {
-            idToken = dataEncryptionUtil.readSecretDataWithEncryptedSharedPreferences(
-                    ENCRYPTED_SHARED_PREFERENCES_FILE_NAME, ID_TOKEN);
-        } catch (GeneralSecurityException | IOException e) {
-            e.printStackTrace();
-        }
-
-        return idToken;
-    }
-
-    // show pictures stored on the device
-    private void openGallery() {
-        Intent intent = new Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
-        galleryLauncher.launch(intent);
     }
 
     @Override

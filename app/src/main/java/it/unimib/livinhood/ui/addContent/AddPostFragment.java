@@ -60,29 +60,14 @@ import it.unimib.livinhood.util.DataEncryptionUtil;
 import it.unimib.livinhood.util.ServiceLocator;
 
 
-public class AddPostFragment extends Fragment {
+public class AddPostFragment extends AddContentFragment {
 
     private static final String TAG = AddPostFragment.class.getSimpleName();
     private static final boolean USE_NAVIGATION_COMPONENT = true;
 
     private FragmentAddPostBinding fragmentAddPostBinding;
 
-    private UserViewModel userViewModel;
-
-    private final String[] PERMISSIONS = {
-            Manifest.permission.SEND_SMS,
-            Manifest.permission.ACCESS_COARSE_LOCATION
-    };
-
-    private ActivityResultLauncher<Intent> galleryLauncher;
-
     private FusedLocationProviderClient fusedLocationClient;
-
-    private Double lat = null;
-    private Double lng = null;
-    private String address = null;
-    private String imageUrl = null;
-    private Map<String, Object> addressFirestore = new HashMap<>();
 
     public AddPostFragment() {
         // Required empty public constructor
@@ -146,7 +131,7 @@ public class AddPostFragment extends Fragment {
                     uploadTask.addOnFailureListener(exception -> {
                         // Handle unsuccessful uploads
                     }).addOnSuccessListener(taskSnapshot -> {
-                        imageUrl = "https://firebasestorage.googleapis.com/v0/b/livinhood-e6dab.appspot.com/o/"+collectionName+"%2F" + imageId + ".jpg?alt=media&token=210e6820-cf72-4e32-a241-d52d1c3bf123";
+                        imageUrl = "https://firebasestorage.googleapis.com/v0/b/livinhood-e6dab.appspot.com/o/" + collectionName + "%2F" + imageId + ".jpg?alt=media&token=210e6820-cf72-4e32-a241-d52d1c3bf123";
                         Log.d(TAG, "Image URL: " + imageUrl);
                     });
 
@@ -228,7 +213,10 @@ public class AddPostFragment extends Fragment {
                                 /*Log.d(TAG, "LNG real:" + lng);
                                 Log.d(TAG, "LAT real:" + lat);*/
 
-                                makeAddress(lat, lng);
+                                String textViewAddress = makeAddress(lat, lng) ;
+
+                                fragmentAddPostBinding.textInputEditTextPostAddress.setText(textViewAddress);
+
                             }
                         }
                     });
@@ -252,69 +240,16 @@ public class AddPostFragment extends Fragment {
             postFirestore.put("publishedAt", dateTime);
             postFirestore.put("likeCount", 0);
 
-            postFirestore.put("postAuthor", getPostAuthor());
+            postFirestore.put("postAuthor", getAuthor());
 
+            // TODO mettere osservatore che fa tornare ad accountFragment se operazione è andata a buon fine
             userViewModel.addPost(postFirestore);
         });
-    }
-    // convert geocode into an address
-    private void makeAddress(Double lat, Double lng) {
-        Geocoder geocoder = new Geocoder(getActivity(), Locale.getDefault());
-        try {
-            List<Address> addresses = geocoder.getFromLocation(lat, lng, 1);
-            if (addresses.size() > 0) {
-                Address address = addresses.get(0);
-
-                // Città
-                String city = address.getLocality();
-                // Indirizzo
-                String addressLine = address.getAddressLine(0);
-
-                // rimuovo virgola e spazio (non è ancora il numero finale)
-                String number = addressLine.substring(addressLine.indexOf(',')+2);
-
-                addressFirestore.put("city", city);
-                addressFirestore.put("address", addressLine.substring(0, addressLine.indexOf(',')));
-                addressFirestore.put("number", number.substring(0, number.indexOf(',')));
-                addressFirestore.put("fullAddress", addressLine);
-
-                String textViewAddress = city + " - " + addressLine.substring(0, addressLine.indexOf(',')) + ", " + number.substring(0, number.indexOf(','));
-                Log.d(TAG, textViewAddress);
-                fragmentAddPostBinding.textInputEditTextPostAddress.setText(textViewAddress);
-
-            }
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-    }
-
-    // read DataEncriptionUtil to obtain userId
-    private String getPostAuthor() {
-        DataEncryptionUtil dataEncryptionUtil = new DataEncryptionUtil(getActivity().getApplication());
-
-        String idToken = null;
-
-        // recupero idToken
-        try {
-            idToken = dataEncryptionUtil.readSecretDataWithEncryptedSharedPreferences(
-                    ENCRYPTED_SHARED_PREFERENCES_FILE_NAME, ID_TOKEN);
-        } catch (GeneralSecurityException | IOException e) {
-            e.printStackTrace();
-        }
-
-        return idToken;
-    }
-
-    // show pictures stored on the device
-    private void openGallery() {
-        Intent intent = new Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
-        galleryLauncher.launch(intent);
     }
 
     @Override
     public void onDestroyView() {
         super.onDestroyView();
-        //toolbar.setVisibility(View.VISIBLE); // ripristina la toolbar
         fragmentAddPostBinding = null;
     }
 }
