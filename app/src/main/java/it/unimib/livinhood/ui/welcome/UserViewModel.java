@@ -105,7 +105,12 @@ public class UserViewModel extends ViewModel {
     }
 
     public void addPoi(Map<String, Object> poiFirestore) {
-        // TODO aggiungere controlli
+        // TODO aggiungere controlli se necessari
         userRepository.addPoi(poiFirestore);
+    }
+
+    public void addPost(Map<String, Object> postFirestore) {
+        // TODO aggiungere controlli se necessari
+        userRepository.addPost(postFirestore);
     }
 }

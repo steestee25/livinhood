@@ -28,4 +28,6 @@ public abstract class  BaseUserDataRemoteDataSource {
     public abstract void saveUserData(Map<String, Object> userFirestore);
 
     public abstract void addPoi(Map<String, Object> poiFirestore);
+
+    public abstract void addPost(Map<String, Object> postFirestore);
 }

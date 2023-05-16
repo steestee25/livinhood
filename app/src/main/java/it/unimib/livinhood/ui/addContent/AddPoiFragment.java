@@ -117,7 +117,6 @@ public class AddPoiFragment extends Fragment {
                 getUserRepository(getActivity().getApplication());
         userViewModel = new ViewModelProvider(
                 this, new UserViewModelFactory(userRepository)).get(UserViewModel.class);
-
     }
 
     @Override
@@ -158,11 +157,13 @@ public class AddPoiFragment extends Fragment {
                     bitmap.compress(Bitmap.CompressFormat.JPEG, 100, baos);
                     byte[] dataImage = baos.toByteArray();
 
+                    String collectionName = "pointOfInterests";
+
                     UploadTask uploadTask = pointOfInterestsRef.putBytes(dataImage);
                     uploadTask.addOnFailureListener(exception -> {
                         // Handle unsuccessful uploads
                     }).addOnSuccessListener(taskSnapshot -> {
-                        imageUrl = "https://firebasestorage.googleapis.com/v0/b/livinhood-e6dab.appspot.com/o/pointOfInterests%2F" + imageId + ".jpg?alt=media&token=210e6820-cf72-4e32-a241-d52d1c3bf123";
+                        imageUrl = "https://firebasestorage.googleapis.com/v0/b/livinhood-e6dab.appspot.com/o/"+collectionName+"%2F" + imageId + ".jpg?alt=media&token=210e6820-cf72-4e32-a241-d52d1c3bf123";
                         Log.d(TAG, "Image URL: " + imageUrl);
                     });
 

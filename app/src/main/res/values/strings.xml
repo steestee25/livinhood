@@ -117,6 +117,9 @@
     <!-- AddPost -->
     <string name="add_post">Add post</string>
     <string name="add_image">Add image</string>
+    <string name="post_title">Post title</string>
+    <string name="post_description">Description of the post</string>
+    <string name="post_address">Address of the post</string>
     <string name="save_post">Save post</string>
 
     <!-- AddReport -->
@@ -150,13 +153,6 @@
     <string name="error_retrieving_news">Error in retrieving the news</string>
     <string name="api_key_error">API Key not valid or maximum number of requests reached</string>
     <string name="unexpected_error">Unexpected error</string>
-    <string name="title_activity_insert_username">InsertUsernameActivity</string>
     <!-- Strings used for fragments for navigation -->
-    <string name="first_fragment_label">First Fragment</string>
-    <string name="second_fragment_label">Second Fragment</string>
-    <string name="previous">Previous</string>
-
-    <string name="hello_first_fragment">Hello first fragment</string>
-    <string name="hello_second_fragment">Hello second fragment. Arg: %1$s</string>
 
 </resources>

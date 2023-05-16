@@ -136,6 +136,30 @@ public class UserDataRemoteDataSource extends BaseUserDataRemoteDataSource {
                 });
     }
 
+    @Override
+    public void addPost(Map<String, Object> postFirestore) {
+        // Add a new document with a generated ID
+        DocumentReference newPOIRef = db.collection("posts").document();
+
+        postFirestore.put("postId", newPOIRef.getId());
+
+        // TODO controllare se esiste già poi uguale (controllare se coordinate area sono le stesse) e ritornare oggetto/risultato
+
+        newPOIRef.set(postFirestore)
+                .addOnSuccessListener(new OnSuccessListener<Void>() {
+                    @Override
+                    public void onSuccess(Void aVoid) {
+                        Log.d(TAG, "Post successfully created!");
+                    }
+                })
+                .addOnFailureListener(new OnFailureListener() {
+                    @Override
+                    public void onFailure(@NonNull Exception e) {
+                        Log.w(TAG, "Error creating POI", e);
+                    }
+                });
+    }
+
 
     @Override
     public void getUserFavoriteNews(String idToken) {

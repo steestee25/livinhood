@@ -23,4 +23,6 @@ public interface IUserRepository {
     void saveUserData(Map<String, Object> userFirestore);
 
     void addPoi(Map<String, Object> poiFirestore);
+
+    void addPost(Map<String, Object> postFirestore);
 }
