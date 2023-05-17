@@ -227,13 +227,20 @@ public class AddPostFragment extends AddContentFragment {
             /*Log.d(TAG, String.valueOf(binding.textInputEditTextPoiDescription.getText()));*/
             /*Log.d(TAG, address);*/
 
-            // Create a new POI
+            // Create a new Post
             Map<String, Object> postFirestore = new HashMap<>();
             postFirestore.put("address", addressFirestore);
+            postFirestore.put("city", addressFirestore.get("city"));
             postFirestore.put("area", new GeoPoint(lat, lng));
-            postFirestore.put("description", String.valueOf(fragmentAddPostBinding.textInputEditTextPostDescription.getText()));
+
+            String description  = String.valueOf(fragmentAddPostBinding.textInputEditTextPostDescription.getText()).trim();
+            description = description.substring(0, 1).toUpperCase() + description.substring(1);
+            postFirestore.put("description", description);
             postFirestore.put("image", imageUrl);
-            postFirestore.put("name", String.valueOf(fragmentAddPostBinding.textInputEditTextPostName.getText()));
+
+            String title  = String.valueOf(fragmentAddPostBinding.textInputEditTextPostTitle.getText()).trim();
+            title = title.substring(0, 1).toUpperCase() + title.substring(1);
+            postFirestore.put("title", title);
 
             Timestamp dateTime = null;
             dateTime = Timestamp.now();

@@ -65,7 +65,7 @@
             </com.google.android.material.card.MaterialCardView>
 
             <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/text_input_layout_post_name"
+                android:id="@+id/text_input_layout_post_title"
                 android:layout_width="match_parent"
                 android:layout_height="65dp"
                 android:layout_marginTop="12dp"
@@ -75,7 +75,7 @@
                 app:layout_constraintTop_toBottomOf="@+id/cardview_add_post">
 
                 <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/text_input_edit_text_post_name"
+                    android:id="@+id/text_input_edit_text_post_title"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:hint="@string/post_title"
@@ -90,7 +90,7 @@
                 app:endIconMode="clear_text"
                 app:errorEnabled="true"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/text_input_layout_post_name">
+                app:layout_constraintTop_toBottomOf="@+id/text_input_layout_post_title">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/text_input_edit_text_post_description"

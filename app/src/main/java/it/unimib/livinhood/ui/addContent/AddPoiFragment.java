@@ -232,9 +232,15 @@ public class AddPoiFragment extends AddContentFragment {
             Map<String, Object> poiFirestore = new HashMap<>();
             poiFirestore.put("address", addressFirestore);
             poiFirestore.put("area", new GeoPoint(lat, lng));
-            poiFirestore.put("description", String.valueOf(fragmentAddPoiBinding.textInputEditTextPoiDescription.getText()));
+
+            String description  = String.valueOf(fragmentAddPoiBinding.textInputEditTextPoiDescription.getText()).trim();
+            description = description.substring(0, 1).toUpperCase() + description.substring(1);
+            poiFirestore.put("description", description);
             poiFirestore.put("image", imageUrl);
-            poiFirestore.put("name", String.valueOf(fragmentAddPoiBinding.textInputEditTextPoiName.getText()));
+
+            String name  = String.valueOf(fragmentAddPoiBinding.textInputEditTextPoiName.getText()).trim();
+            name = name.substring(0, 1).toUpperCase() + name.substring(1);
+            poiFirestore.put("name", name);
 
             Timestamp dateTime = null;
             dateTime = Timestamp.now();
