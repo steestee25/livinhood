@@ -1,5 +1,7 @@
 package it.unimib.livinhood.data.repository.user;
 
+import android.widget.ImageView;
+
 import androidx.lifecycle.MutableLiveData;
 
 import java.util.List;
@@ -112,8 +114,8 @@ public class UserRepository implements IUserRepository, UserResponseCallback, Ne
     }
 
     @Override
-    public void addPoi(Map<String, Object> poiFirestore) {
-        userDataRemoteDataSource.addPoi(poiFirestore);
+    public void addPoi(Map<String, Object> poiFirestore, ImageView chosenImage) {
+        userDataRemoteDataSource.addPoi(poiFirestore, chosenImage);
     }
 
     @Override

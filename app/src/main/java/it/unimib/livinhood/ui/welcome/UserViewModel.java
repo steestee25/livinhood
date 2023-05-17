@@ -1,5 +1,7 @@
 package it.unimib.livinhood.ui.welcome;
 
+import android.widget.ImageView;
+
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 
@@ -104,9 +106,9 @@ public class UserViewModel extends ViewModel {
         }
     }
 
-    public void addPoi(Map<String, Object> poiFirestore) {
+    public void addPoi(Map<String, Object> poiFirestore, ImageView chosenImage) {
         // TODO aggiungere controlli se necessari
-        userRepository.addPoi(poiFirestore);
+        userRepository.addPoi(poiFirestore, chosenImage);
     }
 
     public void addPost(Map<String, Object> postFirestore) {

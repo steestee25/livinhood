@@ -1,5 +1,7 @@
 package it.unimib.livinhood.data.repository.user;
 
+import android.widget.ImageView;
+
 import androidx.lifecycle.MutableLiveData;
 
 import java.util.Map;
@@ -22,7 +24,7 @@ public interface IUserRepository {
 
     void saveUserData(Map<String, Object> userFirestore);
 
-    void addPoi(Map<String, Object> poiFirestore);
+    void addPoi(Map<String, Object> poiFirestore, ImageView chosenImage);
 
     void addPost(Map<String, Object> postFirestore);
 }

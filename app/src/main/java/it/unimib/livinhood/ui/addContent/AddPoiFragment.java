@@ -109,36 +109,7 @@ public class AddPoiFragment extends AddContentFragment {
                     // hide address textview
                     fragmentAddPoiBinding.textInputLayoutPoiAddress.setVisibility(View.GONE);
 
-                    FirebaseStorage storage = FirebaseStorage.getInstance();
-
-                    // Create a storage reference from app
-                    StorageReference storageRef = storage.getReference();
-
-                    // generate an imageId
-                    String imageId = UUID.randomUUID().toString();
-
-                    // Create a reference to 'pointOfInterests/{imageId}.jpg'
-                    StorageReference pointOfInterestsRef = storageRef.child("pointOfInterests/" + imageId + ".jpg");
-
-                    // Get the data from an ImageView as bytes
-                    fragmentAddPoiBinding.imageviewChosenImage.setDrawingCacheEnabled(true);
-                    fragmentAddPoiBinding.imageviewChosenImage.buildDrawingCache();
-                    Bitmap bitmap = ((BitmapDrawable) fragmentAddPoiBinding.imageviewChosenImage.getDrawable()).getBitmap();
-                    ByteArrayOutputStream baos = new ByteArrayOutputStream();
-                    bitmap.compress(Bitmap.CompressFormat.JPEG, 100, baos);
-                    byte[] dataImage = baos.toByteArray();
-
-                    String collectionName = "pointOfInterests";
-
-                    UploadTask uploadTask = pointOfInterestsRef.putBytes(dataImage);
-                    uploadTask.addOnFailureListener(exception -> {
-                        // Handle unsuccessful uploads
-                    }).addOnSuccessListener(taskSnapshot -> {
-                        imageUrl = "https://firebasestorage.googleapis.com/v0/b/livinhood-e6dab.appspot.com/o/"+collectionName+"%2F" + imageId + ".jpg?alt=media&token=210e6820-cf72-4e32-a241-d52d1c3bf123";
-                        Log.d(TAG, "Image URL: " + imageUrl);
-                    });
-
-
+                    chosenImage = fragmentAddPoiBinding.imageviewChosenImage;
                 }
             }
         });
@@ -236,7 +207,6 @@ public class AddPoiFragment extends AddContentFragment {
             String description  = String.valueOf(fragmentAddPoiBinding.textInputEditTextPoiDescription.getText()).trim();
             description = description.substring(0, 1).toUpperCase() + description.substring(1);
             poiFirestore.put("description", description);
-            poiFirestore.put("image", imageUrl);
 
             String name  = String.valueOf(fragmentAddPoiBinding.textInputEditTextPoiName.getText()).trim();
             name = name.substring(0, 1).toUpperCase() + name.substring(1);
@@ -249,7 +219,7 @@ public class AddPoiFragment extends AddContentFragment {
             poiFirestore.put("poiAuthor", getAuthor());
 
             // TODO mettere osservatore che fa tornare ad accountFragment se operazione è andata a buon fine
-            userViewModel.addPoi(poiFirestore);
+            userViewModel.addPoi(poiFirestore, chosenImage);
         });
     }
 

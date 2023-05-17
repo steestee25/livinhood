@@ -19,6 +19,7 @@ import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
 
 import com.google.android.gms.location.FusedLocationProviderClient;
 
@@ -47,6 +48,7 @@ public abstract class AddContentFragment extends Fragment {
     public Double lng = null;
     public String address = null;
     public String imageUrl = null;
+    public ImageView chosenImage = null;
     public Map<String, Object> addressFirestore = new HashMap<>();
 
     // convert geocode into an address

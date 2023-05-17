@@ -1,5 +1,7 @@
 package it.unimib.livinhood.data.source.user;
 
+import android.widget.ImageView;
+
 import java.util.Map;
 import java.util.Set;
 
@@ -27,7 +29,7 @@ public abstract class  BaseUserDataRemoteDataSource {
     public abstract void saveUserPreferences(String favoriteCountry, Set<String> favoriteTopics, String idToken);
     public abstract void saveUserData(Map<String, Object> userFirestore);
 
-    public abstract void addPoi(Map<String, Object> poiFirestore);
+    public abstract void addPoi(Map<String, Object> poiFirestore, ImageView chosenImage);
 
     public abstract void addPost(Map<String, Object> postFirestore);
 }

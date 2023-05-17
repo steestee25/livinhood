@@ -7,7 +7,10 @@ import static it.unimib.livinhood.util.Constants.SHARED_PREFERENCES_COUNTRY_OF_I
 import static it.unimib.livinhood.util.Constants.SHARED_PREFERENCES_FILE_NAME;
 import static it.unimib.livinhood.util.Constants.SHARED_PREFERENCES_TOPICS_OF_INTEREST;
 
+import android.graphics.Bitmap;
+import android.graphics.drawable.BitmapDrawable;
 import android.util.Log;
+import android.widget.ImageView;
 
 import androidx.annotation.NonNull;
 
@@ -22,12 +25,18 @@ import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.ValueEventListener;
 import com.google.firebase.firestore.DocumentReference;
 import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.storage.FirebaseStorage;
+import com.google.firebase.storage.StorageReference;
+import com.google.firebase.storage.UploadTask;
 
+import java.io.ByteArrayOutputStream;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.UUID;
+import java.util.concurrent.atomic.AtomicReference;
 
 import it.unimib.livinhood.model.News;
 import it.unimib.livinhood.model.User;
@@ -44,6 +53,8 @@ public class UserDataRemoteDataSource extends BaseUserDataRemoteDataSource {
     FirebaseFirestore db = null;
     private final SharedPreferencesUtil sharedPreferencesUtil;
 
+    private StorageReference storageRef = null;
+
     public UserDataRemoteDataSource(SharedPreferencesUtil sharedPreferencesUtil) {
         // ho un riferimento a database su Realtime Database (interagisco con esso)
         // passo indirizzo db (FIREBASE_REALTIME_DATABASE) se non sceglo America come location
@@ -51,6 +62,10 @@ public class UserDataRemoteDataSource extends BaseUserDataRemoteDataSource {
         databaseReference = firebaseDatabase.getReference().getRef();
         db = FirebaseFirestore.getInstance();
         this.sharedPreferencesUtil = sharedPreferencesUtil;
+
+        FirebaseStorage storage = FirebaseStorage.getInstance();
+        // Create a storage reference from app
+        storageRef = storage.getReference();
     }
 
     @Override
@@ -113,10 +128,15 @@ public class UserDataRemoteDataSource extends BaseUserDataRemoteDataSource {
     }
 
     @Override
-    public void addPoi(Map<String, Object> poiFirestore) {
+    public void addPoi(Map<String, Object> poiFirestore, ImageView chosenImage) {
+        // upload image of the pointOfInterest
+        // TODO mettere observer che ottiene link alla immagine
+        String imageUrl = uploadImage(chosenImage);
+
         // Add a new document with a generated ID
         DocumentReference newPOIRef = db.collection("pointOfInterests").document();
 
+        poiFirestore.put("image", imageUrl);
         poiFirestore.put("poiId", newPOIRef.getId());
 
         // TODO controllare se esiste già poi uguale (controllare se coordinate area sono le stesse) e ritornare oggetto/risultato
@@ -134,6 +154,41 @@ public class UserDataRemoteDataSource extends BaseUserDataRemoteDataSource {
                         Log.w(TAG, "Error creating POI", e);
                     }
                 });
+    }
+
+    private String uploadImage(ImageView chosenImage) {
+        // generate an imageId
+        String imageId = UUID.randomUUID().toString();
+
+        // Create a reference to 'pointOfInterests/{imageId}.jpg'
+        StorageReference pointOfInterestsRef = storageRef.child("pointOfInterests/" + imageId + ".jpg");
+
+        // Get the data from an ImageView as bytes
+        chosenImage.setDrawingCacheEnabled(true);
+        chosenImage.buildDrawingCache();
+        Bitmap bitmap = ((BitmapDrawable) chosenImage.getDrawable()).getBitmap();
+        ByteArrayOutputStream baos = new ByteArrayOutputStream();
+        bitmap.compress(Bitmap.CompressFormat.JPEG, 100, baos);
+        byte[] dataImage = baos.toByteArray();
+
+        String collectionName = "pointOfInterests";
+
+        AtomicReference<Boolean> isUploaded = new AtomicReference<>(false);
+
+        UploadTask uploadTask = pointOfInterestsRef.putBytes(dataImage);
+        uploadTask.addOnFailureListener(exception -> {
+            // Handle unsuccessful uploads
+        }).addOnSuccessListener(taskSnapshot -> {
+            isUploaded.set(true);
+        });
+
+        String tmp = "https://firebasestorage.googleapis.com/v0/b/livinhood-e6dab.appspot.com/o/" + collectionName + "%2F" + imageId + ".jpg?alt=media&token=210e6820-cf72-4e32-a241-d52d1c3bf123";
+        // TODO implementare controllo
+        /*if (isUploaded.get() == true) {
+            tmp = "https://firebasestorage.googleapis.com/v0/b/livinhood-e6dab.appspot.com/o/" + collectionName + "%2F" + imageId + ".jpg?alt=media&token=210e6820-cf72-4e32-a241-d52d1c3bf123";
+        }
+        */
+        return tmp;
     }
 
     @Override
