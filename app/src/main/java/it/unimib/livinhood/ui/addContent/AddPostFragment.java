@@ -212,8 +212,7 @@ public class AddPostFragment extends AddContentFragment {
             title = title.substring(0, 1).toUpperCase() + title.substring(1);
             postFirestore.put("title", title);
 
-            Timestamp dateTime = null;
-            dateTime = Timestamp.now();
+            Timestamp dateTime = Timestamp.now();
             postFirestore.put("publishedAt", dateTime);
             postFirestore.put("likeCount", 0);
 

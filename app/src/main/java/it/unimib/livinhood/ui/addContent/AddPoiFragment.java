@@ -212,8 +212,7 @@ public class AddPoiFragment extends AddContentFragment {
             name = name.substring(0, 1).toUpperCase() + name.substring(1);
             poiFirestore.put("name", name);
 
-            Timestamp dateTime = null;
-            dateTime = Timestamp.now();
+            Timestamp dateTime = Timestamp.now();
             poiFirestore.put("creationDate", dateTime);
 
             poiFirestore.put("poiAuthor", getAuthor());

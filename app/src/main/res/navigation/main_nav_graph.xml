@@ -104,7 +104,11 @@
     <fragment
         android:id="@+id/addPoiFragment"
         android:name="it.unimib.livinhood.ui.addContent.AddPoiFragment"
-        android:label="@string/add_poi" />
+        android:label="@string/add_poi" >
+        <action
+            android:id="@+id/action_addPoiFragment_to_fragment_account"
+            app:destination="@id/fragment_account" />
+    </fragment>
 
 </navigation>
 

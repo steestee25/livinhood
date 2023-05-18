@@ -15,8 +15,6 @@ import android.widget.ImageView;
 import androidx.annotation.NonNull;
 
 import com.google.android.gms.tasks.OnCompleteListener;
-import com.google.android.gms.tasks.OnFailureListener;
-import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.android.gms.tasks.Task;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
@@ -50,10 +48,10 @@ public class UserDataRemoteDataSource extends BaseUserDataRemoteDataSource {
     private static final String TAG = UserDataRemoteDataSource.class.getSimpleName();
 
     private final DatabaseReference databaseReference;
-    FirebaseFirestore db = null;
+    FirebaseFirestore db;
     private final SharedPreferencesUtil sharedPreferencesUtil;
 
-    private StorageReference storageRef = null;
+    private final StorageReference storageRef;
 
     private String collectionName = null;
     private String imageUrl = null;
@@ -88,18 +86,8 @@ public class UserDataRemoteDataSource extends BaseUserDataRemoteDataSource {
                 } else {
                     Log.d(TAG, "User not present in Firebase Realtime Database");
                     databaseReference.child(FIREBASE_USERS_COLLECTION).child(user.getIdToken()).setValue(user)
-                            .addOnSuccessListener(new OnSuccessListener<Void>() {
-                                @Override
-                                public void onSuccess(Void aVoid) {
-                                    userResponseCallback.onSuccessFromRemoteDatabase(user);
-                                }
-                            })
-                            .addOnFailureListener(new OnFailureListener() {
-                                @Override
-                                public void onFailure(@NonNull Exception e) {
-                                    userResponseCallback.onFailureFromRemoteDatabase(e.getLocalizedMessage());
-                                }
-                            });
+                            .addOnSuccessListener(aVoid -> userResponseCallback.onSuccessFromRemoteDatabase(user))
+                            .addOnFailureListener(e -> userResponseCallback.onFailureFromRemoteDatabase(e.getLocalizedMessage()));
                 }
             }
 
@@ -116,18 +104,8 @@ public class UserDataRemoteDataSource extends BaseUserDataRemoteDataSource {
         db.collection("users")
                 .document(String.valueOf(userFirestore.get("userId")))  // <== Specify the Doc ID here
                 .set(userFirestore)
-                .addOnSuccessListener(new OnSuccessListener<Void>() {
-                    @Override
-                    public void onSuccess(Void aVoid) {
-                        Log.d(TAG, "User data successfully saved!");
-                    }
-                })
-                .addOnFailureListener(new OnFailureListener() {
-                    @Override
-                    public void onFailure(@NonNull Exception e) {
-                        Log.w(TAG, "Error saving user data", e);
-                    }
-                });
+                .addOnSuccessListener(aVoid -> Log.d(TAG, "User data successfully saved!"))
+                .addOnFailureListener(e -> Log.w(TAG, "Error saving user data", e));
     }
 
     @Override
@@ -147,18 +125,8 @@ public class UserDataRemoteDataSource extends BaseUserDataRemoteDataSource {
         // TODO controllare se esiste già poi uguale (controllare se coordinate area sono le stesse) e ritornare oggetto/risultato
 
         newPOIRef.set(poiFirestore)
-                .addOnSuccessListener(new OnSuccessListener<Void>() {
-                    @Override
-                    public void onSuccess(Void aVoid) {
-                        Log.d(TAG, "POI successfully created!");
-                    }
-                })
-                .addOnFailureListener(new OnFailureListener() {
-                    @Override
-                    public void onFailure(@NonNull Exception e) {
-                        Log.w(TAG, "Error creating POI", e);
-                    }
-                });
+                .addOnSuccessListener(aVoid -> Log.d(TAG, "POI successfully created!"))
+                .addOnFailureListener(e -> Log.w(TAG, "Error creating POI", e));
     }
 
     @Override
@@ -179,18 +147,8 @@ public class UserDataRemoteDataSource extends BaseUserDataRemoteDataSource {
         // TODO ottenere POI relativo al post
 
         newPostRef.set(postFirestore)
-                .addOnSuccessListener(new OnSuccessListener<Void>() {
-                    @Override
-                    public void onSuccess(Void aVoid) {
-                        Log.d(TAG, "Post successfully created!");
-                    }
-                })
-                .addOnFailureListener(new OnFailureListener() {
-                    @Override
-                    public void onFailure(@NonNull Exception e) {
-                        Log.w(TAG, "Error creating POI", e);
-                    }
-                });
+                .addOnSuccessListener(aVoid -> Log.d(TAG, "Post successfully created!"))
+                .addOnFailureListener(e -> Log.w(TAG, "Error creating POI", e));
     }
 
     private String uploadImage(ImageView chosenImage, String collectionName) {
@@ -213,9 +171,7 @@ public class UserDataRemoteDataSource extends BaseUserDataRemoteDataSource {
         UploadTask uploadTask = pointOfInterestsRef.putBytes(dataImage);
         uploadTask.addOnFailureListener(exception -> {
             // Handle unsuccessful uploads
-        }).addOnSuccessListener(taskSnapshot -> {
-            isUploaded.set(true);
-        });
+        }).addOnSuccessListener(taskSnapshot -> isUploaded.set(true));
 
         String tmp = "https://firebasestorage.googleapis.com/v0/b/livinhood-e6dab.appspot.com/o/" + collectionName + "%2F" + imageId + ".jpg?alt=media&token=210e6820-cf72-4e32-a241-d52d1c3bf123";
         // TODO implementare controllo
