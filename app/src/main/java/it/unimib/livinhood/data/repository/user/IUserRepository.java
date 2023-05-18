@@ -26,5 +26,5 @@ public interface IUserRepository {
 
     void addPoi(Map<String, Object> poiFirestore, ImageView chosenImage);
 
-    void addPost(Map<String, Object> postFirestore);
+    void addPost(Map<String, Object> postFirestore, ImageView chosenImage);
 }

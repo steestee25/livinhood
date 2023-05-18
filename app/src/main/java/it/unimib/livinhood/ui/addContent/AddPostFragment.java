@@ -106,36 +106,7 @@ public class AddPostFragment extends AddContentFragment {
                     // hide address textview
                     fragmentAddPostBinding.textInputLayoutPostAddress.setVisibility(View.GONE);
 
-                    FirebaseStorage storage = FirebaseStorage.getInstance();
-
-                    // Create a storage reference from app
-                    StorageReference storageRef = storage.getReference();
-
-                    // generate an imageId
-                    String imageId = UUID.randomUUID().toString();
-
-                    // Create a reference to 'posts/{imageId}.jpg'
-                    StorageReference postsRef = storageRef.child("posts/" + imageId + ".jpg");
-
-                    // Get the data from an ImageView as bytes
-                    fragmentAddPostBinding.imageviewChosenImage.setDrawingCacheEnabled(true);
-                    fragmentAddPostBinding.imageviewChosenImage.buildDrawingCache();
-                    Bitmap bitmap = ((BitmapDrawable) fragmentAddPostBinding.imageviewChosenImage.getDrawable()).getBitmap();
-                    ByteArrayOutputStream baos = new ByteArrayOutputStream();
-                    bitmap.compress(Bitmap.CompressFormat.JPEG, 100, baos);
-                    byte[] dataImage = baos.toByteArray();
-
-                    String collectionName = "posts";
-
-                    UploadTask uploadTask = postsRef.putBytes(dataImage);
-                    uploadTask.addOnFailureListener(exception -> {
-                        // Handle unsuccessful uploads
-                    }).addOnSuccessListener(taskSnapshot -> {
-                        imageUrl = "https://firebasestorage.googleapis.com/v0/b/livinhood-e6dab.appspot.com/o/" + collectionName + "%2F" + imageId + ".jpg?alt=media&token=210e6820-cf72-4e32-a241-d52d1c3bf123";
-                        Log.d(TAG, "Image URL: " + imageUrl);
-                    });
-
-
+                    chosenImage = fragmentAddPostBinding.imageviewChosenImage;
                 }
             }
         });
@@ -173,7 +144,7 @@ public class AddPostFragment extends AddContentFragment {
 
         fusedLocationClient = LocationServices.getFusedLocationProviderClient(getContext());
 
-        fragmentAddPostBinding.buttonSavePoi.setVisibility(View.GONE);
+        fragmentAddPostBinding.buttonSavePost.setVisibility(View.GONE);
         fragmentAddPostBinding.textInputLayoutPostAddress.setVisibility(View.GONE);
 
         return fragmentAddPostBinding.getRoot();
@@ -203,7 +174,7 @@ public class AddPostFragment extends AddContentFragment {
                     .addOnSuccessListener((Activity) getContext(), new OnSuccessListener<Location>() {
                         @Override
                         public void onSuccess(Location location) {
-                            fragmentAddPostBinding.buttonSavePoi.setVisibility(View.VISIBLE);
+                            fragmentAddPostBinding.buttonSavePost.setVisibility(View.VISIBLE);
                             fragmentAddPostBinding.textInputLayoutPostAddress.setVisibility(View.VISIBLE);
 
                             if (location != null) {
@@ -222,7 +193,7 @@ public class AddPostFragment extends AddContentFragment {
                     });
         });
 
-        fragmentAddPostBinding.buttonSavePoi.setOnClickListener(v -> {
+        fragmentAddPostBinding.buttonSavePost.setOnClickListener(v -> {
             /*Log.d(TAG, String.valueOf(binding.textInputEditTextPoiName.getText()));*/
             /*Log.d(TAG, String.valueOf(binding.textInputEditTextPoiDescription.getText()));*/
             /*Log.d(TAG, address);*/
@@ -236,7 +207,6 @@ public class AddPostFragment extends AddContentFragment {
             String description  = String.valueOf(fragmentAddPostBinding.textInputEditTextPostDescription.getText()).trim();
             description = description.substring(0, 1).toUpperCase() + description.substring(1);
             postFirestore.put("description", description);
-            postFirestore.put("image", imageUrl);
 
             String title  = String.valueOf(fragmentAddPostBinding.textInputEditTextPostTitle.getText()).trim();
             title = title.substring(0, 1).toUpperCase() + title.substring(1);
@@ -250,7 +220,7 @@ public class AddPostFragment extends AddContentFragment {
             postFirestore.put("postAuthor", getAuthor());
 
             // TODO mettere osservatore che fa tornare ad accountFragment se operazione è andata a buon fine
-            userViewModel.addPost(postFirestore);
+            userViewModel.addPost(postFirestore, chosenImage);
         });
     }
 

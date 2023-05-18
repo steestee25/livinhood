@@ -119,8 +119,8 @@ public class UserRepository implements IUserRepository, UserResponseCallback, Ne
     }
 
     @Override
-    public void addPost(Map<String, Object> postFirestore) {
-        userDataRemoteDataSource.addPost(postFirestore);
+    public void addPost(Map<String, Object> postFirestore, ImageView chosenImage) {
+        userDataRemoteDataSource.addPost(postFirestore, chosenImage);
     }
 
     @Override

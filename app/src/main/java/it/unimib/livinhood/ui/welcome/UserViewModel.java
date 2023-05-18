@@ -111,8 +111,8 @@ public class UserViewModel extends ViewModel {
         userRepository.addPoi(poiFirestore, chosenImage);
     }
 
-    public void addPost(Map<String, Object> postFirestore) {
+    public void addPost(Map<String, Object> postFirestore, ImageView chosenImage) {
         // TODO aggiungere controlli se necessari
-        userRepository.addPost(postFirestore);
+        userRepository.addPost(postFirestore, chosenImage);
     }
 }

@@ -31,5 +31,5 @@ public abstract class  BaseUserDataRemoteDataSource {
 
     public abstract void addPoi(Map<String, Object> poiFirestore, ImageView chosenImage);
 
-    public abstract void addPost(Map<String, Object> postFirestore);
+    public abstract void addPost(Map<String, Object> postFirestore, ImageView chosenImage);
 }

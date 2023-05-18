@@ -55,6 +55,9 @@ public class UserDataRemoteDataSource extends BaseUserDataRemoteDataSource {
 
     private StorageReference storageRef = null;
 
+    private String collectionName = null;
+    private String imageUrl = null;
+
     public UserDataRemoteDataSource(SharedPreferencesUtil sharedPreferencesUtil) {
         // ho un riferimento a database su Realtime Database (interagisco con esso)
         // passo indirizzo db (FIREBASE_REALTIME_DATABASE) se non sceglo America come location
@@ -129,12 +132,14 @@ public class UserDataRemoteDataSource extends BaseUserDataRemoteDataSource {
 
     @Override
     public void addPoi(Map<String, Object> poiFirestore, ImageView chosenImage) {
+        collectionName = "pointOfInterests";
+
         // upload image of the pointOfInterest
         // TODO mettere observer che ottiene link alla immagine
-        String imageUrl = uploadImage(chosenImage);
+        imageUrl = uploadImage(chosenImage, collectionName);
 
         // Add a new document with a generated ID
-        DocumentReference newPOIRef = db.collection("pointOfInterests").document();
+        DocumentReference newPOIRef = db.collection(collectionName).document();
 
         poiFirestore.put("image", imageUrl);
         poiFirestore.put("poiId", newPOIRef.getId());
@@ -156,12 +161,44 @@ public class UserDataRemoteDataSource extends BaseUserDataRemoteDataSource {
                 });
     }
 
-    private String uploadImage(ImageView chosenImage) {
+    @Override
+    public void addPost(Map<String, Object> postFirestore, ImageView chosenImage) {
+        collectionName = "posts";
+
+        // upload image of the pointOfInterest
+        // TODO mettere observer che ottiene link alla immagine
+        imageUrl = uploadImage(chosenImage, collectionName);
+
+        // Add a new document with a generated ID
+        DocumentReference newPostRef = db.collection(collectionName).document();
+
+        postFirestore.put("image", imageUrl);
+        postFirestore.put("postId", newPostRef.getId());
+
+        // TODO controllare se esiste già post uguale (controllare se coordinate area sono le stesse) e ritornare oggetto/risultato
+        // TODO ottenere POI relativo al post
+
+        newPostRef.set(postFirestore)
+                .addOnSuccessListener(new OnSuccessListener<Void>() {
+                    @Override
+                    public void onSuccess(Void aVoid) {
+                        Log.d(TAG, "Post successfully created!");
+                    }
+                })
+                .addOnFailureListener(new OnFailureListener() {
+                    @Override
+                    public void onFailure(@NonNull Exception e) {
+                        Log.w(TAG, "Error creating POI", e);
+                    }
+                });
+    }
+
+    private String uploadImage(ImageView chosenImage, String collectionName) {
         // generate an imageId
         String imageId = UUID.randomUUID().toString();
 
         // Create a reference to 'pointOfInterests/{imageId}.jpg'
-        StorageReference pointOfInterestsRef = storageRef.child("pointOfInterests/" + imageId + ".jpg");
+        StorageReference pointOfInterestsRef = storageRef.child(collectionName+"/" + imageId + ".jpg");
 
         // Get the data from an ImageView as bytes
         chosenImage.setDrawingCacheEnabled(true);
@@ -170,8 +207,6 @@ public class UserDataRemoteDataSource extends BaseUserDataRemoteDataSource {
         ByteArrayOutputStream baos = new ByteArrayOutputStream();
         bitmap.compress(Bitmap.CompressFormat.JPEG, 100, baos);
         byte[] dataImage = baos.toByteArray();
-
-        String collectionName = "pointOfInterests";
 
         AtomicReference<Boolean> isUploaded = new AtomicReference<>(false);
 
@@ -189,30 +224,6 @@ public class UserDataRemoteDataSource extends BaseUserDataRemoteDataSource {
         }
         */
         return tmp;
-    }
-
-    @Override
-    public void addPost(Map<String, Object> postFirestore) {
-        // Add a new document with a generated ID
-        DocumentReference newPOIRef = db.collection("posts").document();
-
-        postFirestore.put("postId", newPOIRef.getId());
-
-        // TODO controllare se esiste già poi uguale (controllare se coordinate area sono le stesse) e ritornare oggetto/risultato
-
-        newPOIRef.set(postFirestore)
-                .addOnSuccessListener(new OnSuccessListener<Void>() {
-                    @Override
-                    public void onSuccess(Void aVoid) {
-                        Log.d(TAG, "Post successfully created!");
-                    }
-                })
-                .addOnFailureListener(new OnFailureListener() {
-                    @Override
-                    public void onFailure(@NonNull Exception e) {
-                        Log.w(TAG, "Error creating POI", e);
-                    }
-                });
     }
 
 
