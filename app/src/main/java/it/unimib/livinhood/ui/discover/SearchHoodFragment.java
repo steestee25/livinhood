@@ -24,7 +24,6 @@ import it.unimib.livinhood.R;
 public class SearchHoodFragment extends Fragment {
 
     private static final String TAG = SearchHoodFragment.class.getSimpleName();
-    private static final boolean USE_NAVIGATION_COMPONENT = true;
 
     public SearchHoodFragment() {
         // Required empty public constructor

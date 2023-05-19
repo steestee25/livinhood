@@ -129,16 +129,6 @@ public class UserRepository implements IUserRepository, UserResponseCallback, Ne
         userDataRemoteDataSource.saveUserData(userFirestore);
     }
 
-    /* @Override
-     public void addPoi(Map<String, Object> poiFirestore, ImageView chosenImage) {
-         userDataRemoteDataSource.addPoi(poiFirestore, chosenImage);
-     }
-
-     @Override
-     public void addPost(Map<String, Object> postFirestore, ImageView chosenImage) {
-         userDataRemoteDataSource.addPost(postFirestore, chosenImage);
-     }
- */
     @Override
     public void onSuccessFromAuthentication(User user) {
         if (user != null) {

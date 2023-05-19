@@ -21,7 +21,6 @@ import it.unimib.livinhood.R;
 public class AddReportFragment extends Fragment {
 
     private static final String TAG = AddReportFragment.class.getSimpleName();
-    private static final boolean USE_NAVIGATION_COMPONENT = true;
 
     public AddReportFragment() {
         // Required empty public constructor

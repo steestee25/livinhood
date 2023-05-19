@@ -7,7 +7,6 @@ import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.ImageView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -32,7 +31,6 @@ import it.unimib.livinhood.util.ServiceLocator;
 public class SettingsFragment extends Fragment {
 
     private static final String TAG = SettingsFragment.class.getSimpleName();
-    private static final boolean USE_NAVIGATION_COMPONENT = true;
 
     private FragmentSettingsBinding fragmentSettingsBinding;
 
@@ -164,19 +162,17 @@ public class SettingsFragment extends Fragment {
             });
         });
 
-        fragmentSettingsBinding.cardviewLogout.setOnClickListener(v -> {
-            userViewModel.logout().observe(getViewLifecycleOwner(), result -> {
-                if (result.isSuccess()) {
-                    Navigation.findNavController(view).navigate(
-                            R.id.action_settingsFragment2_to_welcomeActivity);
+        fragmentSettingsBinding.cardviewLogout.setOnClickListener(v -> userViewModel.logout().observe(getViewLifecycleOwner(), result -> {
+            if (result.isSuccess()) {
+                Navigation.findNavController(view).navigate(
+                        R.id.action_settingsFragment2_to_welcomeActivity);
 
-                } else {
-                    Snackbar.make(view,
-                            requireActivity().getString(R.string.unexpected_error),
-                            Snackbar.LENGTH_SHORT).show();
-                }
-            });
-        });
+            } else {
+                Snackbar.make(view,
+                        requireActivity().getString(R.string.unexpected_error),
+                        Snackbar.LENGTH_SHORT).show();
+            }
+        }));
 
         NavBackStackEntry navBackStackEntry = Navigation.
                 findNavController(view).getPreviousBackStackEntry();

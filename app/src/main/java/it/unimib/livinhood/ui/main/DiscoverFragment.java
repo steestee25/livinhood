@@ -28,7 +28,6 @@ import it.unimib.livinhood.R;
 public class DiscoverFragment extends Fragment implements OnMapReadyCallback {
 
     private static final String TAG = DiscoverFragment.class.getSimpleName();
-    private static final boolean USE_NAVIGATION_COMPONENT = true;
 
     private GoogleMap mMap;
 

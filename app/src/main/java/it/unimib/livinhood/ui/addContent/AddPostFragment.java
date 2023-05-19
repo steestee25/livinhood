@@ -1,35 +1,24 @@
 package it.unimib.livinhood.ui.addContent;
 
-import static it.unimib.livinhood.util.Constants.ENCRYPTED_SHARED_PREFERENCES_FILE_NAME;
-import static it.unimib.livinhood.util.Constants.ID_TOKEN;
-
 import android.Manifest;
 import android.app.Activity;
 import android.content.Intent;
-import android.graphics.Bitmap;
-import android.graphics.drawable.BitmapDrawable;
-import android.location.Address;
-import android.location.Geocoder;
 import android.location.Location;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
-import android.provider.MediaStore;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.ImageView;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.view.MenuProvider;
-import androidx.fragment.app.Fragment;
 import androidx.lifecycle.Lifecycle;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.Navigation;
@@ -40,32 +29,20 @@ import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.android.material.snackbar.Snackbar;
 import com.google.firebase.Timestamp;
 import com.google.firebase.firestore.GeoPoint;
-import com.google.firebase.storage.FirebaseStorage;
-import com.google.firebase.storage.StorageReference;
-import com.google.firebase.storage.UploadTask;
-
-import java.io.ByteArrayOutputStream;
-import java.io.IOException;
-import java.security.GeneralSecurityException;
 import java.util.HashMap;
-import java.util.List;
-import java.util.Locale;
 import java.util.Map;
-import java.util.UUID;
 
 import it.unimib.livinhood.R;
 import it.unimib.livinhood.data.repository.user.IUserRepository;
 import it.unimib.livinhood.databinding.FragmentAddPostBinding;
 import it.unimib.livinhood.ui.welcome.UserViewModel;
 import it.unimib.livinhood.ui.welcome.UserViewModelFactory;
-import it.unimib.livinhood.util.DataEncryptionUtil;
 import it.unimib.livinhood.util.ServiceLocator;
 
 
 public class AddPostFragment extends AddContentFragment {
 
     private static final String TAG = AddPostFragment.class.getSimpleName();
-    private static final boolean USE_NAVIGATION_COMPONENT = true;
 
     private FragmentAddPostBinding fragmentAddPostBinding;
 
@@ -173,24 +150,21 @@ public class AddPostFragment extends AddContentFragment {
 
         fragmentAddPostBinding.extendedFabArea.setOnClickListener(v -> {
             fusedLocationClient.getLastLocation()
-                    .addOnSuccessListener((Activity) getContext(), new OnSuccessListener<Location>() {
-                        @Override
-                        public void onSuccess(Location location) {
-                            fragmentAddPostBinding.buttonSavePost.setVisibility(View.VISIBLE);
-                            fragmentAddPostBinding.textInputLayoutPostAddress.setVisibility(View.VISIBLE);
+                    .addOnSuccessListener((Activity) getContext(), location -> {
+                        fragmentAddPostBinding.buttonSavePost.setVisibility(View.VISIBLE);
+                        fragmentAddPostBinding.textInputLayoutPostAddress.setVisibility(View.VISIBLE);
 
-                            if (location != null) {
+                        if (location != null) {
 
-                                lng = location.getLongitude();
-                                lat = location.getLatitude();
-                                /*Log.d(TAG, "LNG real:" + lng);
-                                Log.d(TAG, "LAT real:" + lat);*/
+                            lng = location.getLongitude();
+                            lat = location.getLatitude();
+                            /*Log.d(TAG, "LNG real:" + lng);
+                            Log.d(TAG, "LAT real:" + lat);*/
 
-                                String textViewAddress = makeAddress(lat, lng);
+                            String textViewAddress = makeAddress(lat, lng);
 
-                                fragmentAddPostBinding.textInputEditTextPostAddress.setText(textViewAddress);
+                            fragmentAddPostBinding.textInputEditTextPostAddress.setText(textViewAddress);
 
-                            }
                         }
                     });
         });
@@ -222,7 +196,7 @@ public class AddPostFragment extends AddContentFragment {
 
             // TODO mettere osservatore che fa tornare ad accountFragment se operazione è andata a buon fine
             userViewModel.userUploadPost(postFirestore, chosenImage).observe(getViewLifecycleOwner(), result -> {
-                if (result == true) {
+                if (result) {
                     Navigation.findNavController(view).navigate(
                             R.id.action_addPostFragment_to_fragment_account);
                 } else {

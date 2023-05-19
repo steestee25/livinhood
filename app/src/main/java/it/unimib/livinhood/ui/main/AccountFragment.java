@@ -1,8 +1,5 @@
 package it.unimib.livinhood.ui.main;
 
-import static it.unimib.livinhood.util.Constants.ENCRYPTED_SHARED_PREFERENCES_FILE_NAME;
-import static it.unimib.livinhood.util.Constants.ID_TOKEN;
-
 import android.os.Bundle;
 import android.util.Log;
 import android.view.LayoutInflater;
@@ -22,9 +19,6 @@ import androidx.lifecycle.Lifecycle;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.Navigation;
 
-import java.io.IOException;
-import java.security.GeneralSecurityException;
-
 import it.unimib.livinhood.R;
 import it.unimib.livinhood.data.repository.user.IUserRepository;
 import it.unimib.livinhood.ui.welcome.UserViewModel;
@@ -36,7 +30,6 @@ import it.unimib.livinhood.util.ServiceLocator;
 public class AccountFragment extends Fragment{
 
     private static final String TAG = AccountFragment.class.getSimpleName();
-    private static final boolean USE_NAVIGATION_COMPONENT = true;
 
     private UserViewModel userViewModel;
     DataEncryptionUtil dataEncryptionUtil;
@@ -77,7 +70,6 @@ public class AccountFragment extends Fragment{
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
         //setupMenu(view);
-
 
         // TODO recuperare username
         /*String idToken = null;
