@@ -19,6 +19,9 @@ public class UserViewModel extends ViewModel {
     private MutableLiveData<Result> userMutableLiveData;
     private MutableLiveData<Result> userFavoriteNewsMutableLiveData;
     private MutableLiveData<Result> userPreferencesMutableLiveData;
+    private MutableLiveData<Boolean> userPOIMutableLiveData;
+    private MutableLiveData<Boolean> userPostMutableLiveData;
+
     private boolean authenticationError;
 
     public UserViewModel(IUserRepository userRepository) {
@@ -46,6 +49,20 @@ public class UserViewModel extends ViewModel {
             getUserFavoriteNews(idToken);
         }
         return userFavoriteNewsMutableLiveData;
+    }
+
+    public MutableLiveData<Boolean> userUploadPOI(Map<String, Object> poiFirestore, ImageView chosenImage) {
+        if (userPOIMutableLiveData == null) {
+            addPoi(poiFirestore, chosenImage);
+        }
+        return userPOIMutableLiveData;
+    }
+
+    public MutableLiveData<Boolean> userUploadPost(Map<String, Object> postFirestore, ImageView chosenImage) {
+        if (userPostMutableLiveData == null) {
+            addPost(postFirestore, chosenImage);
+        }
+        return userPostMutableLiveData;
     }
 
     public void saveUserPreferences(String favoriteCountry, Set<String> favoriteTopics, String idToken) {
@@ -108,11 +125,11 @@ public class UserViewModel extends ViewModel {
 
     public void addPoi(Map<String, Object> poiFirestore, ImageView chosenImage) {
         // TODO aggiungere controlli se necessari
-        userRepository.addPoi(poiFirestore, chosenImage);
+        userPOIMutableLiveData = userRepository.userUploadPOI(poiFirestore, chosenImage);
     }
 
     public void addPost(Map<String, Object> postFirestore, ImageView chosenImage) {
         // TODO aggiungere controlli se necessari
-        userRepository.addPost(postFirestore, chosenImage);
+        userPostMutableLiveData = userRepository.userUploadPost(postFirestore, chosenImage);
     }
 }

@@ -30,6 +30,8 @@ public class UserRepository implements IUserRepository, UserResponseCallback, Ne
     private final MutableLiveData<Result> userMutableLiveData;
     private final MutableLiveData<Result> userFavoriteNewsMutableLiveData;
     private final MutableLiveData<Result> userPreferencesMutableLiveData;
+    private final MutableLiveData<Boolean> userPOIMutableLiveData;
+    private final MutableLiveData<Boolean> userPostMutableLiveData;
 
     // i parametri sono le classi che può usare come sorgenti
     public UserRepository(BaseUserAuthenticationRemoteDataSource userRemoteDataSource,
@@ -40,6 +42,8 @@ public class UserRepository implements IUserRepository, UserResponseCallback, Ne
         this.newsLocalDataSource = newsLocalDataSource;
         this.userMutableLiveData = new MutableLiveData<>();
         this.userPreferencesMutableLiveData = new MutableLiveData<>();
+        this.userPOIMutableLiveData = new MutableLiveData<Boolean>();
+        this.userPostMutableLiveData = new MutableLiveData<Boolean>();
         this.userFavoriteNewsMutableLiveData = new MutableLiveData<>();
         this.userRemoteDataSource.setUserResponseCallback(this);
         this.userDataRemoteDataSource.setUserResponseCallback(this);
@@ -89,6 +93,18 @@ public class UserRepository implements IUserRepository, UserResponseCallback, Ne
     }
 
     @Override
+    public MutableLiveData<Boolean> userUploadPOI(Map<String, Object> poiFirestore, ImageView chosenImage) {
+        userDataRemoteDataSource.addPoi(poiFirestore, chosenImage);
+        return userPOIMutableLiveData;
+    }
+
+    @Override
+    public MutableLiveData<Boolean> userUploadPost(Map<String, Object> postFirestore, ImageView chosenImage) {
+        userDataRemoteDataSource.addPost(postFirestore, chosenImage);
+        return userPostMutableLiveData;
+    }
+
+    @Override
     public void signUp(String email, String password) {
         userRemoteDataSource.signUp(email, password);
     }
@@ -113,16 +129,16 @@ public class UserRepository implements IUserRepository, UserResponseCallback, Ne
         userDataRemoteDataSource.saveUserData(userFirestore);
     }
 
-    @Override
-    public void addPoi(Map<String, Object> poiFirestore, ImageView chosenImage) {
-        userDataRemoteDataSource.addPoi(poiFirestore, chosenImage);
-    }
+    /* @Override
+     public void addPoi(Map<String, Object> poiFirestore, ImageView chosenImage) {
+         userDataRemoteDataSource.addPoi(poiFirestore, chosenImage);
+     }
 
-    @Override
-    public void addPost(Map<String, Object> postFirestore, ImageView chosenImage) {
-        userDataRemoteDataSource.addPost(postFirestore, chosenImage);
-    }
-
+     @Override
+     public void addPost(Map<String, Object> postFirestore, ImageView chosenImage) {
+         userDataRemoteDataSource.addPost(postFirestore, chosenImage);
+     }
+ */
     @Override
     public void onSuccessFromAuthentication(User user) {
         if (user != null) {
@@ -153,10 +169,31 @@ public class UserRepository implements IUserRepository, UserResponseCallback, Ne
     }
 
     @Override
+    public void onSuccessFromUploadingUserPOI(Boolean isUploaded) {
+        userPOIMutableLiveData.postValue(isUploaded);
+    }
+
+    @Override
+    public void onFailureFromUploadingUserPOI(Boolean isUploaded) {
+        userPOIMutableLiveData.postValue(isUploaded);
+    }
+
+    @Override
     public void onFailureFromRemoteDatabase(String message) {
         Result.Error result = new Result.Error(message);
         userMutableLiveData.postValue(result);
     }
+
+    @Override
+    public void onSuccessFromUploadingUserPost(Boolean isUploaded) {
+        userPostMutableLiveData.postValue(isUploaded);
+    }
+
+    @Override
+    public void onFailureFromUploadingUserPost(Boolean isUploaded) {
+        userPostMutableLiveData.postValue(isUploaded);
+    }
+
 
     @Override
     public void onSuccessLogout() {

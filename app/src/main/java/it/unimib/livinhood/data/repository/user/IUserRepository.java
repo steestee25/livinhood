@@ -15,6 +15,9 @@ public interface IUserRepository {
     MutableLiveData<Result> getGoogleUser(String idToken);
     MutableLiveData<Result> getUserFavoriteNews(String idToken);
     MutableLiveData<Result> getUserPreferences(String idToken);
+    MutableLiveData<Boolean> userUploadPOI(Map<String, Object> poiFirestore, ImageView chosenImage);
+    MutableLiveData<Boolean> userUploadPost(Map<String, Object> postFirestore, ImageView chosenImage);
+
     MutableLiveData<Result> logout();
     User getLoggedUser();
     void signUp(String email, String password);
@@ -24,7 +27,7 @@ public interface IUserRepository {
 
     void saveUserData(Map<String, Object> userFirestore);
 
-    void addPoi(Map<String, Object> poiFirestore, ImageView chosenImage);
+    /*void addPoi(Map<String, Object> poiFirestore, ImageView chosenImage);
 
-    void addPost(Map<String, Object> postFirestore, ImageView chosenImage);
+    void addPost(Map<String, Object> postFirestore, ImageView chosenImage);*/
 }

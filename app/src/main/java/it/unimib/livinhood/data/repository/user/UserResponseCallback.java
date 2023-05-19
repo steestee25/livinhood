@@ -11,6 +11,11 @@ public interface UserResponseCallback {
     void onSuccessFromRemoteDatabase(User user);
     void onSuccessFromRemoteDatabase(List<News> newsList);
     void onSuccessFromGettingUserPreferences();
+    void onSuccessFromUploadingUserPOI(Boolean isUploaded);
+    void onFailureFromUploadingUserPOI(Boolean isUploaded);
+    void onSuccessFromUploadingUserPost(Boolean isUploaded);
+    void onFailureFromUploadingUserPost(Boolean isUploaded);
     void onFailureFromRemoteDatabase(String message);
     void onSuccessLogout();
+
 }

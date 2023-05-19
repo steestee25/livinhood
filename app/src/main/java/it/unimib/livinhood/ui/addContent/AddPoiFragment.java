@@ -38,6 +38,7 @@ import android.widget.ImageView;
 import com.google.android.gms.location.FusedLocationProviderClient;
 import com.google.android.gms.location.LocationServices;
 import com.google.android.gms.tasks.OnSuccessListener;
+import com.google.android.material.snackbar.Snackbar;
 import com.google.firebase.Timestamp;
 import com.google.firebase.firestore.GeoPoint;
 import com.google.firebase.storage.FirebaseStorage;
@@ -53,8 +54,10 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.UUID;
 
+import it.unimib.livinhood.R;
 import it.unimib.livinhood.data.repository.user.IUserRepository;
 import it.unimib.livinhood.databinding.FragmentAddPoiBinding;
+import it.unimib.livinhood.model.Result;
 import it.unimib.livinhood.ui.welcome.UserViewModel;
 import it.unimib.livinhood.ui.welcome.UserViewModelFactory;
 import it.unimib.livinhood.util.DataEncryptionUtil;
@@ -189,7 +192,8 @@ public class AddPoiFragment extends AddContentFragment {
 
                                 String textViewAddress = makeAddress(lat, lng);
 
-                                fragmentAddPoiBinding.textInputEditTextPoiAddress.setText(textViewAddress);                            }
+                                fragmentAddPoiBinding.textInputEditTextPoiAddress.setText(textViewAddress);
+                            }
                         }
                     });
         });
@@ -204,11 +208,11 @@ public class AddPoiFragment extends AddContentFragment {
             poiFirestore.put("address", addressFirestore);
             poiFirestore.put("area", new GeoPoint(lat, lng));
 
-            String description  = String.valueOf(fragmentAddPoiBinding.textInputEditTextPoiDescription.getText()).trim();
+            String description = String.valueOf(fragmentAddPoiBinding.textInputEditTextPoiDescription.getText()).trim();
             description = description.substring(0, 1).toUpperCase() + description.substring(1);
             poiFirestore.put("description", description);
 
-            String name  = String.valueOf(fragmentAddPoiBinding.textInputEditTextPoiName.getText()).trim();
+            String name = String.valueOf(fragmentAddPoiBinding.textInputEditTextPoiName.getText()).trim();
             name = name.substring(0, 1).toUpperCase() + name.substring(1);
             poiFirestore.put("name", name);
 
@@ -218,7 +222,16 @@ public class AddPoiFragment extends AddContentFragment {
             poiFirestore.put("poiAuthor", getAuthor());
 
             // TODO mettere osservatore che fa tornare ad accountFragment se operazione è andata a buon fine
-            userViewModel.addPoi(poiFirestore, chosenImage);
+            userViewModel.userUploadPOI(poiFirestore, chosenImage).observe(getViewLifecycleOwner(), result -> {
+                if (result == true) {
+                    Navigation.findNavController(view).navigate(
+                            R.id.action_addPoiFragment_to_fragment_account);
+                } else {
+                    Snackbar.make(requireActivity().findViewById(android.R.id.content),
+                            R.string.error_uploading_poi,
+                            Snackbar.LENGTH_LONG).show();
+                }
+            });
         });
     }
 

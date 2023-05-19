@@ -83,7 +83,11 @@
     <fragment
         android:id="@+id/addPostFragment"
         android:name="it.unimib.livinhood.ui.addContent.AddPostFragment"
-        android:label="@string/add_post" />
+        android:label="@string/add_post" >
+        <action
+            android:id="@+id/action_addPostFragment_to_fragment_account"
+            app:destination="@id/fragment_account" />
+    </fragment>
     <fragment
         android:id="@+id/addReportFragment"
         android:name="it.unimib.livinhood.ui.addContent.AddReportFragment"

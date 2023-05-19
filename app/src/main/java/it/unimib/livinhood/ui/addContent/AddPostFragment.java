@@ -37,6 +37,7 @@ import androidx.navigation.Navigation;
 import com.google.android.gms.location.FusedLocationProviderClient;
 import com.google.android.gms.location.LocationServices;
 import com.google.android.gms.tasks.OnSuccessListener;
+import com.google.android.material.snackbar.Snackbar;
 import com.google.firebase.Timestamp;
 import com.google.firebase.firestore.GeoPoint;
 import com.google.firebase.storage.FirebaseStorage;
@@ -52,6 +53,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.UUID;
 
+import it.unimib.livinhood.R;
 import it.unimib.livinhood.data.repository.user.IUserRepository;
 import it.unimib.livinhood.databinding.FragmentAddPostBinding;
 import it.unimib.livinhood.ui.welcome.UserViewModel;
@@ -184,7 +186,7 @@ public class AddPostFragment extends AddContentFragment {
                                 /*Log.d(TAG, "LNG real:" + lng);
                                 Log.d(TAG, "LAT real:" + lat);*/
 
-                                String textViewAddress = makeAddress(lat, lng) ;
+                                String textViewAddress = makeAddress(lat, lng);
 
                                 fragmentAddPostBinding.textInputEditTextPostAddress.setText(textViewAddress);
 
@@ -204,11 +206,11 @@ public class AddPostFragment extends AddContentFragment {
             postFirestore.put("city", addressFirestore.get("city"));
             postFirestore.put("area", new GeoPoint(lat, lng));
 
-            String description  = String.valueOf(fragmentAddPostBinding.textInputEditTextPostDescription.getText()).trim();
+            String description = String.valueOf(fragmentAddPostBinding.textInputEditTextPostDescription.getText()).trim();
             description = description.substring(0, 1).toUpperCase() + description.substring(1);
             postFirestore.put("description", description);
 
-            String title  = String.valueOf(fragmentAddPostBinding.textInputEditTextPostTitle.getText()).trim();
+            String title = String.valueOf(fragmentAddPostBinding.textInputEditTextPostTitle.getText()).trim();
             title = title.substring(0, 1).toUpperCase() + title.substring(1);
             postFirestore.put("title", title);
 
@@ -219,9 +221,18 @@ public class AddPostFragment extends AddContentFragment {
             postFirestore.put("postAuthor", getAuthor());
 
             // TODO mettere osservatore che fa tornare ad accountFragment se operazione è andata a buon fine
-            userViewModel.addPost(postFirestore, chosenImage);
+            userViewModel.userUploadPost(postFirestore, chosenImage).observe(getViewLifecycleOwner(), result -> {
+                if (result == true) {
+                    Navigation.findNavController(view).navigate(
+                            R.id.action_addPostFragment_to_fragment_account);
+                } else {
+                    Snackbar.make(requireActivity().findViewById(android.R.id.content),
+                            R.string.error_uploading_post,
+                            Snackbar.LENGTH_LONG).show();
+                }
         });
-    }
+    });
+}
 
     @Override
     public void onDestroyView() {

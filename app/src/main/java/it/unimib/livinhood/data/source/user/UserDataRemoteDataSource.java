@@ -125,8 +125,8 @@ public class UserDataRemoteDataSource extends BaseUserDataRemoteDataSource {
         // TODO controllare se esiste già poi uguale (controllare se coordinate area sono le stesse) e ritornare oggetto/risultato
 
         newPOIRef.set(poiFirestore)
-                .addOnSuccessListener(aVoid -> Log.d(TAG, "POI successfully created!"))
-                .addOnFailureListener(e -> Log.w(TAG, "Error creating POI", e));
+                .addOnSuccessListener(aVoid -> userResponseCallback.onSuccessFromUploadingUserPOI(true))
+                .addOnFailureListener(e -> userResponseCallback.onFailureFromUploadingUserPOI(false));
     }
 
     @Override
@@ -147,8 +147,8 @@ public class UserDataRemoteDataSource extends BaseUserDataRemoteDataSource {
         // TODO ottenere POI relativo al post
 
         newPostRef.set(postFirestore)
-                .addOnSuccessListener(aVoid -> Log.d(TAG, "Post successfully created!"))
-                .addOnFailureListener(e -> Log.w(TAG, "Error creating POI", e));
+                .addOnSuccessListener(aVoid -> userResponseCallback.onSuccessFromUploadingUserPost(true))
+                .addOnFailureListener(e -> userResponseCallback.onFailureFromUploadingUserPost(false));
     }
 
     private String uploadImage(ImageView chosenImage, String collectionName) {
