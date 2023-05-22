@@ -8,6 +8,7 @@ import android.content.Context;
 import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.Menu;
 import android.view.MenuInflater;
@@ -25,7 +26,12 @@ import androidx.navigation.Navigation;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
 import com.google.android.material.snackbar.Snackbar;
+import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.firestore.QueryDocumentSnapshot;
+import com.google.firebase.firestore.QuerySnapshot;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -64,6 +70,7 @@ public class HomeFragment extends Fragment {
     // Look at the if condition at line 237 to see how it is used
     private final int threshold = 1;
 
+    private String actionBarTitle = null;
     //private Toolbar toolbar;
 
     public HomeFragment() {
@@ -102,6 +109,7 @@ public class HomeFragment extends Fragment {
                     getString(R.string.unexpected_error), Snackbar.LENGTH_SHORT).show();
         }
         newsList = new ArrayList<>();
+
     }
 
     @Override
@@ -119,6 +127,10 @@ public class HomeFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
+
+        actionBarTitle = "Bicocca";
+
+        ((MainActivityWithBottomNavigationView) getActivity()).getSupportActionBar().setTitle(actionBarTitle);
 
         String country = "IT";
 

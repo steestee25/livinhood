@@ -175,10 +175,6 @@ public class UserDataRemoteDataSource extends BaseUserDataRemoteDataSource {
 
         String tmp = "https://firebasestorage.googleapis.com/v0/b/livinhood-e6dab.appspot.com/o/" + collectionName + "%2F" + imageId + ".jpg?alt=media&token=210e6820-cf72-4e32-a241-d52d1c3bf123";
         // TODO implementare controllo
-        /*if (isUploaded.get() == true) {
-            tmp = "https://firebasestorage.googleapis.com/v0/b/livinhood-e6dab.appspot.com/o/" + collectionName + "%2F" + imageId + ".jpg?alt=media&token=210e6820-cf72-4e32-a241-d52d1c3bf123";
-        }
-        */
         return tmp;
     }
 
