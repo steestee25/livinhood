@@ -1,0 +1,86 @@
+package it.unimib.livinhood.util;
+
+import java.util.HashMap;
+
+import it.unimib.livinhood.model.Post;
+
+public class FirestoreParser {
+    public static Post parseFirestoreData(String jsonString){
+        String inputTmp = jsonString;
+
+        Post post = new Post();
+
+        /* ottiene area */
+        HashMap<String, String> area = new HashMap<String, String>();
+
+        String[] areaValues = inputTmp.substring(inputTmp.indexOf("area")+16, inputTmp.indexOf("}")).split(", ");
+
+        area.put("Latitude", areaValues[0].substring(areaValues[0].indexOf("=")+1));
+        area.put("Longitude", areaValues[1].substring(areaValues[1].indexOf("=")+1));
+
+//                            post.setArea(area);
+
+
+        /* ottiene image */
+        inputTmp = inputTmp.substring(inputTmp.indexOf("image=")+6);
+
+        String image = inputTmp.substring(inputTmp.indexOf("h"), inputTmp.indexOf(","));
+        post.setUrlToImage(image);
+
+
+        /* ottiene postAuthor */
+        inputTmp = inputTmp.substring(inputTmp.indexOf("postAuthor=")+10);
+        String postAuthor = inputTmp.substring(inputTmp.indexOf("=")+1, inputTmp.indexOf(","));
+        post.setAuthor(postAuthor);
+
+
+        /* ottiene address */
+        inputTmp = inputTmp.substring(inputTmp.indexOf("address=")+7);
+
+        HashMap<String, String> address = new HashMap<String, String>();
+
+        String[] addressValues = inputTmp.substring(inputTmp.indexOf("{"), inputTmp.indexOf("fullAddress")).split(", ");
+        address.put("Number", addressValues[0].substring(addressValues[0].indexOf("=")+1));
+        address.put("Address", addressValues[1].substring(addressValues[1].indexOf("=")+1));
+        address.put("City", addressValues[2].substring(addressValues[2].indexOf("=")+1));
+
+        inputTmp = inputTmp.substring(inputTmp.indexOf("fullAddress=")+11);
+        String fullAddress = inputTmp.substring(inputTmp.indexOf("=")+1, inputTmp.indexOf("}"));
+        address.put("FullAddress", fullAddress);
+//                            post.setAddress(address);
+
+        /* ottiene timestamp */
+        inputTmp = inputTmp.substring(inputTmp.indexOf("}")+3);
+        String publishedAtSeconds = inputTmp.substring(inputTmp.indexOf("(")+9, inputTmp.indexOf(", n"));
+        inputTmp = inputTmp.substring(inputTmp.indexOf(","));
+        String publishedAtNanoSeconds = inputTmp.substring(inputTmp.indexOf("=")+1, inputTmp.indexOf(")"));
+
+//                            post.setPublishedAtSeconds(publishedAtSeconds);
+//                            post.setPublishedAtNanoSeconds(publishedAtNanoSeconds);
+
+        /* ottiene description */
+        inputTmp = inputTmp.substring(inputTmp.indexOf("description=")+11);
+        String description = inputTmp.substring(inputTmp.indexOf("=")+1, inputTmp.indexOf(","));
+        post.setDescription(description);
+
+
+        /* ottiene likeCount */
+        inputTmp = inputTmp.substring(inputTmp.indexOf("likeCount=")+9);
+        String likeCount = inputTmp.substring(inputTmp.indexOf("=")+1, inputTmp.indexOf(","));
+//                            post.setLikeCount(likeCount);
+
+
+        /* ottiene postId */
+        inputTmp = inputTmp.substring(inputTmp.indexOf("postId=")+6);
+        String postId = inputTmp.substring(inputTmp.indexOf("=")+1, inputTmp.indexOf(","));
+//                            post.setPostId(postId);
+
+
+        /* ottiene title */
+        inputTmp = inputTmp.substring(inputTmp.indexOf("title=")+5);
+        String title = inputTmp.substring(inputTmp.indexOf("=")+1, inputTmp.indexOf("}"));
+        post.setTitle(title);
+
+        return post;
+    }
+}
