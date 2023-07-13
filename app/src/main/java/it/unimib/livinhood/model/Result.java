@@ -12,7 +12,7 @@ public abstract class Result {
 
     // controllo se è istanza di Success o Error
     public boolean isSuccess() {
-        if (this instanceof NewsResponseSuccess || this instanceof UserResponseSuccess) {
+        if (this instanceof NewsResponseSuccess || this instanceof PostResponseSuccess || this instanceof UserResponseSuccess) {
             return true;
         } else {
             return false;
@@ -32,6 +32,21 @@ public abstract class Result {
             return newsResponse;
         }
     }
+
+    /**
+     * Class that represents a successful action during the interaction
+     * with a Web Service or a local database.
+     */
+    public static final class PostResponseSuccess extends Result {
+        private final PostResponse postResponse;
+        public PostResponseSuccess(PostResponse postResponse) {
+            this.postResponse = postResponse;
+        }
+        public PostResponse getData() {
+            return postResponse;
+        }
+    }
+
 
     /**
      * Class that represents a successful action during the interaction

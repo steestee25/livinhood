@@ -37,19 +37,19 @@ import java.util.ArrayList;
 import java.util.List;
 
 import it.unimib.livinhood.R;
-import it.unimib.livinhood.adapter.NewsRecyclerViewAdapter;
-import it.unimib.livinhood.data.repository.news.INewsRepositoryWithLiveData;
+import it.unimib.livinhood.adapter.PostRecyclerViewAdapter;
+import it.unimib.livinhood.data.repository.post.IPostRepositoryWithLiveData;
 import it.unimib.livinhood.databinding.FragmentHomeBinding;
-import it.unimib.livinhood.model.News;
-import it.unimib.livinhood.model.NewsApiResponse;
-import it.unimib.livinhood.model.NewsResponse;
+import it.unimib.livinhood.model.Post;
+import it.unimib.livinhood.model.PostApiResponse;
+import it.unimib.livinhood.model.PostResponse;
 import it.unimib.livinhood.model.Result;
 import it.unimib.livinhood.util.ErrorMessagesUtil;
 import it.unimib.livinhood.util.ServiceLocator;
 import it.unimib.livinhood.util.SharedPreferencesUtil;
 
 /**
- * Fragment that shows the news associated with a Country.
+ * Fragment that shows the post associated with a Country.
  */
 public class HomeFragment extends Fragment {
 
@@ -57,16 +57,16 @@ public class HomeFragment extends Fragment {
 
     private FragmentHomeBinding fragmentHomeBinding;
 
-    private List<News> newsList;
-    private NewsRecyclerViewAdapter newsRecyclerViewAdapter;
-    private NewsViewModel newsViewModel;
+    private List<Post> postList;
+    private PostRecyclerViewAdapter postRecyclerViewAdapter;
+    private PostViewModel postViewModel;
     private SharedPreferencesUtil sharedPreferencesUtil;
 
-    private int totalItemCount; // Total number of news
-    private int lastVisibleItem; // The position of the last visible news item
-    private int visibleItemCount; // Number or total visible news items
+    private int totalItemCount; // Total number of post
+    private int lastVisibleItem; // The position of the last visible post item
+    private int visibleItemCount; // Number or total visible post items
 
-    // Based on this value, the process of loading more news is anticipated or postponed
+    // Based on this value, the process of loading more post is anticipated or postponed
     // Look at the if condition at line 237 to see how it is used
     private final int threshold = 1;
 
@@ -92,23 +92,23 @@ public class HomeFragment extends Fragment {
         super.onCreate(savedInstanceState);
         sharedPreferencesUtil = new SharedPreferencesUtil(requireActivity().getApplication());
 
-        INewsRepositoryWithLiveData newsRepositoryWithLiveData =
-                ServiceLocator.getInstance().getNewsRepository(
+        IPostRepositoryWithLiveData postRepositoryWithLiveData =
+                ServiceLocator.getInstance().getPostRepository(
                         requireActivity().getApplication(),
                         requireActivity().getApplication().getResources().getBoolean(R.bool.debug_mode)
                 );
 
-        if (newsRepositoryWithLiveData != null) {
+        if (postRepositoryWithLiveData != null) {
             // This is the way to create a ViewModel with custom parameters
-            // (see NewsViewModelFactory class for the implementation details)
-            newsViewModel = new ViewModelProvider(
+            // (see PostViewModelFactory class for the implementation details)
+            postViewModel = new ViewModelProvider(
                     requireActivity(),
-                    new NewsViewModelFactory(newsRepositoryWithLiveData)).get(NewsViewModel.class);
+                    new PostViewModelFactory(postRepositoryWithLiveData)).get(PostViewModel.class);
         } else {
             Snackbar.make(requireActivity().findViewById(android.R.id.content),
                     getString(R.string.unexpected_error), Snackbar.LENGTH_SHORT).show();
         }
-        newsList = new ArrayList<>();
+        postList = new ArrayList<>();
 
     }
 
@@ -154,35 +154,35 @@ public class HomeFragment extends Fragment {
                     R.id.action_fragment_home_to_detailsHomeFragment);
         });*/
 
-        RecyclerView recyclerViewCountryNews = view.findViewById(R.id.recyclerview_home);
+        RecyclerView recyclerViewCountryPost = view.findViewById(R.id.recyclerview_home);
         LinearLayoutManager layoutManager =
                 new LinearLayoutManager(requireContext(),
                         LinearLayoutManager.VERTICAL, false);
 
-        // Use one of these three methods to get the list of News
-        // 1) getNewsListWithJsonReader(), 2) getNewsListJSONObjectArray(),
-        // 3) getNewsListWithWithGSon()
-        //List<News> newsList = getNewsListWithWithGSon();
+        // Use one of these three methods to get the list of Post
+        // 1) getPostListWithJsonReader(), 2) getPostListJSONObjectArray(),
+        // 3) getPostListWithWithGSon()
+        //List<Post> postList = getPostListWithWithGSon();
 
-        newsRecyclerViewAdapter = new NewsRecyclerViewAdapter(newsList,
+        postRecyclerViewAdapter = new PostRecyclerViewAdapter(postList,
                 requireActivity().getApplication(),
-                new NewsRecyclerViewAdapter.OnItemClickListener() {
+                new PostRecyclerViewAdapter.OnItemClickListener() {
                     @Override
-                    public void onNewsItemClick(News news) {
+                    public void onPostItemClick(Post post) {
                         // TODO HOME
-                        HomeFragmentDirections.ActionFragmentHomeToNewsDetailFragment action =
-                                HomeFragmentDirections.actionFragmentHomeToNewsDetailFragment(news);
+                        HomeFragmentDirections.ActionFragmentHomeToPostDetailFragment action =
+                                HomeFragmentDirections.actionFragmentHomeToPostDetailFragment(post);
                         Navigation.findNavController(view).navigate(action);
                     }
 
                     @Override
                     public void onFavoriteButtonPressed(int position) {
-                        newsList.get(position).setFavorite(!newsList.get(position).isFavorite());
-                        newsViewModel.updateNews(newsList.get(position));
+                        postList.get(position).setFavorite(!postList.get(position).isFavorite());
+                        postViewModel.updatePost(postList.get(position));
                     }
                 });
-        recyclerViewCountryNews.setLayoutManager(layoutManager);
-        recyclerViewCountryNews.setAdapter(newsRecyclerViewAdapter);
+        recyclerViewCountryPost.setLayoutManager(layoutManager);
+        recyclerViewCountryPost.setAdapter(postRecyclerViewAdapter);
 
         String lastUpdate = "0";
         if (sharedPreferencesUtil.readStringData(
@@ -193,51 +193,51 @@ public class HomeFragment extends Fragment {
 
         //fragmentHomeBinding.progressBar.setVisibility(View.VISIBLE);
 
-        // Observe the LiveData associated with the MutableLiveData containing all the news
-        // returned by the method getNews(String, long) of NewsViewModel class.
+        // Observe the LiveData associated with the MutableLiveData containing all the post
+        // returned by the method getPost(String, long) of PostViewModel class.
         // Pay attention to which LifecycleOwner you give as value to
         // the method observe(LifecycleOwner, Observer).
         // In this case, getViewLifecycleOwner() refers to
         // androidx.fragment.app.FragmentViewLifecycleOwner and not to the Fragment itself.
         // You can read more details here: https://stackoverflow.com/a/58663143/4255576
-        newsViewModel.getNews(country, Long.parseLong(lastUpdate)).observe(getViewLifecycleOwner(),
+        postViewModel.getPost(country, Long.parseLong(lastUpdate)).observe(getViewLifecycleOwner(),
                 result -> {
                     if (result.isSuccess()) {
 
-                        NewsResponse newsResponse = ((Result.NewsResponseSuccess) result).getData();
-                        List<News> fetchedNews = newsResponse.getNewsList();
+                        PostResponse postResponse = ((Result.PostResponseSuccess) result).getData();
+                        List<Post> fetchedPost = postResponse.getPostList();
 
-                        if (!newsViewModel.isLoading()) {
-                            if (newsViewModel.isFirstLoading()) {
-                                newsViewModel.setTotalResults(((NewsApiResponse) newsResponse).getTotalResults());
-                                newsViewModel.setFirstLoading(false);
-                                this.newsList.addAll(fetchedNews);
-                                newsRecyclerViewAdapter.notifyItemRangeInserted(0,
-                                        this.newsList.size());
+                        if (!postViewModel.isLoading()) {
+                            if (postViewModel.isFirstLoading()) {
+                                postViewModel.setTotalResults(((PostApiResponse) postResponse).getTotalResults());
+                                postViewModel.setFirstLoading(false);
+                                this.postList.addAll(fetchedPost);
+                                postRecyclerViewAdapter.notifyItemRangeInserted(0,
+                                        this.postList.size());
                             } else {
-                                // Updates related to the favorite status of the news
-                                newsList.clear();
-                                newsList.addAll(fetchedNews);
-                                newsRecyclerViewAdapter.notifyItemChanged(0, fetchedNews.size());
+                                // Updates related to the favorite status of the post
+                                postList.clear();
+                                postList.addAll(fetchedPost);
+                                postRecyclerViewAdapter.notifyItemChanged(0, fetchedPost.size());
                             }
                             //fragmentHomeBinding.progressBar.setVisibility(View.GONE);
                         } else {
-                            newsViewModel.setLoading(false);
-                            newsViewModel.setCurrentResults(newsList.size());
+                            postViewModel.setLoading(false);
+                            postViewModel.setCurrentResults(postList.size());
 
-                            int initialSize = newsList.size();
+                            int initialSize = postList.size();
 
-                            for (int i = 0; i < newsList.size(); i++) {
-                                if (newsList.get(i) == null) {
-                                    newsList.remove(newsList.get(i));
+                            for (int i = 0; i < postList.size(); i++) {
+                                if (postList.get(i) == null) {
+                                    postList.remove(postList.get(i));
                                 }
                             }
-                            int startIndex = (newsViewModel.getPage() * TOP_HEADLINES_PAGE_SIZE_VALUE) -
+                            int startIndex = (postViewModel.getPage() * TOP_HEADLINES_PAGE_SIZE_VALUE) -
                                     TOP_HEADLINES_PAGE_SIZE_VALUE;
-                            for (int i = startIndex; i < fetchedNews.size(); i++) {
-                                newsList.add(fetchedNews.get(i));
+                            for (int i = startIndex; i < fetchedPost.size(); i++) {
+                                postList.add(fetchedPost.get(i));
                             }
-                            newsRecyclerViewAdapter.notifyItemRangeInserted(initialSize, newsList.size());
+                            postRecyclerViewAdapter.notifyItemRangeInserted(initialSize, postList.size());
                         }
                     } else {
                         ErrorMessagesUtil errorMessagesUtil =
@@ -249,40 +249,40 @@ public class HomeFragment extends Fragment {
                     }
                 });
 
-        recyclerViewCountryNews.addOnScrollListener(new RecyclerView.OnScrollListener() {
+        recyclerViewCountryPost.addOnScrollListener(new RecyclerView.OnScrollListener() {
             @Override
             public void onScrolled(@NonNull RecyclerView recyclerView, int dx, int dy) {
                 super.onScrolled(recyclerView, dx, dy);
                 boolean isConnected = isConnected();
 
-                if (isConnected && totalItemCount != newsViewModel.getTotalResults()) {
+                if (isConnected && totalItemCount != postViewModel.getTotalResults()) {
 
                     totalItemCount = layoutManager.getItemCount();
                     lastVisibleItem = layoutManager.findLastVisibleItemPosition();
                     visibleItemCount = layoutManager.getChildCount();
 
-                    // Condition to enable the loading of other news while the user is scrolling the list
+                    // Condition to enable the loading of other post while the user is scrolling the list
                     if (totalItemCount == visibleItemCount ||
                             (totalItemCount <= (lastVisibleItem + threshold) &&
                                     dy > 0 &&
-                                    !newsViewModel.isLoading()
+                                    !postViewModel.isLoading()
                             ) &&
-                                    newsViewModel.getNewsResponseLiveData().getValue() != null &&
-                                    newsViewModel.getCurrentResults() != newsViewModel.getTotalResults()
+                                    postViewModel.getPostResponseLiveData().getValue() != null &&
+                                    postViewModel.getCurrentResults() != postViewModel.getTotalResults()
                     ) {
-                        MutableLiveData<Result> newsListMutableLiveData = newsViewModel.getNewsResponseLiveData();
+                        MutableLiveData<Result> postListMutableLiveData = postViewModel.getPostResponseLiveData();
 
-                        if (newsListMutableLiveData.getValue() != null &&
-                                newsListMutableLiveData.getValue().isSuccess()) {
+                        if (postListMutableLiveData.getValue() != null &&
+                                postListMutableLiveData.getValue().isSuccess()) {
 
-                            newsViewModel.setLoading(true);
-                            newsList.add(null);
-                            newsRecyclerViewAdapter.notifyItemRangeInserted(newsList.size(),
-                                    newsList.size() + 1);
+                            postViewModel.setLoading(true);
+                            postList.add(null);
+                            postRecyclerViewAdapter.notifyItemRangeInserted(postList.size(),
+                                    postList.size() + 1);
 
-                            int page = newsViewModel.getPage() + 1;
-                            newsViewModel.setPage(page);
-                            newsViewModel.fetchNews(country);
+                            int page = postViewModel.getPage() + 1;
+                            postViewModel.setPage(page);
+                            postViewModel.fetchPost(country);
                         }
                     }
                 }
@@ -308,8 +308,8 @@ public class HomeFragment extends Fragment {
     @Override
     public void onDestroy() {
         super.onDestroy();
-        newsViewModel.setFirstLoading(true);
-        newsViewModel.setLoading(false);
+        postViewModel.setFirstLoading(true);
+        postViewModel.setLoading(false);
     }
 
     @Override

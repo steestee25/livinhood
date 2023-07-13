@@ -24,14 +24,20 @@ public class Constants {
 
     // Constants for files contained in assets folder
     public static final String NEWS_API_TEST_JSON_FILE = "newsapi-test.json";
+    public static final String POST_API_TEST_JSON_FILE = "postapi-test.json";
 
     // Constants for NewsApi (https://newsapi.org)
     public static final String NEWS_API_BASE_URL = "https://newsapi.org/v2/";
+
+    //Constants for Firestore
+    public static final String POST_FIRESTORE_API_URL = "https://firestore.googleapis.com/v1/";
     public static final String TOP_HEADLINES_ENDPOINT = "top-headlines";
     public static final String TOP_HEADLINES_COUNTRY_PARAMETER = "country";
     public static final String TOP_HEADLINES_PAGE_SIZE_PARAMETER = "pageSize";
     public static final String TOP_HEADLINES_PAGE_PARAMETER = "page";
     public static final int TOP_HEADLINES_PAGE_SIZE_VALUE = 10;
+
+
 
     // Constants for refresh rate of news
     public static final String LAST_UPDATE = "last_update";

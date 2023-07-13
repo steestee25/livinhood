@@ -12,13 +12,8 @@
         android:label="@string/app_name"
         tools:layout="@layout/fragment_home">
         <action
-            android:id="@+id/action_fragment_home_to_newsDetailFragment"
-            app:destination="@id/newsDetailFragment"
-            app:enterAnim="@anim/nav_default_enter_anim"
-            app:exitAnim="@anim/nav_default_exit_anim"
-            app:popEnterAnim="@anim/nav_default_pop_enter_anim"
-            app:popExitAnim="@anim/nav_default_pop_exit_anim"
-            app:popUpTo="@id/fragment_home" />/>
+            android:id="@+id/action_fragment_home_to_postDetailFragment"
+            app:destination="@id/postDetailFragment" />
     </fragment>
     <fragment
         android:id="@+id/fragment_discover"
@@ -93,14 +88,6 @@
         android:name="it.unimib.livinhood.ui.addContent.AddReportFragment"
         android:label="@string/add_report" />
     <fragment
-        android:id="@+id/newsDetailFragment"
-        android:name="it.unimib.livinhood.ui.home.NewsDetailFragment"
-        android:label="NewsDetailFragment">
-        <argument
-            android:name="news"
-            app:argType="it.unimib.livinhood.model.News" />
-    </fragment>
-    <fragment
         android:id="@+id/manageAccountFragment"
         android:name="it.unimib.livinhood.ui.settings.ManageAccountFragment"
         android:label="@string/manage_account"
@@ -112,6 +99,14 @@
         <action
             android:id="@+id/action_addPoiFragment_to_fragment_account"
             app:destination="@id/fragment_account" />
+    </fragment>
+    <fragment
+        android:id="@+id/postDetailFragment"
+        android:name="it.unimib.livinhood.ui.home.PostDetailFragment"
+        android:label="PostDetailFragment" >
+        <argument
+            android:name="post"
+            app:argType="it.unimib.livinhood.model.Post" />
     </fragment>
 
 </navigation>

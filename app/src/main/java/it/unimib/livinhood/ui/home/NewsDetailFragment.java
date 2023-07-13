@@ -1,3 +1,4 @@
+/*
 package it.unimib.livinhood.ui.home;
 
 import android.os.Bundle;
@@ -25,9 +26,11 @@ import it.unimib.livinhood.databinding.FragmentNewsDetailBinding;
 import it.unimib.livinhood.model.News;
 import it.unimib.livinhood.ui.main.BottomSheetFragment;
 
+*/
 /**
  * Fragment that shows the news content.
- */
+ *//*
+
 public class NewsDetailFragment extends Fragment {
 
     private static final String TAG = NewsDetailFragment.class.getSimpleName();
@@ -38,12 +41,14 @@ public class NewsDetailFragment extends Fragment {
         // Required empty public constructor
     }
 
-    /**
+    */
+/**
      * Use this factory method to create a new instance of
      * this fragment.
      *
      * @return A new instance of fragment NewsDetailFragment.
-     */
+     *//*
+
     public static NewsDetailFragment newInstance() {
         return new NewsDetailFragment();
     }
@@ -89,8 +94,10 @@ public class NewsDetailFragment extends Fragment {
                 placeholder(R.drawable.img_news).
                 into(fragmentNewsDetailBinding.imageviewNews);
 
-        /*fragmentNewsDetailBinding.textviewNewsTitle.setText(news.getTitle());
-        fragmentNewsDetailBinding.textviewNewsContent.setText(news.getContent());*/
+        */
+/*fragmentNewsDetailBinding.textviewNewsTitle.setText(news.getTitle());
+        fragmentNewsDetailBinding.textviewNewsContent.setText(news.getContent());*//*
+
         NavBackStackEntry navBackStackEntry = Navigation.
                 findNavController(view).getPreviousBackStackEntry();
 
@@ -101,11 +108,13 @@ public class NewsDetailFragment extends Fragment {
                 navBackStackEntry.getDestination().getId() == R.id.fragment_home) {
             ((BottomNavigationView) requireActivity().findViewById(R.id.bottom_navigation)).
                     getMenu().findItem(R.id.fragment_home).setChecked(true);
-        } /*else if (navBackStackEntry != null &&
+        } */
+/*else if (navBackStackEntry != null &&
                 navBackStackEntry.getDestination().getId() == R.id.fragment_favorite_news) {
             ((BottomNavigationView) requireActivity().findViewById(R.id.bottom_navigation)).
                     getMenu().findItem(R.id.fragment_favorite_news).setChecked(true);
-        }*/
+        }*//*
+
 
         BottomSheetNewsDetailFragment bottomSheetFragment = new BottomSheetNewsDetailFragment();
         Bundle args = new Bundle();
@@ -123,3 +132,4 @@ public class NewsDetailFragment extends Fragment {
         fragmentNewsDetailBinding = null;
     }
 }
+*/

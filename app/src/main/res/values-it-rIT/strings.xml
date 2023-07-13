@@ -71,4 +71,6 @@
     <string name="post_address">Indirizzo del post</string>
     <string name="error_uploading_post">Un errore è avvenuto mentre si caricava il post</string>
     <string name="error_uploading_poi">Un errore è avvenuto mentre si caricava il POI</string>
+    <string name="error_retrieving_post">Errore nel recupero dei post</string>
+    <string name="view_details">Visualizza dettagli</string>
 </resources>

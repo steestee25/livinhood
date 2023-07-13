@@ -73,6 +73,9 @@
     <string name="title" translatable="false">Title</string>
     <string name="description" translatable="false">Description</string>
 
+    <!-- NewsDetailFragment -->
+    <string name="view_details">View details</string>
+
     <!-- Discover -->
     <string name="search_hint">Search places, pictures, ...</string>
     <string name="highlighted">Highlighted</string>
@@ -156,6 +159,9 @@
     <string name="error_retrieving_news">Error in retrieving the news</string>
     <string name="api_key_error">API Key not valid or maximum number of requests reached</string>
     <string name="unexpected_error">Unexpected error</string>
+
+    <string name="error_retrieving_post">Error in retrieving the post</string>
+
     <!-- Strings used for fragments for navigation -->
 
 </resources>
