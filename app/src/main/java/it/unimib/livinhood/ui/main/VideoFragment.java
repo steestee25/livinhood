@@ -1,56 +1,80 @@
 package it.unimib.livinhood.ui.main;
 
-import android.app.Activity;
-import android.content.Intent;
-import android.net.Uri;
+import android.content.Context;
 import android.os.Bundle;
-import android.provider.MediaStore;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Button;
+import android.widget.BaseAdapter;
+import android.widget.GridView;
 import android.widget.ImageView;
 
-import androidx.activity.result.ActivityResultLauncher;
-import androidx.activity.result.contract.ActivityResultContracts;
-import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
+
+import java.util.ArrayList;
 
 import it.unimib.livinhood.R;
 
 public class VideoFragment extends Fragment {
 
-    private Button selectImageButton;
-    private ImageView chosenImage;
-    private ActivityResultLauncher<Intent> galleryLauncher;
+    private GridView gridView;
+    private ArrayList<Integer> imageList;
 
-    @Nullable
     @Override
-    public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
-        View view = inflater.inflate(R.layout.fragment_video, container, false);
+    public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
+        View view = inflater.inflate(R.layout.fragment_my, container, false);
 
-        selectImageButton = view.findViewById(R.id.select_image_button);
-        chosenImage = view.findViewById(R.id.chosen_image);
+        gridView = view.findViewById(R.id.gridView);
+        imageList = new ArrayList<>();
+        // Aggiungi le immagini alla lista
+        imageList.add(R.drawable.bi1);
+        imageList.add(R.drawable.bi2);
+        imageList.add(R.drawable.bi3);
+        imageList.add(R.drawable.bi4);
+        imageList.add(R.drawable.bi5);
+        imageList.add(R.drawable.bi6);
+        // Aggiungi altre immagini
 
-        galleryLauncher = registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
-            if (result.getResultCode() == Activity.RESULT_OK) {
-                Intent data = result.getData();
-                if (data != null) {
-                    Uri selectedImageUri = data.getData();
-                    // Puoi fare qualcosa con l'URI dell'immagine selezionata qui, ad esempio visualizzarla in un'ImageView
-                    chosenImage.setImageURI(selectedImageUri);
-                }
-            }
-        });
-
-        selectImageButton.setOnClickListener(v -> openGallery());
+        ImageAdapter adapter = new ImageAdapter(requireContext(), imageList);
+        gridView.setAdapter(adapter);
 
         return view;
     }
 
-    private void openGallery() {
-        Intent intent = new Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
-        galleryLauncher.launch(intent);
+    private class ImageAdapter extends BaseAdapter {
+        private Context context;
+        private ArrayList<Integer> images;
+
+        public ImageAdapter(Context context, ArrayList<Integer> images) {
+            this.context = context;
+            this.images = images;
+        }
+
+        @Override
+        public int getCount() {
+            return images.size();
+        }
+
+        @Override
+        public Object getItem(int position) {
+            return images.get(position);
+        }
+
+        @Override
+        public long getItemId(int position) {
+            return position;
+        }
+
+        @Override
+        public View getView(int position, View convertView, ViewGroup parent) {
+            if (convertView == null) {
+                convertView = LayoutInflater.from(context).inflate(R.layout.fragment_my_grid_item, parent, false);
+            }
+
+            ImageView imageView = convertView.findViewById(R.id.imageView);
+            imageView.setImageResource(images.get(position));
+
+            return convertView;
+        }
     }
 }

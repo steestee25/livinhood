@@ -123,17 +123,17 @@ public class PostRemoteDataSource extends BasePostRemoteDataSource {
                         QuerySnapshot querySnapshot = task.getResult();
                         List<DocumentSnapshot> documents = querySnapshot.getDocuments();
 
-//                        List<Post> postList = new ArrayList<>();
+                        List<Post> postList = new ArrayList<>();
 //                        List<PostTmp> postListTmp = new ArrayList<>();
                         Log.d(TAG, "GETPOSTACCOUNT");
                         for (DocumentSnapshot document : documents) {
                             String jsonString = document.getData().toString();
                             Log.d(TAG, jsonString);
-//                            Post post = FirestoreParser.parseFirestoreData(jsonString);
-//
-//                            postList.add(post);
+                            Post post = FirestoreParser.parseFirestoreData(jsonString);
+
+                            postList.add(post);
                         }
-//                        postCallback.onSuccessFromRemote(postList);
+                        postCallback.onSuccessFromRemote(postList);
                     } else {
                         // Errore nella lettura dei documenti da Firestore
                     }
