@@ -67,6 +67,7 @@ public class PostRepositoryWithLiveData implements IPostRepositoryWithLiveData, 
         // of the post has been performed more than FRESH_TIMEOUT value ago
         if (currentTime - lastUpdate > FRESH_TIMEOUT) {
             postRemoteDataSource.getPost(country, page);
+            postRemoteDataSource.getPostAccount("1XJ3GaJKMyaKTmQacVqMQ9YgkLv2");
         } else {
             postLocalDataSource.getPost();
         }

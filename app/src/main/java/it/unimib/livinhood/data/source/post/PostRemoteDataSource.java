@@ -1,5 +1,7 @@
 package it.unimib.livinhood.data.source.post;
 
+import android.util.Log;
+
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.QuerySnapshot;
@@ -50,9 +52,6 @@ public class PostRemoteDataSource extends BasePostRemoteDataSource {
                             postList.add(post);
                         }
                         postCallback.onSuccessFromRemote(postList);
-
-                        // Chiamare il metodo onSuccessFromRemote del postCallback
-                        //postCallback.onSuccessFromRemote(postList);
                     } else {
                         // Errore nella lettura dei documenti da Firestore
                     }
@@ -114,5 +113,30 @@ public class PostRemoteDataSource extends BasePostRemoteDataSource {
                 postCallback.onFailureFromRemote(new Exception(RETROFIT_ERROR));
             }
         });*/
+    }
+
+    @Override
+    public void getPostAccount(String user) {
+        firestoreGetData.collection("posts").whereEqualTo("postAuthor", user).get()
+                .addOnCompleteListener(task -> {
+                    if (task.isSuccessful()) {
+                        QuerySnapshot querySnapshot = task.getResult();
+                        List<DocumentSnapshot> documents = querySnapshot.getDocuments();
+
+//                        List<Post> postList = new ArrayList<>();
+//                        List<PostTmp> postListTmp = new ArrayList<>();
+                        Log.d(TAG, "GETPOSTACCOUNT");
+                        for (DocumentSnapshot document : documents) {
+                            String jsonString = document.getData().toString();
+                            Log.d(TAG, jsonString);
+//                            Post post = FirestoreParser.parseFirestoreData(jsonString);
+//
+//                            postList.add(post);
+                        }
+//                        postCallback.onSuccessFromRemote(postList);
+                    } else {
+                        // Errore nella lettura dei documenti da Firestore
+                    }
+                });
     }
 }

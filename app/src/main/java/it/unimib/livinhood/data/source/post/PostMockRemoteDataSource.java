@@ -66,4 +66,9 @@ public class PostMockRemoteDataSource extends BasePostRemoteDataSource {
             postCallback.onFailureFromRemote(new Exception(API_KEY_ERROR));
         }
     }
+
+    @Override
+    public void getPostAccount(String user) {
+
+    }
 }
