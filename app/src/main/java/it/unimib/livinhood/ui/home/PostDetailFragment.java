@@ -22,6 +22,7 @@ import com.google.android.material.bottomnavigation.BottomNavigationView;
 import it.unimib.livinhood.R;
 import it.unimib.livinhood.databinding.FragmentPostDetailBinding;
 import it.unimib.livinhood.model.Post;
+import it.unimib.livinhood.ui.main.MainActivityWithBottomNavigationView;
 
 /**
  * Fragment that shows the post content.
@@ -29,6 +30,8 @@ import it.unimib.livinhood.model.Post;
 public class PostDetailFragment extends Fragment {
 
     private static final String TAG = PostDetailFragment.class.getSimpleName();
+
+    private String postDetailFragmentTitle = null;
 
     private FragmentPostDetailBinding fragmentPostDetailBinding;
 
@@ -62,6 +65,12 @@ public class PostDetailFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
+        Post post = PostDetailFragmentArgs.fromBundle(getArguments()).getPost();
+
+        postDetailFragmentTitle = post.getTitle();
+
+        ((MainActivityWithBottomNavigationView) getActivity()).getSupportActionBar().setTitle(postDetailFragmentTitle);
+
 
         requireActivity().addMenuProvider(new MenuProvider() {
             @Override
@@ -78,7 +87,6 @@ public class PostDetailFragment extends Fragment {
             }
         }, getViewLifecycleOwner(), Lifecycle.State.RESUMED);
 
-        Post post = PostDetailFragmentArgs.fromBundle(getArguments()).getPost();
 
         //Log.d(TAG, String.valueOf(post.getAuthor()));
 
