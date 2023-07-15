@@ -9,7 +9,6 @@ import android.widget.ProgressBar;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
-import androidx.appcompat.content.res.AppCompatResources;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
@@ -17,7 +16,7 @@ import com.bumptech.glide.Glide;
 import java.util.List;
 
 import it.unimib.livinhood.R;
-import it.unimib.livinhood.model.News;
+import it.unimib.livinhood.model.news.News;
 import it.unimib.livinhood.util.DateTimeUtil;
 
 /**

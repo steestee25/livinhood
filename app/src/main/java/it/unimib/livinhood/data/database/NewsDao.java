@@ -9,7 +9,7 @@ import androidx.room.Update;
 
 import java.util.List;
 
-import it.unimib.livinhood.model.News;
+import it.unimib.livinhood.model.news.News;
 
 /**
  * Data Access Object (DAO) that provides methods that can be used to query,

@@ -1,4 +1,4 @@
-package it.unimib.livinhood.model;
+package it.unimib.livinhood.model.post_user;
 
 import android.os.Parcel;
 import android.os.Parcelable;
@@ -8,28 +8,30 @@ import com.google.gson.annotations.SerializedName;
 
 import java.util.List;
 
+import it.unimib.livinhood.model.Post;
+
 // classe con lista di post
-public class PostResponse implements Parcelable {
-    private static final String TAG = PostResponse.class.getSimpleName();
+public class PostUserResponse implements Parcelable {
+    private static final String TAG = PostUserResponse.class.getSimpleName();
 
     private boolean isLoading;
 
     @SerializedName("documents")
-    private List<Post> postList;
+    private List<PostUser> postList;
 
-    public PostResponse() {}
+    public PostUserResponse() {}
 
-    public PostResponse(List<Post> postList) {
+    public PostUserResponse(List<PostUser> postList) {
         this.postList = postList;
 
         Log.d(TAG, "!!!!!!!!!!!! " + postList);
     }
 
-    public List<Post> getPostList() {
+    public List<PostUser> getPostList() {
         return postList;
     }
 
-    public void setPostList(List<Post> postList) {
+    public void setPostList(List<PostUser> postList) {
         this.postList = postList;
     }
 
@@ -61,23 +63,23 @@ public class PostResponse implements Parcelable {
 
     public void readFromParcel(Parcel source) {
         this.isLoading = source.readByte() != 0;
-        this.postList = source.createTypedArrayList(Post.CREATOR);
+        this.postList = source.createTypedArrayList(PostUser.CREATOR);
     }
 
-    protected PostResponse(Parcel in) {
+    protected PostUserResponse(Parcel in) {
         this.isLoading = in.readByte() != 0;
-        this.postList = in.createTypedArrayList(Post.CREATOR);
+        this.postList = in.createTypedArrayList(PostUser.CREATOR);
     }
 
-    public static final Creator<PostResponse> CREATOR = new Creator<PostResponse>() {
+    public static final Creator<PostUserResponse> CREATOR = new Creator<PostUserResponse>() {
         @Override
-        public PostResponse createFromParcel(Parcel source) {
-            return new PostResponse(source);
+        public PostUserResponse createFromParcel(Parcel source) {
+            return new PostUserResponse(source);
         }
 
         @Override
-        public PostResponse[] newArray(int size) {
-            return new PostResponse[size];
+        public PostUserResponse[] newArray(int size) {
+            return new PostUserResponse[size];
         }
     };
 }

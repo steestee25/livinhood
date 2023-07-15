@@ -12,8 +12,9 @@ import java.util.List;
 
 import it.unimib.livinhood.data.database.PostDao;
 import it.unimib.livinhood.data.database.PostRoomDatabase;
+import it.unimib.livinhood.data.database.PostUserRoomDatabase;
 import it.unimib.livinhood.model.Post;
-import it.unimib.livinhood.model.PostApiResponse;
+import it.unimib.livinhood.model.post.PostApiResponse;
 import it.unimib.livinhood.util.DataEncryptionUtil;
 import it.unimib.livinhood.util.SharedPreferencesUtil;
 
@@ -166,7 +167,7 @@ public class PostLocalDataSource extends BasePostLocalDataSource {
     @Override
     public void insertPost(List<Post> postList) {
         Log.d(TAG, "AAAAAAAAAAAAAAAAAAAAA" + postList);
-        PostRoomDatabase.databaseWriteExecutor.execute(() -> {
+        PostUserRoomDatabase.databaseWriteExecutor.execute(() -> {
             if (postList != null) {
 
                 // Reads the news from the database

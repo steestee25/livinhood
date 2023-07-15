@@ -12,7 +12,7 @@ import androidx.room.RoomDatabase;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-import it.unimib.livinhood.model.News;
+import it.unimib.livinhood.model.news.News;
 
 /**
  * Main access point for the underlying connection to the local database.

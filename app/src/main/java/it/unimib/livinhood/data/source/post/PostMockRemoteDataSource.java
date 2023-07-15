@@ -8,7 +8,7 @@ import org.json.JSONException;
 
 import java.io.IOException;
 
-import it.unimib.livinhood.model.PostApiResponse;
+import it.unimib.livinhood.model.post.PostApiResponse;
 import it.unimib.livinhood.util.JSONPostParserUtil;
 
 /**
@@ -65,10 +65,5 @@ public class PostMockRemoteDataSource extends BasePostRemoteDataSource {
         } else {
             postCallback.onFailureFromRemote(new Exception(API_KEY_ERROR));
         }
-    }
-
-    @Override
-    public void getPostAccount(String user) {
-
     }
 }

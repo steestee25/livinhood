@@ -10,7 +10,7 @@ import java.util.Set;
 
 import it.unimib.livinhood.data.repository.user.IUserRepository;
 import it.unimib.livinhood.model.Result;
-import it.unimib.livinhood.model.User;
+import it.unimib.livinhood.model.user.User;
 
 public class UserViewModel extends ViewModel {
     private static final String TAG = UserViewModel.class.getSimpleName();

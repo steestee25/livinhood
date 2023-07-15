@@ -42,8 +42,8 @@ import java.util.Set;
 
 import it.unimib.livinhood.R;
 import it.unimib.livinhood.data.repository.user.IUserRepository;
-import it.unimib.livinhood.model.News;
-import it.unimib.livinhood.model.NewsSource;
+import it.unimib.livinhood.model.news.News;
+import it.unimib.livinhood.model.news.NewsSource;
 import it.unimib.livinhood.ui.main.MainActivityWithBottomNavigationView;
 import it.unimib.livinhood.ui.welcome.UserViewModel;
 import it.unimib.livinhood.ui.welcome.UserViewModelFactory;

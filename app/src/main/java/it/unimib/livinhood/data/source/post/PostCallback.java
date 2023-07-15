@@ -3,7 +3,7 @@ package it.unimib.livinhood.data.source.post;
 import java.util.List;
 
 import it.unimib.livinhood.model.Post;
-import it.unimib.livinhood.model.PostApiResponse;
+import it.unimib.livinhood.model.post.PostApiResponse;
 
 /**
  * Interface to send data from DataSource to Repositories
@@ -12,6 +12,7 @@ import it.unimib.livinhood.model.PostApiResponse;
 public interface PostCallback {
     void onSuccessFromRemote(PostApiResponse postApiResponse, long lastUpdate);
     void onSuccessFromRemote(List<Post> postList);
+    void onSuccessFromRemoteUserPost(List<Post> postList);
 
     void onFailureFromRemote(Exception exception);
     void onSuccessFromLocal(PostApiResponse postApiResponse);

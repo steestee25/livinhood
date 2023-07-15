@@ -2,7 +2,7 @@ package it.unimib.livinhood.data.source.news;
 
 import java.util.List;
 
-import it.unimib.livinhood.model.News;
+import it.unimib.livinhood.model.news.News;
 
 /**
  * Base class to get the user favorite news from a remote source.

@@ -1,7 +1,6 @@
 package it.unimib.livinhood.util;
 
 import android.app.Application;
-import android.content.Context;
 import android.util.JsonReader;
 import android.util.JsonToken;
 
@@ -20,9 +19,9 @@ import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 
-import it.unimib.livinhood.model.News;
-import it.unimib.livinhood.model.NewsApiResponse;
-import it.unimib.livinhood.model.NewsSource;
+import it.unimib.livinhood.model.news.News;
+import it.unimib.livinhood.model.news.NewsApiResponse;
+import it.unimib.livinhood.model.news.NewsSource;
 
 /**
  * Utility class to show different ways to parse a JSON file.

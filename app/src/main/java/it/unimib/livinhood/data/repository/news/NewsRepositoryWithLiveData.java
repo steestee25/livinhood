@@ -13,9 +13,9 @@ import it.unimib.livinhood.data.source.news.BaseFavoriteNewsDataSource;
 import it.unimib.livinhood.data.source.news.BaseNewsLocalDataSource;
 import it.unimib.livinhood.data.source.news.BaseNewsRemoteDataSource;
 import it.unimib.livinhood.data.source.news.NewsCallback;
-import it.unimib.livinhood.model.News;
-import it.unimib.livinhood.model.NewsApiResponse;
-import it.unimib.livinhood.model.NewsResponse;
+import it.unimib.livinhood.model.news.News;
+import it.unimib.livinhood.model.news.NewsApiResponse;
+import it.unimib.livinhood.model.news.NewsResponse;
 import it.unimib.livinhood.model.Result;
 
 /*

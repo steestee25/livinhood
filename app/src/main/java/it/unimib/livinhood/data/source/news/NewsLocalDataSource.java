@@ -10,8 +10,8 @@ import java.util.List;
 
 import it.unimib.livinhood.data.database.NewsDao;
 import it.unimib.livinhood.data.database.NewsRoomDatabase;
-import it.unimib.livinhood.model.News;
-import it.unimib.livinhood.model.NewsApiResponse;
+import it.unimib.livinhood.model.news.News;
+import it.unimib.livinhood.model.news.NewsApiResponse;
 import it.unimib.livinhood.util.DataEncryptionUtil;
 import it.unimib.livinhood.util.SharedPreferencesUtil;
 

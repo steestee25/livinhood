@@ -36,7 +36,7 @@ import java.security.GeneralSecurityException;
 import it.unimib.livinhood.R;
 import it.unimib.livinhood.databinding.FragmentRegisterBinding;
 import it.unimib.livinhood.model.Result;
-import it.unimib.livinhood.model.User;
+import it.unimib.livinhood.model.user.User;
 import it.unimib.livinhood.util.DataEncryptionUtil;
 
 /**

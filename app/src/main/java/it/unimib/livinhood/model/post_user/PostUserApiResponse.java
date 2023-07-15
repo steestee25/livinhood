@@ -1,23 +1,25 @@
-package it.unimib.livinhood.model;
+package it.unimib.livinhood.model.post_user;
 
 import android.os.Parcel;
 
 import java.util.List;
+
+import it.unimib.livinhood.model.Post;
 
 /**
  * Class to represent the API response of NewsAPI.org (https://newsapi.org)
  * associated with the endpoint "Top headlines" - /v2/top-headlines.
  */
 // classe che estende PostResponse aggiungendo i parametri ricevuti nel caso di chiamata ad API
-public class PostApiResponse extends PostResponse {
+public class PostUserApiResponse extends PostUserResponse {
     private String status;
     private int totalResults;
 
-    public PostApiResponse() {
+    public PostUserApiResponse() {
         super();
     }
 
-    public PostApiResponse(String status, int totalResults, List<Post> documents) {
+    public PostUserApiResponse(String status, int totalResults, List<PostUser> documents) {
         super(documents);
         /*this.status = status;
         this.totalResults = totalResults;*/
@@ -65,21 +67,21 @@ public class PostApiResponse extends PostResponse {
         this.totalResults = source.readInt();
     }
 
-    protected PostApiResponse(Parcel in) {
+    protected PostUserApiResponse(Parcel in) {
         super(in);
         this.status = in.readString();
         this.totalResults = in.readInt();
     }
 
-    public static final Creator<PostApiResponse> CREATOR = new Creator<PostApiResponse>() {
+    public static final Creator<PostUserApiResponse> CREATOR = new Creator<PostUserApiResponse>() {
         @Override
-        public PostApiResponse createFromParcel(Parcel source) {
-            return new PostApiResponse(source);
+        public PostUserApiResponse createFromParcel(Parcel source) {
+            return new PostUserApiResponse(source);
         }
 
         @Override
-        public PostApiResponse[] newArray(int size) {
-            return new PostApiResponse[size];
+        public PostUserApiResponse[] newArray(int size) {
+            return new PostUserApiResponse[size];
         }
     };
 }

@@ -2,8 +2,8 @@ package it.unimib.livinhood.data.source.news;
 
 import java.util.List;
 
-import it.unimib.livinhood.model.News;
-import it.unimib.livinhood.model.NewsApiResponse;
+import it.unimib.livinhood.model.news.News;
+import it.unimib.livinhood.model.news.NewsApiResponse;
 
 /**
  * Interface to send data from DataSource to Repositories

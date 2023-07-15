@@ -13,7 +13,7 @@ import it.unimib.livinhood.R;
 import it.unimib.livinhood.data.database.PostDao;
 import it.unimib.livinhood.data.database.PostRoomDatabase;
 import it.unimib.livinhood.model.Post;
-import it.unimib.livinhood.model.PostApiResponse;
+import it.unimib.livinhood.model.post.PostApiResponse;
 import it.unimib.livinhood.util.JSONPostParserUtil;
 import it.unimib.livinhood.util.ServiceLocator;
 

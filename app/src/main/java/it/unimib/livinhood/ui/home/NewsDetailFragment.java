@@ -23,7 +23,7 @@ import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 import it.unimib.livinhood.R;
 import it.unimib.livinhood.databinding.FragmentNewsDetailBinding;
-import it.unimib.livinhood.model.News;
+import it.unimib.livinhood.model.news.News;
 import it.unimib.livinhood.ui.main.BottomSheetFragment;
 
 */

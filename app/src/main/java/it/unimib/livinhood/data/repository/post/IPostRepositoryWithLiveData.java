@@ -11,7 +11,7 @@ public interface IPostRepositoryWithLiveData {
 
     void fetchPost(String country, int page);
 
-    MutableLiveData<Result> getFavoritePost(boolean firstLoading);
+    MutableLiveData<Result> getUserPost(boolean firstLoading, String user);
 
     void updatePost(Post post);
 

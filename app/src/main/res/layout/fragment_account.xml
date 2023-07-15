@@ -152,24 +152,21 @@
                 android:textStyle="bold" />
 
             <com.google.android.material.card.MaterialCardView
-                android:id="@+id/cardview_post"
                 style="?attr/materialCardViewElevatedStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_margin="8dp"
                 app:cardBackgroundColor="?attr/colorSurface"
-                android:layout_marginBottom="5dp"
                 app:cardCornerRadius="8dp">
 
-                <GridView
-                    android:id="@+id/gridView"
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/recyclerView"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:numColumns="3"
-                    android:horizontalSpacing="8dp"
-                    android:verticalSpacing="8dp"
+                    android:layout_height="match_parent"
                     android:layout_marginTop="5dp"
                     android:layout_marginBottom="5dp"
-                    android:layout_marginLeft="5dp"/>
+                    android:layout_marginLeft="8dp"/>
+
             </com.google.android.material.card.MaterialCardView>
         </LinearLayout>
     </ScrollView>

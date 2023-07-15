@@ -21,7 +21,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import it.unimib.livinhood.model.Post;
-import it.unimib.livinhood.model.PostApiResponse;
+import it.unimib.livinhood.model.post.PostApiResponse;
 
 /**
  * Utility class to show different ways to parse a JSON file.

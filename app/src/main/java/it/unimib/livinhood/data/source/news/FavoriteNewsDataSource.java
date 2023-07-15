@@ -17,7 +17,7 @@ import com.google.firebase.database.FirebaseDatabase;
 import java.util.ArrayList;
 import java.util.List;
 
-import it.unimib.livinhood.model.News;
+import it.unimib.livinhood.model.news.News;
 
 /**
  * Class to get the user favorite news using Firebase Realtime Database.

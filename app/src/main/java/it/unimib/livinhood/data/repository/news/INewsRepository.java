@@ -1,6 +1,6 @@
 package it.unimib.livinhood.data.repository.news;
 
-import it.unimib.livinhood.model.News;
+import it.unimib.livinhood.model.news.News;
 
 /**
  * Interface for Repositories that manage News objects.

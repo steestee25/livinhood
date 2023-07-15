@@ -1,4 +1,4 @@
-package it.unimib.livinhood.model;
+package it.unimib.livinhood.model.user;
 
 import android.os.Parcel;
 import android.os.Parcelable;

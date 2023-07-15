@@ -7,7 +7,7 @@ import static it.unimib.livinhood.util.Constants.TOP_HEADLINES_PAGE_SIZE_VALUE;
 import androidx.annotation.NonNull;
 
 import it.unimib.livinhood.data.service.NewsApiService;
-import it.unimib.livinhood.model.NewsApiResponse;
+import it.unimib.livinhood.model.news.NewsApiResponse;
 import it.unimib.livinhood.util.ServiceLocator;
 import retrofit2.Call;
 import retrofit2.Callback;

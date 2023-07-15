@@ -23,7 +23,7 @@ public class PostViewModel extends ViewModel {
 
     // Result perchè: operazione potrebbe andare a buon fine oppure dovrei mostrare errore
     private MutableLiveData<Result> postListLiveData;
-    private MutableLiveData<Result> favoritePostListLiveData;
+    private MutableLiveData<Result> userPostListLiveData;
 
     public PostViewModel(IPostRepositoryWithLiveData iPostRepositoryWithLiveData) {
         this.postRepositoryWithLiveData = iPostRepositoryWithLiveData;
@@ -42,8 +42,6 @@ public class PostViewModel extends ViewModel {
             fetchPost(country, lastUpdate);
         }
 
-
-
         /* dato che chiamata è in background, non è detto che siano subito pronti i dati,
         quindi in HomeFragment devo fare getPost(...).observe(...)*/
         return postListLiveData;
@@ -54,11 +52,11 @@ public class PostViewModel extends ViewModel {
      * list of favorite post to the Fragment/Activity.
      * @return The LiveData object associated with the list of favorite post.
      */
-    public MutableLiveData<Result> getFavoritePostLiveData(boolean isFirstLoading) {
-        if (favoritePostListLiveData == null) {
-            getFavoritePost(isFirstLoading);
+    public MutableLiveData<Result> getUserPostLiveData(boolean isFirstLoading, String user) {
+        if (userPostListLiveData == null) {
+            getUserPost(isFirstLoading, user);
         }
-        return favoritePostListLiveData;
+        return userPostListLiveData;
     }
 
     /**
@@ -85,8 +83,8 @@ public class PostViewModel extends ViewModel {
      * It uses the Repository to get the list of favorite post
      * and to associate it with the LiveData object.
      */
-    private void getFavoritePost(boolean firstLoading) {
-        favoritePostListLiveData = postRepositoryWithLiveData.getFavoritePost(firstLoading);
+    private void getUserPost(boolean firstLoading, String user) {
+        userPostListLiveData = postRepositoryWithLiveData.getUserPost(firstLoading, user);
     }
 
     /**

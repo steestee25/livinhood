@@ -8,7 +8,7 @@ import org.json.JSONException;
 
 import java.io.IOException;
 
-import it.unimib.livinhood.model.NewsApiResponse;
+import it.unimib.livinhood.model.news.NewsApiResponse;
 import it.unimib.livinhood.util.JSONParserUtil;
 
 /**

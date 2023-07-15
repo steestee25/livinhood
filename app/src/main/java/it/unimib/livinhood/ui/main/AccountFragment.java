@@ -1,6 +1,8 @@
 package it.unimib.livinhood.ui.main;
 
-import android.content.Context;
+import static it.unimib.livinhood.util.Constants.LAST_UPDATE;
+import static it.unimib.livinhood.util.Constants.SHARED_PREFERENCES_FILE_NAME;
+
 import android.os.Bundle;
 import android.util.Log;
 import android.view.LayoutInflater;
@@ -9,7 +11,6 @@ import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.BaseAdapter;
 import android.widget.GridView;
 import android.widget.ImageView;
 import android.widget.TextView;
@@ -21,15 +22,27 @@ import androidx.fragment.app.Fragment;
 import androidx.lifecycle.Lifecycle;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.Navigation;
+import androidx.recyclerview.widget.GridLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
+import com.google.android.material.snackbar.Snackbar;
 
 import java.util.ArrayList;
+import java.util.List;
 
 import it.unimib.livinhood.R;
+import it.unimib.livinhood.adapter.PostUserRecyclerViewAdapter;
+import it.unimib.livinhood.data.repository.post_user.IPostUserRepositoryWithLiveData;
 import it.unimib.livinhood.data.repository.user.IUserRepository;
+import it.unimib.livinhood.model.Result;
+import it.unimib.livinhood.model.post_user.PostUser;
 import it.unimib.livinhood.ui.welcome.UserViewModel;
 import it.unimib.livinhood.ui.welcome.UserViewModelFactory;
+import it.unimib.livinhood.util.Constants;
 import it.unimib.livinhood.util.DataEncryptionUtil;
+import it.unimib.livinhood.util.ErrorMessagesUtil;
 import it.unimib.livinhood.util.ServiceLocator;
+import it.unimib.livinhood.util.SharedPreferencesUtil;
 
 
 public class AccountFragment extends Fragment {
@@ -37,6 +50,8 @@ public class AccountFragment extends Fragment {
     private static final String TAG = AccountFragment.class.getSimpleName();
 
     private UserViewModel userViewModel;
+    private PostUserViewModel postUserViewModel;
+
     DataEncryptionUtil dataEncryptionUtil;
     private TextView textViewUsername;
 
@@ -44,6 +59,10 @@ public class AccountFragment extends Fragment {
 
     private GridView gridView;
     private ArrayList<Integer> imageList;
+
+    private RecyclerView recyclerView;
+    private PostUserRecyclerViewAdapter adapter;
+    private List<PostUser> postList;
 
 
     public AccountFragment() {
@@ -64,6 +83,24 @@ public class AccountFragment extends Fragment {
         userViewModel = new ViewModelProvider(
                 requireActivity(),
                 new UserViewModelFactory(userRepository)).get(UserViewModel.class);
+
+
+        IPostUserRepositoryWithLiveData postUserRepositoryWithLiveData =
+                ServiceLocator.getInstance().getPostUserRepository(
+                        requireActivity().getApplication());
+
+        if (postUserRepositoryWithLiveData != null) {
+            // This is the way to create a ViewModel with custom parameters
+            // (see PostViewModelFactory class for the implementation details)
+            postUserViewModel = new ViewModelProvider(
+                    requireActivity(),
+                    new PostUserViewModelFactory(postUserRepositoryWithLiveData)).get(PostUserViewModel.class);
+        } else {
+            Snackbar.make(requireActivity().findViewById(android.R.id.content),
+                    getString(R.string.unexpected_error), Snackbar.LENGTH_SHORT).show();
+        }
+        postList = new ArrayList<>();
+
         dataEncryptionUtil = new DataEncryptionUtil(requireActivity().getApplication());
     }
 
@@ -72,22 +109,6 @@ public class AccountFragment extends Fragment {
                              Bundle savedInstanceState) {
         // Inflate the layout for this fragment
         View view = inflater.inflate(R.layout.fragment_account, container, false);
-
-        gridView = view.findViewById(R.id.gridView);
-        imageList = new ArrayList<>();
-        // Aggiungi le immagini alla lista
-        imageList.add(R.drawable.bi1);
-        imageList.add(R.drawable.bi2);
-        imageList.add(R.drawable.bi3);
-        imageList.add(R.drawable.bi4);
-        imageList.add(R.drawable.bi5);
-        imageList.add(R.drawable.bi6);
-        imageList.add(R.drawable.bi7);
-        imageList.add(R.drawable.bi8);
-        imageList.add(R.drawable.bi9);
-
-        AccountFragment.ImageAdapter adapter = new AccountFragment.ImageAdapter(requireContext(), imageList);
-        gridView.setAdapter(adapter);
 
         return view;
     }
@@ -149,42 +170,74 @@ public class AccountFragment extends Fragment {
             // associated with a menu icon is called twice
         }, getViewLifecycleOwner(), Lifecycle.State.RESUMED);
 
-    }
 
-    private class ImageAdapter extends BaseAdapter {
-        private Context context;
-        private ArrayList<Integer> images;
+        recyclerView = view.findViewById(R.id.recyclerView);
+        recyclerView.setLayoutManager(new GridLayoutManager(requireContext(), 3));
 
-        public ImageAdapter(Context context, ArrayList<Integer> images) {
-            this.context = context;
-            this.images = images;
-        }
+        postList = new ArrayList<>();
 
-        @Override
-        public int getCount() {
-            return images.size();
-        }
+//        // Aggiungi le immagini alla lista
+//        postList.add(new PostUser("Author 1", "Title 1", "Date 1"));
+//        postList.add(new PostUser("Author 2", "Title 2", "Date 2"));
+//        postList.add(new PostUser("Author 3", "Title 3", "Date 3"));
+//        postList.add(new PostUser("Author 4", "Title 4", "Date 4"));
+//        postList.add(new PostUser("Author 5", "Title 5", "Date 5"));
+//        postList.add(new PostUser("Author 6", "Title 6", "Date 6"));
+//        postList.add(new PostUser("Author 7", "Title 7", "Date 7"));
+//        postList.add(new PostUser("Author 8", "Title 8", "Date 8"));
+//        postList.add(new PostUser("Author 9", "Title 9", "Date 9"));
 
-        @Override
-        public Object getItem(int position) {
-            return images.get(position);
-        }
-
-        @Override
-        public long getItemId(int position) {
-            return position;
-        }
-
-        @Override
-        public View getView(int position, View convertView, ViewGroup parent) {
-            if (convertView == null) {
-                convertView = LayoutInflater.from(context).inflate(R.layout.fragment_my_grid_item, parent, false);
+        adapter = new PostUserRecyclerViewAdapter(postList, requireActivity().getApplication(), new PostUserRecyclerViewAdapter.OnItemClickListener() {
+            @Override
+            public void onPostItemClick(PostUser post) {
+                Snackbar snackbar = Snackbar
+                        .make(getView(), post.getTitle(), Snackbar.LENGTH_LONG);
+                snackbar.show();
             }
 
-            ImageView imageView = convertView.findViewById(R.id.imageView);
-            imageView.setImageResource(images.get(position));
+            @Override
+            public void onFavoriteButtonPressed(int position) {
+                // Azioni da eseguire quando viene premuto il pulsante Preferiti
+            }
+        });
 
-            return convertView;
+        recyclerView.setAdapter(adapter);
+
+        SharedPreferencesUtil sharedPreferencesUtil =
+                new SharedPreferencesUtil(requireActivity().getApplication());
+
+//        boolean isFirstLoading = sharedPreferencesUtil.readBooleanData(Constants.SHARED_PREFERENCES_FILE_NAME,
+//                Constants.SHARED_PREFERENCES_FIRST_LOADING);
+        boolean isFirstLoading = true;
+
+        String lastUpdate = "0";
+        if (sharedPreferencesUtil.readStringData(
+                SHARED_PREFERENCES_FILE_NAME, LAST_UPDATE) != null) {
+            lastUpdate = sharedPreferencesUtil.readStringData(
+                    SHARED_PREFERENCES_FILE_NAME, LAST_UPDATE);
         }
+
+        // TODO mettere userid dinamico
+        postUserViewModel.getPost("1XJ3GaJKMyaKTmQacVqMQ9YgkLv2", Long.parseLong(lastUpdate)).observe(getViewLifecycleOwner(), result -> {
+            if (result != null) {
+                if (result.isSuccess()) {
+                    postList.clear();
+                    postList.addAll(((Result.PostUserResponseSuccess)result).getData().getPostList());
+                    adapter.notifyDataSetChanged();
+                    if (isFirstLoading) {
+                        sharedPreferencesUtil.writeBooleanData(Constants.SHARED_PREFERENCES_FILE_NAME,
+                                Constants.SHARED_PREFERENCES_FIRST_LOADING, false);
+                    }
+                } else {
+                    ErrorMessagesUtil errorMessagesUtil =
+                            new ErrorMessagesUtil(requireActivity().getApplication());
+                    Snackbar.make(view, errorMessagesUtil.
+                                    getErrorMessage(((Result.Error)result).getMessage()),
+                            Snackbar.LENGTH_SHORT).show();
+                }
+//                progressBar.setVisibility(View.GONE);
+            }
+        });
     }
+
 }

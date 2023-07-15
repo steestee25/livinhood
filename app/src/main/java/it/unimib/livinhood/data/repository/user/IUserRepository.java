@@ -8,7 +8,7 @@ import java.util.Map;
 import java.util.Set;
 
 import it.unimib.livinhood.model.Result;
-import it.unimib.livinhood.model.User;
+import it.unimib.livinhood.model.user.User;
 
 public interface IUserRepository {
     MutableLiveData<Result> getUser(String email, String password, boolean isUserRegistered);

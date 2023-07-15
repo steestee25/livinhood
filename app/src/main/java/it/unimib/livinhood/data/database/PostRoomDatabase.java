@@ -13,17 +13,33 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 import it.unimib.livinhood.model.Post;
+import it.unimib.livinhood.model.post_user.PostUser;
 
 /**
  * Main access point for the underlying connection to the local database.
  * https://developer.android.com/reference/kotlin/androidx/room/Database
  */
-@Database(entities = {Post.class}, version = DATABASE_VERSION)
+@Database(entities = {Post.class, PostUser.class}, version = DATABASE_VERSION)
 public abstract class PostRoomDatabase extends RoomDatabase {
 
     public abstract PostDao postDao();
+    public abstract PostUserDao postUserDao();
 
     private static volatile PostRoomDatabase INSTANCE;
+    private static final int NUMBER_OF_THREADS = Runtime.getRuntime().availableProcessors();
+    public static final ExecutorService databaseWriteExecutor =
+            Executors.newFixedThreadPool(NUMBER_OF_THREADS);
+
+    public static PostRoomDatabase getDatabase(Context context) {
+        if (INSTANCE == null) {
+            INSTANCE = Room.databaseBuilder(context.getApplicationContext(),
+                            PostRoomDatabase.class, "mydatabase")
+                    .build();
+        }
+        return INSTANCE;
+    }
+
+    /*private static volatile PostRoomDatabase INSTANCE;
     private static final int NUMBER_OF_THREADS = Runtime.getRuntime().availableProcessors();
     public static final ExecutorService databaseWriteExecutor =
             Executors.newFixedThreadPool(NUMBER_OF_THREADS);
@@ -38,5 +54,5 @@ public abstract class PostRoomDatabase extends RoomDatabase {
             }
         }
         return INSTANCE;
-    }
+    }*/
 }

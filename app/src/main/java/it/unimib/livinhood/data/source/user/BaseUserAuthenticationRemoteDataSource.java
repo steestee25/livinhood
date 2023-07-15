@@ -1,7 +1,7 @@
 package it.unimib.livinhood.data.source.user;
 
 import it.unimib.livinhood.data.repository.user.UserResponseCallback;
-import it.unimib.livinhood.model.User;
+import it.unimib.livinhood.model.user.User;
 
 /**
  * Base class to manage the user authentication.

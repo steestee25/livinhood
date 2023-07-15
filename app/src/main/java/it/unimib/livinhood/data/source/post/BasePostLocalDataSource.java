@@ -3,7 +3,7 @@ package it.unimib.livinhood.data.source.post;
 import java.util.List;
 
 import it.unimib.livinhood.model.Post;
-import it.unimib.livinhood.model.PostApiResponse;
+import it.unimib.livinhood.model.post.PostApiResponse;
 
 /**
  * Base class to get news from a local source.

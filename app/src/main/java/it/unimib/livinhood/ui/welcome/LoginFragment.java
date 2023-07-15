@@ -49,7 +49,7 @@ import java.security.GeneralSecurityException;
 import it.unimib.livinhood.R;
 import it.unimib.livinhood.data.repository.user.IUserRepository;
 import it.unimib.livinhood.model.Result;
-import it.unimib.livinhood.model.User;
+import it.unimib.livinhood.model.user.User;
 import it.unimib.livinhood.ui.main.MainActivityWithBottomNavigationView;
 import it.unimib.livinhood.ui.preferences.NewsPreferencesActivity;
 import it.unimib.livinhood.util.DataEncryptionUtil;

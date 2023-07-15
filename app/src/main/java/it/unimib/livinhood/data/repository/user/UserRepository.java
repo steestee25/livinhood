@@ -12,10 +12,10 @@ import it.unimib.livinhood.data.source.news.BaseNewsLocalDataSource;
 import it.unimib.livinhood.data.source.news.NewsCallback;
 import it.unimib.livinhood.data.source.user.BaseUserAuthenticationRemoteDataSource;
 import it.unimib.livinhood.data.source.user.BaseUserDataRemoteDataSource;
-import it.unimib.livinhood.model.News;
-import it.unimib.livinhood.model.NewsApiResponse;
+import it.unimib.livinhood.model.news.News;
+import it.unimib.livinhood.model.news.NewsApiResponse;
 import it.unimib.livinhood.model.Result;
-import it.unimib.livinhood.model.User;
+import it.unimib.livinhood.model.user.User;
 
 /**
  * Repository class to get the user information.

@@ -5,7 +5,7 @@ import static it.unimib.livinhood.util.Constants.TOP_HEADLINES_ENDPOINT;
 import static it.unimib.livinhood.util.Constants.TOP_HEADLINES_PAGE_PARAMETER;
 import static it.unimib.livinhood.util.Constants.TOP_HEADLINES_PAGE_SIZE_PARAMETER;
 
-import it.unimib.livinhood.model.NewsApiResponse;
+import it.unimib.livinhood.model.news.NewsApiResponse;
 import retrofit2.Call;
 import retrofit2.http.GET;
 import retrofit2.http.Header;

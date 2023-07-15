@@ -1,27 +1,28 @@
-package it.unimib.livinhood.model;
+package it.unimib.livinhood.model.post;
 
 import android.os.Parcel;
-import android.os.Parcelable;
 
 import java.util.List;
+
+import it.unimib.livinhood.model.Post;
 
 /**
  * Class to represent the API response of NewsAPI.org (https://newsapi.org)
  * associated with the endpoint "Top headlines" - /v2/top-headlines.
  */
-// classe che estende NewsResponse aggiungendo i parametri ricevuti nel caso di chiamata ad API
-public class NewsApiResponse extends NewsResponse {
+// classe che estende PostResponse aggiungendo i parametri ricevuti nel caso di chiamata ad API
+public class PostApiResponse extends PostResponse {
     private String status;
     private int totalResults;
 
-    public NewsApiResponse() {
+    public PostApiResponse() {
         super();
     }
 
-    public NewsApiResponse(String status, int totalResults, List<News> articles) {
-        super(articles);
-        this.status = status;
-        this.totalResults = totalResults;
+    public PostApiResponse(String status, int totalResults, List<Post> documents) {
+        super(documents);
+        /*this.status = status;
+        this.totalResults = totalResults;*/
     }
 
     public String getStatus() {
@@ -42,7 +43,7 @@ public class NewsApiResponse extends NewsResponse {
 
     @Override
     public String toString() {
-        return "NewsApiResponse{" +
+        return "PostApiResponse{" +
                 "status='" + status + '\'' +
                 ", totalResults=" + totalResults +
                 '}';
@@ -66,21 +67,21 @@ public class NewsApiResponse extends NewsResponse {
         this.totalResults = source.readInt();
     }
 
-    protected NewsApiResponse(Parcel in) {
+    protected PostApiResponse(Parcel in) {
         super(in);
         this.status = in.readString();
         this.totalResults = in.readInt();
     }
 
-    public static final Creator<NewsApiResponse> CREATOR = new Creator<NewsApiResponse>() {
+    public static final Creator<PostApiResponse> CREATOR = new Creator<PostApiResponse>() {
         @Override
-        public NewsApiResponse createFromParcel(Parcel source) {
-            return new NewsApiResponse(source);
+        public PostApiResponse createFromParcel(Parcel source) {
+            return new PostApiResponse(source);
         }
 
         @Override
-        public NewsApiResponse[] newArray(int size) {
-            return new NewsApiResponse[size];
+        public PostApiResponse[] newArray(int size) {
+            return new PostApiResponse[size];
         }
     };
 }

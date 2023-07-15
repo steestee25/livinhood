@@ -12,10 +12,9 @@ import java.util.List;
 import it.unimib.livinhood.R;
 import it.unimib.livinhood.data.database.NewsDao;
 import it.unimib.livinhood.data.database.NewsRoomDatabase;
-import it.unimib.livinhood.model.News;
-import it.unimib.livinhood.model.NewsApiResponse;
+import it.unimib.livinhood.model.news.News;
+import it.unimib.livinhood.model.news.NewsApiResponse;
 import it.unimib.livinhood.util.JSONParserUtil;
-import it.unimib.livinhood.util.ResponseCallback;
 import it.unimib.livinhood.util.ServiceLocator;
 
 /**

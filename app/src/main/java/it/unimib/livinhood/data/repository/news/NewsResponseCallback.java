@@ -2,7 +2,7 @@ package it.unimib.livinhood.data.repository.news;
 
 import java.util.List;
 
-import it.unimib.livinhood.model.News;
+import it.unimib.livinhood.model.news.News;
 
 /**
  * Interface to send data from Repositories that implement

@@ -36,8 +36,8 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.atomic.AtomicReference;
 
-import it.unimib.livinhood.model.News;
-import it.unimib.livinhood.model.User;
+import it.unimib.livinhood.model.news.News;
+import it.unimib.livinhood.model.user.User;
 import it.unimib.livinhood.util.SharedPreferencesUtil;
 
 /**

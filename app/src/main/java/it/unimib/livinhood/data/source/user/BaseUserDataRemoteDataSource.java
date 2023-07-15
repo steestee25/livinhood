@@ -6,7 +6,7 @@ import java.util.Map;
 import java.util.Set;
 
 import it.unimib.livinhood.data.repository.user.UserResponseCallback;
-import it.unimib.livinhood.model.User;
+import it.unimib.livinhood.model.user.User;
 
 /**
  * Base class to get the user data from a remote source.
