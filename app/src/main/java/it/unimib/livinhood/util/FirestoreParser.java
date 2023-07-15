@@ -19,8 +19,8 @@ public class FirestoreParser {
         area.put("Latitude", areaValues[0].substring(areaValues[0].indexOf("=")+1));
         area.put("Longitude", areaValues[1].substring(areaValues[1].indexOf("=")+1));
 
-//                            post.setArea(area);
-
+        post.setLatitude(area.get("Latitude"));
+        post.setLongitude(area.get("Longitude"));
 
         /* ottiene image */
         inputTmp = inputTmp.substring(inputTmp.indexOf("image=")+6);

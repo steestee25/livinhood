@@ -11,6 +11,7 @@ import androidx.room.PrimaryKey;
 import com.google.firebase.database.Exclude;
 import com.google.gson.annotations.SerializedName;
 
+import java.util.HashMap;
 import java.util.Objects;
 
 /**
@@ -22,6 +23,9 @@ public class Post implements Parcelable {
     // Used for Room
     @PrimaryKey(autoGenerate = true)
     private long id;
+
+    private String latitude;
+    private String longitude;
 
     private String author;
     private String authorUsername;
@@ -67,6 +71,21 @@ public class Post implements Parcelable {
         this.id = id;
     }
 
+    public void setLatitude(String latitude) {
+        this.latitude = latitude;
+    }
+
+    public String getLatitude(){
+        return latitude;
+    }
+
+    public void setLongitude(String longitude) {
+        this.longitude = longitude;
+    }
+
+    public String getLongitude(){
+        return longitude;
+    }
     public String getAuthor() {
         return author;
     }
@@ -221,4 +240,5 @@ public class Post implements Parcelable {
             return new Post[size];
         }
     };
+
 }

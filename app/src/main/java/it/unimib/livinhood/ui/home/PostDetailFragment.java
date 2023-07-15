@@ -19,6 +19,8 @@ import androidx.navigation.Navigation;
 import com.bumptech.glide.Glide;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
+import java.util.HashMap;
+
 import it.unimib.livinhood.R;
 import it.unimib.livinhood.databinding.FragmentPostDetailBinding;
 import it.unimib.livinhood.model.Post;
@@ -116,6 +118,10 @@ public class PostDetailFragment extends Fragment {
         BottomSheetPostDetailFragment bottomSheetFragment = new BottomSheetPostDetailFragment();
         Bundle args = new Bundle();
         args.putString("textAuthorUsername", String.valueOf(post.getAuthorUsername()));
+
+        args.putString("textLatitude", String.valueOf(post.getLatitude()));
+        args.putString("textLongitude", String.valueOf(post.getLongitude()));
+
         args.putString("textTitle", String.valueOf(post.getTitle()));
         args.putString("textDescription", String.valueOf(post.getDescription()));
         bottomSheetFragment.setArguments(args);
