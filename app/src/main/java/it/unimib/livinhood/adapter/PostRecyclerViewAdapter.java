@@ -94,7 +94,7 @@ public class PostRecyclerViewAdapter extends RecyclerView.Adapter<RecyclerView.V
      * Custom ViewHolder to bind data to the RecyclerView items.
      */
     public class PostViewHolder extends RecyclerView.ViewHolder implements View.OnClickListener{
-        private final TextView textViewAuthor;
+        private final TextView textViewAuthorUsername;
         private final TextView textViewTitle;
         private final TextView textViewDate;
         private final ImageView imageViewPostCoverImage;
@@ -102,7 +102,7 @@ public class PostRecyclerViewAdapter extends RecyclerView.Adapter<RecyclerView.V
 
         public PostViewHolder(@NonNull View itemView) {
             super(itemView);
-            textViewAuthor = itemView.findViewById(R.id.textview_author);
+            textViewAuthorUsername = itemView.findViewById(R.id.textview_author_username);
             textViewTitle = itemView.findViewById(R.id.textview_title);
             textViewDate = itemView.findViewById(R.id.textview_date);
             imageViewPostCoverImage = itemView.findViewById(R.id.imageview_news_cover_image);
@@ -112,7 +112,7 @@ public class PostRecyclerViewAdapter extends RecyclerView.Adapter<RecyclerView.V
         }
 
         public void bind(Post post) {
-            textViewAuthor.setText(post.getAuthor());
+            textViewAuthorUsername.setText(post.getAuthorUsername());
             textViewTitle.setText(post.getTitle());
             //textViewDate.setText(DateTimeUtil.getDate(post.getDate()));
             setImageViewFavoritePost(postList.get(getAdapterPosition()).isFavorite());

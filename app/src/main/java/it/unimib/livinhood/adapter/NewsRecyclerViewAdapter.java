@@ -103,7 +103,7 @@ public class NewsRecyclerViewAdapter extends RecyclerView.Adapter<RecyclerView.V
 
         public NewsViewHolder(@NonNull View itemView) {
             super(itemView);
-            textViewAuthor = itemView.findViewById(R.id.textview_author);
+            textViewAuthor = itemView.findViewById(R.id.textview_author_username);
             textViewTitle = itemView.findViewById(R.id.textview_title);
             textViewDate = itemView.findViewById(R.id.textview_date);
             imageViewNewsCoverImage = itemView.findViewById(R.id.imageview_news_cover_image);

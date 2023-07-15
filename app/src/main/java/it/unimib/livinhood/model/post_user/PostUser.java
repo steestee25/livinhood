@@ -21,6 +21,7 @@ public class PostUser implements Parcelable {
     private long id;
 
     private String author;
+    private String authorUsername;
     private String title;
     @Embedded(prefix = "source_")
     private String description;
@@ -69,6 +70,14 @@ public class PostUser implements Parcelable {
 
     public void setAuthor(String author) {
         this.author = author;
+    }
+
+    public void setAuthorUsername(String authorUsername) {
+        this.authorUsername = authorUsername;
+    }
+
+    public String getAuthorUsername() {
+        return authorUsername;
     }
 
     public String getTitle() {

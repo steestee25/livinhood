@@ -84,7 +84,7 @@ public class BottomSheetPostDetailFragment extends BottomSheetDialogFragment imp
             drawable = getResources().getDrawable(imgAddReport);
             imageViewAddReport.setImageDrawable(drawable);*/
 
-            String textAuthor = bundle.getString("textAuthor");
+            String textAuthor = bundle.getString("textAuthorUsername");
             textViewAuthor.setText(textAuthor);
             String textTitle = bundle.getString("textTitle");
             textViewTitle.setText(textTitle);

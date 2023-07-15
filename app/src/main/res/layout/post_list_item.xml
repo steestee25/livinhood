@@ -46,7 +46,7 @@
         </LinearLayout>
 
         <TextView
-            android:id="@+id/textview_author"
+            android:id="@+id/textview_author_username"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="16dp"
@@ -67,7 +67,7 @@
             android:textAppearance="?attr/textAppearanceBodyMedium"
             app:layout_constraintEnd_toStartOf="@+id/imageview_see_details"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/textview_author"
+            app:layout_constraintTop_toBottomOf="@id/textview_author_username"
             android:textSize="20dp"
             tools:text="@string/news_list_item_title" />
 

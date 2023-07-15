@@ -115,7 +115,7 @@ public class PostDetailFragment extends Fragment {
 
         BottomSheetPostDetailFragment bottomSheetFragment = new BottomSheetPostDetailFragment();
         Bundle args = new Bundle();
-        args.putString("textAuthor", String.valueOf(post.getAuthor()));
+        args.putString("textAuthorUsername", String.valueOf(post.getAuthorUsername()));
         args.putString("textTitle", String.valueOf(post.getTitle()));
         args.putString("textDescription", String.valueOf(post.getDescription()));
         bottomSheetFragment.setArguments(args);

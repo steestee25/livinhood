@@ -79,8 +79,14 @@ public class FirestoreParser {
 
         /* ottiene title */
         inputTmp = inputTmp.substring(inputTmp.indexOf("title=")+5);
-        String title = inputTmp.substring(inputTmp.indexOf("=")+1, inputTmp.indexOf("}"));
+        String title = inputTmp.substring(inputTmp.indexOf("=")+1, inputTmp.indexOf(","));
         post.setTitle(title);
+
+
+        /* ottiene postAuthorUsername */
+        inputTmp = inputTmp.substring(inputTmp.indexOf("postAuthorUsername=")+18);
+        String postAuthorUsername = inputTmp.substring(inputTmp.indexOf("=")+1, inputTmp.indexOf("}"));
+        post.setAuthorUsername(postAuthorUsername);
 
         return post;
     }
@@ -160,6 +166,12 @@ public class FirestoreParser {
         inputTmp = inputTmp.substring(inputTmp.indexOf("title=")+5);
         String title = inputTmp.substring(inputTmp.indexOf("=")+1, inputTmp.indexOf("}"));
         postUser.setTitle(title);
+
+
+        /* ottiene postAuthorUsername */
+        inputTmp = inputTmp.substring(inputTmp.indexOf("postAuthorUsername=")+18);
+        String postAuthorUsername = inputTmp.substring(inputTmp.indexOf("=")+1, inputTmp.indexOf("}"));
+        postUser.setAuthorUsername(postAuthorUsername);
 
         return postUser;
     }

@@ -90,7 +90,7 @@ public class PostUserRecyclerViewAdapter extends RecyclerView.Adapter<RecyclerVi
 
         public PostViewHolder(@NonNull View itemView) {
             super(itemView);
-            textViewAuthor = itemView.findViewById(R.id.textview_author);
+            textViewAuthor = itemView.findViewById(R.id.textview_author_username);
             textViewTitle = itemView.findViewById(R.id.textview_title);
             textViewDate = itemView.findViewById(R.id.textview_date);
             imageViewPostCoverImage = itemView.findViewById(R.id.imageview_user_post);
