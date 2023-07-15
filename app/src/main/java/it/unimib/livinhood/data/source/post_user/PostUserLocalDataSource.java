@@ -10,12 +10,8 @@ import android.util.Log;
 
 import java.util.List;
 
-import it.unimib.livinhood.data.database.PostDao;
 import it.unimib.livinhood.data.database.PostRoomDatabase;
 import it.unimib.livinhood.data.database.PostUserDao;
-import it.unimib.livinhood.data.database.PostUserRoomDatabase;
-import it.unimib.livinhood.model.Post;
-import it.unimib.livinhood.model.post.PostApiResponse;
 import it.unimib.livinhood.model.post_user.PostUser;
 import it.unimib.livinhood.model.post_user.PostUserApiResponse;
 import it.unimib.livinhood.util.DataEncryptionUtil;
@@ -47,7 +43,7 @@ public class PostUserLocalDataSource extends BasePostUserLocalDataSource {
      */
     @Override
     public void getPost() {
-        PostUserRoomDatabase.databaseWriteExecutor.execute(() -> {
+        PostRoomDatabase.databaseWriteExecutor.execute(() -> {
             //TODO Fix this instruction
             PostUserApiResponse postUserApiResponse = new PostUserApiResponse();
             postUserApiResponse.setPostList(postUserDao.getAll());
@@ -57,7 +53,7 @@ public class PostUserLocalDataSource extends BasePostUserLocalDataSource {
 
     @Override
     public void getFavoritePost() {
-        PostUserRoomDatabase.databaseWriteExecutor.execute(() -> {
+        PostRoomDatabase.databaseWriteExecutor.execute(() -> {
             List<PostUser> favoritePost = postUserDao.getFavoritePost();
             postUserCallback.onPostFavoriteStatusChanged(favoritePost);
         });
@@ -65,7 +61,7 @@ public class PostUserLocalDataSource extends BasePostUserLocalDataSource {
 
     @Override
     public void updatePost(PostUser postUser) {
-        PostUserRoomDatabase.databaseWriteExecutor.execute(() -> {
+        PostRoomDatabase.databaseWriteExecutor.execute(() -> {
             if (postUser != null) {
                 int rowUpdatedCounter = postUserDao.updateSingleFavoritePost(postUser);
                 // It means that the update succeeded because only one row had to be updated
@@ -89,7 +85,7 @@ public class PostUserLocalDataSource extends BasePostUserLocalDataSource {
 
     @Override
     public void deleteFavoritePost() {
-        PostUserRoomDatabase.databaseWriteExecutor.execute(() -> {
+        PostRoomDatabase.databaseWriteExecutor.execute(() -> {
             List<PostUser> favoritePost = postUserDao.getFavoritePost();
             for (PostUser post : favoritePost) {
                 post.setFavorite(false);
@@ -115,7 +111,7 @@ public class PostUserLocalDataSource extends BasePostUserLocalDataSource {
     @Override
     public void insertPost(PostUserApiResponse postUserApiResponse) {
         // tramite execute faccio chiamata in un thread separato
-        PostUserRoomDatabase.databaseWriteExecutor.execute(() -> {
+        PostRoomDatabase.databaseWriteExecutor.execute(() -> {
             // Reads the news from the database
             List<PostUser> allPost = postUserDao.getAll();
             List<PostUser> postList = postUserApiResponse.getPostList();
@@ -170,7 +166,7 @@ public class PostUserLocalDataSource extends BasePostUserLocalDataSource {
     @Override
     public void insertPost(List<PostUser> postList) {
         Log.d(TAG, "AAAAAAAAAAAAAAAAAAAAA" + postList);
-        PostUserRoomDatabase.databaseWriteExecutor.execute(() -> {
+        PostRoomDatabase.databaseWriteExecutor.execute(() -> {
             if (postList != null) {
 
                 // Reads the news from the database
@@ -212,7 +208,7 @@ public class PostUserLocalDataSource extends BasePostUserLocalDataSource {
 
     @Override
     public void deleteAll() {
-        PostUserRoomDatabase.databaseWriteExecutor.execute(() -> {
+        PostRoomDatabase.databaseWriteExecutor.execute(() -> {
             int postCounter = postUserDao.getAll().size();
             int postDeletedPost = postUserDao.deleteAll();
 

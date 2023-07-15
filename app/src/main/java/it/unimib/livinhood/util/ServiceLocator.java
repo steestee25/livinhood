@@ -11,7 +11,6 @@ import java.security.GeneralSecurityException;
 import it.unimib.livinhood.R;
 import it.unimib.livinhood.data.database.NewsRoomDatabase;
 import it.unimib.livinhood.data.database.PostRoomDatabase;
-import it.unimib.livinhood.data.database.PostUserRoomDatabase;
 import it.unimib.livinhood.data.repository.news.INewsRepositoryWithLiveData;
 import it.unimib.livinhood.data.repository.news.NewsRepositoryWithLiveData;
 import it.unimib.livinhood.data.repository.post.IPostRepositoryWithLiveData;
@@ -121,16 +120,6 @@ public class ServiceLocator {
      */
     public PostRoomDatabase getPostDao(Application application) {
         return PostRoomDatabase.getDatabase(application);
-    }
-
-    /**
-     * Returns an instance of PostRoomDatabase class to manage Room database.
-     *
-     * @param application Param for accessing the global application state.
-     * @return An instance of PostRoomDatabase.
-     */
-    public PostUserRoomDatabase getPostUserDao(Application application) {
-        return PostUserRoomDatabase.getDatabase(application);
     }
 
     /**
