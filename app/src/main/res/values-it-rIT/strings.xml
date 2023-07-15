@@ -73,4 +73,5 @@
     <string name="error_uploading_poi">Un errore è avvenuto mentre si caricava il POI</string>
     <string name="error_retrieving_post">Errore nel recupero dei post</string>
     <string name="view_details">Visualizza dettagli</string>
+    <string name="no_post">"Non ci sono post da visualizzare "</string>
 </resources>

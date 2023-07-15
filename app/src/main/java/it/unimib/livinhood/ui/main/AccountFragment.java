@@ -4,6 +4,7 @@ import static it.unimib.livinhood.util.Constants.ENCRYPTED_SHARED_PREFERENCES_FI
 import static it.unimib.livinhood.util.Constants.ID_TOKEN;
 import static it.unimib.livinhood.util.Constants.LAST_UPDATE;
 import static it.unimib.livinhood.util.Constants.SHARED_PREFERENCES_FILE_NAME;
+import static it.unimib.livinhood.util.Constants.USERNAME;
 
 import android.os.Bundle;
 import android.util.Log;
@@ -13,7 +14,6 @@ import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.GridView;
 import android.widget.ImageView;
 import android.widget.TextView;
 
@@ -27,6 +27,7 @@ import androidx.navigation.Navigation;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.google.android.material.card.MaterialCardView;
 import com.google.android.material.snackbar.Snackbar;
 
 import java.io.IOException;
@@ -59,10 +60,10 @@ public class AccountFragment extends Fragment {
     DataEncryptionUtil dataEncryptionUtil;
     private TextView textViewUsername;
 
-    private ImageView imageViewProfile;
+    private MaterialCardView cardViewRecyclerView;
 
-    private GridView gridView;
-    private ArrayList<Integer> imageList;
+    private MaterialCardView cardViewNoPost;
+    private ImageView imageViewNoPost;
 
     private RecyclerView recyclerView;
     private PostUserRecyclerViewAdapter adapter;
@@ -114,6 +115,8 @@ public class AccountFragment extends Fragment {
         // Inflate the layout for this fragment
         View view = inflater.inflate(R.layout.fragment_account, container, false);
 
+//        textViewUsername.setText(getAuthorUsername());
+
         return view;
     }
 
@@ -121,6 +124,11 @@ public class AccountFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
+
+        cardViewRecyclerView = view.findViewById(R.id.cardView_recycler_view);
+        cardViewNoPost = view.findViewById(R.id.cardView_no_post);
+        cardViewNoPost.setVisibility(View.GONE);
+
         //setupMenu(view);
 
         // TODO recuperare username
@@ -221,7 +229,7 @@ public class AccountFragment extends Fragment {
                     SHARED_PREFERENCES_FILE_NAME, LAST_UPDATE);
         }
 
-       String userId = getAuthor();
+       String userId = getAuthorId();
 
         Log.d(TAG, "UserId: " + userId);
 
@@ -236,6 +244,11 @@ public class AccountFragment extends Fragment {
                         sharedPreferencesUtil.writeBooleanData(Constants.SHARED_PREFERENCES_FILE_NAME,
                                 Constants.SHARED_PREFERENCES_FIRST_LOADING, false);
                     }
+                    Log.d(TAG, "POSTLIST: " + postList);
+                    if(postList.isEmpty()){
+                        cardViewNoPost.setVisibility(View.VISIBLE);
+                        cardViewRecyclerView.setVisibility(View.GONE);
+                    }
                 } else {
                     ErrorMessagesUtil errorMessagesUtil =
                             new ErrorMessagesUtil(requireActivity().getApplication());
@@ -249,8 +262,7 @@ public class AccountFragment extends Fragment {
     }
 
     // read DataEncriptionUtil to obtain userId
-    public String getAuthor() {
-        DataEncryptionUtil dataEncryptionUtil = new DataEncryptionUtil(getActivity().getApplication());
+    public String getAuthorId() {
 
         String idToken = null;
 
@@ -263,6 +275,21 @@ public class AccountFragment extends Fragment {
         }
 
         return idToken;
+    }
+
+    // read DataEncriptionUtil to obtain userId
+    public String getAuthorUsername() {
+        String username = null;
+
+        // recupero idToken
+        try {
+            username = dataEncryptionUtil.readSecretDataWithEncryptedSharedPreferences(
+                    ENCRYPTED_SHARED_PREFERENCES_FILE_NAME, USERNAME);
+        } catch (GeneralSecurityException | IOException e) {
+            e.printStackTrace();
+        }
+
+        return username;
     }
 
 }

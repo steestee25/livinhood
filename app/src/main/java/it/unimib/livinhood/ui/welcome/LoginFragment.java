@@ -114,7 +114,6 @@ public class LoginFragment extends Fragment {
                 .setGoogleIdTokenRequestOptions(BeginSignInRequest.GoogleIdTokenRequestOptions.builder()
                         .setSupported(true)
                         // Your server's client ID, not your Android client ID.
-                        // TODO nascondere ServerClientId
                         .setServerClientId(SERVER_CLIENT_ID)
                         // Only show accounts previously used to sign in.
                         .setFilterByAuthorizedAccounts(false)
@@ -240,6 +239,7 @@ public class LoginFragment extends Fragment {
                             getViewLifecycleOwner(), result -> {
                                 if (result.isSuccess()) {
                                     User user = ((Result.UserResponseSuccess) result).getData();
+                                    Log.d(TAG, "HHHH: " + user);
                                     saveLoginData(email, password, user.getIdToken());
                                     userViewModel.setAuthenticationError(false);
                                     retrieveUserInformationAndStartActivity(user, R.id.action_loginFragment_to_newsPreferencesActivity);

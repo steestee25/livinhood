@@ -161,6 +161,7 @@
     <string name="unexpected_error">Unexpected error</string>
 
     <string name="error_retrieving_post">Error in retrieving the post</string>
+    <string name="no_post">There are no posts to show here</string>
 
     <!-- Strings used for fragments for navigation -->
 
