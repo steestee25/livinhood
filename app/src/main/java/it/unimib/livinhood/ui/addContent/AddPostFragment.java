@@ -194,6 +194,9 @@ public class AddPostFragment extends AddContentFragment {
 
             postFirestore.put("postAuthor", getAuthor());
 
+            // TODO ottenere username dinamicamente
+            postFirestore.put("postAuthorUsername", "mario");
+
             // TODO mettere osservatore che fa tornare ad accountFragment se operazione è andata a buon fine
             userViewModel.userUploadPost(postFirestore, chosenImage).observe(getViewLifecycleOwner(), result -> {
                 if (result) {

@@ -141,8 +141,8 @@ public class AccountFragment extends Fragment {
             e.printStackTrace();
         }*/
 
-        //textViewUsername = view.findViewById(R.id.text_username);
-        //textViewUsername.setText();
+        textViewUsername = view.findViewById(R.id.text_username);
+        textViewUsername.setText("mario");
 
         // fa comparire il simbolo delle impostazioni nella toolbar
         requireActivity().addMenuProvider(new MenuProvider() {

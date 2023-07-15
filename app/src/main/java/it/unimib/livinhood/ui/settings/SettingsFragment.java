@@ -7,6 +7,7 @@ import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -33,6 +34,7 @@ public class SettingsFragment extends Fragment {
     private static final String TAG = SettingsFragment.class.getSimpleName();
 
     private FragmentSettingsBinding fragmentSettingsBinding;
+    private TextView textViewUsername;
 
     public SettingsFragment() {
         // Required empty public constructor
@@ -72,6 +74,8 @@ public class SettingsFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
+
+        fragmentSettingsBinding.textViewUsername.setText("mario");
 
         requireActivity().addMenuProvider(new MenuProvider() {
             @Override
