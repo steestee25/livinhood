@@ -38,7 +38,6 @@ public class Constants {
     public static final int TOP_HEADLINES_PAGE_SIZE_VALUE = 10;
 
 
-
     // Constants for refresh rate of news
     public static final String LAST_UPDATE = "last_update";
     public static final int FRESH_TIMEOUT = 60*60*1000; // 1 hour in milliseconds
@@ -60,6 +59,7 @@ public class Constants {
 
     // Constants for Firebase Realtime Database
     public static final String FIREBASE_REALTIME_DATABASE = "https://livinhood-e6dab-default-rtdb.europe-west1.firebasedatabase.app/";
+    public static final String SERVER_CLIENT_ID = "193636219127-s3sae0q4b22tcbpml9n9rs2q5fveo46l.apps.googleusercontent.com";
     public static final String FIREBASE_USERS_COLLECTION = "users";
     public static final String FIREBASE_FAVORITE_NEWS_COLLECTION = "favorite_news";
 }

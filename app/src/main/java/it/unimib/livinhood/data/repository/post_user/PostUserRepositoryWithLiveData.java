@@ -66,7 +66,7 @@ public class PostUserRepositoryWithLiveData implements IPostUserRepositoryWithLi
         // of the post has been performed more than FRESH_TIMEOUT value ago
         if (currentTime - lastUpdate > FRESH_TIMEOUT) {
             // TODO passare userid
-            postUserRemoteDataSource.getPostUser("1XJ3GaJKMyaKTmQacVqMQ9YgkLv2");
+            postUserRemoteDataSource.getPostUser(user);
         } else {
             postUserLocalDataSource.getPost();
         }

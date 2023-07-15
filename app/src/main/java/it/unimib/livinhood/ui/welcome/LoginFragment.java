@@ -7,6 +7,7 @@ import static it.unimib.livinhood.util.Constants.ID_TOKEN;
 import static it.unimib.livinhood.util.Constants.INVALID_CREDENTIALS_ERROR;
 import static it.unimib.livinhood.util.Constants.INVALID_USER_ERROR;
 import static it.unimib.livinhood.util.Constants.PASSWORD;
+import static it.unimib.livinhood.util.Constants.SERVER_CLIENT_ID;
 import static it.unimib.livinhood.util.Constants.SHARED_PREFERENCES_COUNTRY_OF_INTEREST;
 import static it.unimib.livinhood.util.Constants.SHARED_PREFERENCES_FILE_NAME;
 import static it.unimib.livinhood.util.Constants.SHARED_PREFERENCES_TOPICS_OF_INTEREST;
@@ -114,7 +115,7 @@ public class LoginFragment extends Fragment {
                         .setSupported(true)
                         // Your server's client ID, not your Android client ID.
                         // TODO nascondere ServerClientId
-                        .setServerClientId("193636219127-s3sae0q4b22tcbpml9n9rs2q5fveo46l.apps.googleusercontent.com")
+                        .setServerClientId(SERVER_CLIENT_ID)
                         // Only show accounts previously used to sign in.
                         .setFilterByAuthorizedAccounts(false)
                         .build())

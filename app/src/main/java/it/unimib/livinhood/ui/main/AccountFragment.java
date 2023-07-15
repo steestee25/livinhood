@@ -1,5 +1,7 @@
 package it.unimib.livinhood.ui.main;
 
+import static it.unimib.livinhood.util.Constants.ENCRYPTED_SHARED_PREFERENCES_FILE_NAME;
+import static it.unimib.livinhood.util.Constants.ID_TOKEN;
 import static it.unimib.livinhood.util.Constants.LAST_UPDATE;
 import static it.unimib.livinhood.util.Constants.SHARED_PREFERENCES_FILE_NAME;
 
@@ -27,6 +29,8 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.snackbar.Snackbar;
 
+import java.io.IOException;
+import java.security.GeneralSecurityException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -217,8 +221,12 @@ public class AccountFragment extends Fragment {
                     SHARED_PREFERENCES_FILE_NAME, LAST_UPDATE);
         }
 
+       String userId = getAuthor();
+
+        Log.d(TAG, "UserId: " + userId);
+
         // TODO mettere userid dinamico
-        postUserViewModel.getPost("1XJ3GaJKMyaKTmQacVqMQ9YgkLv2", Long.parseLong(lastUpdate)).observe(getViewLifecycleOwner(), result -> {
+        postUserViewModel.getPost(userId, Long.parseLong(lastUpdate)).observe(getViewLifecycleOwner(), result -> {
             if (result != null) {
                 if (result.isSuccess()) {
                     postList.clear();
@@ -238,6 +246,23 @@ public class AccountFragment extends Fragment {
 //                progressBar.setVisibility(View.GONE);
             }
         });
+    }
+
+    // read DataEncriptionUtil to obtain userId
+    public String getAuthor() {
+        DataEncryptionUtil dataEncryptionUtil = new DataEncryptionUtil(getActivity().getApplication());
+
+        String idToken = null;
+
+        // recupero idToken
+        try {
+            idToken = dataEncryptionUtil.readSecretDataWithEncryptedSharedPreferences(
+                    ENCRYPTED_SHARED_PREFERENCES_FILE_NAME, ID_TOKEN);
+        } catch (GeneralSecurityException | IOException e) {
+            e.printStackTrace();
+        }
+
+        return idToken;
     }
 
 }
