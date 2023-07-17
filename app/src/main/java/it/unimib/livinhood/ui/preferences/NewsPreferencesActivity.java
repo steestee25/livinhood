@@ -7,6 +7,7 @@ import static it.unimib.livinhood.util.Constants.SHARED_PREFERENCES_COUNTRY_OF_I
 import static it.unimib.livinhood.util.Constants.SHARED_PREFERENCES_FILE_NAME;
 import static it.unimib.livinhood.util.Constants.SHARED_PREFERENCES_FIRST_LOADING;
 import static it.unimib.livinhood.util.Constants.SHARED_PREFERENCES_TOPICS_OF_INTEREST;
+import static it.unimib.livinhood.util.Constants.SHARED_PREFERENCES_TOPIC_OF_INTEREST;
 import static it.unimib.livinhood.util.Constants.USERNAME;
 
 import android.Manifest;
@@ -30,12 +31,10 @@ import com.google.android.gms.location.FusedLocationProviderClient;
 import com.google.android.gms.location.LocationServices;
 import com.google.android.material.progressindicator.LinearProgressIndicator;
 import com.google.android.material.snackbar.Snackbar;
-import com.google.firebase.Timestamp;
 
 import java.io.IOException;
 import java.security.GeneralSecurityException;
 import java.util.GregorianCalendar;
-import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
@@ -63,12 +62,12 @@ public class NewsPreferencesActivity extends AppCompatActivity {
 
     public static final String BICOCCA = "Bicocca";
     public static final String DUOMO = "Duomo";
-    public static final String ISOLA = "Isola";
+    public static final String SANSIRO = "San Siro";
 
     private Spinner spinnerCountries;
     private CheckBox checkboxBicocca;
     private CheckBox checkboxDuomo;
-    private CheckBox checkboxIsola;
+    private CheckBox checkboxSanSiro;
 
     private LinearProgressIndicator linearProgressIndicator;
 
@@ -105,7 +104,7 @@ public class NewsPreferencesActivity extends AppCompatActivity {
 
         checkboxBicocca = findViewById(R.id.checkbox_business);
         checkboxDuomo = findViewById(R.id.checkbox_entertainment);
-        checkboxIsola = findViewById(R.id.checkbox_general);
+        checkboxSanSiro = findViewById(R.id.checkbox_general);
 
         linearProgressIndicator = findViewById(R.id.progress_bar);
 
@@ -246,7 +245,7 @@ public class NewsPreferencesActivity extends AppCompatActivity {
     private boolean isTopicOfInterestSelected() {
 
         if (checkboxBicocca.isChecked() || checkboxDuomo.isChecked() ||
-                checkboxIsola.isChecked()) {
+                checkboxSanSiro.isChecked()) {
             return true;
         }
 
@@ -267,15 +266,19 @@ public class NewsPreferencesActivity extends AppCompatActivity {
         String countryShortName = getShortNameCountryOfInterest(country);
 
         Set<String> topics = new HashSet<>();
+        String pointOfInterest = null;
 
         if (checkboxBicocca.isChecked()) {
             topics.add(BICOCCA);
+            pointOfInterest = BICOCCA;
         }
         if (checkboxDuomo.isChecked()) {
             topics.add(DUOMO);
+            pointOfInterest = DUOMO;
         }
-        if (checkboxIsola.isChecked()) {
-            topics.add(ISOLA);
+        if (checkboxSanSiro.isChecked()) {
+            topics.add(SANSIRO);
+            pointOfInterest = SANSIRO;
         }
 
         SharedPreferencesUtil sharedPreferencesUtil = new SharedPreferencesUtil(getApplication());
@@ -285,6 +288,9 @@ public class NewsPreferencesActivity extends AppCompatActivity {
 
         sharedPreferencesUtil.writeStringSetData(SHARED_PREFERENCES_FILE_NAME,
                 SHARED_PREFERENCES_TOPICS_OF_INTEREST, topics);
+
+        sharedPreferencesUtil.writeStringData(
+                SHARED_PREFERENCES_FILE_NAME, SHARED_PREFERENCES_TOPIC_OF_INTEREST, pointOfInterest);
 
         sharedPreferencesUtil.writeBooleanData(SHARED_PREFERENCES_FILE_NAME,
                 SHARED_PREFERENCES_FIRST_LOADING, true);
@@ -323,6 +329,8 @@ public class NewsPreferencesActivity extends AppCompatActivity {
                 SHARED_PREFERENCES_FILE_NAME, SHARED_PREFERENCES_COUNTRY_OF_INTEREST);
         Set<String> topicsOfInterest = sharedPreferencesUtil.readStringSetData(SHARED_PREFERENCES_FILE_NAME,
                 SHARED_PREFERENCES_TOPICS_OF_INTEREST);
+        String pointOfInterest = sharedPreferencesUtil.readStringData(
+                SHARED_PREFERENCES_FILE_NAME, SHARED_PREFERENCES_TOPIC_OF_INTEREST);
 
         if (countryOfInterest != null) {
             spinnerCountries.setSelection(
@@ -331,14 +339,42 @@ public class NewsPreferencesActivity extends AppCompatActivity {
         if (topicsOfInterest != null) {
             if (topicsOfInterest.contains(BICOCCA)) {
                 checkboxBicocca.setChecked(true);
+                pointOfInterest = BICOCCA;
             }
             if (topicsOfInterest.contains(DUOMO)) {
                 checkboxDuomo.setChecked(true);
+                pointOfInterest = DUOMO;
             }
-            if (topicsOfInterest.contains(ISOLA)) {
-                checkboxIsola.setChecked(true);
+            if (topicsOfInterest.contains(SANSIRO)) {
+                checkboxSanSiro.setChecked(true);
+                pointOfInterest = SANSIRO;
             }
         }
+
+        sharedPreferencesUtil.writeStringData(
+                SHARED_PREFERENCES_FILE_NAME, SHARED_PREFERENCES_TOPIC_OF_INTEREST, pointOfInterest);
+
+
+        checkboxBicocca.setOnCheckedChangeListener((buttonView, isChecked) -> {
+            if (isChecked) {
+                checkboxDuomo.setChecked(false);
+                checkboxSanSiro.setChecked(false);
+            }
+        });
+
+        checkboxDuomo.setOnCheckedChangeListener((buttonView, isChecked) -> {
+            if (isChecked) {
+                checkboxBicocca.setChecked(false);
+                checkboxSanSiro.setChecked(false);
+            }
+        });
+
+        checkboxSanSiro.setOnCheckedChangeListener((buttonView, isChecked) -> {
+            if (isChecked) {
+                checkboxBicocca.setChecked(false);
+                checkboxDuomo.setChecked(false);
+            }
+        });
     }
 
     /**

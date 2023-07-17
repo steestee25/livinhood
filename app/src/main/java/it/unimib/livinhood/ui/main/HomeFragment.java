@@ -2,12 +2,15 @@ package it.unimib.livinhood.ui.main;
 
 import static it.unimib.livinhood.util.Constants.LAST_UPDATE;
 import static it.unimib.livinhood.util.Constants.SHARED_PREFERENCES_FILE_NAME;
+import static it.unimib.livinhood.util.Constants.SHARED_PREFERENCES_TOPICS_OF_INTEREST;
+import static it.unimib.livinhood.util.Constants.SHARED_PREFERENCES_TOPIC_OF_INTEREST;
 import static it.unimib.livinhood.util.Constants.TOP_HEADLINES_PAGE_SIZE_VALUE;
 
 import android.content.Context;
 import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.Menu;
 import android.view.MenuInflater;
@@ -122,11 +125,13 @@ public class HomeFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
-        actionBarTitle = "Bicocca";
+        String pointOfInterest = sharedPreferencesUtil.readStringData(
+                SHARED_PREFERENCES_FILE_NAME, SHARED_PREFERENCES_TOPIC_OF_INTEREST);
+//        Log.d(TAG, "ACTIONBARTITLE: " + pointOfInterest);
 
-        ((MainActivityWithBottomNavigationView) getActivity()).getSupportActionBar().setTitle(actionBarTitle);
+        ((MainActivityWithBottomNavigationView) getActivity()).getSupportActionBar().setTitle(pointOfInterest);
 
-        String country = "IT";
+        String country = pointOfInterest;
 
         requireActivity().addMenuProvider(new MenuProvider() {
             @Override
@@ -184,6 +189,7 @@ public class HomeFragment extends Fragment {
             lastUpdate = sharedPreferencesUtil.readStringData(
                     SHARED_PREFERENCES_FILE_NAME, LAST_UPDATE);
         }
+
 
         //fragmentHomeBinding.progressBar.setVisibility(View.VISIBLE);
 

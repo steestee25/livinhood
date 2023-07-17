@@ -73,12 +73,20 @@ public class PostRemoteDataSource extends BasePostRemoteDataSource {
 
     @Override
     public void getPost(String country, int page) {
-        // Find cities within 1km of Bicocca Piazza Della Scienza
-        final GeoLocation center = new GeoLocation(45.5136567, 9.211345);
-        // cerca post all'interno di 1km di raggio da center
-        final double radiusInM = 10 * 1000;
+        GeoLocation centerTmp = null;
 
-        Log.d(TAG, "GETGEOHASH");
+        // Find cities within 1km of Bicocca
+        if (country.equals("Bicocca"))
+            centerTmp = new GeoLocation(45.515600, 9.210630);
+        else if(country.equals("Duomo"))
+            centerTmp = new GeoLocation(45.4646014, 9.1894915);
+        else if(country.equals("Isola"))
+            centerTmp = new GeoLocation(45.4782003, 9.123964);
+
+        final GeoLocation center = centerTmp;
+
+        // cerca post all'interno di 1km di raggio da center
+        final double radiusInM = 2 * 1000;
 
         // Each item in 'bounds' represents a startAt/endAt pair. We have to issue
         // a separate query for each pair. There can be up to 9 pairs of bounds

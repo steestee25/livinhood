@@ -9,6 +9,7 @@ public class Constants {
     public static final String SHARED_PREFERENCES_FILE_NAME = "it.unimib.livinhood.preferences";
     public static final String SHARED_PREFERENCES_COUNTRY_OF_INTEREST = "country_of_interest";
     public static final String SHARED_PREFERENCES_TOPICS_OF_INTEREST = "topics_of_interest";
+    public static final String SHARED_PREFERENCES_TOPIC_OF_INTEREST = "topic_of_interest";
     public static final String SHARED_PREFERENCES_FIRST_LOADING = "first_loading";
 
     // Constants for EncryptedSharedPreferences

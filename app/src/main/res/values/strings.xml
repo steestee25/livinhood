@@ -43,9 +43,9 @@
 
     <string-array name="city_array">
         <item>@string/mi</item>
-        <item>@string/na</item>
+        <!--<item>@string/na</item>
         <item>@string/ro</item>
-        <item>@string/to</item>
+        <item>@string/to</item>-->
     </string-array>
 
     <string name="bicocca" translatable="false">Bicocca</string>
