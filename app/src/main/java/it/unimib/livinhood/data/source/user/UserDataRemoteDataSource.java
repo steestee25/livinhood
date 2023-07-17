@@ -16,6 +16,7 @@ import androidx.annotation.NonNull;
 
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
+import com.google.firebase.Timestamp;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
@@ -29,6 +30,7 @@ import com.google.firebase.storage.UploadTask;
 
 import java.io.ByteArrayOutputStream;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -156,7 +158,7 @@ public class UserDataRemoteDataSource extends BaseUserDataRemoteDataSource {
         String imageId = UUID.randomUUID().toString();
 
         // Create a reference to 'pointOfInterests/{imageId}.jpg'
-        StorageReference pointOfInterestsRef = storageRef.child(collectionName+"/" + imageId + ".jpg");
+        StorageReference pointOfInterestsRef = storageRef.child(collectionName + "/" + imageId + ".jpg");
 
         // Get the data from an ImageView as bytes
         chosenImage.setDrawingCacheEnabled(true);

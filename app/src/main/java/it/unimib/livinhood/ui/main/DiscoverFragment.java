@@ -1,6 +1,7 @@
 package it.unimib.livinhood.ui.main;
 
 import android.os.Bundle;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.Menu;
 import android.view.MenuInflater;
@@ -21,6 +22,9 @@ import com.google.android.gms.maps.OnMapReadyCallback;
 import com.google.android.gms.maps.SupportMapFragment;
 import com.google.android.gms.maps.model.LatLng;
 import com.google.android.gms.maps.model.MarkerOptions;
+import com.google.android.material.appbar.AppBarLayout;
+import com.google.android.material.search.SearchBar;
+import com.google.android.material.search.SearchView;
 
 import it.unimib.livinhood.R;
 
@@ -28,6 +32,9 @@ import it.unimib.livinhood.R;
 public class DiscoverFragment extends Fragment implements OnMapReadyCallback {
 
     private static final String TAG = DiscoverFragment.class.getSimpleName();
+
+    private SearchBar searchBar;
+    private SearchView searchView;
 
     private GoogleMap mMap;
 
@@ -72,10 +79,22 @@ public class DiscoverFragment extends Fragment implements OnMapReadyCallback {
             }
         });
 
+        searchView = view.findViewById(R.id.search_view);
+//        searchView
+//                .getEditText()
+//                .setOnEditorActionListener(
+//                        (v, actionId, event) -> {
+//                            searchBar.setText(searchView.getText());
+//                            searchView.hide();
+//                            return false;
+//                        });
+
+
         final Button buttonNextDiscover = view.findViewById(R.id.button_next_discover);
         buttonNextDiscover.setOnClickListener(v -> {
-            Navigation.findNavController(v).navigate(
-                    R.id.action_fragment_discover_to_searchHoodFragment);
+//            Navigation.findNavController(v).navigate(
+//                    R.id.action_fragment_discover_to_searchHoodFragment);
+            Log.d(TAG, "" + searchView.getEditText());
         });
     }
 

@@ -26,6 +26,8 @@ public class Post implements Parcelable {
 
     private String latitude;
     private String longitude;
+    @ColumnInfo(name = "geohash")
+    private String geohash;
 
     private String author;
     private String authorUsername;
@@ -45,7 +47,8 @@ public class Post implements Parcelable {
     @ColumnInfo(name = "is_synchronized")
     private boolean isSynchronized;
 
-    public Post() {}
+    public Post() {
+    }
 
     public Post(String author, String title, String description, String urlToImage, String date, String content, boolean isFavorite, boolean isSynchronized) {
         this.author = author;
@@ -75,7 +78,7 @@ public class Post implements Parcelable {
         this.latitude = latitude;
     }
 
-    public String getLatitude(){
+    public String getLatitude() {
         return latitude;
     }
 
@@ -83,9 +86,18 @@ public class Post implements Parcelable {
         this.longitude = longitude;
     }
 
-    public String getLongitude(){
+    public String getLongitude() {
         return longitude;
     }
+
+    public void setGeohash(String geohash) {
+        this.geohash = geohash;
+    }
+
+    public String getGeohash() {
+        return geohash;
+    }
+
     public String getAuthor() {
         return author;
     }

@@ -10,6 +10,8 @@ import android.util.Log;
 
 import androidx.annotation.NonNull;
 
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
 import com.google.firebase.auth.AuthCredential;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseAuthInvalidCredentialsException;
@@ -18,6 +20,8 @@ import com.google.firebase.auth.FirebaseAuthUserCollisionException;
 import com.google.firebase.auth.FirebaseAuthWeakPasswordException;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.auth.GoogleAuthProvider;
+import com.google.firebase.firestore.DocumentReference;
+import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
 
 import it.unimib.livinhood.model.user.User;
@@ -95,13 +99,36 @@ public class UserAuthenticationRemoteDataSource extends BaseUserAuthenticationRe
             if (task.isSuccessful()) {
                 FirebaseUser firebaseUser = firebaseAuth.getCurrentUser();
                 if (firebaseUser != null) {
-                    userResponseCallback.onSuccessFromAuthentication(new User(
-                            firebaseUser.getDisplayName(), email, firebaseUser.getUid()));
+                    setUsernameFromFirestore(firebaseUser, email);
+
                 } else {
                     userResponseCallback.onFailureFromAuthentication(getErrorMessage(task.getException()));
                 }
             } else {
                 userResponseCallback.onFailureFromAuthentication(getErrorMessage(task.getException()));
+            }
+        });
+    }
+
+    private void setUsernameFromFirestore(FirebaseUser firebaseUser, String email) {
+        final String username;
+        DocumentReference docRef = db.collection("users").document(firebaseUser.getUid());
+        docRef.get().addOnCompleteListener(new OnCompleteListener<DocumentSnapshot>() {
+            @Override
+            public void onComplete(@NonNull Task<DocumentSnapshot> task) {
+                DocumentSnapshot document = null;
+                if (task.isSuccessful()) {
+                    document = task.getResult();
+                    if (document.exists()) {
+                        userResponseCallback.onSuccessFromAuthentication(new User(
+                                (String) document.get("username"), email, firebaseUser.getUid()));
+                        Log.d(TAG, "DocumentSnapshot data: " + document.getData());
+                    } else {
+                        Log.d(TAG, "No such document");
+                    }
+                } else {
+                    Log.d(TAG, "get failed with ", task.getException());
+                }
             }
         });
     }
@@ -117,8 +144,10 @@ public class UserAuthenticationRemoteDataSource extends BaseUserAuthenticationRe
                     Log.d(TAG, "signInWithCredential:success");
                     FirebaseUser firebaseUser = firebaseAuth.getCurrentUser();
                     if (firebaseUser != null) {
+                        String usernameGoogle = firebaseUser.getEmail();
+                        usernameGoogle = usernameGoogle.substring(0, usernameGoogle.indexOf("@"));
                         userResponseCallback.onSuccessFromAuthentication(new User(
-                                firebaseUser.getDisplayName(), firebaseUser.getEmail(),
+                                usernameGoogle, firebaseUser.getEmail(),
                                 firebaseUser.getUid()));
                     } else {
                         userResponseCallback.onFailureFromAuthentication(

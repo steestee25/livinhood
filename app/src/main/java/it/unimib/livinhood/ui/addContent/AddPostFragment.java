@@ -23,6 +23,8 @@ import androidx.lifecycle.Lifecycle;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.Navigation;
 
+import com.firebase.geofire.GeoFireUtils;
+import com.firebase.geofire.GeoLocation;
 import com.google.android.gms.location.FusedLocationProviderClient;
 import com.google.android.gms.location.LocationServices;
 import com.google.android.gms.tasks.OnSuccessListener;
@@ -179,6 +181,10 @@ public class AddPostFragment extends AddContentFragment {
             postFirestore.put("address", addressFirestore);
             postFirestore.put("city", addressFirestore.get("city"));
             postFirestore.put("area", new GeoPoint(lat, lng));
+
+            String geohash = GeoFireUtils.getGeoHashForLocation(new GeoLocation(lat, lng));
+            geohash = geohash.substring(0, 7);
+            postFirestore.put("geohash", geohash);
 
             String description = String.valueOf(fragmentAddPostBinding.textInputEditTextPostDescription.getText()).trim();
             description = description.substring(0, 1).toUpperCase() + description.substring(1);

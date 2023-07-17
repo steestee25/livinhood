@@ -11,6 +11,7 @@ import static it.unimib.livinhood.util.Constants.SERVER_CLIENT_ID;
 import static it.unimib.livinhood.util.Constants.SHARED_PREFERENCES_COUNTRY_OF_INTEREST;
 import static it.unimib.livinhood.util.Constants.SHARED_PREFERENCES_FILE_NAME;
 import static it.unimib.livinhood.util.Constants.SHARED_PREFERENCES_TOPICS_OF_INTEREST;
+import static it.unimib.livinhood.util.Constants.USERNAME;
 
 import android.app.Activity;
 import android.content.Intent;
@@ -138,7 +139,7 @@ public class LoginFragment extends Fragment {
                         userViewModel.getGoogleUserMutableLiveData(idToken).observe(getViewLifecycleOwner(), authenticationResult -> {
                             if (authenticationResult.isSuccess()) {
                                 User user = ((Result.UserResponseSuccess) authenticationResult).getData();
-                                saveLoginData(user.getEmail(), null, user.getIdToken());
+                                saveLoginData(user.getUsername(), user.getEmail(), null, user.getIdToken());
                                 userViewModel.setAuthenticationError(false);
                                 retrieveUserInformationAndStartActivity(user, R.id.action_loginFragment_to_newsPreferencesActivity);
                             } else {
@@ -240,7 +241,7 @@ public class LoginFragment extends Fragment {
                                 if (result.isSuccess()) {
                                     User user = ((Result.UserResponseSuccess) result).getData();
                                     Log.d(TAG, "HHHH: " + user);
-                                    saveLoginData(email, password, user.getIdToken());
+                                    saveLoginData(user.getUsername(), email, password, user.getIdToken());
                                     userViewModel.setAuthenticationError(false);
                                     retrieveUserInformationAndStartActivity(user, R.id.action_loginFragment_to_newsPreferencesActivity);
                                 } else {
@@ -369,8 +370,10 @@ public class LoginFragment extends Fragment {
      * @param password The password to be encrypted and saved
      * @param idToken  The token associated with the account
      */
-    private void saveLoginData(String email, String password, String idToken) {
+    private void saveLoginData(String username, String email, String password, String idToken) {
         try {
+            dataEncryptionUtil.writeSecretDataWithEncryptedSharedPreferences(
+                    ENCRYPTED_SHARED_PREFERENCES_FILE_NAME, USERNAME, username);
             dataEncryptionUtil.writeSecretDataWithEncryptedSharedPreferences(
                     ENCRYPTED_SHARED_PREFERENCES_FILE_NAME, EMAIL_ADDRESS, email);
             dataEncryptionUtil.writeSecretDataWithEncryptedSharedPreferences(

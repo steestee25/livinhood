@@ -20,6 +20,11 @@ public class PostUser implements Parcelable {
     @PrimaryKey(autoGenerate = true)
     private long id;
 
+    private String latitude;
+    private String longitude;
+    @ColumnInfo(name = "geohash")
+    private String geohash;
+
     private String author;
     private String authorUsername;
     private String title;
@@ -62,6 +67,30 @@ public class PostUser implements Parcelable {
 
     public void setId(long id) {
         this.id = id;
+    }
+
+    public void setLatitude(String latitude) {
+        this.latitude = latitude;
+    }
+
+    public String getLatitude() {
+        return latitude;
+    }
+
+    public void setLongitude(String longitude) {
+        this.longitude = longitude;
+    }
+
+    public String getLongitude() {
+        return longitude;
+    }
+
+    public void setGeohash(String geohash) {
+        this.geohash = geohash;
+    }
+
+    public String getGeohash() {
+        return geohash;
     }
 
     public String getAuthor() {
@@ -218,4 +247,5 @@ public class PostUser implements Parcelable {
             return new PostUser[size];
         }
     };
+
 }

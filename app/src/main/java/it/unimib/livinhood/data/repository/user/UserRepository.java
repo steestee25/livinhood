@@ -4,6 +4,9 @@ import android.widget.ImageView;
 
 import androidx.lifecycle.MutableLiveData;
 
+import com.google.firebase.Timestamp;
+
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -144,6 +147,16 @@ public class UserRepository implements IUserRepository, UserResponseCallback, Ne
 
     @Override
     public void onSuccessFromRemoteDatabase(User user) {
+        // TODO sistemare soluzione temporanea
+        Map<String, Object> userFirestore = new HashMap<>();
+        userFirestore.put("email", user.getEmail());
+        userFirestore.put("username", user.getUsername());
+        userFirestore.put("userId", user.getIdToken());
+        Timestamp dateTime = Timestamp.now();
+        userFirestore.put("lastAccess", dateTime);
+
+        saveUserData(userFirestore);
+
         Result.UserResponseSuccess result = new Result.UserResponseSuccess(user);
         userMutableLiveData.postValue(result);
     }

@@ -26,4 +26,5 @@ public interface IUserRepository {
     void saveUserPreferences(String favoriteCountry, Set<String> favoriteTopics, String idToken);
 
     void saveUserData(Map<String, Object> userFirestore);
+
 }

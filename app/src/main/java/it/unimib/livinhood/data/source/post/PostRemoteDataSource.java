@@ -1,7 +1,18 @@
 package it.unimib.livinhood.data.source.post;
 
+import android.util.Log;
+
+import androidx.annotation.NonNull;
+
+import com.firebase.geofire.GeoFireUtils;
+import com.firebase.geofire.GeoLocation;
+import com.firebase.geofire.GeoQueryBounds;
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.Tasks;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.firestore.Query;
 import com.google.firebase.firestore.QuerySnapshot;
 
 import java.util.ArrayList;
@@ -43,11 +54,11 @@ public class PostRemoteDataSource extends BasePostRemoteDataSource {
 
                         for (DocumentSnapshot document : documents) {
                             String jsonString = document.getData().toString();
-
                             Post post = FirestoreParser.parsePostFirestoreData(jsonString);
 
                             postList.add(post);
                         }
+                        getGeoHash();
                         postCallback.onSuccessFromRemote(postList);
                     } else {
                         // Errore nella lettura dei documenti da Firestore
@@ -110,5 +121,58 @@ public class PostRemoteDataSource extends BasePostRemoteDataSource {
                 postCallback.onFailureFromRemote(new Exception(RETROFIT_ERROR));
             }
         });*/
+    }
+
+    private void getGeoHash() {
+        // Find cities within 50km of London
+        final GeoLocation center = new GeoLocation(45.5136567, 9.211345);
+        final double radiusInM = 50 * 1000;
+
+        Log.d(TAG, "GETGEOHASH");
+
+        // Each item in 'bounds' represents a startAt/endAt pair. We have to issue
+        // a separate query for each pair. There can be up to 9 pairs of bounds
+        // depending on overlap, but in most cases there are 4.
+        List<GeoQueryBounds> bounds = GeoFireUtils.getGeoHashQueryBounds(center, radiusInM);
+        final List<Task<QuerySnapshot>> tasks = new ArrayList<>();
+        for (GeoQueryBounds b : bounds) {
+            Query q = firestoreGetData.collection("posts")
+                    .orderBy("geohash")
+                    .startAt(b.startHash)
+                    .endAt(b.endHash);
+
+            tasks.add(q.get());
+        }
+
+        // Collect all the query results together into a single list
+        /*Tasks.whenAllComplete(tasks)
+                .addOnCompleteListener(new OnCompleteListener<List<Task<?>>>() {
+                    @Override
+                    public void onComplete(@NonNull Task<List<Task<?>>> t) {
+                        List<DocumentSnapshot> matchingDocs = new ArrayList<>();
+
+                        for (Task<QuerySnapshot> task : tasks) {
+                            QuerySnapshot snap = task.getResult();
+                            for (DocumentSnapshot doc : snap.getDocuments()) {
+                                double lat = doc.getDouble("lat");
+                                double lng = doc.getDouble("lng");
+
+                                // We have to filter out a few false positives due to GeoHash
+                                // accuracy, but most will match
+                                GeoLocation docLocation = new GeoLocation(lat, lng);
+                                double distanceInM = GeoFireUtils.getDistanceBetween(docLocation, center);
+                                if (distanceInM <= radiusInM) {
+                                    matchingDocs.add(doc);
+                                }
+                            }
+                        }
+
+                        for (DocumentSnapshot mD : matchingDocs) {
+                            Log.d(TAG, ""+mD);
+                        }
+                        // matchingDocs contains the results
+                        // ...
+                    }
+                });*/
     }
 }

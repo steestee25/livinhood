@@ -129,20 +129,17 @@ public class AccountFragment extends Fragment {
         cardViewNoPost = view.findViewById(R.id.cardView_no_post);
         cardViewNoPost.setVisibility(View.GONE);
 
-        //setupMenu(view);
-
-        // TODO recuperare username
-        /*String idToken = null;
+        String username = null;
         // recupero idToken
         try {
-            idToken = dataEncryptionUtil.readSecretDataWithEncryptedSharedPreferences(
-                    ENCRYPTED_SHARED_PREFERENCES_FILE_NAME, ID_TOKEN);
+            username = dataEncryptionUtil.readSecretDataWithEncryptedSharedPreferences(
+                    ENCRYPTED_SHARED_PREFERENCES_FILE_NAME, USERNAME);
         } catch (GeneralSecurityException | IOException e) {
             e.printStackTrace();
-        }*/
+        }
 
         textViewUsername = view.findViewById(R.id.text_username);
-        textViewUsername.setText("mario");
+        textViewUsername.setText(username);
 
         // fa comparire il simbolo delle impostazioni nella toolbar
         requireActivity().addMenuProvider(new MenuProvider() {

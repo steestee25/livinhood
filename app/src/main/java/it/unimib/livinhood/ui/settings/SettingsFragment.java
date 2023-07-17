@@ -1,5 +1,8 @@
 package it.unimib.livinhood.ui.settings;
 
+import static it.unimib.livinhood.util.Constants.ENCRYPTED_SHARED_PREFERENCES_FILE_NAME;
+import static it.unimib.livinhood.util.Constants.USERNAME;
+
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.Menu;
@@ -21,11 +24,15 @@ import androidx.navigation.Navigation;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.snackbar.Snackbar;
 
+import java.io.IOException;
+import java.security.GeneralSecurityException;
+
 import it.unimib.livinhood.R;
 import it.unimib.livinhood.data.repository.user.IUserRepository;
 import it.unimib.livinhood.databinding.FragmentSettingsBinding;
 import it.unimib.livinhood.ui.welcome.UserViewModel;
 import it.unimib.livinhood.ui.welcome.UserViewModelFactory;
+import it.unimib.livinhood.util.DataEncryptionUtil;
 import it.unimib.livinhood.util.ServiceLocator;
 
 
@@ -35,6 +42,7 @@ public class SettingsFragment extends Fragment {
 
     private FragmentSettingsBinding fragmentSettingsBinding;
     private TextView textViewUsername;
+    DataEncryptionUtil dataEncryptionUtil;
 
     public SettingsFragment() {
         // Required empty public constructor
@@ -61,6 +69,9 @@ public class SettingsFragment extends Fragment {
         userViewModel = new ViewModelProvider(
                 requireActivity(),
                 new UserViewModelFactory(userRepository)).get(UserViewModel.class);
+
+        dataEncryptionUtil = new DataEncryptionUtil(requireActivity().getApplication());
+
     }
 
     @Override
@@ -75,7 +86,16 @@ public class SettingsFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
-        fragmentSettingsBinding.textViewUsername.setText("mario");
+        String username = null;
+        // recupero idToken
+        try {
+            username = dataEncryptionUtil.readSecretDataWithEncryptedSharedPreferences(
+                    ENCRYPTED_SHARED_PREFERENCES_FILE_NAME, USERNAME);
+        } catch (GeneralSecurityException | IOException e) {
+            e.printStackTrace();
+        }
+
+        fragmentSettingsBinding.textViewUsername.setText(username);
 
         requireActivity().addMenuProvider(new MenuProvider() {
             @Override
@@ -97,8 +117,8 @@ public class SettingsFragment extends Fragment {
         fragmentSettingsBinding.cardviewAccount.setOnClickListener(v -> {
             userViewModel.logout().observe(getViewLifecycleOwner(), result -> {
                 if (result.isSuccess()) {
-                    Navigation.findNavController(view).navigate(
-                            R.id.action_settingsFragment2_to_manageAccountFragment);
+                    /*Navigation.findNavController(view).navigate(
+                            R.id.action_settingsFragment2_to_manageAccountFragment);*/
 
                 } else {
                     Snackbar.make(view,
@@ -111,8 +131,8 @@ public class SettingsFragment extends Fragment {
         fragmentSettingsBinding.cardviewPublishedPosts.setOnClickListener(v -> {
             userViewModel.logout().observe(getViewLifecycleOwner(), result -> {
                 if (result.isSuccess()) {
-                    Navigation.findNavController(view).navigate(
-                            R.id.action_settingsFragment2_to_addReportFragment);
+                    /*Navigation.findNavController(view).navigate(
+                            R.id.action_settingsFragment2_to_addReportFragment);*/
 
                 } else {
                     Snackbar.make(view,
@@ -125,9 +145,8 @@ public class SettingsFragment extends Fragment {
         fragmentSettingsBinding.cardviewFavoritePosts.setOnClickListener(v -> {
             userViewModel.logout().observe(getViewLifecycleOwner(), result -> {
                 if (result.isSuccess()) {
-                    Navigation.findNavController(view).navigate(
-                            R.id.action_settingsFragment2_to_addReportFragment);
-
+                    /*Navigation.findNavController(view).navigate(
+                            R.id.action_settingsFragment2_to_addReportFragment);*/
                 } else {
                     Snackbar.make(view,
                             requireActivity().getString(R.string.unexpected_error),
@@ -139,8 +158,8 @@ public class SettingsFragment extends Fragment {
         fragmentSettingsBinding.cardviewVisitedPlaces.setOnClickListener(v -> {
             userViewModel.logout().observe(getViewLifecycleOwner(), result -> {
                 if (result.isSuccess()) {
-                    Navigation.findNavController(view).navigate(
-                            R.id.action_settingsFragment2_to_addReportFragment);
+                    /*Navigation.findNavController(view).navigate(
+                            R.id.action_settingsFragment2_to_addReportFragment);*/
 
                 } else {
                     Snackbar.make(view,
@@ -149,8 +168,6 @@ public class SettingsFragment extends Fragment {
                 }
             });
         });
-
-        ////////////////////////////////////////////////////////////////////////////////////
 
         fragmentSettingsBinding.cardviewReports.setOnClickListener(v -> {
             userViewModel.logout().observe(getViewLifecycleOwner(), result -> {

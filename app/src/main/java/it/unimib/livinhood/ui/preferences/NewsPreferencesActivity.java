@@ -308,16 +308,6 @@ public class NewsPreferencesActivity extends AppCompatActivity {
             e.printStackTrace();
         }
 
-        // Create a new user
-        Map<String, Object> userFirestore = new HashMap<>();
-        userFirestore.put("email", email);
-        userFirestore.put("username", username);
-        userFirestore.put("userId", idToken);
-        Timestamp dateTime = Timestamp.now();
-        userFirestore.put("lastAccess", dateTime);
-
-        userViewModel.saveUserData(userFirestore);
-
         // salvo preferenze
         userViewModel.saveUserPreferences(countryShortName, topics, idToken);
     }

@@ -13,6 +13,7 @@ import android.os.Bundle;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
+import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.Navigation;
 
 import android.util.Log;
@@ -24,13 +25,18 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import com.google.android.material.textfield.TextInputEditText;
+import com.google.firebase.Timestamp;
 
 import java.io.IOException;
 import java.security.GeneralSecurityException;
+import java.util.HashMap;
+import java.util.Map;
 
 import it.unimib.livinhood.R;
+import it.unimib.livinhood.data.repository.user.IUserRepository;
 import it.unimib.livinhood.ui.preferences.NewsPreferencesActivity;
 import it.unimib.livinhood.util.DataEncryptionUtil;
+import it.unimib.livinhood.util.ServiceLocator;
 
 public class InsertUsernameFragment extends Fragment {
 
@@ -38,6 +44,8 @@ public class InsertUsernameFragment extends Fragment {
     private static final boolean USE_NAVIGATION_COMPONENT = true;
 
     private DataEncryptionUtil dataEncryptionUtil;
+
+    private UserViewModel userViewModel;
 
     public InsertUsernameFragment() {
         // Required empty public constructor
@@ -50,6 +58,11 @@ public class InsertUsernameFragment extends Fragment {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
+        IUserRepository userRepository = ServiceLocator.getInstance().
+                getUserRepository(requireActivity().getApplication());
+        userViewModel = new ViewModelProvider(
+                this, new UserViewModelFactory(userRepository)).get(UserViewModel.class);
     }
 
     @Override
@@ -65,23 +78,6 @@ public class InsertUsernameFragment extends Fragment {
 
         dataEncryptionUtil = new DataEncryptionUtil(requireActivity().getApplication());
 
-        String email = null;
-        String idToken = null;
-        try {
-            email = dataEncryptionUtil.
-                    readSecretDataWithEncryptedSharedPreferences(
-                            ENCRYPTED_SHARED_PREFERENCES_FILE_NAME, EMAIL_ADDRESS);
-            // TODO valutare se scrivere anche password su firestore
-            /*Log.d(TAG, "Password from encrypted SharedPref: " + dataEncryptionUtil.
-                    readSecretDataWithEncryptedSharedPreferences(
-                            ENCRYPTED_SHARED_PREFERENCES_FILE_NAME, PASSWORD));*/
-            idToken = dataEncryptionUtil.
-                    readSecretDataWithEncryptedSharedPreferences(
-                            ENCRYPTED_SHARED_PREFERENCES_FILE_NAME, ID_TOKEN);
-        } catch (GeneralSecurityException | IOException e) {
-            e.printStackTrace();
-        }
-
         final Button buttonNext = view.findViewById(R.id.button_next);
 
         final TextInputEditText textUsername = view.findViewById(R.id.text_input_edit_text_username);
@@ -89,6 +85,32 @@ public class InsertUsernameFragment extends Fragment {
         // TODO impostare i controlli sullo username
         buttonNext.setOnClickListener(v -> {
             Log.d(TAG, textUsername.getText().toString().trim());
+
+            String email = null;
+            String idToken = null;
+            try {
+                email = dataEncryptionUtil.
+                        readSecretDataWithEncryptedSharedPreferences(
+                                ENCRYPTED_SHARED_PREFERENCES_FILE_NAME, EMAIL_ADDRESS);
+                idToken = dataEncryptionUtil.
+                        readSecretDataWithEncryptedSharedPreferences(
+                                ENCRYPTED_SHARED_PREFERENCES_FILE_NAME, ID_TOKEN);
+            } catch (GeneralSecurityException | IOException e) {
+                e.printStackTrace();
+            }
+
+            String username = textUsername.getText().toString().trim();
+
+            // Create a new user
+            Map<String, Object> userFirestore = new HashMap<>();
+            userFirestore.put("email", email);
+            userFirestore.put("username", username);
+            userFirestore.put("userId", idToken);
+            Timestamp dateTime = Timestamp.now();
+            userFirestore.put("lastAccess", dateTime);
+
+            userViewModel.saveUserData(userFirestore);
+
             saveUserData(textUsername.getText().toString().trim());
             startActivityBasedOnCondition(NewsPreferencesActivity.class,
                     R.id.action_insertUsernameFragment_to_newsPreferencesActivity);
