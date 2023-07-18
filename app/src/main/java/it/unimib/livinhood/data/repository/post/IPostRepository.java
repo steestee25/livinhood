@@ -17,9 +17,4 @@ public interface IPostRepository {
 
     void fetchPost(String country, int page, long lastUpdate);
 
-    void updatePost(Post post);
-
-    void getFavoritePost();
-
-    void deleteFavoritePost();
 }

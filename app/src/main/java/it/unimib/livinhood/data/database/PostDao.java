@@ -24,23 +24,11 @@ public interface PostDao {
     @Query("SELECT * FROM post WHERE id = :id")
     Post getPost(long id);
 
-    @Query("SELECT * FROM post WHERE is_favorite = 1 ORDER BY published_at DESC")
-    List<Post> getFavoritePost();
-
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     List<Long> insertPostList(List<Post> postList);
 
     @Insert
     void insertAll(Post... post);
-
-    // se ritorna 1 è corretto perchè stavo aggiornando singola notizia
-    // se 0 c'è stato un problema
-    @Update
-    int updateSingleFavoritePost(Post post);
-
-    // sto aggiornando più di una notizia, mi aspetto valore = a dimensione lista che sto modficiando
-    @Update
-    int updateListFavoritePost(List<Post> post);
 
     @Delete
     void delete(Post post);

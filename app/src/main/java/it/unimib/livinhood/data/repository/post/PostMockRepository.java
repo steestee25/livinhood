@@ -78,44 +78,6 @@ public class PostMockRepository implements IPostRepository {
     }
 
     /**
-     * Update the post changing the status of "favorite"
-     * in the local database.
-     * @param post The post to be updated.
-     */
-    @Override
-    public void updatePost(Post post) {
-        PostRoomDatabase.databaseWriteExecutor.execute(() -> {
-            postDao.updateSingleFavoritePost(post);
-            postResponseCallback.onPostFavoriteStatusChanged(post);
-        });
-    }
-
-    /**
-     * Gets the list of favorite post from the local database.
-     */
-    @Override
-    public void getFavoritePost() {
-        PostRoomDatabase.databaseWriteExecutor.execute(() -> {
-            postResponseCallback.onSuccess(postDao.getFavoritePost(), System.currentTimeMillis());
-        });
-    }
-
-    /**
-     * Marks the favorite post as not favorite.
-     */
-    @Override
-    public void deleteFavoritePost() {
-        PostRoomDatabase.databaseWriteExecutor.execute(() -> {
-            List<Post> favoritePost = postDao.getFavoritePost();
-            for (Post post : favoritePost) {
-                post.setFavorite(false);
-            }
-            postDao.updateListFavoritePost(favoritePost);
-            postResponseCallback.onSuccess(postDao.getFavoritePost(), System.currentTimeMillis());
-        });
-    }
-
-    /**
      * Saves the post in the local database.
      * The method is executed with an ExecutorService defined in PostRoomDatabase class
      * because the database access cannot been executed in the main thread.

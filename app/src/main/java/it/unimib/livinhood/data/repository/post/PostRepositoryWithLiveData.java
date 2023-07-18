@@ -86,24 +86,9 @@ public class PostRepositoryWithLiveData implements IPostRepositoryWithLiveData, 
 //            backupDataSource.getFavoritePost();
             userPostDataSource.getPostUser(user);
         } else {
-            postLocalDataSource.getFavoritePost();
+//            postLocalDataSource.getFavoritePost();
         }
         return userPostMutableLiveData;
-    }
-
-    @Override
-    public void updatePost(Post post) {
-        postLocalDataSource.updatePost(post);
-        if (post.isFavorite()) {
-//            backupDataSource.addFavoritePost(post);
-        } else {
-//            backupDataSource.deleteFavoritePost(post);
-        }
-    }
-
-    @Override
-    public void deleteFavoritePost() {
-        postLocalDataSource.deleteFavoritePost();
     }
 
     @Override
@@ -224,7 +209,7 @@ public class PostRepositoryWithLiveData implements IPostRepositoryWithLiveData, 
         if (post != null && !post.isFavorite()) {
             post.setSynchronized(false);
         }
-        postLocalDataSource.updatePost(post);
+//        postLocalDataSource.updatePost(post);
 //        backupDataSource.getFavoritePost();
     }
 

@@ -23,7 +23,6 @@ public class PostViewModel extends ViewModel {
 
     // Result perchè: operazione potrebbe andare a buon fine oppure dovrei mostrare errore
     private MutableLiveData<Result> postListLiveData;
-    private MutableLiveData<Result> userPostListLiveData;
 
     public PostViewModel(IPostRepositoryWithLiveData iPostRepositoryWithLiveData) {
         this.postRepositoryWithLiveData = iPostRepositoryWithLiveData;
@@ -47,26 +46,6 @@ public class PostViewModel extends ViewModel {
         return postListLiveData;
     }
 
-    /**
-     * Returns the LiveData object associated with the
-     * list of favorite post to the Fragment/Activity.
-     * @return The LiveData object associated with the list of favorite post.
-     */
-    public MutableLiveData<Result> getUserPostLiveData(boolean isFirstLoading, String user) {
-        if (userPostListLiveData == null) {
-            getUserPost(isFirstLoading, user);
-        }
-        return userPostListLiveData;
-    }
-
-    /**
-     * Updates the post status.
-     * @param post The post to be updated.
-     */
-    public void updatePost(Post post) {
-        postRepositoryWithLiveData.updatePost(post);
-    }
-
     public void fetchPost(String country) {
         postRepositoryWithLiveData.fetchPost(country, page);
     }
@@ -77,29 +56,6 @@ public class PostViewModel extends ViewModel {
      */
     private void fetchPost(String country, long lastUpdate) {
         postListLiveData = postRepositoryWithLiveData.fetchPost(country, page, lastUpdate);
-    }
-
-    /**
-     * It uses the Repository to get the list of favorite post
-     * and to associate it with the LiveData object.
-     */
-    private void getUserPost(boolean firstLoading, String user) {
-        userPostListLiveData = postRepositoryWithLiveData.getUserPost(firstLoading, user);
-    }
-
-    /**
-     * Removes the post from the list of favorite post.
-     * @param post The post to be removed from the list of favorite post.
-     */
-    public void removeFromFavorite(Post post) {
-        postRepositoryWithLiveData.updatePost(post);
-    }
-
-    /**
-     * Clears the list of favorite post.
-     */
-    public void deleteAllFavoritePost() {
-        postRepositoryWithLiveData.deleteFavoritePost();
     }
 
     public int getPage() {

@@ -12,7 +12,7 @@ import it.unimib.livinhood.model.post.PostApiResponse;
 import it.unimib.livinhood.util.JSONPostParserUtil;
 
 /**
- * Class to get the news from a local JSON file to simulate the Web Service response.
+ * Class to get the post from a local JSON file to simulate the Web Service response.
  */
 public class PostMockRemoteDataSource extends BasePostRemoteDataSource {
 

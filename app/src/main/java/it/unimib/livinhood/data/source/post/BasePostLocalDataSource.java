@@ -18,9 +18,6 @@ public abstract class BasePostLocalDataSource {
 
     // operazioni da effettuare in locale
     public abstract void getPost();
-    public abstract void getFavoritePost();
-    public abstract void updatePost(Post post);
-    public abstract void deleteFavoritePost();
     public abstract void insertPost(PostApiResponse postApiResponse);
     public abstract void insertPost(List<Post> postList);
     public abstract void deleteAll();

@@ -176,8 +176,8 @@ public class HomeFragment extends Fragment {
 
                     @Override
                     public void onFavoriteButtonPressed(int position) {
-                        postList.get(position).setFavorite(!postList.get(position).isFavorite());
-                        postViewModel.updatePost(postList.get(position));
+                        /*postList.get(position).setFavorite(!postList.get(position).isFavorite());
+                        postViewModel.updatePost(postList.get(position));*/
                     }
                 });
         recyclerViewCountryPost.setLayoutManager(layoutManager);

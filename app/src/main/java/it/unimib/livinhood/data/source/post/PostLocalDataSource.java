@@ -51,57 +51,6 @@ public class PostLocalDataSource extends BasePostLocalDataSource {
         });
     }
 
-    @Override
-    public void getFavoritePost() {
-        PostRoomDatabase.databaseWriteExecutor.execute(() -> {
-            List<Post> favoritePost = postDao.getFavoritePost();
-            postCallback.onPostFavoriteStatusChanged(favoritePost);
-        });
-    }
-
-    @Override
-    public void updatePost(Post post) {
-        PostRoomDatabase.databaseWriteExecutor.execute(() -> {
-            if (post != null) {
-                int rowUpdatedCounter = postDao.updateSingleFavoritePost(post);
-                // It means that the update succeeded because only one row had to be updated
-                if (rowUpdatedCounter == 1) {
-                    Post updatedPost = postDao.getPost(post.getId());
-                    postCallback.onPostFavoriteStatusChanged(updatedPost, postDao.getFavoritePost());
-                } else {
-                    postCallback.onFailureFromLocal(new Exception(UNEXPECTED_ERROR));
-                }
-            } else {
-                // When the user deleted all favorite news from remote
-                //TODO Check if it works fine and there are not drawbacks
-                List<Post> allPost = postDao.getAll();
-                for (Post n : allPost) {
-                    n.setSynchronized(false);
-                    postDao.updateSingleFavoritePost(n);
-                }
-            }
-        });
-    }
-
-    @Override
-    public void deleteFavoritePost() {
-        PostRoomDatabase.databaseWriteExecutor.execute(() -> {
-            List<Post> favoritePost = postDao.getFavoritePost();
-            for (Post post : favoritePost) {
-                post.setFavorite(false);
-            }
-            int updatedRowsNumber = postDao.updateListFavoritePost(favoritePost);
-
-            // It means that the update succeeded because the number of updated rows is
-            // equal to the number of the original favorite news
-            if (updatedRowsNumber == favoritePost.size()) {
-                postCallback.onDeleteFavoritePostSuccess(favoritePost);
-            } else {
-                postCallback.onFailureFromLocal(new Exception(UNEXPECTED_ERROR));
-            }
-        });
-    }
-
     /**
      * Saves the post in the local database.
      * The method is executed with an ExecutorService defined in PostRoomDatabase class
@@ -112,7 +61,7 @@ public class PostLocalDataSource extends BasePostLocalDataSource {
     public void insertPost(PostApiResponse postApiResponse) {
         // tramite execute faccio chiamata in un thread separato
         PostRoomDatabase.databaseWriteExecutor.execute(() -> {
-            // Reads the news from the database
+            // Reads the post from the database
             List<Post> allPost = postDao.getAll();
             List<Post> postList = postApiResponse.getPostList();
 
@@ -120,15 +69,15 @@ public class PostLocalDataSource extends BasePostLocalDataSource {
 
             if (postList != null) {
 
-                // Checks if the news just downloaded has already been downloaded earlier
-                // in order to preserve the news status (marked as favorite or not)
+                // Checks if the post just downloaded has already been downloaded earlier
+                // in order to preserve the post status (marked as favorite or not)
                 for (Post post : allPost) {
                     // This check works because News and NewsSource classes have their own
                     // implementation of equals(Object) and hashCode() methods
                     if (postList.contains(post)) {
                         // The primary key and the favorite status is contained only in the News objects
                         // retrieved from the database, and not in the News objects downloaded from the
-                        // Web Service. If the same news was already downloaded earlier, the following
+                        // Web Service. If the same post was already downloaded earlier, the following
                         // line of code replaces the the News object in newsList with the corresponding
                         // News object saved in the database, so that it has the primary key and the
                         // favorite status.
@@ -136,12 +85,12 @@ public class PostLocalDataSource extends BasePostLocalDataSource {
                     }
                 }
 
-                // Writes the news in the database and gets the associated primary keys
+                // Writes the post in the database and gets the associated primary keys
                 List<Long> insertedPostIds = postDao.insertPostList(postList);
                 for (int i = 0; i < postList.size(); i++) {
                     // Adds the primary key to the corresponding object News just downloaded so that
-                    // if the user marks the news as favorite (and vice-versa), we can use its id
-                    // to know which news in the database must be marked as favorite/not favorite
+                    // if the user marks the post as favorite (and vice-versa), we can use its id
+                    // to know which post in the database must be marked as favorite/not favorite
                     postList.get(i).setId(insertedPostIds.get(i));
                 }
 
@@ -169,18 +118,18 @@ public class PostLocalDataSource extends BasePostLocalDataSource {
         PostRoomDatabase.databaseWriteExecutor.execute(() -> {
             if (postList != null) {
 
-                // Reads the news from the database
+                // Reads the post from the database
                 List<Post> allPost = postDao.getAll();
 
-                // Checks if the news just downloaded has already been downloaded earlier
-                // in order to preserve the news status (marked as favorite or not)
+                // Checks if the post just downloaded has already been downloaded earlier
+                // in order to preserve the post status (marked as favorite or not)
                 for (Post post : allPost) {
                     // This check works because News and NewsSource classes have their own
                     // implementation of equals(Object) and hashCode() methods
                     if (postList.contains(post)) {
                         // The primary key and the favorite status is contained only in the News objects
                         // retrieved from the database, and not in the News objects downloaded from the
-                        // Web Service. If the same news was already downloaded earlier, the following
+                        // Web Service. If the same post was already downloaded earlier, the following
                         // line of code replaces the the News object in newsList with the corresponding
                         // News object saved in the database, so that it has the primary key and the
                         // favorite status.
@@ -189,12 +138,12 @@ public class PostLocalDataSource extends BasePostLocalDataSource {
                     }
                 }
 
-                // Writes the news in the database and gets the associated primary keys
+                // Writes the post in the database and gets the associated primary keys
                 List<Long> insertedPostIds = postDao.insertPostList(postList);
                 for (int i = 0; i < postList.size(); i++) {
                     // Adds the primary key to the corresponding object News just downloaded so that
-                    // if the user marks the news as favorite (and vice-versa), we can use its id
-                    // to know which news in the database must be marked as favorite/not favorite
+                    // if the user marks the post as favorite (and vice-versa), we can use its id
+                    // to know which post in the database must be marked as favorite/not favorite
                     postList.get(i).setId(insertedPostIds.get(i));
                 }
 
