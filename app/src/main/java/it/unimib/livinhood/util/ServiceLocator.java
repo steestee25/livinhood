@@ -20,7 +20,6 @@ import it.unimib.livinhood.data.repository.post_user.PostUserRepositoryWithLiveD
 import it.unimib.livinhood.data.repository.user.IUserRepository;
 import it.unimib.livinhood.data.repository.user.UserRepository;
 import it.unimib.livinhood.data.service.NewsApiService;
-import it.unimib.livinhood.data.service.PostApiService;
 import it.unimib.livinhood.data.source.news.BaseNewsLocalDataSource;
 import it.unimib.livinhood.data.source.news.BaseNewsRemoteDataSource;
 import it.unimib.livinhood.data.source.news.NewsLocalDataSource;
@@ -39,7 +38,6 @@ import it.unimib.livinhood.data.source.user.BaseUserAuthenticationRemoteDataSour
 import it.unimib.livinhood.data.source.user.BaseUserDataRemoteDataSource;
 import it.unimib.livinhood.data.source.user.UserAuthenticationRemoteDataSource;
 import it.unimib.livinhood.data.source.user.UserDataRemoteDataSource;
-import okhttp3.OkHttpClient;
 import retrofit2.Retrofit;
 import retrofit2.converter.gson.GsonConverterFactory;
 
@@ -79,25 +77,6 @@ public class ServiceLocator {
         Retrofit retrofit = new Retrofit.Builder().baseUrl(Constants.NEWS_API_BASE_URL).
                 addConverterFactory(GsonConverterFactory.create()).build();
         return retrofit.create(NewsApiService.class);
-    }
-
-    public PostApiService getPostApiService() {
-        // Configurazione del client HTTP con log
-        OkHttpClient.Builder httpClient = new OkHttpClient.Builder();
-
-        /*// Aggiunta dell'interceptor per i log delle richieste e risposte
-        HttpLoggingInterceptor loggingInterceptor = new HttpLoggingInterceptor(new HttpLoggingInterceptor.Logger() {
-            @Override
-            public void log(String message) {
-                System.out.println(message);
-            }
-        });
-        loggingInterceptor.setLevel(HttpLoggingInterceptor.Level.BODY);
-        httpClient.addInterceptor(loggingInterceptor);*/
-
-        Retrofit retrofit = new Retrofit.Builder().baseUrl(Constants.POST_FIRESTORE_API_URL).
-                addConverterFactory(GsonConverterFactory.create()).client(httpClient.build()).build();
-        return retrofit.create(PostApiService.class);
     }
 
     /**
@@ -172,7 +151,7 @@ public class ServiceLocator {
                     new PostMockRemoteDataSource(jsonParserUtil, JSONPostParserUtil.JsonParserType.GSON);
         } else {
             postRemoteDataSource =
-                    new PostRemoteDataSource(application.getString(R.string.news_api_key));
+                    new PostRemoteDataSource();
         }
 
         postLocalDataSource = new PostLocalDataSource(getPostDao(application),

@@ -22,7 +22,6 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-import it.unimib.livinhood.data.service.PostApiService;
 import it.unimib.livinhood.model.Post;
 import it.unimib.livinhood.util.FirestoreParser;
 import it.unimib.livinhood.util.ServiceLocator;
@@ -35,14 +34,7 @@ public class PostRemoteDataSource extends BasePostRemoteDataSource {
 
     private final FirebaseFirestore firestoreGetData = FirebaseFirestore.getInstance();
 
-    private final PostApiService postApiService;
-    private final String apiKey;
-
-    public PostRemoteDataSource(String apiKey) {
-        this.apiKey = apiKey;
-
-        // istanzio logica che mi serve per fare la chiamata con retrofit
-        this.postApiService = ServiceLocator.getInstance().getPostApiService();
+    public PostRemoteDataSource() {
     }
 
     /*@Override

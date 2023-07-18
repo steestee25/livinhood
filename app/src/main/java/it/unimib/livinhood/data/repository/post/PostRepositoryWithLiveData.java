@@ -53,6 +53,7 @@ public class PostRepositoryWithLiveData implements IPostRepositoryWithLiveData, 
         this.postRemoteDataSource = postRemoteDataSource;
         this.postLocalDataSource = postLocalDataSource;
         this.userPostDataSource = userPostDataSource;
+
         // le DataSource settano la callback con il repository che mi ritrovo
         this.postRemoteDataSource.setPostCallback(this);
         this.postLocalDataSource.setPostCallback(this);
