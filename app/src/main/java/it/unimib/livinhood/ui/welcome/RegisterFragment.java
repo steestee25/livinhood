@@ -45,7 +45,6 @@ import it.unimib.livinhood.util.DataEncryptionUtil;
 public class RegisterFragment extends Fragment {
 
     private static final String TAG = RegisterFragment.class.getSimpleName();
-    private static final boolean USE_NAVIGATION_COMPONENT = true;
 
     private FragmentRegisterBinding binding;
     private UserViewModel userViewModel;
@@ -70,6 +69,7 @@ public class RegisterFragment extends Fragment {
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
+
         // Inflate the layout for this fragment
         binding = FragmentRegisterBinding.inflate(inflater, container, false);
 
@@ -80,14 +80,11 @@ public class RegisterFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
-        Log.d(TAG, "Register");
-
         // TODO far funzionare navigateUp
         requireActivity().addMenuProvider(new MenuProvider() {
             @Override
             public void onCreateMenu(@NonNull Menu menu, @NonNull MenuInflater menuInflater) {
                 menu.clear();
-                Log.d(TAG, "menu");
             }
 
             @Override

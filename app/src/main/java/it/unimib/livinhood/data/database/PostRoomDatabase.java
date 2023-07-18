@@ -1,7 +1,7 @@
 package it.unimib.livinhood.data.database;
 
 import static it.unimib.livinhood.util.Constants.DATABASE_VERSION;
-import static it.unimib.livinhood.util.Constants.NEWS_DATABASE_NAME;
+import static it.unimib.livinhood.util.Constants.POST_DATABASE_NAME;
 
 import android.content.Context;
 
@@ -33,7 +33,7 @@ public abstract class PostRoomDatabase extends RoomDatabase {
     public static PostRoomDatabase getDatabase(Context context) {
         if (INSTANCE == null) {
             INSTANCE = Room.databaseBuilder(context.getApplicationContext(),
-                            PostRoomDatabase.class, "mydatabase")
+                            PostRoomDatabase.class, POST_DATABASE_NAME)
                     .build();
         }
         return INSTANCE;
