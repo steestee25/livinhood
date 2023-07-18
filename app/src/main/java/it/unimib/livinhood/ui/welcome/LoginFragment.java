@@ -8,7 +8,7 @@ import static it.unimib.livinhood.util.Constants.INVALID_CREDENTIALS_ERROR;
 import static it.unimib.livinhood.util.Constants.INVALID_USER_ERROR;
 import static it.unimib.livinhood.util.Constants.PASSWORD;
 import static it.unimib.livinhood.util.Constants.SERVER_CLIENT_ID;
-import static it.unimib.livinhood.util.Constants.SHARED_PREFERENCES_COUNTRY_OF_INTEREST;
+import static it.unimib.livinhood.util.Constants.SHARED_PREFERENCES_CITY_OF_INTEREST;
 import static it.unimib.livinhood.util.Constants.SHARED_PREFERENCES_FILE_NAME;
 import static it.unimib.livinhood.util.Constants.SHARED_PREFERENCES_TOPICS_OF_INTEREST;
 import static it.unimib.livinhood.util.Constants.USERNAME;
@@ -53,7 +53,7 @@ import it.unimib.livinhood.data.repository.user.IUserRepository;
 import it.unimib.livinhood.model.Result;
 import it.unimib.livinhood.model.user.User;
 import it.unimib.livinhood.ui.main.MainActivityWithBottomNavigationView;
-import it.unimib.livinhood.ui.preferences.NewsPreferencesActivity;
+import it.unimib.livinhood.ui.preferences.PostPreferencesActivity;
 import it.unimib.livinhood.util.DataEncryptionUtil;
 import it.unimib.livinhood.util.ServiceLocator;
 import it.unimib.livinhood.util.SharedPreferencesUtil;
@@ -166,7 +166,7 @@ public class LoginFragment extends Fragment {
         userViewModel.getUserFavoriteNewsMutableLiveData(user.getIdToken()).observe(
                 getViewLifecycleOwner(), userFavoriteNewsRetrievalResult -> {
                     //progressIndicator.setVisibility(View.GONE);
-                    startActivityBasedOnCondition(NewsPreferencesActivity.class, destination);
+                    startActivityBasedOnCondition(PostPreferencesActivity.class, destination);
                 }
         );
     }
@@ -188,14 +188,14 @@ public class LoginFragment extends Fragment {
 
             // TODO sistemare l'activity/fragment a cui puntare verificando i dati salvati
             if (sharedPreferencesUtil.readStringData(SHARED_PREFERENCES_FILE_NAME,
-                    SHARED_PREFERENCES_COUNTRY_OF_INTEREST) != null &&
+                    SHARED_PREFERENCES_CITY_OF_INTEREST) != null &&
                     sharedPreferencesUtil.readStringSetData(SHARED_PREFERENCES_FILE_NAME,
                             SHARED_PREFERENCES_TOPICS_OF_INTEREST) != null) {
 
                 startActivityBasedOnCondition(MainActivityWithBottomNavigationView.class,
                         R.id.navigate_to_mainActivityWithBottomNavigationView);
             } else {
-                startActivityBasedOnCondition(NewsPreferencesActivity.class,
+                startActivityBasedOnCondition(PostPreferencesActivity.class,
                         R.id.action_loginFragment_to_newsPreferencesActivity);
             }
         }

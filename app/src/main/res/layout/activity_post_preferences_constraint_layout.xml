@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".ui.preferences.NewsPreferencesActivity">
+    tools:context=".ui.preferences.PostPreferencesActivity">
 
     <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/top_appbar"
@@ -151,7 +151,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="12dp"
-                        android:text="@string/isola"
+                        android:text="@string/san_siro"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toBottomOf="@id/checkbox_entertainment" />
                 </androidx.constraintlayout.widget.ConstraintLayout>

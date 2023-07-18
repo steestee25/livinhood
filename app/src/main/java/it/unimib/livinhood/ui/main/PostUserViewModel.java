@@ -34,6 +34,7 @@ public class PostUserViewModel extends ViewModel {
     /**
      * Returns the LiveData object associated with the
      * post list to the Fragment/Activity.
+     *
      * @return The LiveData object associated with the post list.
      */
     public MutableLiveData<Result> getPost(String user, long lastUpdate) {
@@ -49,6 +50,7 @@ public class PostUserViewModel extends ViewModel {
     /**
      * Returns the LiveData object associated with the
      * list of favorite post to the Fragment/Activity.
+     *
      * @return The LiveData object associated with the list of favorite post.
      */
     public MutableLiveData<Result> getUserPostLiveData(boolean isFirstLoading, String user) {
@@ -60,6 +62,7 @@ public class PostUserViewModel extends ViewModel {
 
     /**
      * Updates the post status.
+     *
      * @param post The post to be updated.
      */
     public void updatePost(PostUser post) {
@@ -88,6 +91,7 @@ public class PostUserViewModel extends ViewModel {
 
     /**
      * Removes the post from the list of favorite post.
+     *
      * @param post The post to be removed from the list of favorite post.
      */
     public void removeFromFavorite(PostUser post) {

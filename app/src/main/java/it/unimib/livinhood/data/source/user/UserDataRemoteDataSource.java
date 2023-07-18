@@ -3,7 +3,7 @@ package it.unimib.livinhood.data.source.user;
 import static it.unimib.livinhood.util.Constants.FIREBASE_FAVORITE_NEWS_COLLECTION;
 import static it.unimib.livinhood.util.Constants.FIREBASE_REALTIME_DATABASE;
 import static it.unimib.livinhood.util.Constants.FIREBASE_USERS_COLLECTION;
-import static it.unimib.livinhood.util.Constants.SHARED_PREFERENCES_COUNTRY_OF_INTEREST;
+import static it.unimib.livinhood.util.Constants.SHARED_PREFERENCES_CITY_OF_INTEREST;
 import static it.unimib.livinhood.util.Constants.SHARED_PREFERENCES_FILE_NAME;
 import static it.unimib.livinhood.util.Constants.SHARED_PREFERENCES_TOPICS_OF_INTEREST;
 
@@ -16,7 +16,6 @@ import androidx.annotation.NonNull;
 
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
-import com.google.firebase.Timestamp;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
@@ -30,7 +29,6 @@ import com.google.firebase.storage.UploadTask;
 
 import java.io.ByteArrayOutputStream;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -180,7 +178,6 @@ public class UserDataRemoteDataSource extends BaseUserDataRemoteDataSource {
         return tmp;
     }
 
-
     @Override
     public void getUserFavoriteNews(String idToken) {
         databaseReference.child(FIREBASE_USERS_COLLECTION).child(idToken).
@@ -205,12 +202,12 @@ public class UserDataRemoteDataSource extends BaseUserDataRemoteDataSource {
     @Override
     public void getUserPreferences(String idToken) {
         databaseReference.child(FIREBASE_USERS_COLLECTION).child(idToken).
-                child(SHARED_PREFERENCES_COUNTRY_OF_INTEREST).get().addOnCompleteListener(task -> {
+                child(SHARED_PREFERENCES_CITY_OF_INTEREST).get().addOnCompleteListener(task -> {
                     if (task.isSuccessful()) {
                         String countryOfInterest = task.getResult().getValue(String.class);
                         sharedPreferencesUtil.writeStringData(
                                 SHARED_PREFERENCES_FILE_NAME,
-                                SHARED_PREFERENCES_COUNTRY_OF_INTEREST,
+                                SHARED_PREFERENCES_CITY_OF_INTEREST,
                                 countryOfInterest);
 
                         databaseReference.child(FIREBASE_USERS_COLLECTION).child(idToken).
@@ -247,7 +244,7 @@ public class UserDataRemoteDataSource extends BaseUserDataRemoteDataSource {
 
         // con SHARED_PREFERENCES_COUNTRY_OF_INTEREST indico il nome da dare alla collection su firebase
         databaseReference.child(FIREBASE_USERS_COLLECTION).child(idToken).
-                child(SHARED_PREFERENCES_COUNTRY_OF_INTEREST).setValue(favoriteCountry);
+                child(SHARED_PREFERENCES_CITY_OF_INTEREST).setValue(favoriteCountry);
 
         // firebase non supporta direttamente un set o un array ma ha bisogno di una lista
         // quindi converto in Arraylist dichiarandone una nuova e passando come argomento il set      

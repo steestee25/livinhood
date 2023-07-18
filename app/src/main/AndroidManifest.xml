@@ -42,7 +42,7 @@
                 android:value="" />
         </activity>
         <activity
-            android:name=".ui.preferences.NewsPreferencesActivity"
+            android:name=".ui.preferences.PostPreferencesActivity"
             android:exported="false">
             <meta-data
                 android:name="android.app.lib_name"

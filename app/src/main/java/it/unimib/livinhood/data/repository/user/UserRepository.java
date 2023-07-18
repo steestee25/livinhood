@@ -122,6 +122,7 @@ public class UserRepository implements IUserRepository, UserResponseCallback, Ne
         userRemoteDataSource.signInWithGoogle(token);
     }
 
+    // salva preferenze PostPreferencesActivity
     @Override
     public void saveUserPreferences(String favoriteCountry, Set<String> favoriteTopics, String idToken) {
         userDataRemoteDataSource.saveUserPreferences(favoriteCountry, favoriteTopics, idToken);
@@ -156,6 +157,7 @@ public class UserRepository implements IUserRepository, UserResponseCallback, Ne
         userFirestore.put("lastAccess", dateTime);
 
         saveUserData(userFirestore);
+
 
         Result.UserResponseSuccess result = new Result.UserResponseSuccess(user);
         userMutableLiveData.postValue(result);

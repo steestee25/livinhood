@@ -2,8 +2,14 @@ package it.unimib.livinhood.data.source.post_user;
 
 import android.util.Log;
 
+import com.google.firebase.database.annotations.Nullable;
+import com.google.firebase.firestore.DocumentReference;
 import com.google.firebase.firestore.DocumentSnapshot;
+import com.google.firebase.firestore.EventListener;
 import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.firestore.FirebaseFirestoreException;
+import com.google.firebase.firestore.Query;
+import com.google.firebase.firestore.QueryDocumentSnapshot;
 import com.google.firebase.firestore.QuerySnapshot;
 
 import java.util.ArrayList;
@@ -29,7 +35,8 @@ public class PostUserRemoteDataSource extends BasePostUserRemoteDataSource {
 
     @Override
     public void getPostUser(String user) {
-        firestoreGetData.collection("posts").whereEqualTo("postAuthor", user).get()
+        firestoreGetData.collection("posts").whereEqualTo("postAuthor", user)
+                .orderBy("publishedAt", Query.Direction.DESCENDING).get()
                 .addOnCompleteListener(task -> {
                     if (task.isSuccessful()) {
                         QuerySnapshot querySnapshot = task.getResult();

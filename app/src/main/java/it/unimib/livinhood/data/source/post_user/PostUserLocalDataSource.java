@@ -165,36 +165,35 @@ public class PostUserLocalDataSource extends BasePostUserLocalDataSource {
      */
     @Override
     public void insertPost(List<PostUser> postList) {
-        Log.d(TAG, "AAAAAAAAAAAAAAAAAAAAA" + postList);
         PostRoomDatabase.databaseWriteExecutor.execute(() -> {
             if (postList != null) {
 
                 // Reads the news from the database
                 List<PostUser> allPost = postUserDao.getAll();
 
-                // Checks if the news just downloaded has already been downloaded earlier
-                // in order to preserve the news status (marked as favorite or not)
+                // Checks if the post just downloaded has already been downloaded earlier
+                // in order to preserve the post status (marked as favorite or not)
                 for (PostUser post : allPost) {
                     // This check works because News and NewsSource classes have their own
                     // implementation of equals(Object) and hashCode() methods
                     if (postList.contains(post)) {
-                        // The primary key and the favorite status is contained only in the News objects
-                        // retrieved from the database, and not in the News objects downloaded from the
-                        // Web Service. If the same news was already downloaded earlier, the following
-                        // line of code replaces the the News object in newsList with the corresponding
-                        // News object saved in the database, so that it has the primary key and the
+                        // The primary key and the favorite status is contained only in the Post objects
+                        // retrieved from the database, and not in the Post objects downloaded from the
+                        // Web Service. If the same post was already downloaded earlier, the following
+                        // line of code replaces the the post object in postList with the corresponding
+                        // Post object saved in the database, so that it has the primary key and the
                         // favorite status.
                         post.setSynchronized(true);
                         postList.set(postList.indexOf(post), post);
                     }
                 }
 
-                // Writes the news in the database and gets the associated primary keys
+                // Writes the posts in the database and gets the associated primary keys
                 List<Long> insertedPostIds = postUserDao.insertPostList(postList);
                 for (int i = 0; i < postList.size(); i++) {
-                    // Adds the primary key to the corresponding object News just downloaded so that
-                    // if the user marks the news as favorite (and vice-versa), we can use its id
-                    // to know which news in the database must be marked as favorite/not favorite
+                    // Adds the primary key to the corresponding object Post just downloaded so that
+                    // if the user marks the post as favorite (and vice-versa), we can use its id
+                    // to know which post in the database must be marked as favorite/not favorite
                     postList.get(i).setId(insertedPostIds.get(i));
                 }
 

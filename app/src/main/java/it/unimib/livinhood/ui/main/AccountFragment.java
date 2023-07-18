@@ -230,7 +230,6 @@ public class AccountFragment extends Fragment {
 
         Log.d(TAG, "UserId: " + userId);
 
-        // TODO mettere userid dinamico
         postUserViewModel.getPost(userId, Long.parseLong(lastUpdate)).observe(getViewLifecycleOwner(), result -> {
             if (result != null) {
                 if (result.isSuccess()) {
@@ -256,6 +255,7 @@ public class AccountFragment extends Fragment {
 //                progressBar.setVisibility(View.GONE);
             }
         });
+
     }
 
     // read DataEncriptionUtil to obtain userId

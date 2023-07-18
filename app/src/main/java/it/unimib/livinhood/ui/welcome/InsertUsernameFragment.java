@@ -1,10 +1,8 @@
 package it.unimib.livinhood.ui.welcome;
 
 import static it.unimib.livinhood.util.Constants.EMAIL_ADDRESS;
-import static it.unimib.livinhood.util.Constants.ENCRYPTED_DATA_FILE_NAME;
 import static it.unimib.livinhood.util.Constants.ENCRYPTED_SHARED_PREFERENCES_FILE_NAME;
 import static it.unimib.livinhood.util.Constants.ID_TOKEN;
-import static it.unimib.livinhood.util.Constants.PASSWORD;
 import static it.unimib.livinhood.util.Constants.USERNAME;
 
 import android.content.Intent;
@@ -21,8 +19,6 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
-import android.widget.TextView;
-import android.widget.Toast;
 
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.firebase.Timestamp;
@@ -34,7 +30,7 @@ import java.util.Map;
 
 import it.unimib.livinhood.R;
 import it.unimib.livinhood.data.repository.user.IUserRepository;
-import it.unimib.livinhood.ui.preferences.NewsPreferencesActivity;
+import it.unimib.livinhood.ui.preferences.PostPreferencesActivity;
 import it.unimib.livinhood.util.DataEncryptionUtil;
 import it.unimib.livinhood.util.ServiceLocator;
 
@@ -112,7 +108,7 @@ public class InsertUsernameFragment extends Fragment {
             userViewModel.saveUserData(userFirestore);
 
             saveUserData(textUsername.getText().toString().trim());
-            startActivityBasedOnCondition(NewsPreferencesActivity.class,
+            startActivityBasedOnCondition(PostPreferencesActivity.class,
                     R.id.action_insertUsernameFragment_to_newsPreferencesActivity);
         });
     }

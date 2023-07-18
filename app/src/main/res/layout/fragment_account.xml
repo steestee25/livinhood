@@ -92,7 +92,7 @@
                             android:layout_height="match_parent"
                             android:gravity="center"
                             android:includeFontPadding="false"
-                            android:text="@string/num_tmp"
+                            android:text="@string/num_follower_tmp"
                             android:textSize="20sp"
                             android:textStyle="bold" />
 
@@ -115,7 +115,7 @@
                             android:layout_height="match_parent"
                             android:gravity="center"
                             android:includeFontPadding="false"
-                            android:text="@string/num_tmp"
+                            android:text="@string/num_visited_places_tmp"
                             android:textSize="20sp"
                             android:textStyle="bold" />
 

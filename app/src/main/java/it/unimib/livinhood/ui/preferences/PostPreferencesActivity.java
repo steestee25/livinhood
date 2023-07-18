@@ -3,7 +3,7 @@ package it.unimib.livinhood.ui.preferences;
 import static it.unimib.livinhood.util.Constants.EMAIL_ADDRESS;
 import static it.unimib.livinhood.util.Constants.ENCRYPTED_SHARED_PREFERENCES_FILE_NAME;
 import static it.unimib.livinhood.util.Constants.ID_TOKEN;
-import static it.unimib.livinhood.util.Constants.SHARED_PREFERENCES_COUNTRY_OF_INTEREST;
+import static it.unimib.livinhood.util.Constants.SHARED_PREFERENCES_CITY_OF_INTEREST;
 import static it.unimib.livinhood.util.Constants.SHARED_PREFERENCES_FILE_NAME;
 import static it.unimib.livinhood.util.Constants.SHARED_PREFERENCES_FIRST_LOADING;
 import static it.unimib.livinhood.util.Constants.SHARED_PREFERENCES_TOPICS_OF_INTEREST;
@@ -34,15 +34,12 @@ import com.google.android.material.snackbar.Snackbar;
 
 import java.io.IOException;
 import java.security.GeneralSecurityException;
-import java.util.GregorianCalendar;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 
 import it.unimib.livinhood.R;
 import it.unimib.livinhood.data.repository.user.IUserRepository;
-import it.unimib.livinhood.model.news.News;
-import it.unimib.livinhood.model.news.NewsSource;
 import it.unimib.livinhood.ui.main.MainActivityWithBottomNavigationView;
 import it.unimib.livinhood.ui.welcome.UserViewModel;
 import it.unimib.livinhood.ui.welcome.UserViewModelFactory;
@@ -53,12 +50,9 @@ import it.unimib.livinhood.util.SharedPreferencesUtil;
 /**
  * Activity to allow user to choose her news preferences.
  */
-public class NewsPreferencesActivity extends AppCompatActivity {
+public class PostPreferencesActivity extends AppCompatActivity {
 
-    private static final String TAG = NewsPreferencesActivity.class.getSimpleName();
-
-    public static final String EXTRA_BUTTON_PRESSED_COUNTER_KEY = "BUTTON_PRESSED_COUNTER_KEY";
-    public static final String EXTRA_NEWS_KEY = "NEWS_KEY";
+    private static final String TAG = PostPreferencesActivity.class.getSimpleName();
 
     public static final String BICOCCA = "Bicocca";
     public static final String DUOMO = "Duomo";
@@ -71,9 +65,6 @@ public class NewsPreferencesActivity extends AppCompatActivity {
 
     private LinearProgressIndicator linearProgressIndicator;
 
-    private int buttonNextPressedCounter;
-    private News news;
-
     private ActivityResultLauncher<String> singlePermissionLauncher;
     private ActivityResultContracts.RequestPermission singlePermissionContract;
 
@@ -82,18 +73,11 @@ public class NewsPreferencesActivity extends AppCompatActivity {
 
     private UserViewModel userViewModel;
 
-    private final String[] PERMISSIONS = {
-            Manifest.permission.SEND_SMS,
-            Manifest.permission.ACCESS_COARSE_LOCATION
-    };
-
-    private FusedLocationProviderClient fusedLocationClient;
-
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        setContentView(R.layout.activity_news_preferences_constraint_layout);
+        setContentView(R.layout.activity_post_preferences_constraint_layout);
 
         IUserRepository userRepository = ServiceLocator.getInstance().
                 getUserRepository(getApplication());
@@ -118,113 +102,25 @@ public class NewsPreferencesActivity extends AppCompatActivity {
                     setViewsChecked();
                 });
 
-        // Doc is here: https://developer.android.com/training/location/retrieve-current
-        fusedLocationClient = LocationServices.getFusedLocationProviderClient(this);
-
-        if (savedInstanceState != null) {
-            buttonNextPressedCounter = savedInstanceState.getInt(EXTRA_BUTTON_PRESSED_COUNTER_KEY);
-            news = savedInstanceState.getParcelable(EXTRA_NEWS_KEY);
-            Log.d(TAG, "savedInstanceState is not null, news: " + news.toString());
-        } else {
-            news = new News("Mario Rossi", "Button next has been pressed 0 times",
-                    new NewsSource("UniMiB"),
-                    GregorianCalendar.getInstance().getTime().toString());
-
-            Log.d(TAG, "savedInstanceState is null, News: " + news);
-        }
-
-        singlePermissionContract = new ActivityResultContracts.RequestPermission();
-        multiplePermissionsContract = new ActivityResultContracts.RequestMultiplePermissions();
-
-        singlePermissionLauncher = registerForActivityResult(singlePermissionContract, isGranted -> {
-            if (isGranted) {
-                // Permission is granted. Continue the action or workflow in your app.
-                Log.d(TAG, "Single permission has been granted");
-                getLocation();
-            } else {
-                // Explain to the user that the feature is unavailable because the feature requires
-                // a permission that the user has denied. At the same time, respect
-                // the user's decision. Don't link to system settings in an effort to convince the
-                // user to change their decision.
-                Log.d(TAG, "Single permission has not been granted");
-            }
-        });
-
-        multiplePermissionLauncher = registerForActivityResult(multiplePermissionsContract, isGranted -> {
-            for(Map.Entry<String, Boolean> set : isGranted.entrySet()) {
-                Log.d(TAG, set.getKey() + " " + set.getValue());
-            }
-            if (!isGranted.containsValue(false)) {
-                Log.d(TAG, "All permission have been granted");
-                getLocation();
-            }
-        });
-
         buttonNext.setOnClickListener(view -> {
-            buttonNextPressedCounter++;
-            news.setTitle("Button next has been pressed " + buttonNextPressedCounter + " times");
             if (isCountryOfInterestSelected() && isTopicOfInterestSelected()) {
                 Log.d(TAG, "One country of interest and at least one topic has been chosen");
                 saveInformation();
-                buttonNextPressedCounter++;
-                news.setTitle("Button next has been pressed " + buttonNextPressedCounter + " times");
-                news.setDate(GregorianCalendar.getInstance().getTime().toString());
-                Log.d(TAG, "Button next has been pressed " + buttonNextPressedCounter + " times");
-                Log.d(TAG, "onClick, News: " + news);
                 Intent intent = new Intent(this, MainActivityWithBottomNavigationView.class);
-                intent.putExtra(EXTRA_BUTTON_PRESSED_COUNTER_KEY, buttonNextPressedCounter);
-                intent.putExtra(EXTRA_NEWS_KEY, news);
                 startActivity(intent);
                 finish();
             }
         });
     }
 
-    /**
-     * It finds the last known location of the user.
-     */
-    private void getLocation() {
-
-        boolean singlePermissionsStatus =
-                ActivityCompat.checkSelfPermission(this,
-                        Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED;
-
-        boolean multiplePermissionsStatus =
-                ActivityCompat.checkSelfPermission(this,
-                        Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED &&
-                        ActivityCompat.checkSelfPermission(this,
-                                Manifest.permission.SEND_SMS) == PackageManager.PERMISSION_GRANTED;
-
-        // Use multiplePermissionsStatus if you want to try the logic
-        // of requesting more than one permission
-        if (singlePermissionsStatus) {
-            Log.d(TAG, "getLocation(): All permissions have been granted");
-            // Doc is here: https://developer.android.com/training/location/retrieve-current
-            fusedLocationClient.getLastLocation()
-                    .addOnSuccessListener(this, location -> {
-                        // Got last known location. In some rare situations this can be null.
-                        if (location != null) {
-                            Log.d(TAG, location.getLatitude() + " " + location.getLongitude());
-                        }
-                    });
-        } else {
-            Log.d(TAG, "One or more permissions have not been granted");
-            // Use multiplePermissionLauncher and PERMISSIONS variable as argument of method launch
-            // if you want to try the logic of requesting more than one permission
-            singlePermissionLauncher.launch(Manifest.permission.ACCESS_COARSE_LOCATION);
-        }
-    }
-
     @Override
     protected void onSaveInstanceState(@NonNull Bundle outState) {
         super.onSaveInstanceState(outState);
         Log.d(TAG, "onSaveInstanceState");
-        outState.putInt(EXTRA_BUTTON_PRESSED_COUNTER_KEY, buttonNextPressedCounter);
-        outState.putParcelable(EXTRA_NEWS_KEY, news);
     }
 
     /**
-     * Checks if a country of interest has been selected.
+     * Checks if a city of interest has been selected.
      * @return true if a country has been selected, false otherwise
      */
     private boolean isCountryOfInterestSelected() {
@@ -249,15 +145,13 @@ public class NewsPreferencesActivity extends AppCompatActivity {
             return true;
         }
 
-        getLocation();
-
         Snackbar.make(findViewById(android.R.id.content), R.string.alert_text_topic_of_interest,
                 Snackbar.LENGTH_SHORT).show();
         return false;
     }
 
     /**
-     * Stores the country and the topics of interest chosen by the user
+     * Stores the city and the topics of interest chosen by the user
      * in the file system through the use of SharedPreferences API.
      */
     private void saveInformation() {
@@ -283,7 +177,7 @@ public class NewsPreferencesActivity extends AppCompatActivity {
 
         SharedPreferencesUtil sharedPreferencesUtil = new SharedPreferencesUtil(getApplication());
         sharedPreferencesUtil.writeStringData(
-                SHARED_PREFERENCES_FILE_NAME, SHARED_PREFERENCES_COUNTRY_OF_INTEREST,
+                SHARED_PREFERENCES_FILE_NAME, SHARED_PREFERENCES_CITY_OF_INTEREST,
                 countryShortName);
 
         sharedPreferencesUtil.writeStringSetData(SHARED_PREFERENCES_FILE_NAME,
@@ -326,7 +220,7 @@ public class NewsPreferencesActivity extends AppCompatActivity {
         SharedPreferencesUtil sharedPreferencesUtil = new SharedPreferencesUtil(getApplication());
 
         String countryOfInterest = sharedPreferencesUtil.readStringData(
-                SHARED_PREFERENCES_FILE_NAME, SHARED_PREFERENCES_COUNTRY_OF_INTEREST);
+                SHARED_PREFERENCES_FILE_NAME, SHARED_PREFERENCES_CITY_OF_INTEREST);
         Set<String> topicsOfInterest = sharedPreferencesUtil.readStringSetData(SHARED_PREFERENCES_FILE_NAME,
                 SHARED_PREFERENCES_TOPICS_OF_INTEREST);
         String pointOfInterest = sharedPreferencesUtil.readStringData(
