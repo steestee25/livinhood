@@ -24,7 +24,7 @@ import it.unimib.livinhood.model.Post;
  */
 public class PostRecyclerViewAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
 
-    private static final int NEWS_VIEW_TYPE = 0;
+    private static final int POST_VIEW_TYPE = 0;
     private static final int LOADING_VIEW_TYPE = 1;
 
     /**
@@ -52,7 +52,7 @@ public class PostRecyclerViewAdapter extends RecyclerView.Adapter<RecyclerView.V
         if (postList.get(position) == null) {
             return LOADING_VIEW_TYPE;
         } else {
-            return NEWS_VIEW_TYPE;
+            return POST_VIEW_TYPE;
         }
     }
 
@@ -62,7 +62,7 @@ public class PostRecyclerViewAdapter extends RecyclerView.Adapter<RecyclerView.V
         // Create a new view, which defines the UI of the list item
         View view = null;
 
-        if (viewType == NEWS_VIEW_TYPE) {
+        if (viewType == POST_VIEW_TYPE) {
             view = LayoutInflater.from(parent.getContext()).
                     inflate(R.layout.post_list_item, parent, false);
             return new PostViewHolder(view);
@@ -105,7 +105,7 @@ public class PostRecyclerViewAdapter extends RecyclerView.Adapter<RecyclerView.V
             textViewAuthorUsername = itemView.findViewById(R.id.textview_author_username);
             textViewTitle = itemView.findViewById(R.id.textview_title);
             textViewDate = itemView.findViewById(R.id.textview_date);
-            imageViewPostCoverImage = itemView.findViewById(R.id.imageview_news_cover_image);
+            imageViewPostCoverImage = itemView.findViewById(R.id.imageview_post_cover_image);
             //imageViewFavoritePost = itemView.findViewById(R.id.imageview_favorite_post);
             itemView.setOnClickListener(this);
             //imageViewFavoritePost.setOnClickListener(this);
@@ -124,7 +124,7 @@ public class PostRecyclerViewAdapter extends RecyclerView.Adapter<RecyclerView.V
 
         @Override
         public void onClick(View v) {
-            if (v.getId() == R.id.imageview_favorite_news) {
+            if (v.getId() == R.id.imageview_favorite_post) {
                 setImageViewFavoritePost(!postList.get(getAdapterPosition()).isFavorite());
                 onItemClickListener.onFavoriteButtonPressed(getAdapterPosition());
             } else {

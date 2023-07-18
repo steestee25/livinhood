@@ -39,20 +39,4 @@ public abstract class PostRoomDatabase extends RoomDatabase {
         return INSTANCE;
     }
 
-    /*private static volatile PostRoomDatabase INSTANCE;
-    private static final int NUMBER_OF_THREADS = Runtime.getRuntime().availableProcessors();
-    public static final ExecutorService databaseWriteExecutor =
-            Executors.newFixedThreadPool(NUMBER_OF_THREADS);
-
-    public static PostRoomDatabase getDatabase(final Context context) {
-        if (INSTANCE == null) {
-            synchronized (PostRoomDatabase.class) {
-                if (INSTANCE == null) {
-                    INSTANCE = Room.databaseBuilder(context.getApplicationContext(),
-                            PostRoomDatabase.class, NEWS_DATABASE_NAME).build();
-                }
-            }
-        }
-        return INSTANCE;
-    }*/
 }

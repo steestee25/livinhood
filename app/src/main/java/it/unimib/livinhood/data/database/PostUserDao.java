@@ -50,8 +50,5 @@ public interface PostUserDao {
 
     @Query("DELETE FROM postUser")
     int deleteAll();
-
-    @Query("DELETE FROM postUser WHERE is_favorite = 0")
-    void deleteNotFavoritePost();
 }
 

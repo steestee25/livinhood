@@ -78,44 +78,6 @@ public class NewsMockRepository implements INewsRepository {
     }
 
     /**
-     * Update the news changing the status of "favorite"
-     * in the local database.
-     * @param news The news to be updated.
-     */
-    @Override
-    public void updateNews(News news) {
-        NewsRoomDatabase.databaseWriteExecutor.execute(() -> {
-            newsDao.updateSingleFavoriteNews(news);
-            newsResponseCallback.onNewsFavoriteStatusChanged(news);
-        });
-    }
-
-    /**
-     * Gets the list of favorite news from the local database.
-     */
-    @Override
-    public void getFavoriteNews() {
-        NewsRoomDatabase.databaseWriteExecutor.execute(() -> {
-            newsResponseCallback.onSuccess(newsDao.getFavoriteNews(), System.currentTimeMillis());
-        });
-    }
-
-    /**
-     * Marks the favorite news as not favorite.
-     */
-    @Override
-    public void deleteFavoriteNews() {
-        NewsRoomDatabase.databaseWriteExecutor.execute(() -> {
-            List<News> favoriteNews = newsDao.getFavoriteNews();
-            for (News news : favoriteNews) {
-                news.setFavorite(false);
-            }
-            newsDao.updateListFavoriteNews(favoriteNews);
-            newsResponseCallback.onSuccess(newsDao.getFavoriteNews(), System.currentTimeMillis());
-        });
-    }
-
-    /**
      * Saves the news in the local database.
      * The method is executed with an ExecutorService defined in NewsRoomDatabase class
      * because the database access cannot been executed in the main thread.

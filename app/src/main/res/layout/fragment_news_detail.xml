@@ -13,7 +13,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:adjustViewBounds="true"
-        android:contentDescription="@string/content_description_news_cover_image"
+        android:contentDescription="@string/content_description_post_cover_image"
         android:scaleType="fitCenter"
-        app:srcCompat="@drawable/img_news" />
+        app:srcCompat="@drawable/img_post" />
 </com.google.android.material.card.MaterialCardView>

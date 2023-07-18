@@ -33,15 +33,6 @@ public interface NewsDao {
     @Insert
     void insertAll(News... news);
 
-    // se ritorna 1 è corretto perchè stavo aggiornando singola notizia
-    // se 0 c'è stato un problema
-    @Update
-    int updateSingleFavoriteNews(News news);
-
-    // sto aggiornando più di una notizia, mi aspetto valore = a dimensione lista che sto modficiando
-    @Update
-    int updateListFavoriteNews(List<News> news);
-
     @Delete
     void delete(News news);
 
@@ -50,7 +41,4 @@ public interface NewsDao {
 
     @Query("DELETE FROM news")
     int deleteAll();
-
-    @Query("DELETE FROM news WHERE is_favorite = 0")
-    void deleteNotFavoriteNews();
 }

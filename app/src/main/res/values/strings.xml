@@ -61,12 +61,11 @@
     <!-- Home -->
     <string name="list_size_message" translatable="false">List size:\u0020</string> <!-- \u0020 adds a space-->
     <string name="data_read_from_local_database" translatable="false">Data read from the local database</string>
-    <string name="news_list_item_author" translatable="false">Author Post</string>
-    <string name="news_list_item_title" translatable="false">Title Post</string>
+    <string name="post_list_item_author" translatable="false">Author Post</string>
+    <string name="post_list_item_title" translatable="false">Title Post</string>
     <string name="news_list_item_date" translatable="false">25–11–2022 12:27 PM</string>
     <string name="content_description" translatable="false">Read post details</string>
-    <string name="content_description_fav_delete" translatable="false">Remove the news from the favorite list</string>
-    <string name="content_description_news_cover_image" translatable="false">News cover image</string>
+    <string name="content_description_post_cover_image" translatable="false">Post cover image</string>
 
     <!-- NewsDetailFragment -->
     <string name="author" translatable="false">Author</string>

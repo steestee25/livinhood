@@ -19,8 +19,6 @@ import androidx.navigation.Navigation;
 import com.bumptech.glide.Glide;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
-import java.util.HashMap;
-
 import it.unimib.livinhood.R;
 import it.unimib.livinhood.databinding.FragmentPostDetailBinding;
 import it.unimib.livinhood.model.Post;
@@ -94,7 +92,7 @@ public class PostDetailFragment extends Fragment {
 
         Glide.with(fragmentPostDetailBinding.imageviewPost.getContext()).
                 load(post.getUrlToImage()).
-                placeholder(R.drawable.img_news).
+                placeholder(R.drawable.img_post).
                 into(fragmentPostDetailBinding.imageviewPost);
 
         /*fragmentPostDetailBinding.textviewPostTitle.setText(post.getTitle());

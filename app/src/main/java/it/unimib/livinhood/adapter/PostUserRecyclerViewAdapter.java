@@ -20,7 +20,7 @@ import it.unimib.livinhood.model.post_user.PostUser;
 
 public class PostUserRecyclerViewAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
 
-    private static final int NEWS_VIEW_TYPE = 0;
+    private static final int POST_VIEW_TYPE = 0;
     private static final int LOADING_VIEW_TYPE = 1;
 
     public interface OnItemClickListener {
@@ -45,7 +45,7 @@ public class PostUserRecyclerViewAdapter extends RecyclerView.Adapter<RecyclerVi
         if (userPostList.get(position) == null) {
             return LOADING_VIEW_TYPE;
         } else {
-            return NEWS_VIEW_TYPE;
+            return POST_VIEW_TYPE;
         }
     }
 
@@ -54,7 +54,7 @@ public class PostUserRecyclerViewAdapter extends RecyclerView.Adapter<RecyclerVi
     public RecyclerView.ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
         View view = null;
 
-        if (viewType == NEWS_VIEW_TYPE) {
+        if (viewType == POST_VIEW_TYPE) {
             view = LayoutInflater.from(parent.getContext()).
                     inflate(R.layout.fragment_my_grid_item, parent, false);
             return new PostViewHolder(view);
@@ -109,7 +109,7 @@ public class PostUserRecyclerViewAdapter extends RecyclerView.Adapter<RecyclerVi
 
         @Override
         public void onClick(View v) {
-            if (v.getId() == R.id.imageview_favorite_news) {
+            if (v.getId() == R.id.imageview_favorite_post) {
                 setImageViewFavoritePost(!userPostList.get(getAdapterPosition()).isFavorite());
                 onItemClickListener.onFavoriteButtonPressed(getAdapterPosition());
             } else {

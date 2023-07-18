@@ -15,10 +15,4 @@ public interface INewsRepository {
     };
 
     void fetchNews(String country, int page, long lastUpdate);
-
-    void updateNews(News news);
-
-    void getFavoriteNews();
-
-    void deleteFavoriteNews();
 }

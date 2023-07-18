@@ -106,7 +106,7 @@ public class NewsRecyclerViewAdapter extends RecyclerView.Adapter<RecyclerView.V
             textViewAuthor = itemView.findViewById(R.id.textview_author_username);
             textViewTitle = itemView.findViewById(R.id.textview_title);
             textViewDate = itemView.findViewById(R.id.textview_date);
-            imageViewNewsCoverImage = itemView.findViewById(R.id.imageview_news_cover_image);
+            imageViewNewsCoverImage = itemView.findViewById(R.id.imageview_post_cover_image);
             //imageViewFavoriteNews = itemView.findViewById(R.id.imageview_favorite_news);
             itemView.setOnClickListener(this);
             //imageViewFavoriteNews.setOnClickListener(this);
@@ -125,7 +125,7 @@ public class NewsRecyclerViewAdapter extends RecyclerView.Adapter<RecyclerView.V
 
         @Override
         public void onClick(View v) {
-            if (v.getId() == R.id.imageview_favorite_news) {
+            if (v.getId() == R.id.imageview_favorite_post) {
                 setImageViewFavoriteNews(!newsList.get(getAdapterPosition()).isFavorite());
                 onItemClickListener.onFavoriteButtonPressed(getAdapterPosition());
             } else {
