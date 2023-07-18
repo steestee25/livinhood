@@ -20,7 +20,6 @@ public interface PostUserCallback {
     void onSuccessFromLocal(PostUserApiResponse postUserApiResponse);
     void onFailureFromLocal(Exception exception);
     void onPostFavoriteStatusChanged(PostUser post, List<PostUser> favoritePost);
-    void onPostFavoriteStatusChanged(List<PostUser> post);
     void onDeleteFavoritePostSuccess(List<PostUser> favoritePost);
     void onSuccessFromCloudReading(List<PostUser> postList);
     void onSuccessFromCloudWriting(PostUser post);

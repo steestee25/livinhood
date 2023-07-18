@@ -146,11 +146,6 @@ public class PostUserRepositoryWithLiveData implements IPostUserRepositoryWithLi
     }
 
     @Override
-    public void onPostFavoriteStatusChanged(List<PostUser> post) {
-
-    }
-
-    @Override
     public void onDeleteFavoritePostSuccess(List<PostUser> favoritePost) {
 
     }

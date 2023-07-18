@@ -52,14 +52,6 @@ public class PostUserLocalDataSource extends BasePostUserLocalDataSource {
     }
 
     @Override
-    public void getFavoritePost() {
-        PostRoomDatabase.databaseWriteExecutor.execute(() -> {
-            List<PostUser> favoritePost = postUserDao.getFavoritePost();
-            postUserCallback.onPostFavoriteStatusChanged(favoritePost);
-        });
-    }
-
-    @Override
     public void updatePost(PostUser postUser) {
         PostRoomDatabase.databaseWriteExecutor.execute(() -> {
             if (postUser != null) {

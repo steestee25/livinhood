@@ -2,14 +2,9 @@ package it.unimib.livinhood.data.source.post_user;
 
 import android.util.Log;
 
-import com.google.firebase.database.annotations.Nullable;
-import com.google.firebase.firestore.DocumentReference;
 import com.google.firebase.firestore.DocumentSnapshot;
-import com.google.firebase.firestore.EventListener;
 import com.google.firebase.firestore.FirebaseFirestore;
-import com.google.firebase.firestore.FirebaseFirestoreException;
 import com.google.firebase.firestore.Query;
-import com.google.firebase.firestore.QueryDocumentSnapshot;
 import com.google.firebase.firestore.QuerySnapshot;
 
 import java.util.ArrayList;
@@ -20,7 +15,7 @@ import it.unimib.livinhood.model.post_user.PostUser;
 import it.unimib.livinhood.util.FirestoreParser;
 
 /**
- * Class to get the user favorite news using Firebase Realtime Database.
+ * Class to get the user post using Firestore.
  */
 public class PostUserRemoteDataSource extends BasePostUserRemoteDataSource {
 
