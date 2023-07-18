@@ -1,10 +1,7 @@
 package it.unimib.livinhood.util;
 
-import android.util.Log;
-
 import java.util.HashMap;
 
-import it.unimib.livinhood.data.repository.post_user.PostUserRepository;
 import it.unimib.livinhood.model.Post;
 import it.unimib.livinhood.model.post_user.PostUser;
 

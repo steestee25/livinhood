@@ -3,7 +3,8 @@ package it.unimib.livinhood.data.repository.post;
 import it.unimib.livinhood.model.Post;
 
 /**
- * Interface for Repositories that manage News objects.
+ * Interface for Repositories that manage Post objects.
+ * Implemented by PostMockRepository
  */
 public interface IPostRepository {
 
