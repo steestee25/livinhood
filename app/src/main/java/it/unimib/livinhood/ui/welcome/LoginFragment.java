@@ -240,7 +240,6 @@ public class LoginFragment extends Fragment {
                             getViewLifecycleOwner(), result -> {
                                 if (result.isSuccess()) {
                                     User user = ((Result.UserResponseSuccess) result).getData();
-                                    Log.d(TAG, "HHHH: " + user);
                                     saveLoginData(user.getUsername(), email, password, user.getIdToken());
                                     userViewModel.setAuthenticationError(false);
                                     retrieveUserInformationAndStartActivity(user, R.id.action_loginFragment_to_newsPreferencesActivity);

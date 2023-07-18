@@ -51,6 +51,7 @@ public class UserViewModel extends ViewModel {
         return userFavoriteNewsMutableLiveData;
     }
 
+    // chiama metodo addPoi(passando poiFirestore e chosenImage)
     public MutableLiveData<Boolean> userUploadPOI(Map<String, Object> poiFirestore, ImageView chosenImage) {
         if (userPOIMutableLiveData == null) {
             addPoi(poiFirestore, chosenImage);
@@ -58,6 +59,7 @@ public class UserViewModel extends ViewModel {
         return userPOIMutableLiveData;
     }
 
+    // chiama metodo addPost(passando postFirestore e chosenImage)
     public MutableLiveData<Boolean> userUploadPost(Map<String, Object> postFirestore, ImageView chosenImage) {
         if (userPostMutableLiveData == null) {
             addPost(postFirestore, chosenImage);
@@ -117,6 +119,11 @@ public class UserViewModel extends ViewModel {
         userMutableLiveData = userRepository.getGoogleUser(token);
     }
 
+    /**
+     * Save user data on Firestore.
+     *
+     * @param userFirestore contains data to upload
+     */
     public void saveUserData(Map<String, Object> userFirestore) {
         if (userFirestore.get("userId") != null) {
             userRepository.saveUserData(userFirestore);
