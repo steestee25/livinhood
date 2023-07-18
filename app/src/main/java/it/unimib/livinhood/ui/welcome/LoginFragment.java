@@ -39,7 +39,6 @@ import com.google.android.gms.auth.api.identity.SignInCredential;
 import com.google.android.gms.common.api.ApiException;
 import com.google.android.gms.tasks.OnFailureListener;
 import com.google.android.gms.tasks.OnSuccessListener;
-import com.google.android.material.progressindicator.LinearProgressIndicator;
 import com.google.android.material.snackbar.Snackbar;
 import com.google.android.material.textfield.TextInputLayout;
 
@@ -72,7 +71,7 @@ public class LoginFragment extends Fragment {
     private UserViewModel userViewModel;
     private TextInputLayout textInputLayoutEmail;
     private TextInputLayout textInputLayoutPassword;
-    private LinearProgressIndicator progressIndicator;
+    // private LinearProgressIndicator progressIndicator;
 
     // oggetti dell'SDK
     private SignInClient oneTapClient;
@@ -141,7 +140,7 @@ public class LoginFragment extends Fragment {
                                 User user = ((Result.UserResponseSuccess) authenticationResult).getData();
                                 saveLoginData(user.getUsername(), user.getEmail(), null, user.getIdToken());
                                 userViewModel.setAuthenticationError(false);
-                                retrieveUserInformationAndStartActivity(user, R.id.action_loginFragment_to_newsPreferencesActivity);
+                                retrieveUserInformationAndStartActivity(R.id.action_loginFragment_to_newsPreferencesActivity);
                             } else {
                                 userViewModel.setAuthenticationError(true);
                                 //progressIndicator.setVisibility(View.GONE);
@@ -160,13 +159,14 @@ public class LoginFragment extends Fragment {
         });
     }
 
-    private void retrieveUserInformationAndStartActivity(User user, int destination) {
+    private void retrieveUserInformationAndStartActivity(int destination) {
         startActivityBasedOnCondition(PostPreferencesActivity.class, destination);
     }
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
+
         // Inflate the layout for this fragment
         return inflater.inflate(R.layout.fragment_login, container, false);
     }
@@ -235,7 +235,7 @@ public class LoginFragment extends Fragment {
                                     User user = ((Result.UserResponseSuccess) result).getData();
                                     saveLoginData(user.getUsername(), email, password, user.getIdToken());
                                     userViewModel.setAuthenticationError(false);
-                                    retrieveUserInformationAndStartActivity(user, R.id.action_loginFragment_to_newsPreferencesActivity);
+                                    retrieveUserInformationAndStartActivity(R.id.action_loginFragment_to_newsPreferencesActivity);
                                 } else {
                                     userViewModel.setAuthenticationError(true);
                                     //progressIndicator.setVisibility(View.GONE);
@@ -276,9 +276,8 @@ public class LoginFragment extends Fragment {
                     }
                 }));
 
-        buttonRegister.setOnClickListener(v -> {
-            Navigation.findNavController(view).navigate(R.id.action_loginFragment_to_registerFragment);
-        });
+        buttonRegister.setOnClickListener(v ->
+                Navigation.findNavController(view).navigate(R.id.action_loginFragment_to_registerFragment));
     }
 
     @Override

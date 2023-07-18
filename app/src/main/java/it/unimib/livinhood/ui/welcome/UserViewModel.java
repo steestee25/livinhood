@@ -17,7 +17,6 @@ public class UserViewModel extends ViewModel {
 
     private final IUserRepository userRepository;
     private MutableLiveData<Result> userMutableLiveData;
-    private MutableLiveData<Result> userFavoriteNewsMutableLiveData;
     private MutableLiveData<Result> userPreferencesMutableLiveData;
     private MutableLiveData<Boolean> userPOIMutableLiveData;
     private MutableLiveData<Boolean> userPostMutableLiveData;
