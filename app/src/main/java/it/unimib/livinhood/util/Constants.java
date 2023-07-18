@@ -62,6 +62,5 @@ public class Constants {
     public static final String FIREBASE_REALTIME_DATABASE = "https://livinhood-e6dab-default-rtdb.europe-west1.firebasedatabase.app/";
     public static final String SERVER_CLIENT_ID = "193636219127-s3sae0q4b22tcbpml9n9rs2q5fveo46l.apps.googleusercontent.com";
     public static final String FIREBASE_USERS_COLLECTION = "users";
-    public static final String FIREBASE_FAVORITE_NEWS_COLLECTION = "favorite_news";
 }
 

@@ -73,12 +73,6 @@ public class UserRepository implements IUserRepository, UserResponseCallback, Ne
     }
 
     @Override
-    public MutableLiveData<Result> getUserFavoriteNews(String idToken) {
-        userDataRemoteDataSource.getUserFavoriteNews(idToken);
-        return userFavoriteNewsMutableLiveData;
-    }
-
-    @Override
     public MutableLiveData<Result> getUserPreferences(String idToken) {
         userDataRemoteDataSource.getUserPreferences(idToken);
         return userPreferencesMutableLiveData;
@@ -234,36 +228,6 @@ public class UserRepository implements IUserRepository, UserResponseCallback, Ne
 
     @Override
     public void onFailureFromLocal(Exception exception) {
-
-    }
-
-    @Override
-    public void onNewsFavoriteStatusChanged(News news, List<News> favoriteNews) {
-
-    }
-
-    @Override
-    public void onNewsFavoriteStatusChanged(List<News> news) {
-
-    }
-
-    @Override
-    public void onDeleteFavoriteNewsSuccess(List<News> favoriteNews) {
-
-    }
-
-    @Override
-    public void onSuccessFromCloudReading(List<News> newsList) {
-
-    }
-
-    @Override
-    public void onSuccessFromCloudWriting(News news) {
-
-    }
-
-    @Override
-    public void onFailureFromCloud(Exception exception) {
 
     }
 }

@@ -44,13 +44,6 @@ public class UserViewModel extends ViewModel {
         return userMutableLiveData;
     }
 
-    public MutableLiveData<Result> getUserFavoriteNewsMutableLiveData(String idToken) {
-        if (userFavoriteNewsMutableLiveData == null) {
-            getUserFavoriteNews(idToken);
-        }
-        return userFavoriteNewsMutableLiveData;
-    }
-
     // chiama metodo addPoi(passando poiFirestore e chosenImage)
     public MutableLiveData<Boolean> userUploadPOI(Map<String, Object> poiFirestore, ImageView chosenImage) {
         if (userPOIMutableLiveData == null) {
@@ -92,10 +85,6 @@ public class UserViewModel extends ViewModel {
         }
 
         return userMutableLiveData;
-    }
-
-    private void getUserFavoriteNews(String idToken) {
-        userFavoriteNewsMutableLiveData = userRepository.getUserFavoriteNews(idToken);
     }
 
     public void getUser(String email, String password, boolean isUserRegistered) {

@@ -10,10 +10,4 @@ public interface INewsRepositoryWithLiveData {
     MutableLiveData<Result> fetchNews(String country, int page, long lastUpdate);
 
     void fetchNews(String country, int page);
-
-    MutableLiveData<Result> getFavoriteNews(boolean firstLoading);
-
-    void updateNews(News news);
-
-    void deleteFavoriteNews();
 }

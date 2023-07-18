@@ -1,6 +1,5 @@
 package it.unimib.livinhood.data.source.user;
 
-import static it.unimib.livinhood.util.Constants.FIREBASE_FAVORITE_NEWS_COLLECTION;
 import static it.unimib.livinhood.util.Constants.FIREBASE_REALTIME_DATABASE;
 import static it.unimib.livinhood.util.Constants.FIREBASE_USERS_COLLECTION;
 import static it.unimib.livinhood.util.Constants.SHARED_PREFERENCES_CITY_OF_INTEREST;
@@ -176,27 +175,6 @@ public class UserDataRemoteDataSource extends BaseUserDataRemoteDataSource {
         String tmp = "https://firebasestorage.googleapis.com/v0/b/livinhood-e6dab.appspot.com/o/" + collectionName + "%2F" + imageId + ".jpg?alt=media&token=210e6820-cf72-4e32-a241-d52d1c3bf123";
         // TODO implementare controllo
         return tmp;
-    }
-
-    @Override
-    public void getUserFavoriteNews(String idToken) {
-        databaseReference.child(FIREBASE_USERS_COLLECTION).child(idToken).
-                child(FIREBASE_FAVORITE_NEWS_COLLECTION).get().addOnCompleteListener(task -> {
-                    if (!task.isSuccessful()) {
-                        Log.d(TAG, "Error getting data", task.getException());
-                        userResponseCallback.onFailureFromRemoteDatabase(task.getException().getLocalizedMessage());
-                    } else {
-                        Log.d(TAG, "Successful read: " + task.getResult().getValue());
-
-                        List<News> newsList = new ArrayList<>();
-                        for (DataSnapshot ds : task.getResult().getChildren()) {
-                            News news = ds.getValue(News.class);
-                            newsList.add(news);
-                        }
-
-                        userResponseCallback.onSuccessFromRemoteDatabase(newsList);
-                    }
-                });
     }
 
     @Override

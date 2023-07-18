@@ -13,7 +13,6 @@ import it.unimib.livinhood.model.user.User;
 public interface IUserRepository {
     MutableLiveData<Result> getUser(String email, String password, boolean isUserRegistered);
     MutableLiveData<Result> getGoogleUser(String idToken);
-    MutableLiveData<Result> getUserFavoriteNews(String idToken);
     MutableLiveData<Result> getUserPreferences(String idToken);
     MutableLiveData<Boolean> userUploadPOI(Map<String, Object> poiFirestore, ImageView chosenImage);
     MutableLiveData<Boolean> userUploadPost(Map<String, Object> postFirestore, ImageView chosenImage);

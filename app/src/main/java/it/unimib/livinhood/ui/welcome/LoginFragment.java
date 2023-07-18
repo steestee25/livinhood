@@ -161,14 +161,7 @@ public class LoginFragment extends Fragment {
     }
 
     private void retrieveUserInformationAndStartActivity(User user, int destination) {
-        //progressIndicator.setVisibility(View.VISIBLE);
-
-        userViewModel.getUserFavoriteNewsMutableLiveData(user.getIdToken()).observe(
-                getViewLifecycleOwner(), userFavoriteNewsRetrievalResult -> {
-                    //progressIndicator.setVisibility(View.GONE);
-                    startActivityBasedOnCondition(PostPreferencesActivity.class, destination);
-                }
-        );
+        startActivityBasedOnCondition(PostPreferencesActivity.class, destination);
     }
 
     @Override

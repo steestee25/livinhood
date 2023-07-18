@@ -48,57 +48,6 @@ public class NewsLocalDataSource extends BaseNewsLocalDataSource {
         });
     }
 
-    @Override
-    public void getFavoriteNews() {
-        NewsRoomDatabase.databaseWriteExecutor.execute(() -> {
-            List<News> favoriteNews = newsDao.getFavoriteNews();
-            newsCallback.onNewsFavoriteStatusChanged(favoriteNews);
-        });
-    }
-
-    @Override
-    public void updateNews(News news) {
-        NewsRoomDatabase.databaseWriteExecutor.execute(() -> {
-            if (news != null) {
-                int rowUpdatedCounter = newsDao.updateSingleFavoriteNews(news);
-                // It means that the update succeeded because only one row had to be updated
-                if (rowUpdatedCounter == 1) {
-                    News updatedNews = newsDao.getNews(news.getId());
-                    newsCallback.onNewsFavoriteStatusChanged(updatedNews, newsDao.getFavoriteNews());
-                } else {
-                    newsCallback.onFailureFromLocal(new Exception(UNEXPECTED_ERROR));
-                }
-            } else {
-                // When the user deleted all favorite news from remote
-                //TODO Check if it works fine and there are not drawbacks
-                List<News> allNews = newsDao.getAll();
-                for (News n : allNews) {
-                    n.setSynchronized(false);
-                    newsDao.updateSingleFavoriteNews(n);
-                }
-            }
-        });
-    }
-
-    @Override
-    public void deleteFavoriteNews() {
-        NewsRoomDatabase.databaseWriteExecutor.execute(() -> {
-            List<News> favoriteNews = newsDao.getFavoriteNews();
-            for (News news : favoriteNews) {
-                news.setFavorite(false);
-            }
-            int updatedRowsNumber = newsDao.updateListFavoriteNews(favoriteNews);
-
-            // It means that the update succeeded because the number of updated rows is
-            // equal to the number of the original favorite news
-            if (updatedRowsNumber == favoriteNews.size()) {
-                newsCallback.onDeleteFavoriteNewsSuccess(favoriteNews);
-            } else {
-                newsCallback.onFailureFromLocal(new Exception(UNEXPECTED_ERROR));
-            }
-        });
-    }
-
     /**
      * Saves the news in the local database.
      * The method is executed with an ExecutorService defined in NewsRoomDatabase class

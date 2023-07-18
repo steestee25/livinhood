@@ -33,10 +33,8 @@ public class NewsRepositoryWithLiveData implements INewsRepositoryWithLiveData, 
     private static final String TAG = NewsRepositoryWithLiveData.class.getSimpleName();
 
     private final MutableLiveData<Result> allNewsMutableLiveData;
-    private final MutableLiveData<Result> favoriteNewsMutableLiveData;
     private final BaseNewsRemoteDataSource newsRemoteDataSource;
     private final BaseNewsLocalDataSource newsLocalDataSource;
-    private final BaseFavoriteNewsDataSource backupDataSource;
 
     /*
      BaseNewsRemoteDataSource si occupa della chiamata all'API
@@ -45,18 +43,15 @@ public class NewsRepositoryWithLiveData implements INewsRepositoryWithLiveData, 
     */
 
     public NewsRepositoryWithLiveData(BaseNewsRemoteDataSource newsRemoteDataSource,
-                                      BaseNewsLocalDataSource newsLocalDataSource,
-                                      BaseFavoriteNewsDataSource favoriteNewsDataSource) {
+                                      BaseNewsLocalDataSource newsLocalDataSource
+                                      ) {
 
         allNewsMutableLiveData = new MutableLiveData<>();
-        favoriteNewsMutableLiveData = new MutableLiveData<>();
         this.newsRemoteDataSource = newsRemoteDataSource;
         this.newsLocalDataSource = newsLocalDataSource;
-        this.backupDataSource = favoriteNewsDataSource;
         // le DataSource settano la callback con il repository che mi ritrovo
         this.newsRemoteDataSource.setNewsCallback(this);
         this.newsLocalDataSource.setNewsCallback(this);
-        this.backupDataSource.setNewsCallback(this);
     }
 
     @Override
@@ -75,33 +70,6 @@ public class NewsRepositoryWithLiveData implements INewsRepositoryWithLiveData, 
 
     public void fetchNews(String country, int page) {
         newsRemoteDataSource.getNews(country, page);
-    }
-
-    @Override
-    public MutableLiveData<Result> getFavoriteNews(boolean isFirstLoading) {
-        // The first time the user launches the app, check if she
-        // has previously saved favorite news on the cloud
-        if (isFirstLoading) {
-            backupDataSource.getFavoriteNews();
-        } else {
-            newsLocalDataSource.getFavoriteNews();
-        }
-        return favoriteNewsMutableLiveData;
-    }
-
-    @Override
-    public void updateNews(News news) {
-        newsLocalDataSource.updateNews(news);
-        if (news.isFavorite()) {
-            backupDataSource.addFavoriteNews(news);
-        } else {
-            backupDataSource.deleteFavoriteNews(news);
-        }
-    }
-
-    @Override
-    public void deleteFavoriteNews() {
-        newsLocalDataSource.deleteFavoriteNews();
     }
 
     @Override
@@ -135,93 +103,11 @@ public class NewsRepositoryWithLiveData implements INewsRepositoryWithLiveData, 
     public void onFailureFromLocal(Exception exception) {
         Result.Error resultError = new Result.Error(exception.getMessage());
         allNewsMutableLiveData.postValue(resultError);
-        favoriteNewsMutableLiveData.postValue(resultError);
-    }
-
-    @Override
-    public void onNewsFavoriteStatusChanged(News news, List<News> favoriteNews) {
-        Result allNewsResult = allNewsMutableLiveData.getValue();
-
-        if (allNewsResult != null && allNewsResult.isSuccess()) {
-            List<News> oldAllNews = ((Result.NewsResponseSuccess) allNewsResult).getData().getNewsList();
-            if (oldAllNews.contains(news)) {
-                oldAllNews.set(oldAllNews.indexOf(news), news);
-                allNewsMutableLiveData.postValue(allNewsResult);
-            }
-        }
-        favoriteNewsMutableLiveData.postValue(new Result.NewsResponseSuccess(new NewsResponse(favoriteNews)));
-    }
-
-    @Override
-    public void onNewsFavoriteStatusChanged(List<News> newsList) {
-
-        List<News> notSynchronizedNewsList = new ArrayList<>();
-
-        for (News news : newsList) {
-            if (!news.isSynchronized()) {
-                notSynchronizedNewsList.add(news);
-            }
-        }
-
-        if (!notSynchronizedNewsList.isEmpty()) {
-            backupDataSource.synchronizeFavoriteNews(notSynchronizedNewsList);
-        }
-
-        favoriteNewsMutableLiveData.postValue(new Result.NewsResponseSuccess(new NewsResponse(newsList)));
-    }
-
-    @Override
-    public void onDeleteFavoriteNewsSuccess(List<News> favoriteNews) {
-        Result allNewsResult = allNewsMutableLiveData.getValue();
-
-        if (allNewsResult != null && allNewsResult.isSuccess()) {
-            List<News> oldAllNews = ((Result.NewsResponseSuccess) allNewsResult).getData().getNewsList();
-            for (News news : favoriteNews) {
-                if (oldAllNews.contains(news)) {
-                    oldAllNews.set(oldAllNews.indexOf(news), news);
-                }
-            }
-            allNewsMutableLiveData.postValue(allNewsResult);
-        }
-
-        if (favoriteNewsMutableLiveData.getValue() != null &&
-                favoriteNewsMutableLiveData.getValue().isSuccess()) {
-            favoriteNews.clear();
-            Result.NewsResponseSuccess result = new Result.NewsResponseSuccess(new NewsResponse(favoriteNews));
-            favoriteNewsMutableLiveData.postValue(result);
-        }
-
-        backupDataSource.deleteAllFavoriteNews();
-    }
-
-    @Override
-    public void onSuccessFromCloudReading(List<News> newsList) {
-        // Favorite news got from Realtime Database the first time
-        if (newsList != null) {
-            for (News news : newsList) {
-                news.setSynchronized(true);
-            }
-            newsLocalDataSource.insertNews(newsList);
-            favoriteNewsMutableLiveData.postValue(new Result.NewsResponseSuccess(new NewsResponse(newsList)));
-        }
-    }
-
-    @Override
-    public void onSuccessFromCloudWriting(News news) {
-        if (news != null && !news.isFavorite()) {
-            news.setSynchronized(false);
-        }
-        newsLocalDataSource.updateNews(news);
-        backupDataSource.getFavoriteNews();
     }
 
     @Override
     public void onSuccessSynchronization() {
         Log.d(TAG, "News synchronized from remote");
-    }
-
-    @Override
-    public void onFailureFromCloud(Exception exception) {
     }
 
     @Override

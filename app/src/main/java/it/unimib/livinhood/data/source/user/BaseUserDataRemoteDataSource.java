@@ -21,8 +21,6 @@ public abstract class  BaseUserDataRemoteDataSource {
 
     // salvo dati utente
     public abstract void saveUserData(User user);
-    // ottengo notizie preferite dell'utente
-    public abstract void getUserFavoriteNews(String idToken);
     // ottengo preferenze dell'utente
     public abstract void getUserPreferences(String idToken);
     // salvo preferenze dell'utente

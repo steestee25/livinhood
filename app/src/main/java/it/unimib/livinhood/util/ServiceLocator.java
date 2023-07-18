@@ -21,10 +21,8 @@ import it.unimib.livinhood.data.repository.user.IUserRepository;
 import it.unimib.livinhood.data.repository.user.UserRepository;
 import it.unimib.livinhood.data.service.NewsApiService;
 import it.unimib.livinhood.data.service.PostApiService;
-import it.unimib.livinhood.data.source.news.BaseFavoriteNewsDataSource;
 import it.unimib.livinhood.data.source.news.BaseNewsLocalDataSource;
 import it.unimib.livinhood.data.source.news.BaseNewsRemoteDataSource;
-import it.unimib.livinhood.data.source.news.FavoriteNewsDataSource;
 import it.unimib.livinhood.data.source.news.NewsLocalDataSource;
 import it.unimib.livinhood.data.source.news.NewsMockRemoteDataSource;
 import it.unimib.livinhood.data.source.news.NewsRemoteDataSource;
@@ -132,7 +130,6 @@ public class ServiceLocator {
     public INewsRepositoryWithLiveData getNewsRepository(Application application, boolean debugMode) {
         BaseNewsRemoteDataSource newsRemoteDataSource;
         BaseNewsLocalDataSource newsLocalDataSource;
-        BaseFavoriteNewsDataSource favoriteNewsDataSource;
         SharedPreferencesUtil sharedPreferencesUtil = new SharedPreferencesUtil(application);
         DataEncryptionUtil dataEncryptionUtil = new DataEncryptionUtil(application);
 
@@ -148,20 +145,11 @@ public class ServiceLocator {
         newsLocalDataSource = new NewsLocalDataSource(getNewsDao(application),
                 sharedPreferencesUtil, dataEncryptionUtil);
 
-        try {
-            favoriteNewsDataSource = new FavoriteNewsDataSource(dataEncryptionUtil.
-                    readSecretDataWithEncryptedSharedPreferences(
-                            ENCRYPTED_SHARED_PREFERENCES_FILE_NAME, ID_TOKEN
-                    )
-            );
-        } catch (GeneralSecurityException | IOException e) {
-            return null;
-        }
 
         /* quando viene richiesto un NewsRepository getNewsRepository(...), esso viene istanziato
            con le 3 classi */
         return new NewsRepositoryWithLiveData(newsRemoteDataSource,
-                newsLocalDataSource, favoriteNewsDataSource);
+                newsLocalDataSource);
     }
 
     /**

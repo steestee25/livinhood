@@ -18,9 +18,6 @@ public abstract class BaseNewsLocalDataSource {
 
     // operazioni da effettuare in locale
     public abstract void getNews();
-    public abstract void getFavoriteNews();
-    public abstract void updateNews(News news);
-    public abstract void deleteFavoriteNews();
     public abstract void insertNews(NewsApiResponse newsApiResponse);
     public abstract void insertNews(List<News> newsList);
     public abstract void deleteAll();
