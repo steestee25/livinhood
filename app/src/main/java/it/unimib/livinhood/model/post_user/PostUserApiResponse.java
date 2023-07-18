@@ -4,7 +4,6 @@ import android.os.Parcel;
 
 import java.util.List;
 
-import it.unimib.livinhood.model.Post;
 
 /**
  * Class to represent the API response of NewsAPI.org (https://newsapi.org)

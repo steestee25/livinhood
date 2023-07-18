@@ -12,7 +12,7 @@ import it.unimib.livinhood.model.user.User;
  * Base class to get the user data from a remote source.
  */
 // classe astratta per scrivere dati utente su struttura remota (Firebase Realtime Database)
-public abstract class  BaseUserDataRemoteDataSource {
+public abstract class BaseUserDataRemoteDataSource {
     protected UserResponseCallback userResponseCallback;
 
     public void setUserResponseCallback(UserResponseCallback userResponseCallback) {

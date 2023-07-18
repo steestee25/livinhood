@@ -15,7 +15,6 @@ import it.unimib.livinhood.R;
 public class ManageAccountFragment extends Fragment {
 
     private static final String TAG = ManageAccountFragment.class.getSimpleName();
-    private static final boolean USE_NAVIGATION_COMPONENT = true;
 
     public ManageAccountFragment() {
         // Required empty public constructor

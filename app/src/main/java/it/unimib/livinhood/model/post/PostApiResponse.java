@@ -7,8 +7,8 @@ import java.util.List;
 import it.unimib.livinhood.model.Post;
 
 /**
- * Class to represent the API response of NewsAPI.org (https://newsapi.org)
- * associated with the endpoint "Top headlines" - /v2/top-headlines.
+ * Class to represent the API response.
+ *
  */
 // classe che estende PostResponse aggiungendo i parametri ricevuti nel caso di chiamata ad API
 public class PostApiResponse extends PostResponse {

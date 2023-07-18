@@ -11,7 +11,6 @@ import androidx.navigation.fragment.NavHostFragment;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.ImageView;
 import android.widget.TextView;
 
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
@@ -24,11 +23,9 @@ public class BottomSheetFragment extends BottomSheetDialogFragment {
     private TextView textViewAddPoi;
     private CardView cardViewAddPoi;
 
-    private ImageView imageViewAddPost;
     private TextView textViewAddPost;
     private CardView cardViewAddPost;
 
-    private ImageView imageViewAddReport;
     private TextView textViewAddReport;
     private CardView cardViewAddReport;
 
@@ -61,18 +58,9 @@ public class BottomSheetFragment extends BottomSheetDialogFragment {
         textViewAddPost = view.findViewById(R.id.text_add_post);
         //imageViewAddReport = view.findViewById(R.id.image_add_report);
         textViewAddReport = view.findViewById(R.id.text_add_report);
-        Drawable drawable;
 
         Bundle bundle = getArguments();
         if (bundle != null) {
-            /*int imgAddPost = bundle.getInt("imgAddPost");
-            drawable = getResources().getDrawable(imgAddPost);
-            imageViewAddPost.setImageDrawable(drawable);
-
-            int imgAddReport = bundle.getInt("imgAddReport");
-            drawable = getResources().getDrawable(imgAddReport);
-            imageViewAddReport.setImageDrawable(drawable);*/
-
             String textAddPoi = bundle.getString("textAddPoi");
             textViewAddPoi.setText(textAddPoi);
             String textAddPost = bundle.getString("textAddPost");

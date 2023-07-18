@@ -5,12 +5,10 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.cardview.widget.CardView;
 
 import com.google.android.gms.maps.CameraUpdateFactory;
 import com.google.android.gms.maps.GoogleMap;
@@ -25,13 +23,8 @@ import it.unimib.livinhood.R;
 public class BottomSheetPostDetailFragment extends BottomSheetDialogFragment implements OnMapReadyCallback {
     private static final String TAG = BottomSheetPostDetailFragment.class.getSimpleName();
 
-    private ImageView imageViewAddPost;
     private TextView textViewAuthor;
-    private CardView cardViewAddPost;
-
-    private ImageView imageViewAddReport;
     private TextView textViewTitle;
-    private CardView cardViewAddReport;
 
     private TextView textViewDescription;
 
@@ -79,13 +72,6 @@ public class BottomSheetPostDetailFragment extends BottomSheetDialogFragment imp
 
         Bundle bundle = getArguments();
         if (bundle != null) {
-            /*int imgAddPost = bundle.getInt("imgAddPost");
-            drawable = getResources().getDrawable(imgAddPost);
-            imageViewAddPost.setImageDrawable(drawable);
-
-            int imgAddReport = bundle.getInt("imgAddReport");
-            drawable = getResources().getDrawable(imgAddReport);
-            imageViewAddReport.setImageDrawable(drawable);*/
 
             String textAuthor = bundle.getString("textAuthorUsername");
             textViewAuthor.setText(textAuthor);

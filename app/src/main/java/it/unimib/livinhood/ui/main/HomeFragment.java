@@ -2,7 +2,6 @@ package it.unimib.livinhood.ui.main;
 
 import static it.unimib.livinhood.util.Constants.LAST_UPDATE;
 import static it.unimib.livinhood.util.Constants.SHARED_PREFERENCES_FILE_NAME;
-import static it.unimib.livinhood.util.Constants.SHARED_PREFERENCES_TOPICS_OF_INTEREST;
 import static it.unimib.livinhood.util.Constants.SHARED_PREFERENCES_TOPIC_OF_INTEREST;
 import static it.unimib.livinhood.util.Constants.TOP_HEADLINES_PAGE_SIZE_VALUE;
 
@@ -10,7 +9,6 @@ import android.content.Context;
 import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
 import android.os.Bundle;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.Menu;
 import android.view.MenuInflater;

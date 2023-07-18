@@ -185,17 +185,6 @@ public class AccountFragment extends Fragment {
 
         postList = new ArrayList<>();
 
-//        // Aggiungi le immagini alla lista
-//        postList.add(new PostUser("Author 1", "Title 1", "Date 1"));
-//        postList.add(new PostUser("Author 2", "Title 2", "Date 2"));
-//        postList.add(new PostUser("Author 3", "Title 3", "Date 3"));
-//        postList.add(new PostUser("Author 4", "Title 4", "Date 4"));
-//        postList.add(new PostUser("Author 5", "Title 5", "Date 5"));
-//        postList.add(new PostUser("Author 6", "Title 6", "Date 6"));
-//        postList.add(new PostUser("Author 7", "Title 7", "Date 7"));
-//        postList.add(new PostUser("Author 8", "Title 8", "Date 8"));
-//        postList.add(new PostUser("Author 9", "Title 9", "Date 9"));
-
         adapter = new PostUserRecyclerViewAdapter(postList, requireActivity().getApplication(), new PostUserRecyclerViewAdapter.OnItemClickListener() {
             @Override
             public void onPostItemClick(PostUser post) {

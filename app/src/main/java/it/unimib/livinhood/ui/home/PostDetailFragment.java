@@ -95,8 +95,6 @@ public class PostDetailFragment extends Fragment {
                 placeholder(R.drawable.img_post).
                 into(fragmentPostDetailBinding.imageviewPost);
 
-        /*fragmentPostDetailBinding.textviewPostTitle.setText(post.getTitle());
-        fragmentPostDetailBinding.textviewPostContent.setText(post.getContent());*/
         NavBackStackEntry navBackStackEntry = Navigation.
                 findNavController(view).getPreviousBackStackEntry();
 

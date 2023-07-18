@@ -3,7 +3,6 @@ package it.unimib.livinhood.ui.addContent;
 import android.Manifest;
 import android.app.Activity;
 import android.content.Intent;
-import android.location.Location;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -27,7 +26,6 @@ import com.firebase.geofire.GeoFireUtils;
 import com.firebase.geofire.GeoLocation;
 import com.google.android.gms.location.FusedLocationProviderClient;
 import com.google.android.gms.location.LocationServices;
-import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.android.material.snackbar.Snackbar;
 import com.google.firebase.Timestamp;
 import com.google.firebase.firestore.GeoPoint;
@@ -160,8 +158,6 @@ public class AddPostFragment extends AddContentFragment {
 
                             lng = location.getLongitude();
                             lat = location.getLatitude();
-                            /*Log.d(TAG, "LNG real:" + lng);
-                            Log.d(TAG, "LAT real:" + lat);*/
 
                             String textViewAddress = makeAddress(lat, lng);
 

@@ -11,7 +11,6 @@ import androidx.room.PrimaryKey;
 import com.google.firebase.database.Exclude;
 import com.google.gson.annotations.SerializedName;
 
-import java.util.HashMap;
 import java.util.Objects;
 
 /**

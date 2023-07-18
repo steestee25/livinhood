@@ -30,7 +30,6 @@ public class Constants {
     public static final String NEWS_API_BASE_URL = "https://newsapi.org/v2/";
 
     //Constants for Firestore
-    public static final String POST_FIRESTORE_API_URL = "https://firestore.googleapis.com/v1/";
     public static final String TOP_HEADLINES_ENDPOINT = "top-headlines";
     public static final String TOP_HEADLINES_COUNTRY_PARAMETER = "country";
     public static final String TOP_HEADLINES_PAGE_SIZE_PARAMETER = "pageSize";

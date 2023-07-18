@@ -16,7 +16,6 @@ import it.unimib.livinhood.R;
 public class BottomSheetAccountFragment extends BottomSheetDialogFragment {
 
     private static final String TAG = BottomSheetAccountFragment.class.getSimpleName();
-    private static final boolean USE_NAVIGATION_COMPONENT = true;
 
     public BottomSheetAccountFragment() {
         // Required empty public constructor

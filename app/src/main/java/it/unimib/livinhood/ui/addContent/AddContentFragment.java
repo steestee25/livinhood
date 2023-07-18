@@ -3,25 +3,16 @@ package it.unimib.livinhood.ui.addContent;
 import static it.unimib.livinhood.util.Constants.ENCRYPTED_SHARED_PREFERENCES_FILE_NAME;
 import static it.unimib.livinhood.util.Constants.ID_TOKEN;
 
-import android.Manifest;
 import android.content.Intent;
 import android.location.Address;
 import android.location.Geocoder;
-import android.os.Bundle;
 
 import androidx.activity.result.ActivityResultLauncher;
-import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
 import android.provider.MediaStore;
-import android.util.Log;
-import android.view.LayoutInflater;
-import android.view.View;
-import android.view.ViewGroup;
 import android.widget.ImageView;
 
-import com.google.android.gms.location.FusedLocationProviderClient;
 
 import java.io.IOException;
 import java.security.GeneralSecurityException;
@@ -30,10 +21,6 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
-import it.unimib.livinhood.R;
-import it.unimib.livinhood.databinding.FragmentAddPostBinding;
-import it.unimib.livinhood.ui.welcome.LoginFragment;
-import it.unimib.livinhood.ui.welcome.RegisterFragment;
 import it.unimib.livinhood.ui.welcome.UserViewModel;
 import it.unimib.livinhood.util.DataEncryptionUtil;
 

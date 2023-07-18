@@ -8,7 +8,6 @@ import com.google.gson.annotations.SerializedName;
 
 import java.util.List;
 
-import it.unimib.livinhood.model.Post;
 
 // classe con lista di post
 public class PostUserResponse implements Parcelable {
