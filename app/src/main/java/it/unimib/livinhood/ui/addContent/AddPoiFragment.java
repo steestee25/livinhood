@@ -2,7 +2,10 @@ package it.unimib.livinhood.ui.addContent;
 
 import android.Manifest;
 import android.app.Activity;
+import android.content.Context;
 import android.content.Intent;
+import android.net.ConnectivityManager;
+import android.net.NetworkInfo;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -28,6 +31,7 @@ import com.google.android.gms.location.LocationServices;
 import com.google.android.material.snackbar.Snackbar;
 import com.google.firebase.Timestamp;
 import com.google.firebase.firestore.GeoPoint;
+
 import java.util.HashMap;
 import java.util.Map;
 
@@ -172,36 +176,58 @@ public class AddPoiFragment extends AddContentFragment {
             /*Log.d(TAG, String.valueOf(binding.textInputEditTextPoiDescription.getText()));*/
             /*Log.d(TAG, address);*/
 
-            // Create a new POI
-            Map<String, Object> poiFirestore = new HashMap<>();
-            poiFirestore.put("address", addressFirestore);
-            poiFirestore.put("area", new GeoPoint(lat, lng));
+            boolean isConnected = isConnected();
 
-            String description = String.valueOf(fragmentAddPoiBinding.textInputEditTextPoiDescription.getText()).trim();
-            description = description.substring(0, 1).toUpperCase() + description.substring(1);
-            poiFirestore.put("description", description);
+            if (isConnected) {
+                // Create a new POI
+                Map<String, Object> poiFirestore = new HashMap<>();
+                poiFirestore.put("address", addressFirestore);
+                poiFirestore.put("area", new GeoPoint(lat, lng));
 
-            String name = String.valueOf(fragmentAddPoiBinding.textInputEditTextPoiName.getText()).trim();
-            name = name.substring(0, 1).toUpperCase() + name.substring(1);
-            poiFirestore.put("name", name);
+                String description = String.valueOf(fragmentAddPoiBinding.textInputEditTextPoiDescription.getText()).trim();
+                description = description.substring(0, 1).toUpperCase() + description.substring(1);
+                poiFirestore.put("description", description);
 
-            Timestamp dateTime = Timestamp.now();
-            poiFirestore.put("creationDate", dateTime);
+                String name = String.valueOf(fragmentAddPoiBinding.textInputEditTextPoiName.getText()).trim();
+                name = name.substring(0, 1).toUpperCase() + name.substring(1);
+                poiFirestore.put("name", name);
 
-            poiFirestore.put("poiAuthor", getAuthor());
+                Timestamp dateTime = Timestamp.now();
+                poiFirestore.put("creationDate", dateTime);
 
-            // TODO mettere osservatore che fa tornare ad accountFragment se operazione è andata a buon fine
-            userViewModel.userUploadPOI(poiFirestore, chosenImage).observe(getViewLifecycleOwner(), result -> {
-                if (result) {
-                    Navigation.findNavController(view).navigate(
-                            R.id.action_addPoiFragment_to_fragment_account);
-                } else {
-                    Snackbar.make(requireActivity().findViewById(android.R.id.content),
-                            R.string.error_uploading_poi,
-                            Snackbar.LENGTH_LONG).show();
-                }
-            });
+                poiFirestore.put("poiAuthor", getAuthor());
+
+                // TODO mettere osservatore che fa tornare ad accountFragment se operazione è andata a buon fine
+                userViewModel.userUploadPOI(poiFirestore, chosenImage).observe(getViewLifecycleOwner(), result -> {
+                    if (result) {
+                        Navigation.findNavController(view).navigate(
+                                R.id.action_addPoiFragment_to_fragment_account);
+                    } else {
+                        Snackbar.make(requireActivity().findViewById(android.R.id.content),
+                                R.string.error_uploading_poi,
+                                Snackbar.LENGTH_LONG).show();
+                    }
+                });
+            } else {
+                Snackbar snackbar = Snackbar
+                        .make(getView(), R.string.no_connection, Snackbar.LENGTH_LONG);
+                snackbar.show();
+            }
         });
+    }
+
+    /**
+     * Checks if the device is connected to Internet.
+     * See: https://developer.android.com/training/monitoring-device-state/connectivity-status-type#DetermineConnection
+     *
+     * @return true if the device is connected to Internet; false otherwise.
+     */
+    private boolean isConnected() {
+        ConnectivityManager cm =
+                (ConnectivityManager) requireActivity().getSystemService(Context.CONNECTIVITY_SERVICE);
+
+        NetworkInfo activeNetwork = cm.getActiveNetworkInfo();
+        return activeNetwork != null && activeNetwork.isConnectedOrConnecting();
     }
 
     @Override

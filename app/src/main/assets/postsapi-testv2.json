@@ -1,0 +1,248 @@
+{
+    "documents": [
+        {
+            "name": "projects/livinhood-e6dab/databases/(default)/documents/posts/ZIIt8PzRcJBb4npl0MqB",
+            "fields": {
+                "postId": {
+                    "stringValue": "ZIIt8PzRcJBb4npl0MqB"
+                },
+                "publishedAt": {
+                    "timestampValue": "2023-07-17T14:10:11.813Z"
+                },
+                "city": {
+                    "nullValue": null
+                },
+                "description": {
+                    "stringValue": "Beatiful pic!"
+                },
+                "title": {
+                    "stringValue": "Totthenam Court Road"
+                },
+                "postAuthor": {
+                    "stringValue": "Okd4zr8ucPffDbkSWHw7wpw3LJ43"
+                },
+                "geohash": {
+                    "stringValue": "gcpvj43"
+                },
+                "likeCount": {
+                    "integerValue": "0"
+                },
+                "address": {
+                    "mapValue": {
+                        "fields": {
+                            "number": {
+                                "stringValue": "Oxford St"
+                            },
+                            "city": {
+                                "stringValue": "Londra"
+                            },
+                            "address": {
+                                "stringValue": "Tottenham Court Road"
+                            },
+                            "fullAddress": {
+                                "stringValue": "Tottenham Court Road, Oxford St, London WC1A 1DB, UK"
+                            }
+                        }
+                    }
+                },
+                "postAuthorUsername": {
+                    "stringValue": "mario"
+                },
+                "image": {
+                    "stringValue": "https://firebasestorage.googleapis.com/v0/b/livinhood-e6dab.appspot.com/o/posts%2F0838dcbf-1dd2-4f72-8faa-ef3dbf3beff3.jpg?alt=media&token=210e6820-cf72-4e32-a241-d52d1c3bf123"
+                },
+                "area": {
+                    "geoPointValue": {
+                        "latitude": 51.51628,
+                        "longitude": -0.13004
+                    }
+                }
+            },
+            "createTime": "2023-07-17T14:15:07.547728Z",
+            "updateTime": "2023-07-17T14:15:33.856616Z"
+        },
+        {
+            "name": "projects/livinhood-e6dab/databases/(default)/documents/posts/cZnbdDuq8pok158cTV7K",
+            "fields": {
+                "postAuthor": {
+                    "stringValue": "Okd4zr8ucPffDbkSWHw7wpw3LJ43"
+                },
+                "description": {
+                    "stringValue": "Edificio di Scienze Ambientali dell'Universita' Bicocca"
+                },
+                "geohash": {
+                    "stringValue": "u0ndcte"
+                },
+                "image": {
+                    "stringValue": "https://firebasestorage.googleapis.com/v0/b/livinhood-e6dab.appspot.com/o/posts%2F6efce471-6dc4-468e-b12c-afd0e3784f13.jpg?alt=media&token=210e6820-cf72-4e32-a241-d52d1c3bf123"
+                },
+                "postAuthorUsername": {
+                    "stringValue": "mario"
+                },
+                "city": {
+                    "stringValue": "Milano"
+                },
+                "title": {
+                    "stringValue": "Edificio U1"
+                },
+                "postId": {
+                    "stringValue": "cZnbdDuq8pok158cTV7K"
+                },
+                "address": {
+                    "mapValue": {
+                        "fields": {
+                            "address": {
+                                "stringValue": "Piazza della Scienza"
+                            },
+                            "fullAddress": {
+                                "stringValue": "Piazza della Scienza, 1, 20126 Milano MI, Italy"
+                            },
+                            "city": {
+                                "stringValue": "Milano"
+                            },
+                            "number": {
+                                "stringValue": "1"
+                            }
+                        }
+                    }
+                },
+                "area": {
+                    "geoPointValue": {
+                        "latitude": 45.5133283,
+                        "longitude": 9.211865
+                    }
+                },
+                "publishedAt": {
+                    "timestampValue": "2023-07-15T15:44:37.070Z"
+                },
+                "likeCount": {
+                    "integerValue": "0"
+                }
+            },
+            "createTime": "2023-07-15T15:44:33.151767Z",
+            "updateTime": "2023-07-16T13:12:28.665112Z"
+        },
+        {
+            "name": "projects/livinhood-e6dab/databases/(default)/documents/posts/s7L7Ijy2WjaNe9DrHOXk",
+            "fields": {
+                "city": {
+                    "stringValue": "Milano"
+                },
+                "publishedAt": {
+                    "timestampValue": "2023-07-15T15:36:40.918Z"
+                },
+                "address": {
+                    "mapValue": {
+                        "fields": {
+                            "number": {
+                                "stringValue": "336"
+                            },
+                            "fullAddress": {
+                                "stringValue": "Viale Sarca, 336, 20126 Milano MI, Italy"
+                            },
+                            "address": {
+                                "stringValue": "Viale Sarca"
+                            },
+                            "city": {
+                                "stringValue": "Milano"
+                            }
+                        }
+                    }
+                },
+                "geohash": {
+                    "stringValue": "u0ndcz3"
+                },
+                "area": {
+                    "geoPointValue": {
+                        "latitude": 45.5236367,
+                        "longitude": 9.2196667
+                    }
+                },
+                "likeCount": {
+                    "integerValue": "0"
+                },
+                "postAuthor": {
+                    "stringValue": "Okd4zr8ucPffDbkSWHw7wpw3LJ43"
+                },
+                "postAuthorUsername": {
+                    "stringValue": "mario"
+                },
+                "description": {
+                    "stringValue": "Edificio di Informatica dell'Universita' Bicocca"
+                },
+                "title": {
+                    "stringValue": "Edificio U14"
+                },
+                "image": {
+                    "stringValue": "https://firebasestorage.googleapis.com/v0/b/livinhood-e6dab.appspot.com/o/posts%2F1b1d54ea-deff-43de-bd61-2b267aef8d10.jpg?alt=media&token=210e6820-cf72-4e32-a241-d52d1c3bf123"
+                },
+                "postId": {
+                    "stringValue": "s7L7Ijy2WjaNe9DrHOXk"
+                }
+            },
+            "createTime": "2023-07-15T15:36:37.022354Z",
+            "updateTime": "2023-07-16T13:16:09.253044Z"
+        },
+        {
+            "name": "projects/livinhood-e6dab/databases/(default)/documents/posts/tvrw7MJrSvUSgwR1VLlG",
+            "fields": {
+                "postId": {
+                    "stringValue": "tvrw7MJrSvUSgwR1VLlG"
+                },
+                "geohash": {
+                    "stringValue": "u0ndcte"
+                },
+                "description": {
+                    "stringValue": "Edificio di Geotecnologie dell'Universita' Bicocca"
+                },
+                "area": {
+                    "geoPointValue": {
+                        "latitude": 45.5141117,
+                        "longitude": 9.2108583
+                    }
+                },
+                "title": {
+                    "stringValue": "Edificio U4"
+                },
+                "likeCount": {
+                    "integerValue": "0"
+                },
+                "address": {
+                    "mapValue": {
+                        "fields": {
+                            "address": {
+                                "stringValue": "Piazza della Scienza"
+                            },
+                            "city": {
+                                "stringValue": "Milano"
+                            },
+                            "fullAddress": {
+                                "stringValue": "Piazza della Scienza, 4, 20126 Milano MI, Italy"
+                            },
+                            "number": {
+                                "stringValue": "4"
+                            }
+                        }
+                    }
+                },
+                "city": {
+                    "stringValue": "Milano"
+                },
+                "publishedAt": {
+                    "timestampValue": "2023-07-15T15:50:50.919Z"
+                },
+                "postAuthor": {
+                    "stringValue": "Okd4zr8ucPffDbkSWHw7wpw3LJ43"
+                },
+                "image": {
+                    "stringValue": "https://firebasestorage.googleapis.com/v0/b/livinhood-e6dab.appspot.com/o/posts%2F0df6d992-137c-434a-8987-f3740938eb95.jpg?alt=media&token=210e6820-cf72-4e32-a241-d52d1c3bf123"
+                },
+                "postAuthorUsername": {
+                    "stringValue": "mario"
+                }
+            },
+            "createTime": "2023-07-15T15:50:47.125031Z",
+            "updateTime": "2023-07-16T13:13:24.688297Z"
+        }
+    ]
+}

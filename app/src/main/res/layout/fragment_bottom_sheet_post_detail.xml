@@ -5,6 +5,7 @@
     android:layout_height="500dp"
     android:background="@drawable/rounded_corner"
     android:orientation="vertical"
+    android:nestedScrollingEnabled="true"
     android:padding="16dp">
 
     <androidx.constraintlayout.widget.ConstraintLayout

@@ -2,7 +2,10 @@ package it.unimib.livinhood.ui.addContent;
 
 import android.Manifest;
 import android.app.Activity;
+import android.content.Context;
 import android.content.Intent;
+import android.net.ConnectivityManager;
+import android.net.NetworkInfo;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -172,6 +175,9 @@ public class AddPostFragment extends AddContentFragment {
             /*Log.d(TAG, String.valueOf(binding.textInputEditTextPoiDescription.getText()));*/
             /*Log.d(TAG, address);*/
 
+            boolean isConnected = isConnected();
+
+            if(isConnected){
             // Create a new Post
             Map<String, Object> postFirestore = new HashMap<>();
             postFirestore.put("address", addressFirestore);
@@ -209,9 +215,28 @@ public class AddPostFragment extends AddContentFragment {
                             R.string.error_uploading_post,
                             Snackbar.LENGTH_LONG).show();
                 }
-        });
+            });
+        }else{
+                Snackbar snackbar = Snackbar
+                        .make(getView(), R.string.no_connection, Snackbar.LENGTH_LONG);
+                snackbar.show();
+            }
     });
 }
+
+    /**
+     * Checks if the device is connected to Internet.
+     * See: https://developer.android.com/training/monitoring-device-state/connectivity-status-type#DetermineConnection
+     *
+     * @return true if the device is connected to Internet; false otherwise.
+     */
+    private boolean isConnected() {
+        ConnectivityManager cm =
+                (ConnectivityManager) requireActivity().getSystemService(Context.CONNECTIVITY_SERVICE);
+
+        NetworkInfo activeNetwork = cm.getActiveNetworkInfo();
+        return activeNetwork != null && activeNetwork.isConnectedOrConnecting();
+    }
 
     @Override
     public void onDestroyView() {

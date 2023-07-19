@@ -67,12 +67,12 @@
     <string name="content_description" translatable="false">Read post details</string>
     <string name="content_description_post_cover_image" translatable="false">Post cover image</string>
 
-    <!-- NewsDetailFragment -->
+    <!-- PostDetailFragment -->
     <string name="author" translatable="false">Author</string>
     <string name="title" translatable="false">Title</string>
     <string name="description" translatable="false">Description</string>
 
-    <!-- NewsDetailFragment -->
+    <!-- PostDetailFragment -->
     <string name="view_details">View details</string>
 
     <!-- Discover -->
@@ -162,6 +162,7 @@
 
     <string name="error_retrieving_post">Error in retrieving the post</string>
     <string name="no_post">There are no posts to show here</string>
+    <string name="no_connection">Seems yuo are not connected to the Internet</string>
 
     <!-- Strings used for fragments for navigation -->
 

@@ -176,7 +176,7 @@ public class FirestoreParser {
 
         /* ottiene title */
         inputTmp = inputTmp.substring(inputTmp.indexOf("title=") + 5);
-        String title = inputTmp.substring(inputTmp.indexOf("=") + 1, inputTmp.indexOf("}"));
+        String title = inputTmp.substring(inputTmp.indexOf("=") + 1, inputTmp.indexOf(","));
         postUser.setTitle(title);
 
 

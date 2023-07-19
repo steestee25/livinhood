@@ -1,12 +1,18 @@
 package it.unimib.livinhood.ui.addContent;
 
+import android.content.Context;
+import android.content.Intent;
+import android.net.ConnectivityManager;
+import android.net.NetworkInfo;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -15,7 +21,10 @@ import androidx.fragment.app.Fragment;
 import androidx.lifecycle.Lifecycle;
 import androidx.navigation.Navigation;
 
+import com.google.android.material.snackbar.Snackbar;
+
 import it.unimib.livinhood.R;
+import it.unimib.livinhood.ui.main.MainActivityWithBottomNavigationView;
 
 
 public class AddReportFragment extends Fragment {
@@ -60,5 +69,31 @@ public class AddReportFragment extends Fragment {
             }
         }, getViewLifecycleOwner(), Lifecycle.State.RESUMED);
 
+        Button buttonAddReport = view.findViewById(R.id.button_add_report);
+        buttonAddReport.setOnClickListener(v -> {
+            boolean isConnected = isConnected();
+
+            if (isConnected) {
+            } else {
+                Snackbar snackbar = Snackbar
+                        .make(getView(), R.string.no_connection, Snackbar.LENGTH_LONG);
+                snackbar.show();
+            }
+        });
     }
+
+    /**
+     * Checks if the device is connected to Internet.
+     * See: https://developer.android.com/training/monitoring-device-state/connectivity-status-type#DetermineConnection
+     *
+     * @return true if the device is connected to Internet; false otherwise.
+     */
+    private boolean isConnected() {
+        ConnectivityManager cm =
+                (ConnectivityManager) requireActivity().getSystemService(Context.CONNECTIVITY_SERVICE);
+
+        NetworkInfo activeNetwork = cm.getActiveNetworkInfo();
+        return activeNetwork != null && activeNetwork.isConnectedOrConnecting();
+    }
+
 }
