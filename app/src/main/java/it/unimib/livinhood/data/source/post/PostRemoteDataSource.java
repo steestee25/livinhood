@@ -17,6 +17,9 @@ import com.google.firebase.firestore.Query;
 import com.google.firebase.firestore.QuerySnapshot;
 
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.Date;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -75,30 +78,18 @@ public class PostRemoteDataSource extends BasePostRemoteDataSource {
                 .addOnCompleteListener(new OnCompleteListener<List<Task<?>>>() {
                     @Override
                     public void onComplete(@NonNull Task<List<Task<?>>> t) {
-                    // List<DocumentSnapshot> matchingDocs = new ArrayList<>();
-
                         // Uso set perchè in automatico non aggiunge elementi duplicati
                         // Dichiarazione di un Set per tenere traccia degli oggetti unici (no duplicati)
                         Set<DocumentSnapshot> matchingDocsSet = new HashSet<>();
 
-                       /* // Crea un TreeSet utilizzando un Comparator personalizzato
-                        TreeSet<Post> sortedSet = new TreeSet<>(new PostComparator());
-                        sortedSet.addAll(matchingDocsSet);*/
-
                         for (Task<QuerySnapshot> task : tasks) {
                             QuerySnapshot snap = task.getResult();
                             for (DocumentSnapshot doc : snap.getDocuments()) {
-                                // Log.d(TAG, ""+doc.get("area"));
-
                                 GeoPoint area = (GeoPoint) doc.get("area");
-                                // Log.d(TAG, ""+area.getLatitude());
-
-                                double lat = area.getLatitude();
-                                double lng = area.getLongitude();
 
                                 // We have to filter out a few false positives due to GeoHash
                                 // accuracy, but most will match
-                                GeoLocation docLocation = new GeoLocation(lat, lng);
+                                GeoLocation docLocation = new GeoLocation(area.getLatitude(), area.getLongitude());
                                 double distanceInM = GeoFireUtils.getDistanceBetween(docLocation, center);
                                 if (distanceInM <= radiusInM) {
                                     matchingDocsSet.add(doc);
@@ -106,32 +97,31 @@ public class PostRemoteDataSource extends BasePostRemoteDataSource {
                             }
                         }
 
-                        Log.d(TAG, "DIMENSIONE MATCHING DOCS: " + matchingDocsSet.size());
+                        List<DocumentSnapshot> sortedDocs = new ArrayList<>(matchingDocsSet);
+
+                        Collections.sort(sortedDocs, new Comparator<DocumentSnapshot>() {
+                            @Override
+                            public int compare(DocumentSnapshot doc1, DocumentSnapshot doc2) {
+                                Date publishedAt1 = doc1.getTimestamp("publishedAt").toDate();
+                                Date publishedAt2 = doc2.getTimestamp("publishedAt").toDate();
+
+                                return publishedAt2.compareTo(publishedAt1); // Ordine decrescente
+                            }
+                        });
+
+                        Log.d(TAG, "DIMENSIONE MATCHING DOCS: " + sortedDocs.size());
 
                         List<Post> postList = new ArrayList<>();
 
                         // matchingDocs contains the results
-                        for (DocumentSnapshot document : matchingDocsSet) {
-
+                        for (DocumentSnapshot document : sortedDocs) {
                             String jsonString = document.getData().toString();
                             Post post = FirestoreParser.parsePostFirestoreData(jsonString);
 
                             postList.add(post);
                         }
                         postCallback.onSuccessFromRemote(postList);
-
-                        // matchingDocs contains the results
                     }
                 });
     }
-
-   /* static class PostComparator implements Comparator<Post> {
-        @Override
-        public int compare(Post p1, Post p2) {
-            // Ordina in base all'età
-            return Integer.compare(p1.getDate(), p2.getDate());
-        }
-    }*/
-
 }
-
