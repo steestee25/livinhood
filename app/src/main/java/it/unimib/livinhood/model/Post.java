@@ -32,7 +32,7 @@ public class Post implements Parcelable {
     private String authorUsername;
     private String title;
 
-    @Embedded(prefix = "source_")
+    @ColumnInfo(name = "description")
     private String description;
 
     @ColumnInfo(name = "url_to_image")
