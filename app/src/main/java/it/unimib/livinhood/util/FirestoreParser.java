@@ -76,9 +76,6 @@ public class FirestoreParser {
         String date = getDateToShow(dateTmp.toString());
         post.setDate(date);
 
-//                            post.setPublishedAtSeconds(publishedAtSeconds);
-//                            post.setPublishedAtNanoSeconds(publishedAtNanoSeconds);
-
         /* ottiene geohash */
         inputTmp = inputTmp.substring(inputTmp.indexOf("geohash=") + 7);
         String geohash = inputTmp.substring(inputTmp.indexOf("=") + 1, inputTmp.indexOf(","));
@@ -226,10 +223,20 @@ public class FirestoreParser {
         inputTmp = inputTmp.substring(inputTmp.indexOf("}") + 3);
         String publishedAtSeconds = inputTmp.substring(inputTmp.indexOf("(") + 9, inputTmp.indexOf(", n"));
         inputTmp = inputTmp.substring(inputTmp.indexOf(","));
-        String publishedAtNanoSeconds = inputTmp.substring(inputTmp.indexOf("=") + 1, inputTmp.indexOf(")"));
+        String publishedAtNanoSeconds = inputTmp.substring(inputTmp.indexOf("nanoseconds=") + 12, inputTmp.indexOf(")"));
 
-//                            postUser.setPublishedAtSeconds(publishedAtSeconds);
-//                            postUser.setPublishedAtNanoSeconds(publishedAtNanoSeconds);
+        Long seconds = Long.parseLong(publishedAtSeconds);
+        Integer nanoseconds = Integer.parseInt(publishedAtNanoSeconds);
+
+        // Crea un oggetto Timestamp utilizzando i valori estratti
+        java.sql.Timestamp timestamp = new java.sql.Timestamp(seconds * 1000);
+        timestamp.setNanos(nanoseconds);
+
+        // Converti il timestamp in un oggetto Date
+        java.util.Date dateTmp = new java.util.Date(timestamp.getTime());
+        String date = getDateToShow(dateTmp.toString());
+        postUser.setDate(date);
+
 
         /* ottiene geohash */
         inputTmp = inputTmp.substring(inputTmp.indexOf("geohash=") + 7);
