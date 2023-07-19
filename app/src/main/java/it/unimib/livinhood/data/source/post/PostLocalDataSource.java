@@ -131,8 +131,9 @@ public class PostLocalDataSource extends BasePostLocalDataSource {
                     // This check works because News and NewsSource classes have their own
                     // implementation of equals(Object) and hashCode() methods
                     if (postList.contains(post)) {
-                        Log.d(TAG, "POST: " + post);
-                        Log.d(TAG, "POSTLIST: " + postList.indexOf(post));
+//                        Log.d(TAG, "POST: " + post);
+//                        Log.d(TAG, "POSTLIST: " + postList.indexOf(post));
+
                         // The primary key and the favorite status is contained only in the News objects
                         // retrieved from the database, and not in the News objects downloaded from the
                         // Web Service. If the same post was already downloaded earlier, the following

@@ -186,12 +186,12 @@ public class PostUser implements Parcelable {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         PostUser post = (PostUser) o;
-        return Objects.equals(author, post.author) && Objects.equals(title, post.title) && Objects.equals(description, post.description) && Objects.equals(urlToImage, post.urlToImage) && Objects.equals(date, post.date) && Objects.equals(content, post.content);
+        return Objects.equals(author, post.author) && Objects.equals(title, post.title) && Objects.equals(urlToImage, post.urlToImage);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(author, title, description, urlToImage, date, content);
+        return Objects.hash(author, title, urlToImage);
     }
 
     @Override
