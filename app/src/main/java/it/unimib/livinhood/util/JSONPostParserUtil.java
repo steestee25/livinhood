@@ -231,7 +231,7 @@ public class JSONPostParserUtil {
             System.out.println("Title: " + title);
             System.out.println("Like Count: " + likeCount);
 
-            post = new Post(postAuthor, title, description, image, publishedAt, null, false, true);
+            post = new Post(postAuthor, title, description, image, publishedAt, false, true);
             postList.add(post);
         }
         //new Gson().fromJson(bufferedReader, PostApiResponse.class);

@@ -4,7 +4,6 @@ import android.os.Parcel;
 import android.os.Parcelable;
 
 import androidx.room.ColumnInfo;
-import androidx.room.Embedded;
 import androidx.room.Entity;
 import androidx.room.PrimaryKey;
 
@@ -37,12 +36,9 @@ public class Post implements Parcelable {
 
     @ColumnInfo(name = "url_to_image")
     private String urlToImage;
-
     @SerializedName("publishedAt")
     @ColumnInfo(name = "published_at")
     private String date;
-
-    private String content;
 
     @ColumnInfo(name = "is_favorite")
     private boolean isFavorite;
@@ -53,20 +49,19 @@ public class Post implements Parcelable {
     public Post() {
     }
 
-    public Post(String author, String title, String description, String urlToImage, String date, String content, boolean isFavorite, boolean isSynchronized) {
+    public Post(String author, String title, String description, String urlToImage, String date, boolean isFavorite, boolean isSynchronized) {
         this.author = author;
         this.title = title;
         this.description = description;
         this.urlToImage = urlToImage;
         this.date = date;
-        this.content = content;
         this.isFavorite = isFavorite;
         this.isSynchronized = isSynchronized;
     }
 
     public Post(String author, String title, String date) {
         this(author, title, null, null, date,
-                null, false, false);
+                false, false);
     }
 
     public long getId() {
@@ -149,14 +144,6 @@ public class Post implements Parcelable {
         this.date = date;
     }
 
-    public String getContent() {
-        return content;
-    }
-
-    public void setContent(String content) {
-        this.content = content;
-    }
-
     public boolean isFavorite() {
         return isFavorite;
     }
@@ -183,7 +170,6 @@ public class Post implements Parcelable {
                 ", description='" + description + '\'' +
                 ", urlToImage='" + urlToImage + '\'' +
                 ", date='" + date + '\'' +
-                ", content='" + content + '\'' +
                 ", isFavorite=" + isFavorite +
                 ", isSynchronized=" + isSynchronized +
                 '}';
@@ -215,7 +201,6 @@ public class Post implements Parcelable {
         dest.writeString(this.description);
         dest.writeString(this.urlToImage);
         dest.writeString(this.date);
-        dest.writeString(this.content);
         dest.writeByte(this.isFavorite ? (byte) 1 : (byte) 0);
         dest.writeByte(this.isSynchronized ? (byte) 1 : (byte) 0);
     }
@@ -227,7 +212,6 @@ public class Post implements Parcelable {
         this.description = source.readString();
         this.urlToImage = source.readString();
         this.date = source.readString();
-        this.content = source.readString();
         this.isFavorite = source.readByte() != 0;
         this.isSynchronized = source.readByte() != 0;
     }
@@ -239,7 +223,6 @@ public class Post implements Parcelable {
         this.description = in.readString();
         this.urlToImage = in.readString();
         this.date = in.readString();
-        this.content = in.readString();
         this.isFavorite = in.readByte() != 0;
         this.isSynchronized = in.readByte() != 0;
     }
