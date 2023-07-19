@@ -129,7 +129,7 @@ public class HomeFragment extends Fragment {
 
         ((MainActivityWithBottomNavigationView) getActivity()).getSupportActionBar().setTitle(pointOfInterest);
 
-        String country = pointOfInterest;
+        String topic = pointOfInterest;
 
         requireActivity().addMenuProvider(new MenuProvider() {
             @Override
@@ -198,7 +198,7 @@ public class HomeFragment extends Fragment {
         // In this case, getViewLifecycleOwner() refers to
         // androidx.fragment.app.FragmentViewLifecycleOwner and not to the Fragment itself.
         // You can read more details here: https://stackoverflow.com/a/58663143/4255576
-        postViewModel.getPost(country, Long.parseLong(lastUpdate)).observe(getViewLifecycleOwner(),
+        postViewModel.getPost(topic, Long.parseLong(lastUpdate)).observe(getViewLifecycleOwner(),
                 result -> {
                     if (result.isSuccess()) {
 
@@ -280,7 +280,7 @@ public class HomeFragment extends Fragment {
 
                             int page = postViewModel.getPage() + 1;
                             postViewModel.setPage(page);
-                            postViewModel.fetchPost(country);
+                            postViewModel.fetchPost(topic);
                         }
                     }
                 }

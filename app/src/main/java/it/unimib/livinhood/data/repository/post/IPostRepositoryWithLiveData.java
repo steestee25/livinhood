@@ -6,9 +6,9 @@ import it.unimib.livinhood.model.Result;
 
 public interface IPostRepositoryWithLiveData {
 
-    MutableLiveData<Result> fetchPost(String country, int page, long lastUpdate);
+    MutableLiveData<Result> fetchPost(String topic, int page, long lastUpdate);
 
-    void fetchPost(String country, int page);
+    void fetchPost(String topic, int page);
 
     MutableLiveData<Result> getUserPost(boolean firstLoading, String user);
 

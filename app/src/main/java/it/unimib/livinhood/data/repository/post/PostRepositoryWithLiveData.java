@@ -60,13 +60,13 @@ public class PostRepositoryWithLiveData implements IPostRepositoryWithLiveData, 
     }
 
     @Override
-    public MutableLiveData<Result> fetchPost(String country, int page, long lastUpdate) {
+    public MutableLiveData<Result> fetchPost(String topic, int page, long lastUpdate) {
         long currentTime = System.currentTimeMillis();
 
         // It gets the post from the Web Service if the last download
         // of the post has been performed more than FRESH_TIMEOUT value ago
         if (currentTime - lastUpdate > FRESH_TIMEOUT) {
-            postRemoteDataSource.getPost(country, page);
+            postRemoteDataSource.getPost(topic, page);
 //            postRemoteDataSource.getPostAccount("1XJ3GaJKMyaKTmQacVqMQ9YgkLv2");
         } else {
             postLocalDataSource.getPost();
@@ -74,8 +74,8 @@ public class PostRepositoryWithLiveData implements IPostRepositoryWithLiveData, 
         return allPostMutableLiveData;
     }
 
-    public void fetchPost(String country, int page) {
-        postRemoteDataSource.getPost(country, page);
+    public void fetchPost(String topic, int page) {
+        postRemoteDataSource.getPost(topic, page);
     }
 
     @Override

@@ -36,11 +36,11 @@ public class PostRemoteDataSource extends BasePostRemoteDataSource {
     }
 
     @Override
-    public void getPost(String country, int page) {
+    public void getPost(String topic, int page) {
         GeoLocation centerTmp = null;
 
         // Find cities within 1km of Bicocca
-        switch (country) {
+        switch (topic) {
             case "Bicocca":
                 centerTmp = new GeoLocation(45.515600, 9.210630);
                 break;
