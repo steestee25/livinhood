@@ -117,16 +117,22 @@ public class PostLocalDataSource extends BasePostLocalDataSource {
         Log.d(TAG, "AAAAAAAAAAAAAAAAAAAAA" + postList);
         PostRoomDatabase.databaseWriteExecutor.execute(() -> {
             if (postList != null) {
-
+//                Log.d(TAG, "DENTRO IF");
                 // Reads the post from the database
                 List<Post> allPost = postDao.getAll();
+
+//                Log.d(TAG, "DENTRO IF" + allPost);
 
                 // Checks if the post just downloaded has already been downloaded earlier
                 // in order to preserve the post status (marked as favorite or not)
                 for (Post post : allPost) {
+//                    Log.d(TAG, "DENTRO FOR" + post);
+
                     // This check works because News and NewsSource classes have their own
                     // implementation of equals(Object) and hashCode() methods
                     if (postList.contains(post)) {
+                        Log.d(TAG, "POST: " + post);
+                        Log.d(TAG, "POSTLIST: " + postList.indexOf(post));
                         // The primary key and the favorite status is contained only in the News objects
                         // retrieved from the database, and not in the News objects downloaded from the
                         // Web Service. If the same post was already downloaded earlier, the following
