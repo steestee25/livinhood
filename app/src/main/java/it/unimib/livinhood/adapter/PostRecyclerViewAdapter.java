@@ -114,7 +114,7 @@ public class PostRecyclerViewAdapter extends RecyclerView.Adapter<RecyclerView.V
         public void bind(Post post) {
             textViewAuthorUsername.setText(post.getAuthorUsername());
             textViewTitle.setText(post.getTitle());
-            //textViewDate.setText(DateTimeUtil.getDate(post.getDate()));
+            textViewDate.setText(post.getDate());
             setImageViewFavoritePost(postList.get(getAdapterPosition()).isFavorite());
             Glide.with(application)
                     .load(post.getUrlToImage())

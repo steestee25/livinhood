@@ -81,6 +81,10 @@ public class PostRemoteDataSource extends BasePostRemoteDataSource {
                         // Dichiarazione di un Set per tenere traccia degli oggetti unici (no duplicati)
                         Set<DocumentSnapshot> matchingDocsSet = new HashSet<>();
 
+                       /* // Crea un TreeSet utilizzando un Comparator personalizzato
+                        TreeSet<Post> sortedSet = new TreeSet<>(new PostComparator());
+                        sortedSet.addAll(matchingDocsSet);*/
+
                         for (Task<QuerySnapshot> task : tasks) {
                             QuerySnapshot snap = task.getResult();
                             for (DocumentSnapshot doc : snap.getDocuments()) {
@@ -121,4 +125,13 @@ public class PostRemoteDataSource extends BasePostRemoteDataSource {
                 });
     }
 
+   /* static class PostComparator implements Comparator<Post> {
+        @Override
+        public int compare(Post p1, Post p2) {
+            // Ordina in base all'età
+            return Integer.compare(p1.getDate(), p2.getDate());
+        }
+    }*/
+
 }
+

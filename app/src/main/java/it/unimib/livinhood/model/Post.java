@@ -31,13 +31,17 @@ public class Post implements Parcelable {
     private String author;
     private String authorUsername;
     private String title;
+
     @Embedded(prefix = "source_")
     private String description;
+
     @ColumnInfo(name = "url_to_image")
     private String urlToImage;
+
     @SerializedName("publishedAt")
     @ColumnInfo(name = "published_at")
     private String date;
+
     private String content;
 
     @ColumnInfo(name = "is_favorite")

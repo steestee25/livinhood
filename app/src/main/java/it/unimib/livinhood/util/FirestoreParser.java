@@ -1,5 +1,11 @@
 package it.unimib.livinhood.util;
 
+import android.util.Log;
+
+import com.firebase.geofire.GeoLocation;
+import com.google.firebase.Timestamp;
+
+import java.util.Date;
 import java.util.HashMap;
 
 import it.unimib.livinhood.model.Post;
@@ -56,14 +62,26 @@ public class FirestoreParser {
         inputTmp = inputTmp.substring(inputTmp.indexOf("}") + 3);
         String publishedAtSeconds = inputTmp.substring(inputTmp.indexOf("(") + 9, inputTmp.indexOf(", n"));
         inputTmp = inputTmp.substring(inputTmp.indexOf(","));
-        String publishedAtNanoSeconds = inputTmp.substring(inputTmp.indexOf("=") + 1, inputTmp.indexOf(")"));
+        String publishedAtNanoSeconds = inputTmp.substring(inputTmp.indexOf("nanoseconds=") + 12, inputTmp.indexOf(")"));
+
+        Long seconds = Long.parseLong(publishedAtSeconds);
+        Integer nanoseconds = Integer.parseInt(publishedAtNanoSeconds);
+
+        // Crea un oggetto Timestamp utilizzando i valori estratti
+        java.sql.Timestamp timestamp = new java.sql.Timestamp(seconds * 1000);
+        timestamp.setNanos(nanoseconds);
+
+        // Converti il timestamp in un oggetto Date
+        java.util.Date dateTmp = new java.util.Date(timestamp.getTime());
+        String date = getDateToShow(dateTmp.toString());
+        post.setDate(date);
 
 //                            post.setPublishedAtSeconds(publishedAtSeconds);
 //                            post.setPublishedAtNanoSeconds(publishedAtNanoSeconds);
 
         /* ottiene geohash */
-        inputTmp = inputTmp.substring(inputTmp.indexOf("geohash=")+7);
-        String geohash = inputTmp.substring(inputTmp.indexOf("=")+1, inputTmp.indexOf(","));
+        inputTmp = inputTmp.substring(inputTmp.indexOf("geohash=") + 7);
+        String geohash = inputTmp.substring(inputTmp.indexOf("=") + 1, inputTmp.indexOf(","));
         post.setGeohash(geohash);
 
         /* ottiene description */
@@ -96,6 +114,68 @@ public class FirestoreParser {
         post.setAuthorUsername(postAuthorUsername);
 
         return post;
+    }
+
+    private static String getDateToShow(String dateTmp) {
+        String tmp = dateTmp.substring(4, 7);
+
+        String date = null;
+
+        String month = "";
+
+        switch (tmp) {
+            case "Jan":
+                month = "01";
+                break;
+            case "Feb":
+                month = "02";
+                break;
+            case "Mar":
+                month = "03";
+                break;
+            case "Apr":
+                month = "04";
+                break;
+            case "May":
+                month = "05";
+                break;
+            case "Jun":
+                month = "06";
+                break;
+            case "Jul":
+                month = "07";
+                break;
+            case "Aug":
+                month = "08";
+                break;
+            case "Sep":
+                month = "09";
+                break;
+            case "Oct":
+                month = "10";
+                break;
+            case "Nov":
+                month = "11";
+                break;
+            case "Dec":
+                month = "12";
+                break;
+        }
+
+        tmp = dateTmp.substring(9, 10);
+        String day = tmp;
+
+        int startIndexYear = dateTmp.length() - 4;
+        tmp = dateTmp.substring(startIndexYear);
+        String year = tmp;
+
+        tmp = dateTmp.substring(dateTmp.indexOf(":") - 2, dateTmp.indexOf(":") + 3);
+        String hour = tmp.substring(0, tmp.indexOf(":"));
+        String minutes = tmp.substring(tmp.indexOf(":") + 1);
+
+        date = day + "/" + month + "/" + year + " - " + hour + ":" + minutes;
+
+        return date;
     }
 
     public static PostUser parsePostUserFirestoreData(String jsonString) {
@@ -152,8 +232,8 @@ public class FirestoreParser {
 //                            postUser.setPublishedAtNanoSeconds(publishedAtNanoSeconds);
 
         /* ottiene geohash */
-        inputTmp = inputTmp.substring(inputTmp.indexOf("geohash=")+7);
-        String geohash = inputTmp.substring(inputTmp.indexOf("=")+1, inputTmp.indexOf(","));
+        inputTmp = inputTmp.substring(inputTmp.indexOf("geohash=") + 7);
+        String geohash = inputTmp.substring(inputTmp.indexOf("=") + 1, inputTmp.indexOf(","));
         postUser.setGeohash(geohash);
 
         /* ottiene description */
@@ -187,4 +267,5 @@ public class FirestoreParser {
 
         return postUser;
     }
+
 }
