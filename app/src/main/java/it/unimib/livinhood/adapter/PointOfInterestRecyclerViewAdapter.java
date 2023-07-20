@@ -91,7 +91,7 @@ public class PointOfInterestRecyclerViewAdapter extends RecyclerView.Adapter<Rec
         public PointOfInterestViewHolder(@NonNull View itemView) {
             super(itemView);
             textViewAuthor = itemView.findViewById(R.id.textview_author_username);
-            textViewTitle = itemView.findViewById(R.id.textview_title);
+            textViewTitle = itemView.findViewById(R.id.textview_point_of_interest);
             textViewDate = itemView.findViewById(R.id.textview_date);
             imageViewPointOfInterestCoverImage = itemView.findViewById(R.id.imageview_point_of_interest);
             itemView.setOnClickListener(this);
@@ -99,7 +99,7 @@ public class PointOfInterestRecyclerViewAdapter extends RecyclerView.Adapter<Rec
 
         public void bind(PointOfInterest pointOfInterest) {
 //            textViewAuthor.setText(post.getAuthor());
-//            textViewTitle.setText(post.getTitle());
+            textViewTitle.setText(pointOfInterest.getName());
 //            setImageViewFavoritePost(postList.get(getAdapterPosition()).isFavorite());
             Glide.with(application)
                     .load(pointOfInterest.getUrlToImage())

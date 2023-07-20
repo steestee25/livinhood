@@ -2,14 +2,40 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="wrap_content"
     android:layout_height="wrap_content"
+    android:layout_margin="5dp"
+    android:layout_marginBottom="8dp"
     android:gravity="center"
     android:orientation="vertical"
-    app:cardCornerRadius="8dp"
-    android:layout_marginBottom="8dp">
+    app:cardCornerRadius="8dp">
 
-    <ImageView
-        android:id="@+id/imageview_point_of_interest"
-        android:layout_width="120dp"
-        android:layout_height="200dp"
-        android:scaleType="centerCrop" />
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <!-- Immagine di sfondo -->
+        <ImageView
+            android:id="@+id/imageview_point_of_interest"
+            android:layout_width="200dp"
+            android:layout_height="200dp"
+            android:alpha="0.9"
+            android:scaleType="centerCrop"></ImageView>
+
+        <!-- Testo sovrapposto -->
+        <TextView
+            android:id="@+id/textview_point_of_interest"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_marginTop="50dp"
+            android:text="@string/frase_tmp"
+            android:textColor="#FFFFFF"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            app:flow_verticalAlign="center"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+
 </androidx.cardview.widget.CardView>

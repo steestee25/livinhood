@@ -55,12 +55,12 @@ public class PointOfInterestRepositoryWithLiveData implements IPointOfInterestRe
     }
 
     @Override
-    public MutableLiveData<Result> fetchPointOfInterest(long lastUpdate) {
+    public MutableLiveData<Result> fetchPointOfInterest(String query, long lastUpdate) {
         long currentTime = System.currentTimeMillis();
         // It gets the post from the Web Service if the last download
         // of the post has been performed more than FRESH_TIMEOUT value ago
         if (currentTime - lastUpdate > FRESH_TIMEOUT) {
-            pointOfInterestRemoteDataSource.getPointOfInterest();
+            pointOfInterestRemoteDataSource.getPointOfInterest(query);
         } else {
             pointOfInterestLocalDataSource.getPointOfInterest();
         }

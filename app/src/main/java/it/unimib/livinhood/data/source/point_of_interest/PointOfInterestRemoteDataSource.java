@@ -29,9 +29,8 @@ public class PointOfInterestRemoteDataSource extends BasePointOfInterestRemoteDa
     }
 
     @Override
-    public void getPointOfInterest() {
+    public void getPointOfInterest(String query) {
         firestoreGetData.collection("pointOfInterests")
-//                .orderBy("publishedAt", Query.Direction.DESCENDING).get()
                 .get().addOnCompleteListener(task -> {
                     if (task.isSuccessful()) {
                         QuerySnapshot querySnapshot = task.getResult();

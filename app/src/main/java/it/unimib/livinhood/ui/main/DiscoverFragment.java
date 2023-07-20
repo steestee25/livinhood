@@ -3,13 +3,13 @@ package it.unimib.livinhood.ui.main;
 import static it.unimib.livinhood.util.Constants.LAST_UPDATE;
 import static it.unimib.livinhood.util.Constants.SHARED_PREFERENCES_FILE_NAME;
 
-import android.graphics.Point;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
@@ -28,7 +28,6 @@ import com.google.android.gms.maps.OnMapReadyCallback;
 import com.google.android.gms.maps.SupportMapFragment;
 import com.google.android.gms.maps.model.LatLng;
 import com.google.android.gms.maps.model.MarkerOptions;
-//import com.google.android.gms.maps.model.PointOfInterest;
 import com.google.android.material.search.SearchBar;
 import com.google.android.material.search.SearchView;
 import com.google.android.material.snackbar.Snackbar;
@@ -39,11 +38,9 @@ import java.util.List;
 import it.unimib.livinhood.R;
 import it.unimib.livinhood.adapter.PointOfInterestRecyclerViewAdapter;
 import it.unimib.livinhood.data.repository.point_of_interest.IPointOfInterestRepositoryWithLiveData;
-import it.unimib.livinhood.model.Post;
 import it.unimib.livinhood.model.Result;
 import it.unimib.livinhood.model.point_of_interest.PointOfInterest;
 import it.unimib.livinhood.model.point_of_interest.PointOfInterestResponse;
-import it.unimib.livinhood.model.post.PostResponse;
 import it.unimib.livinhood.util.Constants;
 import it.unimib.livinhood.util.DataEncryptionUtil;
 import it.unimib.livinhood.util.ErrorMessagesUtil;
@@ -129,7 +126,7 @@ public class DiscoverFragment extends Fragment implements OnMapReadyCallback {
         });
 
         recyclerViewSuggestionDiscover = view.findViewById(R.id.recyclerViewSuggestionDiscover);
-        recyclerViewSuggestionDiscover.setLayoutManager(new GridLayoutManager(requireContext(), 3));
+        recyclerViewSuggestionDiscover.setLayoutManager(new GridLayoutManager(requireContext(), 2));
 
         adapter = new PointOfInterestRecyclerViewAdapter(pointOfInterestList, requireActivity().getApplication(), new PointOfInterestRecyclerViewAdapter.OnItemClickListener() {
             @Override
@@ -164,47 +161,46 @@ public class DiscoverFragment extends Fragment implements OnMapReadyCallback {
 
         searchView = view.findViewById(R.id.search_view);
         String finalLastUpdate = lastUpdate;
-        searchView
-                .getEditText()
-                .setOnEditorActionListener(
-                        (v, actionId, event) -> {
-//                            Log.d(TAG, "" + searchView.getText());
 
-                            pointOfInterestViewModel.getPointOfInterest(Long.parseLong(finalLastUpdate)).observe(getViewLifecycleOwner(), result -> {
-                                if (result != null) {
-                                    if (result.isSuccess()) {
+        searchView.setOnTouchListener(new View.OnTouchListener() {
+            @Override
+            public boolean onTouch(View view, MotionEvent motionEvent) {
+                String query = searchView.getText().toString();
+                pointOfInterestViewModel.getPointOfInterest(query, Long.parseLong(finalLastUpdate)).observe(getViewLifecycleOwner(), result -> {
+                    if (result != null) {
+                        if (result.isSuccess()) {
 
-                                        PointOfInterestResponse pointOfInterestResponse = ((Result.PointOfInterestResponseSuccess) result).getData();
-                                        List<PointOfInterest> fetchedPost = pointOfInterestResponse.getPointOfInterestList();
+                            PointOfInterestResponse pointOfInterestResponse = ((Result.PointOfInterestResponseSuccess) result).getData();
+                            List<PointOfInterest> fetchedPost = pointOfInterestResponse.getPointOfInterestList();
 
 //                                        Log.d(TAG, "POILIST: " + fetchedPost);
 
-                                        pointOfInterestList.clear();
+                            pointOfInterestList.clear();
 //                                        pointOfInterestList.addAll(((Result.PointOfInterestResponseSuccess) result).getData().getPointOfInterestList());
-                                        pointOfInterestList.addAll(fetchedPost);
-                                        adapter.notifyDataSetChanged();
-                                        if (isFirstLoading) {
-                                            sharedPreferencesUtil.writeBooleanData(Constants.SHARED_PREFERENCES_FILE_NAME,
-                                                    Constants.SHARED_PREFERENCES_FIRST_LOADING, false);
-                                        }
-                                        Log.d(TAG, "POI LIST: " + pointOfInterestList);
-                                        if (pointOfInterestList.isEmpty()) {
+                            pointOfInterestList.addAll(fetchedPost);
+                            adapter.notifyDataSetChanged();
+                            if (isFirstLoading) {
+                                sharedPreferencesUtil.writeBooleanData(Constants.SHARED_PREFERENCES_FILE_NAME,
+                                        Constants.SHARED_PREFERENCES_FIRST_LOADING, false);
+                            }
+                            Log.d(TAG, "POI LIST: " + pointOfInterestList);
+                            if (pointOfInterestList.isEmpty()) {
 //                                            cardViewNoPost.setVisibility(View.VISIBLE);
 //                                            cardViewRecyclerView.setVisibility(View.GONE);
-                                        }
-                                    } else {
-                                        ErrorMessagesUtil errorMessagesUtil =
-                                                new ErrorMessagesUtil(requireActivity().getApplication());
-                                        Snackbar.make(view, errorMessagesUtil.
-                                                        getErrorMessage(((Result.Error) result).getMessage()),
-                                                Snackbar.LENGTH_SHORT).show();
-                                    }
+                            }
+                        } else {
+                            ErrorMessagesUtil errorMessagesUtil =
+                                    new ErrorMessagesUtil(requireActivity().getApplication());
+                            Snackbar.make(view, errorMessagesUtil.
+                                            getErrorMessage(((Result.Error) result).getMessage()),
+                                    Snackbar.LENGTH_SHORT).show();
+                        }
 //                progressBar.setVisibility(View.GONE);
-                                }
-                            });
-
-                            return false;
-                        });
+                    }
+                });
+                return false;
+            }
+        });
 
 
         final Button buttonNextDiscover = view.findViewById(R.id.button_next_discover);

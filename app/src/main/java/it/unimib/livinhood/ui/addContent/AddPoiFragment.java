@@ -26,6 +26,8 @@ import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
 
+import com.firebase.geofire.GeoFireUtils;
+import com.firebase.geofire.GeoLocation;
 import com.google.android.gms.location.FusedLocationProviderClient;
 import com.google.android.gms.location.LocationServices;
 import com.google.android.material.snackbar.Snackbar;
@@ -183,6 +185,10 @@ public class AddPoiFragment extends AddContentFragment {
                 Map<String, Object> poiFirestore = new HashMap<>();
                 poiFirestore.put("address", addressFirestore);
                 poiFirestore.put("area", new GeoPoint(lat, lng));
+
+                String geohash = GeoFireUtils.getGeoHashForLocation(new GeoLocation(lat, lng));
+                geohash = geohash.substring(0, 7);
+                poiFirestore.put("geohash", geohash);
 
                 String description = String.valueOf(fragmentAddPoiBinding.textInputEditTextPoiDescription.getText()).trim();
                 description = description.substring(0, 1).toUpperCase() + description.substring(1);
