@@ -30,6 +30,7 @@ public class BottomSheetPostDetailFragment extends BottomSheetDialogFragment imp
 
     private String textLatitude;
     private String textLongitude;
+    private String textTitle;
 
     private GoogleMap mMap;
 
@@ -56,7 +57,8 @@ public class BottomSheetPostDetailFragment extends BottomSheetDialogFragment imp
         if (mapFragment != null) {
             mapFragment.getMapAsync(this);
         }
-        return view;}
+        return view;
+    }
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
@@ -68,8 +70,6 @@ public class BottomSheetPostDetailFragment extends BottomSheetDialogFragment imp
         textViewTitle = view.findViewById(R.id.text_add_report);
         textViewDescription = view.findViewById(R.id.text_description);
 
-        Drawable drawable;
-
         Bundle bundle = getArguments();
         if (bundle != null) {
 
@@ -79,7 +79,7 @@ public class BottomSheetPostDetailFragment extends BottomSheetDialogFragment imp
             textLatitude = bundle.getString("textLatitude");
             textLongitude = bundle.getString("textLongitude");
 
-            String textTitle = bundle.getString("textTitle");
+            textTitle = bundle.getString("textTitle");
             textViewTitle.setText(textTitle);
             String textDescription = bundle.getString("textDescription");
             textViewDescription.setText(textDescription);
@@ -92,7 +92,7 @@ public class BottomSheetPostDetailFragment extends BottomSheetDialogFragment imp
 
         // Add a marker and move the camera.
         LatLng latLng = new LatLng(Double.parseDouble(textLatitude), Double.parseDouble(textLongitude));
-        mMap.addMarker(new MarkerOptions().position(latLng).title("Marker in Sydney"));
+        mMap.addMarker(new MarkerOptions().position(latLng).title(textTitle));
 
         float zoomLevel = 20.0f;
         mMap.moveCamera(CameraUpdateFactory.newLatLngZoom(latLng, zoomLevel));

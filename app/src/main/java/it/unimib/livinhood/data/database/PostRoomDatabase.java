@@ -13,17 +13,19 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 import it.unimib.livinhood.model.Post;
+import it.unimib.livinhood.model.point_of_interest.PointOfInterest;
 import it.unimib.livinhood.model.post_user.PostUser;
 
 /**
  * Main access point for the underlying connection to the local database.
  * https://developer.android.com/reference/kotlin/androidx/room/Database
  */
-@Database(entities = {Post.class, PostUser.class}, version = DATABASE_VERSION)
+@Database(entities = {Post.class, PostUser.class, PointOfInterest.class}, version = DATABASE_VERSION)
 public abstract class PostRoomDatabase extends RoomDatabase {
 
     public abstract PostDao postDao();
     public abstract PostUserDao postUserDao();
+    public abstract PointOfInterestDao pointOfInterestDao();
 
     private static volatile PostRoomDatabase INSTANCE;
     private static final int NUMBER_OF_THREADS = Runtime.getRuntime().availableProcessors();

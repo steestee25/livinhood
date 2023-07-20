@@ -16,8 +16,7 @@ import com.bumptech.glide.Glide;
 import java.util.List;
 
 import it.unimib.livinhood.R;
-import it.unimib.livinhood.model.pointOfInterest.PointOfInterest;
-import it.unimib.livinhood.model.post_user.PostUser;
+import it.unimib.livinhood.model.point_of_interest.PointOfInterest;
 
 public class PointOfInterestRecyclerViewAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
 
@@ -25,7 +24,7 @@ public class PointOfInterestRecyclerViewAdapter extends RecyclerView.Adapter<Rec
     private static final int LOADING_VIEW_TYPE = 1;
 
     public interface OnItemClickListener {
-        void onPostItemClick(PointOfInterest pointOfInterest);
+        void onPointOfInterestItemClick(PointOfInterest pointOfInterest);
         void onFavoriteButtonPressed(int position);
     }
 
@@ -114,7 +113,7 @@ public class PointOfInterestRecyclerViewAdapter extends RecyclerView.Adapter<Rec
                 setImageViewFavoritePost(!pointOfInterestList.get(getAdapterPosition()).isFavorite());
                 onItemClickListener.onFavoriteButtonPressed(getAdapterPosition());
             } else {
-                onItemClickListener.onPostItemClick(pointOfInterestList.get(getAdapterPosition()));
+                onItemClickListener.onPointOfInterestItemClick(pointOfInterestList.get(getAdapterPosition()));
             }
         }
 

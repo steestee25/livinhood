@@ -183,8 +183,6 @@ public class AccountFragment extends Fragment {
         recyclerView = view.findViewById(R.id.recyclerView);
         recyclerView.setLayoutManager(new GridLayoutManager(requireContext(), 3));
 
-        postList = new ArrayList<>();
-
         adapter = new PostUserRecyclerViewAdapter(postList, requireActivity().getApplication(), new PostUserRecyclerViewAdapter.OnItemClickListener() {
             @Override
             public void onPostItemClick(PostUser post) {
@@ -215,7 +213,7 @@ public class AccountFragment extends Fragment {
                     SHARED_PREFERENCES_FILE_NAME, LAST_UPDATE);
         }
 
-       String userId = getAuthorId();
+        String userId = getAuthorId();
 
         Log.d(TAG, "UserId: " + userId);
 
@@ -223,14 +221,14 @@ public class AccountFragment extends Fragment {
             if (result != null) {
                 if (result.isSuccess()) {
                     postList.clear();
-                    postList.addAll(((Result.PostUserResponseSuccess)result).getData().getPostList());
+                    postList.addAll(((Result.PostUserResponseSuccess) result).getData().getPostList());
                     adapter.notifyDataSetChanged();
                     if (isFirstLoading) {
                         sharedPreferencesUtil.writeBooleanData(Constants.SHARED_PREFERENCES_FILE_NAME,
                                 Constants.SHARED_PREFERENCES_FIRST_LOADING, false);
                     }
                     Log.d(TAG, "POSTLIST: " + postList);
-                    if(postList.isEmpty()){
+                    if (postList.isEmpty()) {
                         cardViewNoPost.setVisibility(View.VISIBLE);
                         cardViewRecyclerView.setVisibility(View.GONE);
                     }
@@ -238,7 +236,7 @@ public class AccountFragment extends Fragment {
                     ErrorMessagesUtil errorMessagesUtil =
                             new ErrorMessagesUtil(requireActivity().getApplication());
                     Snackbar.make(view, errorMessagesUtil.
-                                    getErrorMessage(((Result.Error)result).getMessage()),
+                                    getErrorMessage(((Result.Error) result).getMessage()),
                             Snackbar.LENGTH_SHORT).show();
                 }
 //                progressBar.setVisibility(View.GONE);

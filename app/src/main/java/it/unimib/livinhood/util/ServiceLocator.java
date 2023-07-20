@@ -13,6 +13,8 @@ import it.unimib.livinhood.data.database.NewsRoomDatabase;
 import it.unimib.livinhood.data.database.PostRoomDatabase;
 import it.unimib.livinhood.data.repository.news.INewsRepositoryWithLiveData;
 import it.unimib.livinhood.data.repository.news.NewsRepositoryWithLiveData;
+import it.unimib.livinhood.data.repository.point_of_interest.IPointOfInterestRepositoryWithLiveData;
+import it.unimib.livinhood.data.repository.point_of_interest.PointOfInterestRepositoryWithLiveData;
 import it.unimib.livinhood.data.repository.post.IPostRepositoryWithLiveData;
 import it.unimib.livinhood.data.repository.post.PostRepositoryWithLiveData;
 import it.unimib.livinhood.data.repository.post_user.IPostUserRepositoryWithLiveData;
@@ -25,6 +27,10 @@ import it.unimib.livinhood.data.source.news.BaseNewsRemoteDataSource;
 import it.unimib.livinhood.data.source.news.NewsLocalDataSource;
 import it.unimib.livinhood.data.source.news.NewsMockRemoteDataSource;
 import it.unimib.livinhood.data.source.news.NewsRemoteDataSource;
+import it.unimib.livinhood.data.source.point_of_interest.BasePointOfInterestLocalDataSource;
+import it.unimib.livinhood.data.source.point_of_interest.BasePointOfInterestRemoteDataSource;
+import it.unimib.livinhood.data.source.point_of_interest.PointOfInterestLocalDataSource;
+import it.unimib.livinhood.data.source.point_of_interest.PointOfInterestRemoteDataSource;
 import it.unimib.livinhood.data.source.post_user.BasePostUserLocalDataSource;
 import it.unimib.livinhood.data.source.post_user.BasePostUserRemoteDataSource;
 import it.unimib.livinhood.data.source.post.BasePostLocalDataSource;
@@ -194,6 +200,29 @@ public class ServiceLocator {
         /* quando viene richiesto un NewsRepository getNewsRepository(...), esso viene istanziato
            con le 2 classi */
         return new PostUserRepositoryWithLiveData(postRemoteDataSource, postLocalDataSource);
+    }
+
+    /**
+     * Returns an instance of INewsRepositoryWithLiveData.
+     *
+     * @param application Param for accessing the global application state.
+     * @return An instance of INewsRepositoryWithLiveData.
+     */
+    public IPointOfInterestRepositoryWithLiveData getPointOfInterestRepository(Application application) {
+        BasePointOfInterestRemoteDataSource pointOfInterestRemoteDataSource;
+        BasePointOfInterestLocalDataSource pointOfInteresetLocalDataSource;
+        SharedPreferencesUtil sharedPreferencesUtil = new SharedPreferencesUtil(application);
+        DataEncryptionUtil dataEncryptionUtil = new DataEncryptionUtil(application);
+
+        pointOfInterestRemoteDataSource =
+                new PointOfInterestRemoteDataSource();
+
+        pointOfInteresetLocalDataSource = new PointOfInterestLocalDataSource(getPostDao(application),
+                sharedPreferencesUtil, dataEncryptionUtil);
+
+        /* quando viene richiesto un NewsRepository getNewsRepository(...), esso viene istanziato
+           con le 2 classi */
+        return new PointOfInterestRepositoryWithLiveData(pointOfInterestRemoteDataSource, pointOfInteresetLocalDataSource);
     }
 
     /**

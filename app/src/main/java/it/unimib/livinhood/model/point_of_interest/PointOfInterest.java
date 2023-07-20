@@ -1,4 +1,4 @@
-package it.unimib.livinhood.model.pointOfInterest;
+package it.unimib.livinhood.model.point_of_interest;
 
 import android.os.Parcel;
 import android.os.Parcelable;
@@ -8,7 +8,6 @@ import androidx.room.Entity;
 import androidx.room.PrimaryKey;
 
 import com.google.firebase.database.Exclude;
-import com.google.gson.annotations.SerializedName;
 
 import java.util.Objects;
 
@@ -112,11 +111,11 @@ public class PointOfInterest implements Parcelable {
         return authorUsername;
     }
 
-    public String getTitle() {
+    public String getName() {
         return name;
     }
 
-    public void setTitle(String name) {
+    public void setName(String name) {
         this.name = name;
     }
 
