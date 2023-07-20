@@ -2,6 +2,7 @@ package it.unimib.livinhood.ui.addContent;
 
 import static it.unimib.livinhood.util.Constants.ENCRYPTED_SHARED_PREFERENCES_FILE_NAME;
 import static it.unimib.livinhood.util.Constants.ID_TOKEN;
+import static it.unimib.livinhood.util.Constants.USERNAME;
 
 import android.content.Intent;
 import android.location.Address;
@@ -68,6 +69,23 @@ public abstract class AddContentFragment extends Fragment {
             e.printStackTrace();
         }
         return null;
+    }
+
+    // read DataEncriptionUtil to obtain username
+    public String getAuthorUsername() {
+        DataEncryptionUtil dataEncryptionUtil = new DataEncryptionUtil(getActivity().getApplication());
+
+        String username = null;
+
+        // recupero idToken
+        try {
+            username = dataEncryptionUtil.readSecretDataWithEncryptedSharedPreferences(
+                    ENCRYPTED_SHARED_PREFERENCES_FILE_NAME, USERNAME);
+        } catch (GeneralSecurityException | IOException e) {
+            e.printStackTrace();
+        }
+
+        return username;
     }
 
     // read DataEncriptionUtil to obtain userId

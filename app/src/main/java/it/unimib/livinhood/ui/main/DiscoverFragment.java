@@ -14,6 +14,8 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.view.MenuProvider;
 import androidx.fragment.app.Fragment;
+import androidx.recyclerview.widget.GridLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.gms.maps.CameraUpdateFactory;
 import com.google.android.gms.maps.GoogleMap;
@@ -21,11 +23,14 @@ import com.google.android.gms.maps.OnMapReadyCallback;
 import com.google.android.gms.maps.SupportMapFragment;
 import com.google.android.gms.maps.model.LatLng;
 import com.google.android.gms.maps.model.MarkerOptions;
-import com.google.android.material.appbar.AppBarLayout;
+import com.google.android.gms.maps.model.PointOfInterest;
 import com.google.android.material.search.SearchBar;
 import com.google.android.material.search.SearchView;
 
+import java.util.List;
+
 import it.unimib.livinhood.R;
+import it.unimib.livinhood.adapter.PostUserRecyclerViewAdapter;
 
 
 public class DiscoverFragment extends Fragment implements OnMapReadyCallback {
@@ -36,6 +41,11 @@ public class DiscoverFragment extends Fragment implements OnMapReadyCallback {
     private SearchView searchView;
 
     private GoogleMap mMap;
+
+    private RecyclerView recyclerViewSuggestionDiscover;
+    // TODO mettere pointOfInterest
+    private PostUserRecyclerViewAdapter adapter;
+    private List<PointOfInterest> pointOfInterestsList;
 
     public DiscoverFragment() {
         // Required empty public constructor
@@ -59,6 +69,11 @@ public class DiscoverFragment extends Fragment implements OnMapReadyCallback {
         if (mapFragment != null) {
             mapFragment.getMapAsync(this);
         }
+
+        recyclerViewSuggestionDiscover = view.findViewById(R.id.recyclerViewSuggestionDiscover);
+        recyclerViewSuggestionDiscover.setLayoutManager(new GridLayoutManager(requireContext(), 3));
+
+
         return view;
     }
 
@@ -79,14 +94,13 @@ public class DiscoverFragment extends Fragment implements OnMapReadyCallback {
         });
 
         searchView = view.findViewById(R.id.search_view);
-//        searchView
-//                .getEditText()
-//                .setOnEditorActionListener(
-//                        (v, actionId, event) -> {
-//                            searchBar.setText(searchView.getText());
-//                            searchView.hide();
-//                            return false;
-//                        });
+        /*searchView
+                .getEditText()
+                .setOnEditorActionListener(
+                        (v, actionId, event) -> {
+                            Log.d(TAG, ""+searchView.getText());
+                            return false;
+                        });*/
 
 
         final Button buttonNextDiscover = view.findViewById(R.id.button_next_discover);
@@ -94,6 +108,7 @@ public class DiscoverFragment extends Fragment implements OnMapReadyCallback {
 //            Navigation.findNavController(v).navigate(
 //                    R.id.action_fragment_discover_to_searchHoodFragment);
             Log.d(TAG, "" + searchView.getEditText());
+            String query = searchView.getEditText().toString();
         });
     }
 
