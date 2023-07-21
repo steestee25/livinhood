@@ -11,5 +11,4 @@ public abstract class BasePostRemoteDataSource {
     }
 
     public abstract void getPost(String country, int page);
-
 }

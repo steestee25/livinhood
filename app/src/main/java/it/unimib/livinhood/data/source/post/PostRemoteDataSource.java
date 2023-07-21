@@ -120,6 +120,12 @@ public class PostRemoteDataSource extends BasePostRemoteDataSource {
 
                             postList.add(post);
                         }
+
+                        if(postCallback != null)
+                            Log.d(TAG, postCallback.toString());
+                        else
+                            Log.d(TAG, "NULL");
+
                         postCallback.onSuccessFromRemote(postList);
                     }
                 });

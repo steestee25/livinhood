@@ -31,6 +31,8 @@ import it.unimib.livinhood.data.source.point_of_interest.BasePointOfInterestLoca
 import it.unimib.livinhood.data.source.point_of_interest.BasePointOfInterestRemoteDataSource;
 import it.unimib.livinhood.data.source.point_of_interest.PointOfInterestLocalDataSource;
 import it.unimib.livinhood.data.source.point_of_interest.PointOfInterestRemoteDataSource;
+import it.unimib.livinhood.data.source.post.BaseDiscoverPostRemoteDataSource;
+import it.unimib.livinhood.data.source.post.DiscoverPostRemoteDataSource;
 import it.unimib.livinhood.data.source.post_user.BasePostUserLocalDataSource;
 import it.unimib.livinhood.data.source.post_user.BasePostUserRemoteDataSource;
 import it.unimib.livinhood.data.source.post.BasePostLocalDataSource;
@@ -147,7 +149,7 @@ public class ServiceLocator {
     public IPostRepositoryWithLiveData getPostRepository(Application application, boolean debugMode) {
         BasePostRemoteDataSource postRemoteDataSource;
         BasePostLocalDataSource postLocalDataSource;
-        BasePostUserRemoteDataSource favoritePostDataSource;
+        BaseDiscoverPostRemoteDataSource discoverPostDataSource;
         SharedPreferencesUtil sharedPreferencesUtil = new SharedPreferencesUtil(application);
         DataEncryptionUtil dataEncryptionUtil = new DataEncryptionUtil(application);
 
@@ -163,20 +165,12 @@ public class ServiceLocator {
         postLocalDataSource = new PostLocalDataSource(getPostDao(application),
                 sharedPreferencesUtil, dataEncryptionUtil);
 
-        /*try {
-            favoritePostDataSource = new PostUserRemoteDataSource(dataEncryptionUtil.
-                    readSecretDataWithEncryptedSharedPreferences(
-                            ENCRYPTED_SHARED_PREFERENCES_FILE_NAME, ID_TOKEN
-                    )
-            );
-        } catch (GeneralSecurityException | IOException e) {
-            return null;
-        }*/
+        discoverPostDataSource = new DiscoverPostRemoteDataSource();
 
         /* quando viene richiesto un NewsRepository getNewsRepository(...), esso viene istanziato
            con le 3 classi */
         return new PostRepositoryWithLiveData(postRemoteDataSource,
-                postLocalDataSource);
+                postLocalDataSource, discoverPostDataSource);
     }
 
     /**

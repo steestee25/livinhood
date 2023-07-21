@@ -9,6 +9,7 @@ import android.content.Context;
 import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.Menu;
 import android.view.MenuInflater;
@@ -187,6 +188,12 @@ public class HomeFragment extends Fragment {
             lastUpdate = sharedPreferencesUtil.readStringData(
                     SHARED_PREFERENCES_FILE_NAME, LAST_UPDATE);
         }
+
+
+        if (postViewModel != null)
+            Log.d(TAG, "HOME: " + postViewModel.toString());
+        else
+            Log.d(TAG, "ERRORE");
 
 
         //fragmentHomeBinding.progressBar.setVisibility(View.VISIBLE);

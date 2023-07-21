@@ -23,7 +23,7 @@
         <!-- Testo sovrapposto -->
         <TextView
             android:id="@+id/textview_point_of_interest"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginStart="8dp"
             android:layout_marginTop="50dp"

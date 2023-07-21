@@ -13,12 +13,13 @@ public interface PostCallback {
     void onSuccessFromRemote(PostApiResponse postApiResponse, long lastUpdate);
     void onSuccessFromRemote(List<Post> postList);
 
+    void onSuccessFromRemoteDiscoverPost(PostApiResponse postApiResponse, long lastUpdate);
+    void onSuccessFromRemoteDiscoverPost(List<Post> postList);
+    void onFailureFromRemoteDiscoverPost(Exception exception);
+
     void onFailureFromRemote(Exception exception);
     void onSuccessFromLocal(PostApiResponse postApiResponse);
     void onFailureFromLocal(Exception exception);
-    void onPostFavoriteStatusChanged(Post post, List<Post> favoritePost);
-    void onPostFavoriteStatusChanged(List<Post> post);
-    void onDeleteFavoritePostSuccess(List<Post> favoritePost);
     void onSuccessFromCloudReading(List<Post> postList);
     void onSuccessFromCloudWriting(Post post);
     void onFailureFromCloud(Exception exception);

@@ -23,6 +23,7 @@ public class PostViewModel extends ViewModel {
 
     // Result perchè: operazione potrebbe andare a buon fine oppure dovrei mostrare errore
     private MutableLiveData<Result> postListLiveData;
+    private MutableLiveData<Result> discoverPostListLiveData;
 
     public PostViewModel(IPostRepositoryWithLiveData iPostRepositoryWithLiveData) {
         this.postRepositoryWithLiveData = iPostRepositoryWithLiveData;
@@ -34,6 +35,7 @@ public class PostViewModel extends ViewModel {
     /**
      * Returns the LiveData object associated with the
      * post list to the Fragment/Activity.
+     *
      * @return The LiveData object associated with the post list.
      */
     public MutableLiveData<Result> getPost(String topic, long lastUpdate) {
@@ -57,6 +59,31 @@ public class PostViewModel extends ViewModel {
     private void fetchPost(String topic, long lastUpdate) {
         postListLiveData = postRepositoryWithLiveData.fetchPost(topic, page, lastUpdate);
     }
+
+    /**
+     * Returns the LiveData object associated with the
+     * list of favorite news to the Fragment/Activity.
+     *
+     * @return The LiveData object associated with the list of favorite news.
+     */
+    public MutableLiveData<Result> getDiscoverPostLiveData(String latitude, String longitude) {
+//        if (discoverPostListLiveData == null) {
+//            getDiscoverPost(latitude, longitude);
+//        }
+
+        // esegue chiamata con nuove coordinate ogni volta che si sceglie un pointOfInterest
+        getDiscoverPost(latitude, longitude);
+        return discoverPostListLiveData;
+    }
+
+    /**
+     * It uses the Repository to get the list of favorite news
+     * and to associate it with the LiveData object.
+     */
+    private void getDiscoverPost(String latitude, String longitude) {
+        discoverPostListLiveData = postRepositoryWithLiveData.getDiscoverPost(latitude, longitude);
+    }
+
 
     public int getPage() {
         return page;

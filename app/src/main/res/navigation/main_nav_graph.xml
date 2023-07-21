@@ -67,7 +67,11 @@
     <fragment
         android:id="@+id/searchHoodFragment"
         android:name="it.unimib.livinhood.ui.discover.SearchHoodFragment"
-        android:label="SearchHoodFragment" />
+        android:label="SearchHoodFragment" >
+        <argument
+            android:name="pointOfInterest"
+            app:argType="it.unimib.livinhood.model.point_of_interest.PointOfInterest" />
+    </fragment>
 
     <activity
         android:id="@+id/welcomeActivity"

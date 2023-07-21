@@ -19,6 +19,7 @@ import androidx.annotation.Nullable;
 import androidx.core.view.MenuProvider;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.navigation.Navigation;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -131,9 +132,12 @@ public class DiscoverFragment extends Fragment implements OnMapReadyCallback {
         adapter = new PointOfInterestRecyclerViewAdapter(pointOfInterestList, requireActivity().getApplication(), new PointOfInterestRecyclerViewAdapter.OnItemClickListener() {
             @Override
             public void onPointOfInterestItemClick(PointOfInterest pointOfInterest) {
-                Snackbar snackbar = Snackbar
+                /*Snackbar snackbar = Snackbar
                         .make(getView(), pointOfInterest.getName(), Snackbar.LENGTH_LONG);
-                snackbar.show();
+                snackbar.show();*/
+                DiscoverFragmentDirections.ActionFragmentDiscoverToSearchHoodFragment action =
+                        DiscoverFragmentDirections.actionFragmentDiscoverToSearchHoodFragment(pointOfInterest);
+                Navigation.findNavController(view).navigate(action);
             }
 
             @Override
