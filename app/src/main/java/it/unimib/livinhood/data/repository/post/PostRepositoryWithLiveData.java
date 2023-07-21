@@ -33,10 +33,8 @@ public class PostRepositoryWithLiveData implements IPostRepositoryWithLiveData, 
     private static final String TAG = PostRepositoryWithLiveData.class.getSimpleName();
 
     private final MutableLiveData<Result> allPostMutableLiveData;
-    private final MutableLiveData<Result> userPostMutableLiveData;
     private final BasePostRemoteDataSource postRemoteDataSource;
     private final BasePostLocalDataSource postLocalDataSource;
-    private final BasePostUserRemoteDataSource userPostDataSource;
 
     /*
      BasePostRemoteDataSource si occupa della chiamata all'API
@@ -45,14 +43,11 @@ public class PostRepositoryWithLiveData implements IPostRepositoryWithLiveData, 
     */
 
     public PostRepositoryWithLiveData(BasePostRemoteDataSource postRemoteDataSource,
-                                      BasePostLocalDataSource postLocalDataSource,
-                                      BasePostUserRemoteDataSource userPostDataSource) {
+                                      BasePostLocalDataSource postLocalDataSource) {
 
         allPostMutableLiveData = new MutableLiveData<>();
-        userPostMutableLiveData = new MutableLiveData<>();
         this.postRemoteDataSource = postRemoteDataSource;
         this.postLocalDataSource = postLocalDataSource;
-        this.userPostDataSource = userPostDataSource;
 
         // le DataSource settano la callback con il repository che mi ritrovo
         this.postRemoteDataSource.setPostCallback(this);
@@ -79,19 +74,6 @@ public class PostRepositoryWithLiveData implements IPostRepositoryWithLiveData, 
     }
 
     @Override
-    public MutableLiveData<Result> getUserPost(boolean isFirstLoading, String user) {
-        // The first time the user launches the app, check if she
-        // has previously saved favorite post on the cloud
-        if (isFirstLoading) {
-//            backupDataSource.getFavoritePost();
-            userPostDataSource.getPostUser(user);
-        } else {
-//            postLocalDataSource.getFavoritePost();
-        }
-        return userPostMutableLiveData;
-    }
-
-    @Override
     public void onSuccessFromRemote(PostApiResponse postApiResponse, long lastUpdate) {
         postLocalDataSource.insertPost(postApiResponse);
     }
@@ -100,11 +82,6 @@ public class PostRepositoryWithLiveData implements IPostRepositoryWithLiveData, 
     public void onSuccessFromRemote(List<Post> postList) {
 //        postLocalDataSource.insertPost(postApiResponse);
         postLocalDataSource.insertPost(postList);
-    }
-
-    @Override
-    public void onSuccessFromRemoteUserPost(List<Post> postList) {
-//        userPostDataSource.insertPost(postList);
     }
 
     @Override
@@ -133,7 +110,6 @@ public class PostRepositoryWithLiveData implements IPostRepositoryWithLiveData, 
     public void onFailureFromLocal(Exception exception) {
         Result.Error resultError = new Result.Error(exception.getMessage());
         allPostMutableLiveData.postValue(resultError);
-        userPostMutableLiveData.postValue(resultError);
     }
 
     @Override
@@ -147,7 +123,6 @@ public class PostRepositoryWithLiveData implements IPostRepositoryWithLiveData, 
                 allPostMutableLiveData.postValue(allPostResult);
             }
         }
-        userPostMutableLiveData.postValue(new Result.PostResponseSuccess(new PostResponse(favoritePost)));
     }
 
     @Override
@@ -165,7 +140,6 @@ public class PostRepositoryWithLiveData implements IPostRepositoryWithLiveData, 
 //            backupDataSource.synchronizeFavoritePost(notSynchronizedPostList);
         }
 
-        userPostMutableLiveData.postValue(new Result.PostResponseSuccess(new PostResponse(postList)));
     }
 
     @Override
@@ -182,13 +156,6 @@ public class PostRepositoryWithLiveData implements IPostRepositoryWithLiveData, 
             allPostMutableLiveData.postValue(allPostResult);
         }
 
-        if (userPostMutableLiveData.getValue() != null &&
-                userPostMutableLiveData.getValue().isSuccess()) {
-            favoritePost.clear();
-            Result.PostResponseSuccess result = new Result.PostResponseSuccess(new PostResponse(favoritePost));
-            userPostMutableLiveData.postValue(result);
-        }
-
 //        backupDataSource.deleteAllFavoritePost();
     }
 
@@ -200,7 +167,6 @@ public class PostRepositoryWithLiveData implements IPostRepositoryWithLiveData, 
                 post.setSynchronized(true);
             }
             postLocalDataSource.insertPost(postList);
-            userPostMutableLiveData.postValue(new Result.PostResponseSuccess(new PostResponse(postList)));
         }
     }
 

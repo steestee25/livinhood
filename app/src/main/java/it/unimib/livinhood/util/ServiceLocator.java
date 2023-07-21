@@ -163,7 +163,7 @@ public class ServiceLocator {
         postLocalDataSource = new PostLocalDataSource(getPostDao(application),
                 sharedPreferencesUtil, dataEncryptionUtil);
 
-        try {
+        /*try {
             favoritePostDataSource = new PostUserRemoteDataSource(dataEncryptionUtil.
                     readSecretDataWithEncryptedSharedPreferences(
                             ENCRYPTED_SHARED_PREFERENCES_FILE_NAME, ID_TOKEN
@@ -171,12 +171,12 @@ public class ServiceLocator {
             );
         } catch (GeneralSecurityException | IOException e) {
             return null;
-        }
+        }*/
 
         /* quando viene richiesto un NewsRepository getNewsRepository(...), esso viene istanziato
            con le 3 classi */
         return new PostRepositoryWithLiveData(postRemoteDataSource,
-                postLocalDataSource, favoritePostDataSource);
+                postLocalDataSource);
     }
 
     /**

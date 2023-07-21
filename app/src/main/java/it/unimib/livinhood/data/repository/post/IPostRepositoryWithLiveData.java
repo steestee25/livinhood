@@ -10,6 +10,4 @@ public interface IPostRepositoryWithLiveData {
 
     void fetchPost(String topic, int page);
 
-    MutableLiveData<Result> getUserPost(boolean firstLoading, String user);
-
 }

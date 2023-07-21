@@ -12,7 +12,6 @@ import it.unimib.livinhood.model.post.PostApiResponse;
 public interface PostCallback {
     void onSuccessFromRemote(PostApiResponse postApiResponse, long lastUpdate);
     void onSuccessFromRemote(List<Post> postList);
-    void onSuccessFromRemoteUserPost(List<Post> postList);
 
     void onFailureFromRemote(Exception exception);
     void onSuccessFromLocal(PostApiResponse postApiResponse);
