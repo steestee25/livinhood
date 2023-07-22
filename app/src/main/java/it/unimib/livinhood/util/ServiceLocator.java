@@ -1,12 +1,6 @@
 package it.unimib.livinhood.util;
 
-import static it.unimib.livinhood.util.Constants.ENCRYPTED_SHARED_PREFERENCES_FILE_NAME;
-import static it.unimib.livinhood.util.Constants.ID_TOKEN;
-
 import android.app.Application;
-
-import java.io.IOException;
-import java.security.GeneralSecurityException;
 
 import it.unimib.livinhood.R;
 import it.unimib.livinhood.data.database.NewsRoomDatabase;
@@ -21,7 +15,10 @@ import it.unimib.livinhood.data.repository.post_user.IPostUserRepositoryWithLive
 import it.unimib.livinhood.data.repository.post_user.PostUserRepositoryWithLiveData;
 import it.unimib.livinhood.data.repository.user.IUserRepository;
 import it.unimib.livinhood.data.repository.user.UserRepository;
+import it.unimib.livinhood.data.repository.weather.IWeatherRepositoryWithLiveData;
+import it.unimib.livinhood.data.repository.weather.WeatherRepositoryWithLiveData;
 import it.unimib.livinhood.data.service.NewsApiService;
+import it.unimib.livinhood.data.service.WeatherApiService;
 import it.unimib.livinhood.data.source.news.BaseNewsLocalDataSource;
 import it.unimib.livinhood.data.source.news.BaseNewsRemoteDataSource;
 import it.unimib.livinhood.data.source.news.NewsLocalDataSource;
@@ -46,8 +43,16 @@ import it.unimib.livinhood.data.source.user.BaseUserAuthenticationRemoteDataSour
 import it.unimib.livinhood.data.source.user.BaseUserDataRemoteDataSource;
 import it.unimib.livinhood.data.source.user.UserAuthenticationRemoteDataSource;
 import it.unimib.livinhood.data.source.user.UserDataRemoteDataSource;
+import it.unimib.livinhood.data.source.weather.BaseWeatherLocalDataSource;
+import it.unimib.livinhood.data.source.weather.BaseWeatherRemoteDataSource;
+import it.unimib.livinhood.data.source.weather.WeatherLocalDataSource;
+import it.unimib.livinhood.data.source.weather.WeatherRemoteDataSource;
 import retrofit2.Retrofit;
 import retrofit2.converter.gson.GsonConverterFactory;
+
+import okhttp3.OkHttpClient;
+import okhttp3.logging.HttpLoggingInterceptor;
+
 
 /**
  * Registry to provide the dependencies for the classes
@@ -85,6 +90,23 @@ public class ServiceLocator {
         Retrofit retrofit = new Retrofit.Builder().baseUrl(Constants.NEWS_API_BASE_URL).
                 addConverterFactory(GsonConverterFactory.create()).build();
         return retrofit.create(NewsApiService.class);
+    }
+
+    /**
+     * Returns an instance of NewsApiService class using Retrofit.
+     *
+     * @return an instance of NewsApiService.
+     */
+    public WeatherApiService getWeatherApiService() {
+        HttpLoggingInterceptor logging = new HttpLoggingInterceptor();
+        logging.setLevel(HttpLoggingInterceptor.Level.BODY);
+
+        OkHttpClient.Builder httpClient = new OkHttpClient.Builder();
+        httpClient.addInterceptor(logging); // Aggiungi l'interceptor alle richieste HTTP
+
+        Retrofit retrofit = new Retrofit.Builder().baseUrl(Constants.WEATHER_API_BASE_URL).
+                addConverterFactory(GsonConverterFactory.create()).client(httpClient.build()).build();
+        return retrofit.create(WeatherApiService.class);
     }
 
     /**
@@ -243,4 +265,27 @@ public class ServiceLocator {
         return new UserRepository(userRemoteAuthenticationDataSource,
                 userDataRemoteDataSource, newsLocalDataSource);
     }
+
+    /**
+     * Returns an instance of INewsRepositoryWithLiveData.
+     *
+     * @param application Param for accessing the global application state.
+     * @return An instance of INewsRepositoryWithLiveData.
+     */
+    public IWeatherRepositoryWithLiveData getWeatherRepository(Application application) {
+        BaseWeatherRemoteDataSource weatherRemoteDataSource;
+        BaseWeatherLocalDataSource weatherLocalDataSource;
+        SharedPreferencesUtil sharedPreferencesUtil = new SharedPreferencesUtil(application);
+        DataEncryptionUtil dataEncryptionUtil = new DataEncryptionUtil(application);
+
+        weatherRemoteDataSource =
+                new WeatherRemoteDataSource();
+
+        weatherLocalDataSource = new WeatherLocalDataSource();
+
+        /* quando viene richiesto un NewsRepository getNewsRepository(...), esso viene istanziato
+           con le 2 classi */
+        return new WeatherRepositoryWithLiveData(weatherRemoteDataSource, weatherLocalDataSource);
+    }
+
 }

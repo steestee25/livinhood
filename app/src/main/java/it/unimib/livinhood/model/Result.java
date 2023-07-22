@@ -3,9 +3,10 @@ package it.unimib.livinhood.model;
 import it.unimib.livinhood.model.news.NewsResponse;
 import it.unimib.livinhood.model.point_of_interest.PointOfInterestResponse;
 import it.unimib.livinhood.model.post.PostResponse;
-import it.unimib.livinhood.model.post_user.PostUserApiResponse;
 import it.unimib.livinhood.model.post_user.PostUserResponse;
 import it.unimib.livinhood.model.user.User;
+import it.unimib.livinhood.model.weather.Weather;
+import it.unimib.livinhood.model.weather.WeatherResponse;
 
 /**
  * Class that represents the result of an action that requires
@@ -20,7 +21,7 @@ public abstract class Result {
 
     // controllo se è istanza di Success o Error
     public boolean isSuccess() {
-        if (this instanceof NewsResponseSuccess || this instanceof PointOfInterestResponseSuccess || this instanceof PostResponseSuccess || this instanceof PostUserResponseSuccess || this instanceof UserResponseSuccess) {
+        if (this instanceof NewsResponseSuccess || this instanceof PointOfInterestResponseSuccess || this instanceof PostResponseSuccess || this instanceof PostUserResponseSuccess || this instanceof UserResponseSuccess || this instanceof WeatherResponseSuccess) {
             return true;
         } else {
             return false;
@@ -104,6 +105,22 @@ public abstract class Result {
 
         public User getData() {
             return user;
+        }
+    }
+
+    /**
+     * Class that represents a successful action during the interaction
+     * with a Web Service or a local database.
+     */
+    public static final class WeatherResponseSuccess extends Result {
+        private final WeatherResponse weatherResponse;
+
+        public WeatherResponseSuccess(WeatherResponse weatherResponse) {
+            this.weatherResponse = weatherResponse;
+        }
+
+        public WeatherResponse getData() {
+            return weatherResponse;
         }
     }
 

@@ -1,6 +1,10 @@
 package it.unimib.livinhood.ui.discover;
 
+import static it.unimib.livinhood.util.Constants.LAST_UPDATE;
+import static it.unimib.livinhood.util.Constants.SHARED_PREFERENCES_FILE_NAME;
+
 import android.os.Bundle;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.Menu;
 import android.view.MenuInflater;
@@ -27,14 +31,25 @@ import java.util.List;
 
 import it.unimib.livinhood.R;
 import it.unimib.livinhood.adapter.DiscoverPostRecyclerViewAdapter;
+import it.unimib.livinhood.adapter.WeatherRecyclerViewAdapter;
+import it.unimib.livinhood.data.repository.post_user.IPostUserRepositoryWithLiveData;
+import it.unimib.livinhood.data.repository.weather.IWeatherRepositoryWithLiveData;
 import it.unimib.livinhood.databinding.FragmentSearchHoodBinding;
 import it.unimib.livinhood.model.Post;
 import it.unimib.livinhood.model.Result;
 import it.unimib.livinhood.model.point_of_interest.PointOfInterest;
 import it.unimib.livinhood.model.post.PostResponse;
+import it.unimib.livinhood.model.weather.Weather;
+import it.unimib.livinhood.model.weather.WeatherResponse;
 import it.unimib.livinhood.ui.main.MainActivityWithBottomNavigationView;
+import it.unimib.livinhood.ui.main.PostUserViewModel;
+import it.unimib.livinhood.ui.main.PostUserViewModelFactory;
 import it.unimib.livinhood.ui.main.PostViewModel;
+import it.unimib.livinhood.ui.main.WeatherViewModel;
+import it.unimib.livinhood.ui.main.WeatherViewModelFactory;
 import it.unimib.livinhood.util.ErrorMessagesUtil;
+import it.unimib.livinhood.util.ServiceLocator;
+import it.unimib.livinhood.util.SharedPreferencesUtil;
 
 
 public class SearchHoodFragment extends Fragment {
@@ -47,6 +62,11 @@ public class SearchHoodFragment extends Fragment {
     private List<Post> postList;
     private PostViewModel postViewModel;
 
+    private RecyclerView weatherRecyclerView;
+    private WeatherRecyclerViewAdapter weatherAdapter;
+    private List<Weather> weatherList;
+    private WeatherViewModel weatherViewModel;
+
     public SearchHoodFragment() {
         // Required empty public constructor
     }
@@ -58,6 +78,22 @@ public class SearchHoodFragment extends Fragment {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
+        IWeatherRepositoryWithLiveData weatherRepositoryWithLiveData =
+                ServiceLocator.getInstance().getWeatherRepository(
+                        requireActivity().getApplication());
+
+        if (weatherRepositoryWithLiveData != null) {
+            // This is the way to create a ViewModel with custom parameters
+            // (see PostViewModelFactory class for the implementation details)
+            weatherViewModel = new ViewModelProvider(
+                    requireActivity(),
+                    new WeatherViewModelFactory(weatherRepositoryWithLiveData)).get(WeatherViewModel.class);
+        } else {
+            Snackbar.make(requireActivity().findViewById(android.R.id.content),
+                    getString(R.string.unexpected_error), Snackbar.LENGTH_SHORT).show();
+        }
+        weatherList = new ArrayList<>();
         postList = new ArrayList<>();
         postViewModel = new ViewModelProvider(requireActivity()).get(PostViewModel.class);
     }
@@ -79,6 +115,11 @@ public class SearchHoodFragment extends Fragment {
 
         ((MainActivityWithBottomNavigationView) getActivity()).getSupportActionBar().setTitle(pointOfInterest.getName());
 
+        // recycler view for weather
+        weatherRecyclerView = view.findViewById(R.id.recyclerView_sh_weather);
+        weatherRecyclerView.setLayoutManager(new GridLayoutManager(requireContext(), 7));
+
+        // recycler view for post
         recyclerView = view.findViewById(R.id.recyclerView_sh_post);
         recyclerView.setLayoutManager(new GridLayoutManager(requireContext(), 3));
 
@@ -108,6 +149,22 @@ public class SearchHoodFragment extends Fragment {
                     getMenu().findItem(R.id.fragment_discover).setChecked(true);
         }
 
+        weatherAdapter = new WeatherRecyclerViewAdapter(weatherList, requireActivity().getApplication(), new WeatherRecyclerViewAdapter.OnItemClickListener() {
+            @Override
+            public void onWeatherItemClick(Weather weather) {
+                Snackbar snackbar = Snackbar
+                        .make(getView(), weather.getDate(), Snackbar.LENGTH_LONG);
+                snackbar.show();
+            }
+
+            @Override
+            public void onFavoriteButtonPressed(int position) {
+                // Azioni da eseguire quando viene premuto il pulsante Preferiti
+            }
+        });
+
+        weatherRecyclerView.setAdapter(weatherAdapter);
+
         adapter = new DiscoverPostRecyclerViewAdapter(postList, requireActivity().getApplication(), new DiscoverPostRecyclerViewAdapter.OnItemClickListener() {
             @Override
             public void onPostItemClick(Post post) {
@@ -124,12 +181,35 @@ public class SearchHoodFragment extends Fragment {
 
         recyclerView.setAdapter(adapter);
 
-//        fragmentSearchHoodBinding.textviewShPointOfInterest.setText(pointOfInterest.getName());
+        weatherViewModel.getWeather(pointOfInterest.getLatitude(), pointOfInterest.getLongitude()).observe(getViewLifecycleOwner(),
+                result -> {
+                    Log.d(TAG, "Fuori if");
+                    if (result.isSuccess()) {
+                        Log.d(TAG, "Dentro if");
+
+                        WeatherResponse weatherResponse = ((Result.WeatherResponseSuccess) result).getData();
+                        List<Weather> fetchedWeather = weatherResponse.getWeatherList();
+
+                        Log.d(TAG, "" + fetchedWeather);
+
+                        weatherList.clear();
+                        weatherList.addAll(fetchedWeather);
+                        weatherAdapter.notifyDataSetChanged();
+
+                    } else {
+                        ErrorMessagesUtil errorMessagesUtil =
+                                new ErrorMessagesUtil(requireActivity().getApplication());
+                        Snackbar.make(view, errorMessagesUtil.
+                                        getErrorMessage(((Result.Error) result).getMessage()),
+                                Snackbar.LENGTH_SHORT).show();
+                        //fragmentHomeBinding.progressBar.setVisibility(View.GONE);
+                    }
+                });
+
 
         postViewModel.getDiscoverPostLiveData(pointOfInterest.getLatitude(), pointOfInterest.getLongitude()).observe(getViewLifecycleOwner(),
                 result -> {
                     if (result.isSuccess()) {
-
                         PostResponse postResponse = ((Result.PostResponseSuccess) result).getData();
                         List<Post> fetchedPost = postResponse.getPostList();
 
@@ -140,7 +220,7 @@ public class SearchHoodFragment extends Fragment {
                         if (postList.isEmpty()) {
                             fragmentSearchHoodBinding.cardViewNoPost.setVisibility(View.VISIBLE);
                             fragmentSearchHoodBinding.cardviewShPost.setVisibility(View.GONE);
-                        }else{
+                        } else {
                             fragmentSearchHoodBinding.cardViewNoPost.setVisibility(View.GONE);
                             fragmentSearchHoodBinding.cardviewShPost.setVisibility(View.VISIBLE);
                         }
@@ -153,6 +233,9 @@ public class SearchHoodFragment extends Fragment {
                         //fragmentHomeBinding.progressBar.setVisibility(View.GONE);
                     }
                 });
+
+
+        //        fragmentSearchHoodBinding.textviewShPointOfInterest.setText(pointOfInterest.getName());
 
     }
 }

@@ -29,6 +29,20 @@ public class Constants {
     // Constants for NewsApi (https://newsapi.org)
     public static final String NEWS_API_BASE_URL = "https://newsapi.org/v2/";
 
+
+    // Constants for NewsApi (https://newsapi.org)
+    public static final String WEATHER_API_BASE_URL = "https://api.open-meteo.com/v1/";
+
+    //Constants for open-meteo.com
+    public static final String TOP_HEADLINES_WEATHER_ENDPOINT = "forecast";
+    public static final String TOP_HEADLINES_LATITUDE_PARAMETER = "latitude";
+    public static final String TOP_HEADLINES_LONGITUDE_PARAMETER = "longitude";
+    public static final String TOP_HEADLINES_DAILY_PARAMETER = "daily";
+    public static final String TOP_HEADLINES_TIMEZONE_PARAMETER = "timezone";
+    public static final String TOP_HEADLINES_START_DATE_PARAMETER = "start_date";
+    public static final String TOP_HEADLINES_END_DATE_PARAMETER = "end_date";
+    public static final String TOP_HEADLINES_CURRENT_WEATHER_PARAMETER = "current_weather";
+
     //Constants for Firestore
     public static final String TOP_HEADLINES_ENDPOINT = "top-headlines";
     public static final String TOP_HEADLINES_COUNTRY_PARAMETER = "country";
