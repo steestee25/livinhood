@@ -180,7 +180,7 @@ public class PostUserLocalDataSource extends BasePostUserLocalDataSource {
                     }
                 }
 
-                postUserDao.deleteAll();
+//                postUserDao.deleteAll();
 
                 // Writes the posts in the database and gets the associated primary keys
                 List<Long> insertedPostIds = postUserDao.insertPostList(postList);
