@@ -5,6 +5,7 @@ import android.util.Log;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.Query;
+import com.google.firebase.firestore.QueryDocumentSnapshot;
 import com.google.firebase.firestore.QuerySnapshot;
 
 import java.util.ArrayList;
@@ -31,25 +32,23 @@ public class PostUserRemoteDataSource extends BasePostUserRemoteDataSource {
     @Override
     public void getPostUser(String user) {
         firestoreGetData.collection("posts").whereEqualTo("postAuthor", user)
-                .orderBy("publishedAt", Query.Direction.DESCENDING).get()
-                .addOnCompleteListener(task -> {
-                    if (task.isSuccessful()) {
-                        QuerySnapshot querySnapshot = task.getResult();
-                        List<DocumentSnapshot> documents = querySnapshot.getDocuments();
+                .orderBy("publishedAt", Query.Direction.DESCENDING).addSnapshotListener((queryDocumentSnapshots, e) -> {
+                    if (e != null) {
+                        // Errore nella lettura dei documenti da Firestore qui
+                        return;
+                    }
 
+                    // Se queryDocumentSnapshots non è nullo, itera sui documenti della collezione
+                    if (queryDocumentSnapshots != null) {
                         List<PostUser> postList = new ArrayList<>();
-//                        List<PostTmp> postListTmp = new ArrayList<>();
-                        Log.d(TAG, "GETPOSTACCOUNT");
-                        for (DocumentSnapshot document : documents) {
+                        for (QueryDocumentSnapshot document : queryDocumentSnapshots) {
                             String jsonString = document.getData().toString();
                             Log.d(TAG, jsonString);
                             PostUser postUser = FirestoreParser.parsePostUserFirestoreData(jsonString);
-
+                            Log.d(TAG, "POSTUSER: " + postUser);
                             postList.add(postUser);
                         }
                         postUserCallback.onSuccessFromRemote(postList);
-                    } else {
-                        // Errore nella lettura dei documenti da Firestore
                     }
                 });
     }

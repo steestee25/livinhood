@@ -6,6 +6,7 @@ import android.util.Log;
 
 import androidx.lifecycle.MutableLiveData;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import it.unimib.livinhood.data.source.post_user.BasePostUserLocalDataSource;
@@ -121,8 +122,12 @@ public class PostUserRepositoryWithLiveData implements IPostUserRepositoryWithLi
     @Override
     public void onSuccessFromLocal(PostUserApiResponse postUserApiResponse) {
         if (allPostUserMutableLiveData.getValue() != null && allPostUserMutableLiveData.getValue().isSuccess()) {
-            List<PostUser> postList = ((Result.PostUserResponseSuccess) allPostUserMutableLiveData.getValue()).getData().getPostList();
+//            List<PostUser> postList = ((Result.PostUserResponseSuccess) allPostUserMutableLiveData.getValue()).getData().getPostList();
+//            Log.d(TAG, "REPOS: " + postList);
+            List<PostUser> postList = new ArrayList<>();
             postList.addAll(postUserApiResponse.getPostList());
+            Log.d(TAG, "REPOS: " + postList);
+
             postUserApiResponse.setPostList(postList);
             Result.PostUserResponseSuccess result = new Result.PostUserResponseSuccess(postUserApiResponse);
             // posto risultato ed observer viene notificato
