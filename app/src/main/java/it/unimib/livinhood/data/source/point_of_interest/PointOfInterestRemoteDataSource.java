@@ -5,6 +5,7 @@ import android.util.Log;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.Query;
+import com.google.firebase.firestore.QueryDocumentSnapshot;
 import com.google.firebase.firestore.QuerySnapshot;
 
 import java.util.ArrayList;
@@ -31,24 +32,23 @@ public class PointOfInterestRemoteDataSource extends BasePointOfInterestRemoteDa
     @Override
     public void getPointOfInterest(String query) {
         firestoreGetData.collection("pointOfInterests")
-                .get().addOnCompleteListener(task -> {
-                    if (task.isSuccessful()) {
-                        QuerySnapshot querySnapshot = task.getResult();
-                        List<DocumentSnapshot> documents = querySnapshot.getDocuments();
+                .addSnapshotListener((queryDocumentSnapshots, e) -> {
+                    if (e != null) {
+                        // Errore nella lettura dei documenti da Firestore qui
+                        return;
+                    }
 
+                    // Se queryDocumentSnapshots non è nullo, itera sui documenti della collezione
+                    if (queryDocumentSnapshots != null) {
                         List<PointOfInterest> pointOfInterestList = new ArrayList<>();
-//                        List<PostTmp> postListTmp = new ArrayList<>();
-                        Log.d(TAG, "POINTOFINTEREST");
-                        for (DocumentSnapshot document : documents) {
+                        for (QueryDocumentSnapshot document : queryDocumentSnapshots) {
                             String jsonString = document.getData().toString();
                             Log.d(TAG, jsonString);
                             PointOfInterest pointOfInterest = FirestoreParser.parsePointOfInterestFirestoreData(jsonString);
-
+                            Log.d(TAG, "POINTOFINTEREST: " + pointOfInterest);
                             pointOfInterestList.add(pointOfInterest);
                         }
                         pointOfInterestCallback.onSuccessFromRemote(pointOfInterestList);
-                    } else {
-                        // Errore nella lettura dei documenti da Firestore
                     }
                 });
     }

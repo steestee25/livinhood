@@ -6,6 +6,7 @@ import android.util.Log;
 
 import androidx.lifecycle.MutableLiveData;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import it.unimib.livinhood.data.source.point_of_interest.BasePointOfInterestLocalDataSource;
@@ -14,6 +15,7 @@ import it.unimib.livinhood.data.source.point_of_interest.PointOfInterestCallback
 import it.unimib.livinhood.model.Result;
 import it.unimib.livinhood.model.point_of_interest.PointOfInterest;
 import it.unimib.livinhood.model.point_of_interest.PointOfInterestApiResponse;
+import it.unimib.livinhood.model.post_user.PostUser;
 
 /*
 siccome PostRepository...Data implementa PostCallback è registrato per ricevere le notifiche quando
@@ -88,7 +90,8 @@ public class PointOfInterestRepositoryWithLiveData implements IPointOfInterestRe
     public void onSuccessFromLocal(PointOfInterestApiResponse pointOfInterestApiResponse) {
 //        Log.d(TAG, "POI REP LIVE DATA: " + pointOfInterestApiResponse.getPointOfInterestList());
         if (allPointOfInterestMutableLiveData.getValue() != null && allPointOfInterestMutableLiveData.getValue().isSuccess()) {
-            List<PointOfInterest> pointOfInterestList = ((Result.PointOfInterestResponseSuccess) allPointOfInterestMutableLiveData.getValue()).getData().getPointOfInterestList();
+//            List<PointOfInterest> pointOfInterestList = ((Result.PointOfInterestResponseSuccess) allPointOfInterestMutableLiveData.getValue()).getData().getPointOfInterestList();
+            List<PointOfInterest> pointOfInterestList = new ArrayList<>();
             pointOfInterestList.addAll(pointOfInterestApiResponse.getPointOfInterestList());
             pointOfInterestApiResponse.setPointOfInterestList(pointOfInterestList);
             Result.PointOfInterestResponseSuccess result = new Result.PointOfInterestResponseSuccess(pointOfInterestApiResponse);
