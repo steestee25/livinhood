@@ -32,6 +32,7 @@ public class PointOfInterestRemoteDataSource extends BasePointOfInterestRemoteDa
     @Override
     public void getPointOfInterest(String query) {
         firestoreGetData.collection("pointOfInterests")
+                .orderBy("name", Query.Direction.ASCENDING)
                 .addSnapshotListener((queryDocumentSnapshots, e) -> {
                     if (e != null) {
                         // Errore nella lettura dei documenti da Firestore qui
