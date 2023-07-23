@@ -4,11 +4,15 @@ import android.app.Application;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
+import androidx.appcompat.content.res.AppCompatResources;
 import androidx.recyclerview.widget.RecyclerView;
+
+import com.bumptech.glide.Glide;
 
 import java.util.List;
 
@@ -94,7 +98,7 @@ public class WeatherRecyclerViewAdapter extends RecyclerView.Adapter<RecyclerVie
         private final TextView textViewDate;
         private final TextView textViewTempMax;
         private final TextView textViewTempMin;
-//        private final ImageView imageViewNewsCoverImage;
+        private final ImageView imageViewWeather;
         //private final ImageView imageViewFavoriteNews;
 
         public WeatherViewHolder(@NonNull View itemView) {
@@ -102,7 +106,7 @@ public class WeatherRecyclerViewAdapter extends RecyclerView.Adapter<RecyclerVie
             textViewDate = itemView.findViewById(R.id.textview_weather_date);
             textViewTempMax = itemView.findViewById(R.id.textview_temp_max);
             textViewTempMin = itemView.findViewById(R.id.textview_temp_min);
-//            imageViewNewsCoverImage = itemView.findViewById(R.id.imageview_post_cover_image);
+            imageViewWeather = itemView.findViewById(R.id.imageview_weather);
             //imageViewFavoriteNews = itemView.findViewById(R.id.imageview_favorite_news);
             itemView.setOnClickListener(this);
             //imageViewFavoriteNews.setOnClickListener(this);
@@ -113,11 +117,10 @@ public class WeatherRecyclerViewAdapter extends RecyclerView.Adapter<RecyclerVie
             textViewTempMax.setText(weather.getTempMax()+"°");
             textViewTempMin.setText(weather.getTempMin()+"°");
 
-            /*setImageViewFavoriteNews(weatherList.get(getAdapterPosition()).isFavorite());
             Glide.with(application)
                     .load(weather.getUrlToImage())
-                    .placeholder(R.drawable.ic_baseline_cloud_download_24)
-                    .into(imageViewNewsCoverImage);*/
+                    .placeholder(R.drawable.snowflake)
+                    .into(imageViewWeather);
         }
 
         @Override
@@ -130,16 +133,10 @@ public class WeatherRecyclerViewAdapter extends RecyclerView.Adapter<RecyclerVie
             }
         }
 
-        private void setImageViewFavoriteNews(boolean isFavorite) {
-            if (isFavorite) {
-                /*imageViewFavoriteNews.setImageDrawable(
-                        AppCompatResources.getDrawable(application,
-                                R.drawable.ic_baseline_favorite_24));*/
-            } else {
-                /*imageViewFavoriteNews.setImageDrawable(
-                        AppCompatResources.getDrawable(application,
-                                R.drawable.ic_baseline_favorite_border_24));*/
-            }
+        private void setImageViewWeather(boolean isFavorite) {
+            /*imageViewWeather.setImageDrawable(
+                    AppCompatResources.getDrawable(application,
+                            R.drawable.ic_baseline_favorite_24));*/
         }
     }
 

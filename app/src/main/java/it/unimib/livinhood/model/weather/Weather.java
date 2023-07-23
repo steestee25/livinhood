@@ -1,27 +1,27 @@
 package it.unimib.livinhood.model.weather;
 
+import android.graphics.drawable.Drawable;
 import android.os.Parcel;
 import android.os.Parcelable;
 
 import java.util.Objects;
-
-import it.unimib.livinhood.model.news.News;
-import it.unimib.livinhood.model.news.NewsSource;
 
 public class Weather implements Parcelable{
     String date;
     String weatherCode;
     String tempMax;
     String tempMin;
+    int urlToImage;
 
     public Weather() {
     }
 
-    public Weather(String date, String weatherCode, String tempMax, String tempMin) {
+    public Weather(String date, String weatherCode, String tempMax, String tempMin, int urlToImage) {
         this.date = date;
         this.weatherCode = weatherCode;
         this.tempMax = tempMax;
         this.tempMin = tempMin;
+        this.urlToImage = urlToImage;
     }
 
     public String getDate() {
@@ -54,6 +54,14 @@ public class Weather implements Parcelable{
 
     public void setTempMin(String tempMin) {
         this.tempMin = tempMin;
+    }
+
+    public int getUrlToImage() {
+        return urlToImage;
+    }
+
+    public void setUrlToImage(int urlToImage) {
+        this.urlToImage = urlToImage;
     }
 
     @Override
