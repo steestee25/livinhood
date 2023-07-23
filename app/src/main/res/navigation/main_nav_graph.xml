@@ -13,9 +13,6 @@
         <action
             android:id="@+id/action_fragment_home_to_postDetailFragment"
             app:destination="@id/postDetailFragment" />
-        <action
-            android:id="@+id/action_fragment_home_to_postPreferencesActivity"
-            app:destination="@id/postPreferencesActivity" />
     </fragment>
     <fragment
         android:id="@+id/fragment_discover"
@@ -113,11 +110,6 @@
             android:name="post"
             app:argType="it.unimib.livinhood.model.Post" />
     </fragment>
-    <activity
-        android:id="@+id/postPreferencesActivity"
-        android:name="it.unimib.livinhood.ui.preferences.PostPreferencesActivity"
-        android:label="activity_post_preferences_constraint_layout"
-        tools:layout="@layout/activity_post_preferences_constraint_layout" />
 
 </navigation>
 

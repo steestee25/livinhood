@@ -61,8 +61,8 @@ public class PostRemoteDataSource extends BasePostRemoteDataSource {
 
         final GeoLocation center = centerTmp;
 
-        // cerca post all'interno di 1km di raggio da center
-        final double radiusInM = 1 * 1000;
+        // cerca post all'interno di 2km di raggio da center
+        final double radiusInM = 2 * 1000;
 
         // Create a reference to the "posts" collection
         final Query query = firestoreGetData.collection("posts")
