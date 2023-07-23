@@ -10,9 +10,13 @@ import com.firebase.geofire.GeoQueryBounds;
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
 import com.google.android.gms.tasks.Tasks;
+import com.google.firebase.database.annotations.Nullable;
 import com.google.firebase.firestore.DocumentSnapshot;
+import com.google.firebase.firestore.EventListener;
 import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.firestore.FirebaseFirestoreException;
 import com.google.firebase.firestore.GeoPoint;
+import com.google.firebase.firestore.ListenerRegistration;
 import com.google.firebase.firestore.Query;
 import com.google.firebase.firestore.QuerySnapshot;
 
@@ -34,15 +38,15 @@ public class PostRemoteDataSource extends BasePostRemoteDataSource {
     private static final String TAG = PostRemoteDataSource.class.getSimpleName();
 
     private final FirebaseFirestore firestoreGetData = FirebaseFirestore.getInstance();
+    private ListenerRegistration listenerRegistration;
 
     public PostRemoteDataSource() {
     }
 
     @Override
     public void getPost(String topic, int page) {
+        // Find the center location based on the topic
         GeoLocation centerTmp = null;
-
-        // Find cities within 1km of Bicocca
         switch (topic) {
             case "Bicocca":
                 centerTmp = new GeoLocation(45.515600, 9.210630);
@@ -60,74 +64,42 @@ public class PostRemoteDataSource extends BasePostRemoteDataSource {
         // cerca post all'interno di 1km di raggio da center
         final double radiusInM = 1 * 1000;
 
-        // Each item in 'bounds' represents a startAt/endAt pair. We have to issue
-        // a separate query for each pair. There can be up to 9 pairs of bounds
-        // depending on overlap, but in most cases there are 4.
-        List<GeoQueryBounds> bounds = GeoFireUtils.getGeoHashQueryBounds(center, radiusInM);
-        final List<Task<QuerySnapshot>> tasks = new ArrayList<>();
-        for (GeoQueryBounds b : bounds) {
-            Query q = firestoreGetData.collection("posts")
-                    .orderBy("geohash")
-                    /*.startAt(b.startHash)
-                    .endAt(b.endHash)*/;
-            tasks.add(q.get());
-        }
+        // Create a reference to the "posts" collection
+        final Query query = firestoreGetData.collection("posts")
+                .orderBy("publishedAt", Query.Direction.DESCENDING);
 
-        // Collect all the query results together into a single list
-        Tasks.whenAllComplete(tasks)
-                .addOnCompleteListener(new OnCompleteListener<List<Task<?>>>() {
-                    @Override
-                    public void onComplete(@NonNull Task<List<Task<?>>> t) {
-                        // Uso set perchè in automatico non aggiunge elementi duplicati
-                        // Dichiarazione di un Set per tenere traccia degli oggetti unici (no duplicati)
-                        Set<DocumentSnapshot> matchingDocsSet = new HashSet<>();
+        // Add the snapshot listener
+        listenerRegistration = query.addSnapshotListener(new EventListener<QuerySnapshot>() {
+            @Override
+            public void onEvent(@Nullable QuerySnapshot snapshots, @Nullable FirebaseFirestoreException e) {
+                if (e != null) {
+                    Log.w(TAG, "Listen failed.", e);
+                    return;
+                }
 
-                        for (Task<QuerySnapshot> task : tasks) {
-                            QuerySnapshot snap = task.getResult();
-                            for (DocumentSnapshot doc : snap.getDocuments()) {
-                                GeoPoint area = (GeoPoint) doc.get("area");
+                List<Post> postList = new ArrayList<>();
 
-                                // We have to filter out a few false positives due to GeoHash
-                                // accuracy, but most will match
-                                GeoLocation docLocation = new GeoLocation(area.getLatitude(), area.getLongitude());
-                                double distanceInM = GeoFireUtils.getDistanceBetween(docLocation, center);
-                                if (distanceInM <= radiusInM) {
-                                    matchingDocsSet.add(doc);
-                                }
-                            }
-                        }
+                // Iterate through the documents in the snapshot
+                for (DocumentSnapshot document : snapshots) {
+                    // Get the GeoPoint from the document
+                    GeoPoint area = document.getGeoPoint("area");
+                    GeoLocation docLocation = new GeoLocation(area.getLatitude(), area.getLongitude());
+                    double distanceInM = GeoFireUtils.getDistanceBetween(docLocation, center);
 
-                        List<DocumentSnapshot> sortedDocs = new ArrayList<>(matchingDocsSet);
-
-                        Collections.sort(sortedDocs, new Comparator<DocumentSnapshot>() {
-                            @Override
-                            public int compare(DocumentSnapshot doc1, DocumentSnapshot doc2) {
-                                Date publishedAt1 = doc1.getTimestamp("publishedAt").toDate();
-                                Date publishedAt2 = doc2.getTimestamp("publishedAt").toDate();
-
-                                return publishedAt2.compareTo(publishedAt1); // Ordine decrescente
-                            }
-                        });
-
-                        Log.d(TAG, "DIMENSIONE MATCHING DOCS: " + sortedDocs.size());
-
-                        List<Post> postList = new ArrayList<>();
-
-                        // matchingDocs contains the results
-                        for (DocumentSnapshot document : sortedDocs) {
-                            String jsonString = document.getData().toString();
-                            Post post = FirestoreParser.parsePostFirestoreData(jsonString);
-
-                            postList.add(post);
-                        }
-
-                        if(postCallback != null)
-                            Log.d(TAG, postCallback.toString());
-                        else
-                            Log.d(TAG, "NULL");
-
-                        postCallback.onSuccessFromRemote(postList);
+                    // Check if the document is within the specified radius
+                    if (distanceInM <= radiusInM) {
+                        String jsonString = document.getData().toString();
+                        Post post = FirestoreParser.parsePostFirestoreData(jsonString);
+                        postList.add(post);
                     }
-                });
+                }
+
+                Log.d(TAG, "DIMENSIONE MATCHING DOCS: " + postList.size());
+
+                if (postCallback != null)
+                    postCallback.onSuccessFromRemote(postList);
+            }
+        });
     }
+
 }

@@ -17,8 +17,8 @@
     <!--<string name="register_success">User created</string>
     <string name="register_unsuccess">User created</string>-->
 
-    <string name="alert_text_country_of_interest">Choose at least one country of interest</string>
-    <string name="alert_text_topic_of_interest">Choose at least one topic of interest</string>
+    <string name="alert_text_city_of_interest">Choose one city of interest</string>
+    <string name="alert_text_place_of_interest">Choose one favorite place</string>
 
     <string name="error_email">Insert a valid email address</string>
     <string name="error_password">Password should be at least 6 characters</string>

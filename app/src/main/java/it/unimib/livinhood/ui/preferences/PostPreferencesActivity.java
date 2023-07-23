@@ -10,9 +10,7 @@ import static it.unimib.livinhood.util.Constants.SHARED_PREFERENCES_TOPICS_OF_IN
 import static it.unimib.livinhood.util.Constants.SHARED_PREFERENCES_TOPIC_OF_INTEREST;
 import static it.unimib.livinhood.util.Constants.USERNAME;
 
-import android.Manifest;
 import android.content.Intent;
-import android.content.pm.PackageManager;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
@@ -24,18 +22,14 @@ import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.app.ActivityCompat;
 import androidx.lifecycle.ViewModelProvider;
 
-import com.google.android.gms.location.FusedLocationProviderClient;
-import com.google.android.gms.location.LocationServices;
 import com.google.android.material.progressindicator.LinearProgressIndicator;
 import com.google.android.material.snackbar.Snackbar;
 
 import java.io.IOException;
 import java.security.GeneralSecurityException;
 import java.util.HashSet;
-import java.util.Map;
 import java.util.Set;
 
 import it.unimib.livinhood.R;
@@ -129,7 +123,7 @@ public class PostPreferencesActivity extends AppCompatActivity {
             return true;
         }
 
-        Snackbar.make(findViewById(android.R.id.content), R.string.alert_text_country_of_interest,
+        Snackbar.make(findViewById(android.R.id.content), R.string.alert_text_city_of_interest,
                 Snackbar.LENGTH_SHORT).show();
         return false;
     }
@@ -145,7 +139,7 @@ public class PostPreferencesActivity extends AppCompatActivity {
             return true;
         }
 
-        Snackbar.make(findViewById(android.R.id.content), R.string.alert_text_topic_of_interest,
+        Snackbar.make(findViewById(android.R.id.content), R.string.alert_text_place_of_interest,
                 Snackbar.LENGTH_SHORT).show();
         return false;
     }

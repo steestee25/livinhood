@@ -129,7 +129,8 @@ public class PostRepositoryWithLiveData implements IPostRepositoryWithLiveData, 
     @Override
     public void onSuccessFromLocal(PostApiResponse postApiResponse) {
         if (allPostMutableLiveData.getValue() != null && allPostMutableLiveData.getValue().isSuccess()) {
-            List<Post> postList = ((Result.PostResponseSuccess) allPostMutableLiveData.getValue()).getData().getPostList();
+//            List<Post> postList = ((Result.PostResponseSuccess) allPostMutableLiveData.getValue()).getData().getPostList();
+            List<Post> postList = new ArrayList<>();
             postList.addAll(postApiResponse.getPostList());
             postApiResponse.setPostList(postList);
             Result.PostResponseSuccess result = new Result.PostResponseSuccess(postApiResponse);

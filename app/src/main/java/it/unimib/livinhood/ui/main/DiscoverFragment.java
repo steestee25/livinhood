@@ -164,6 +164,7 @@ public class DiscoverFragment extends Fragment implements OnMapReadyCallback {
 
 
         searchView = view.findViewById(R.id.search_view);
+
         String finalLastUpdate = lastUpdate;
 
         searchView.setOnTouchListener(new View.OnTouchListener() {
@@ -207,13 +208,13 @@ public class DiscoverFragment extends Fragment implements OnMapReadyCallback {
         });
 
 
-        final Button buttonNextDiscover = view.findViewById(R.id.button_next_discover);
+        /*final Button buttonNextDiscover = view.findViewById(R.id.button_next_discover);
         buttonNextDiscover.setOnClickListener(v -> {
 //            Navigation.findNavController(v).navigate(
 //                    R.id.action_fragment_discover_to_searchHoodFragment);
             Log.d(TAG, "" + searchView.getEditText());
             String query = searchView.getEditText().toString();
-        });
+        });*/
     }
 
     @Override
