@@ -154,7 +154,7 @@ public class FirestoreParser {
                 break;
         }
 
-        tmp = dateTmp.substring(9, 10);
+        tmp = dateTmp.substring(8, 10);
         String day = tmp;
 
         int startIndexYear = dateTmp.length() - 4;

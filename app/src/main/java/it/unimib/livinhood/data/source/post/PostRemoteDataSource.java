@@ -58,7 +58,7 @@ public class PostRemoteDataSource extends BasePostRemoteDataSource {
         final GeoLocation center = centerTmp;
 
         // cerca post all'interno di 1km di raggio da center
-        final double radiusInM = 2 * 1000;
+        final double radiusInM = 1 * 1000;
 
         // Each item in 'bounds' represents a startAt/endAt pair. We have to issue
         // a separate query for each pair. There can be up to 9 pairs of bounds

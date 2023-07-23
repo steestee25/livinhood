@@ -15,7 +15,10 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.io.IOException;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.Date;
 import java.util.List;
 
 import it.unimib.livinhood.data.service.WeatherApiService;
@@ -42,14 +45,33 @@ public class WeatherRemoteDataSource extends BaseWeatherRemoteDataSource {
         this.weatherApiService = ServiceLocator.getInstance().getWeatherApiService();
     }
 
+    private String getCurrentDate() {
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
+        String currentDate = sdf.format(new Date());
+        return currentDate;
+    }
+
+    private String getDateSevenDaysAhead() {
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
+        Calendar calendar = Calendar.getInstance();
+        calendar.add(Calendar.DAY_OF_YEAR, 6);
+        Date date = calendar.getTime();
+        return sdf.format(date);
+    }
+
+
     @Override
     public void getWeather(String latitude, String longitude) {
         Double latitudeDouble = Double.parseDouble(latitude);
         Double longitudeDouble = Double.parseDouble(longitude);
+        String startDate = getCurrentDate();
+        String endDate = getDateSevenDaysAhead();
         Call<ResponseBody> weatherResponseCall = weatherApiService.getWeather(latitudeDouble,
                 longitudeDouble, new String[]{"weathercode", "temperature_2m_max", "temperature_2m_min"},
-                "Europe/Berlin", "2023-07-21", "2023-07-27",
+                "Europe/Berlin", startDate, endDate,
                 false);
+
+        Log.d(TAG, "DATE: " + endDate);
 
         // Retrofit, usando enqueue, fa chiamata a nuovo thread in background
         weatherResponseCall.enqueue(new Callback<ResponseBody>() {
