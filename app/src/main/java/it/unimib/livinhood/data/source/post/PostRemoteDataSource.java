@@ -54,7 +54,7 @@ public class PostRemoteDataSource extends BasePostRemoteDataSource {
             case "Duomo":
                 centerTmp = new GeoLocation(45.4646014, 9.1894915);
                 break;
-            case "Isola":
+            case "San Siro":
                 centerTmp = new GeoLocation(45.4782003, 9.123964);
                 break;
         }

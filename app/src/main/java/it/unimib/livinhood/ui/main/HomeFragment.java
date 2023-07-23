@@ -6,6 +6,7 @@ import static it.unimib.livinhood.util.Constants.SHARED_PREFERENCES_TOPIC_OF_INT
 import static it.unimib.livinhood.util.Constants.TOP_HEADLINES_PAGE_SIZE_VALUE;
 
 import android.content.Context;
+import android.content.Intent;
 import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
 import android.os.Bundle;
@@ -40,6 +41,7 @@ import it.unimib.livinhood.model.Post;
 import it.unimib.livinhood.model.post.PostApiResponse;
 import it.unimib.livinhood.model.post.PostResponse;
 import it.unimib.livinhood.model.Result;
+import it.unimib.livinhood.ui.preferences.PostPreferencesActivity;
 import it.unimib.livinhood.util.ErrorMessagesUtil;
 import it.unimib.livinhood.util.ServiceLocator;
 import it.unimib.livinhood.util.SharedPreferencesUtil;
@@ -50,6 +52,7 @@ import it.unimib.livinhood.util.SharedPreferencesUtil;
 public class HomeFragment extends Fragment {
 
     private static final String TAG = HomeFragment.class.getSimpleName();
+    private static final boolean USE_NAVIGATION_COMPONENT = true;
 
     private FragmentHomeBinding fragmentHomeBinding;
 
@@ -142,6 +145,9 @@ public class HomeFragment extends Fragment {
 
             @Override
             public boolean onMenuItemSelected(@NonNull MenuItem menuItem) {
+                Log.d(TAG, "CLICCATO");
+                startActivityBasedOnCondition(PostPreferencesActivity.class,
+                        R.id.action_fragment_home_to_postPreferencesActivity);
                 return false;
             }
         });
@@ -295,6 +301,21 @@ public class HomeFragment extends Fragment {
         });
     }
 
+    /**
+     * Starts another Activity using Intent or NavigationComponent.
+     *
+     * @param destinationActivity The class of Activity to start.
+     * @param destination         The ID associated with the action defined in welcome_nav_graph.xml.
+     */
+    private void startActivityBasedOnCondition(Class<?> destinationActivity, int destination) {
+        if (USE_NAVIGATION_COMPONENT) {
+            Navigation.findNavController(requireView()).navigate(destination);
+        } else {
+            Intent intent = new Intent(requireContext(), destinationActivity);
+            startActivity(intent);
+        }
+        requireActivity().finish();
+    }
 
     /**
      * Checks if the device is connected to Internet.
