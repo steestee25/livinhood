@@ -75,4 +75,6 @@
     <string name="view_details">Visualizza dettagli</string>
     <string name="no_post">"Non ci sono post da visualizzare "</string>
     <string name="no_connection">Meteo</string>
+    <string name="report_description">Descrizione della segnalazione</string>
+    <string name="report_title">Titolo della segnalazione</string>
 </resources>
