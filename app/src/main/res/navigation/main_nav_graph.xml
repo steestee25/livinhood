@@ -22,6 +22,9 @@
         <action
             android:id="@+id/action_fragment_discover_to_searchHoodFragment"
             app:destination="@id/searchHoodFragment" />
+        <action
+            android:id="@+id/action_fragment_discover_to_postDetailFragment"
+            app:destination="@id/postDetailFragment" />
     </fragment>
     <fragment
         android:id="@+id/fragment_account"

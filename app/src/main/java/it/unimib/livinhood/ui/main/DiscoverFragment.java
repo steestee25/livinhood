@@ -28,12 +28,14 @@ import com.google.android.gms.maps.GoogleMap;
 import com.google.android.gms.maps.OnMapReadyCallback;
 import com.google.android.gms.maps.SupportMapFragment;
 import com.google.android.gms.maps.model.LatLng;
+import com.google.android.gms.maps.model.Marker;
 import com.google.android.gms.maps.model.MarkerOptions;
 import com.google.android.material.search.SearchBar;
 import com.google.android.material.search.SearchView;
 import com.google.android.material.snackbar.Snackbar;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 
 import it.unimib.livinhood.R;
@@ -73,6 +75,8 @@ public class DiscoverFragment extends Fragment implements OnMapReadyCallback {
     private List<Post> postListMap;
     private PostViewModel postViewModelMap;
 
+    private HashMap<Marker, Post> markerPostMap;
+
     public DiscoverFragment() {
         // Required empty public constructor
     }
@@ -106,6 +110,7 @@ public class DiscoverFragment extends Fragment implements OnMapReadyCallback {
         postListMap = new ArrayList<>();
         postViewModelMap = new ViewModelProvider(requireActivity()).get(PostViewModel.class);
 
+        markerPostMap = new HashMap<>();
     }
 
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
@@ -230,7 +235,7 @@ public class DiscoverFragment extends Fragment implements OnMapReadyCallback {
                         postListMap.clear();
                         postListMap.addAll(fetchedPost);
 
-                        Log.d(TAG, "MAP: "+ postListMap);
+                        Log.d(TAG, "MAP: " + postListMap);
 
                         updateMarkersOnMap();
                     } else {
@@ -289,7 +294,9 @@ public class DiscoverFragment extends Fragment implements OnMapReadyCallback {
         // Ciclo per aggiungere i marker per tutte le coordinate nella lista postListMap
         for (Post post : postListMap) {
             LatLng latLng = new LatLng(Double.parseDouble(post.getLatitude()), Double.parseDouble(post.getLongitude()));
-            mMap.addMarker(new MarkerOptions().position(latLng).title(post.getTitle()));
+            Marker marker = mMap.addMarker(new MarkerOptions().position(latLng).title(post.getTitle()));
+            // Associa il marker all'oggetto Post nell'HashMap
+            markerPostMap.put(marker, post);
         }
 
         // Centra la mappa sulla prima coordinata della lista, o su una coordinata di default se la lista è vuota.
@@ -304,5 +311,45 @@ public class DiscoverFragment extends Fragment implements OnMapReadyCallback {
             float defaultZoomLevel = 5.0f;
             mMap.moveCamera(CameraUpdateFactory.newLatLngZoom(defaultCoordinate, defaultZoomLevel));
         }
+
+        // Imposta il listener per i click sui marker
+        mMap.setOnMarkerClickListener(new GoogleMap.OnMarkerClickListener() {
+            @Override
+            public boolean onMarkerClick(@NonNull Marker marker) {
+                marker.showInfoWindow();
+
+                // Centra la mappa sul marker cliccato con uno zoom appropriato
+                mMap.animateCamera(CameraUpdateFactory.newLatLngZoom(marker.getPosition(), 15.0f));
+
+                // Ritorna true per indicare che l'evento di click sul marker è stato gestito
+                return true;
+            }
+        });
+
+        // Imposta l'InfoWindowClickListener sulla mappa
+        mMap.setOnInfoWindowClickListener(new GoogleMap.OnInfoWindowClickListener() {
+            @Override
+            public void onInfoWindowClick(Marker marker) {
+                // Esegui l'azione desiderata quando l'InfoWindow viene cliccato
+                String title = marker.getTitle();
+                Log.d(TAG, "INFO: " + title);
+
+                // Recupera il Post associato a questo marker
+                Post post = getPostFromMarker(marker);
+                Log.d(TAG, "INFO POST: " + post);
+
+                DiscoverFragmentDirections.ActionFragmentDiscoverToPostDetailFragment action =
+                        DiscoverFragmentDirections.actionFragmentDiscoverToPostDetailFragment(post);
+                Navigation.findNavController(getView()).navigate(action);
+            }
+        });
+    }
+
+    // Metodo per recuperare il Post associato a un Marker
+    private Post getPostFromMarker(Marker marker) {
+        if (markerPostMap.containsKey(marker)) {
+            return markerPostMap.get(marker);
+        }
+        return null;
     }
 }
