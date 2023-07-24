@@ -43,6 +43,9 @@
         <action
             android:id="@+id/action_fragment_account_to_addPoiFragment"
             app:destination="@id/addPoiFragment" />
+        <action
+            android:id="@+id/action_fragment_account_to_postDetailFragment"
+            app:destination="@id/postDetailFragment" />
     </fragment>
     <fragment
         android:id="@+id/fragment_video"
