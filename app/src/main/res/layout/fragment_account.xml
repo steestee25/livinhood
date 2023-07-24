@@ -64,6 +64,7 @@
                         android:orientation="vertical">
 
                         <TextView
+                            android:id="@+id/text_view_number_of_posts"
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
                             android:gravity="center"
@@ -88,6 +89,7 @@
                         android:orientation="vertical">
 
                         <TextView
+                            android:id="@+id/text_view_number_of_followers"
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
                             android:gravity="center"
@@ -111,6 +113,7 @@
                         android:orientation="vertical">
 
                         <TextView
+                            android:id="@+id/text_view_number_of_visited_places"
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
                             android:gravity="center"

@@ -217,12 +217,17 @@ public class AccountFragment extends Fragment {
 
         Log.d(TAG, "UserId: " + userId);
 
+        TextView textViewNumberOfPost = view.findViewById(R.id.text_view_number_of_posts);
+
         postUserViewModel.getPost(userId, Long.parseLong(lastUpdate)).observe(getViewLifecycleOwner(), result -> {
             if (result != null) {
                 if (result.isSuccess()) {
                     postList.clear();
                     postList.addAll(((Result.PostUserResponseSuccess) result).getData().getPostList());
                     adapter.notifyDataSetChanged();
+
+                    textViewNumberOfPost.setText("" + postList.size());
+
                     if (isFirstLoading) {
                         sharedPreferencesUtil.writeBooleanData(Constants.SHARED_PREFERENCES_FILE_NAME,
                                 Constants.SHARED_PREFERENCES_FIRST_LOADING, false);

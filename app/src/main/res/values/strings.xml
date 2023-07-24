@@ -92,9 +92,9 @@
     <string name="post" translatable="false">post</string>
     <string name="follower" translatable="false">follower</string>
     <string name="visited_places">visited \nplaces</string>
-    <string name="num_post_tmp" translatable="false">4</string>
+    <string name="num_post_tmp" translatable="false">0</string>
     <string name="num_follower_tmp" translatable="false">0</string>
-    <string name="num_visited_places_tmp" translatable="false">2</string>
+    <string name="num_visited_places_tmp" translatable="false">0</string>
 
     <!-- ManageAccount -->
     <string name="manage_account">Manage account</string>
