@@ -41,6 +41,7 @@ import it.unimib.livinhood.model.point_of_interest.PointOfInterest;
 import it.unimib.livinhood.model.post.PostResponse;
 import it.unimib.livinhood.model.weather.Weather;
 import it.unimib.livinhood.model.weather.WeatherResponse;
+import it.unimib.livinhood.ui.main.HomeFragmentDirections;
 import it.unimib.livinhood.ui.main.MainActivityWithBottomNavigationView;
 import it.unimib.livinhood.ui.main.PostUserViewModel;
 import it.unimib.livinhood.ui.main.PostUserViewModelFactory;
@@ -168,9 +169,9 @@ public class SearchHoodFragment extends Fragment {
         adapter = new DiscoverPostRecyclerViewAdapter(postList, requireActivity().getApplication(), new DiscoverPostRecyclerViewAdapter.OnItemClickListener() {
             @Override
             public void onPostItemClick(Post post) {
-                Snackbar snackbar = Snackbar
-                        .make(getView(), post.getTitle(), Snackbar.LENGTH_LONG);
-                snackbar.show();
+                SearchHoodFragmentDirections.ActionSearchHoodFragmentToPostDetailFragment action =
+                        SearchHoodFragmentDirections.actionSearchHoodFragmentToPostDetailFragment(post);
+                Navigation.findNavController(view).navigate(action);
             }
 
             @Override

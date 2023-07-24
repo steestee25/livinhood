@@ -74,6 +74,9 @@
         <argument
             android:name="pointOfInterest"
             app:argType="it.unimib.livinhood.model.point_of_interest.PointOfInterest" />
+        <action
+            android:id="@+id/action_searchHoodFragment_to_postDetailFragment"
+            app:destination="@id/postDetailFragment" />
     </fragment>
 
     <activity
