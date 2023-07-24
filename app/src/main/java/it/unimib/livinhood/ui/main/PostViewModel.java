@@ -24,6 +24,7 @@ public class PostViewModel extends ViewModel {
     // Result perchè: operazione potrebbe andare a buon fine oppure dovrei mostrare errore
     private MutableLiveData<Result> postListLiveData;
     private MutableLiveData<Result> discoverPostListLiveData;
+    private MutableLiveData<Result> postListLiveDataForMap;
 
     public PostViewModel(IPostRepositoryWithLiveData iPostRepositoryWithLiveData) {
         this.postRepositoryWithLiveData = iPostRepositoryWithLiveData;
@@ -82,6 +83,21 @@ public class PostViewModel extends ViewModel {
      */
     private void getDiscoverPost(String latitude, String longitude) {
         discoverPostListLiveData = postRepositoryWithLiveData.getDiscoverPost(latitude, longitude);
+    }
+
+    /**
+     * Returns the LiveData object associated with the
+     * post list to the Fragment/Activity.
+     *
+     * @return The LiveData object associated with the post list.
+     */
+    public MutableLiveData<Result> getAllPostLiveData() {
+        getAllPost();
+        return postListLiveDataForMap;
+    }
+
+    private void getAllPost() {
+        postListLiveDataForMap = postRepositoryWithLiveData.getAllPost();
     }
 
 

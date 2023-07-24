@@ -35,6 +35,7 @@ public class PostRepositoryWithLiveData implements IPostRepositoryWithLiveData, 
 
     private final MutableLiveData<Result> allPostMutableLiveData;
     private final MutableLiveData<Result> discoverPostMutableLiveData;
+    private final MutableLiveData<Result> allPostMutableLiveDataForMap;
     private final BasePostRemoteDataSource postRemoteDataSource;
     private final BasePostLocalDataSource postLocalDataSource;
     private final BaseDiscoverPostRemoteDataSource discoverPostRemoteDataSource;
@@ -52,6 +53,7 @@ public class PostRepositoryWithLiveData implements IPostRepositoryWithLiveData, 
 
         allPostMutableLiveData = new MutableLiveData<>();
         discoverPostMutableLiveData = new MutableLiveData<>();
+        allPostMutableLiveDataForMap = new MutableLiveData<>();
 
         this.postRemoteDataSource = postRemoteDataSource;
         this.postLocalDataSource = postLocalDataSource;
@@ -90,6 +92,12 @@ public class PostRepositoryWithLiveData implements IPostRepositoryWithLiveData, 
         return discoverPostMutableLiveData;
     }
 
+    @Override
+    public MutableLiveData<Result> getAllPost() {
+        postRemoteDataSource.getAllPost();
+        return allPostMutableLiveDataForMap;
+    }
+
 
     @Override
     public void onSuccessFromRemote(PostApiResponse postApiResponse, long lastUpdate) {
@@ -118,6 +126,19 @@ public class PostRepositoryWithLiveData implements IPostRepositoryWithLiveData, 
     public void onFailureFromRemoteDiscoverPost(Exception exception) {
         Result.Error result = new Result.Error(exception.getMessage());
         discoverPostMutableLiveData.postValue(result);
+    }
+
+    @Override
+    public void onSuccessFromRemoteAllPost(List<Post> postList) {
+        if (postList != null) {
+            allPostMutableLiveDataForMap.postValue(new Result.PostResponseSuccess(new PostResponse(postList)));
+        }
+    }
+
+    @Override
+    public void onFailureFromRemoteAllPost(Exception exception) {
+        Result.Error result = new Result.Error(exception.getMessage());
+        allPostMutableLiveDataForMap.postValue(result);
     }
 
     @Override

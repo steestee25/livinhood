@@ -38,10 +38,13 @@ import java.util.List;
 
 import it.unimib.livinhood.R;
 import it.unimib.livinhood.adapter.PointOfInterestRecyclerViewAdapter;
+import it.unimib.livinhood.adapter.PostRecyclerViewAdapter;
 import it.unimib.livinhood.data.repository.point_of_interest.IPointOfInterestRepositoryWithLiveData;
+import it.unimib.livinhood.model.Post;
 import it.unimib.livinhood.model.Result;
 import it.unimib.livinhood.model.point_of_interest.PointOfInterest;
 import it.unimib.livinhood.model.point_of_interest.PointOfInterestResponse;
+import it.unimib.livinhood.model.post.PostResponse;
 import it.unimib.livinhood.util.Constants;
 import it.unimib.livinhood.util.DataEncryptionUtil;
 import it.unimib.livinhood.util.ErrorMessagesUtil;
@@ -64,6 +67,11 @@ public class DiscoverFragment extends Fragment implements OnMapReadyCallback {
     private RecyclerView recyclerViewSuggestionDiscover;
     private PointOfInterestRecyclerViewAdapter adapter;
     private List<PointOfInterest> pointOfInterestList;
+
+    private RecyclerView recyclerViewMap;
+    private PostRecyclerViewAdapter adapterMap;
+    private List<Post> postListMap;
+    private PostViewModel postViewModelMap;
 
     public DiscoverFragment() {
         // Required empty public constructor
@@ -94,6 +102,10 @@ public class DiscoverFragment extends Fragment implements OnMapReadyCallback {
         pointOfInterestList = new ArrayList<>();
 
         dataEncryptionUtil = new DataEncryptionUtil(requireActivity().getApplication());
+
+        postListMap = new ArrayList<>();
+        postViewModelMap = new ViewModelProvider(requireActivity()).get(PostViewModel.class);
+
     }
 
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
@@ -208,6 +220,29 @@ public class DiscoverFragment extends Fragment implements OnMapReadyCallback {
         });
 
 
+        postViewModelMap.getAllPostLiveData().observe(getViewLifecycleOwner(),
+                result -> {
+                    if (result.isSuccess()) {
+
+                        PostResponse postResponse = ((Result.PostResponseSuccess) result).getData();
+                        List<Post> fetchedPost = postResponse.getPostList();
+
+                        postListMap.clear();
+                        postListMap.addAll(fetchedPost);
+
+                        Log.d(TAG, "MAP: "+ postListMap);
+
+                        updateMarkersOnMap();
+                    } else {
+                        ErrorMessagesUtil errorMessagesUtil =
+                                new ErrorMessagesUtil(requireActivity().getApplication());
+                        Snackbar.make(view, errorMessagesUtil.
+                                        getErrorMessage(((Result.Error) result).getMessage()),
+                                Snackbar.LENGTH_SHORT).show();
+                        //fragmentHomeBinding.progressBar.setVisibility(View.GONE);
+                    }
+                });
+
         /*final Button buttonNextDiscover = view.findViewById(R.id.button_next_discover);
         buttonNextDiscover.setOnClickListener(v -> {
 //            Navigation.findNavController(v).navigate(
@@ -221,11 +256,53 @@ public class DiscoverFragment extends Fragment implements OnMapReadyCallback {
     public void onMapReady(GoogleMap googleMap) {
         mMap = googleMap;
 
-        // Add a marker and move the camera.
-        LatLng latLng = new LatLng(45.518270, 9.213830);
-        mMap.addMarker(new MarkerOptions().position(latLng).title("Marker in Sydney"));
+        // Ciclo per aggiungere i marker per tutte le coordinate nella lista
+        for (Post post : postListMap) {
+            LatLng latLng = new LatLng(Double.parseDouble(post.getLatitude()), Double.parseDouble(post.getLongitude()));
+            mMap.addMarker(new MarkerOptions().position(latLng));
+        }
 
-        float zoomLevel = 20.0f;
-        mMap.moveCamera(CameraUpdateFactory.newLatLngZoom(latLng, zoomLevel));
+        // Centra la mappa sulla prima coordinata della lista, o su una coordinata di default se la lista è vuota.
+        if (!postListMap.isEmpty()) {
+            Post post = postListMap.get(0);
+            LatLng firstCoordinate = new LatLng(Double.parseDouble(post.getLatitude()), Double.parseDouble(post.getLongitude()));
+            float zoomLevel = 10.0f; // Puoi regolare il livello di zoom a tuo piacimento.
+            mMap.moveCamera(CameraUpdateFactory.newLatLngZoom(firstCoordinate, zoomLevel));
+        } else {
+            // Coordinate di default se la lista è vuota
+            LatLng defaultCoordinate = new LatLng(0, 0);
+            float defaultZoomLevel = 5.0f;
+            mMap.moveCamera(CameraUpdateFactory.newLatLngZoom(defaultCoordinate, defaultZoomLevel));
+        }
+    }
+
+
+    private void updateMarkersOnMap() {
+        // Assicurati che la mappa sia pronta
+        if (mMap == null) {
+            return;
+        }
+
+        // Rimuovi tutti i marker esistenti dalla mappa
+        mMap.clear();
+
+        // Ciclo per aggiungere i marker per tutte le coordinate nella lista postListMap
+        for (Post post : postListMap) {
+            LatLng latLng = new LatLng(Double.parseDouble(post.getLatitude()), Double.parseDouble(post.getLongitude()));
+            mMap.addMarker(new MarkerOptions().position(latLng).title(post.getTitle()));
+        }
+
+        // Centra la mappa sulla prima coordinata della lista, o su una coordinata di default se la lista è vuota.
+        if (!postListMap.isEmpty()) {
+            Post post = postListMap.get(0);
+            LatLng firstCoordinate = new LatLng(Double.parseDouble(post.getLatitude()), Double.parseDouble(post.getLongitude()));
+            float zoomLevel = 10.0f; // Puoi regolare il livello di zoom a tuo piacimento.
+            mMap.moveCamera(CameraUpdateFactory.newLatLngZoom(firstCoordinate, zoomLevel));
+        } else {
+            // Coordinate di default se la lista è vuota
+            LatLng defaultCoordinate = new LatLng(0, 0);
+            float defaultZoomLevel = 5.0f;
+            mMap.moveCamera(CameraUpdateFactory.newLatLngZoom(defaultCoordinate, defaultZoomLevel));
+        }
     }
 }

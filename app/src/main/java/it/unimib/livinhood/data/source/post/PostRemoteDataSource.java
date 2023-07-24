@@ -18,6 +18,7 @@ import com.google.firebase.firestore.FirebaseFirestoreException;
 import com.google.firebase.firestore.GeoPoint;
 import com.google.firebase.firestore.ListenerRegistration;
 import com.google.firebase.firestore.Query;
+import com.google.firebase.firestore.QueryDocumentSnapshot;
 import com.google.firebase.firestore.QuerySnapshot;
 
 import java.util.ArrayList;
@@ -29,6 +30,7 @@ import java.util.List;
 import java.util.Set;
 
 import it.unimib.livinhood.model.Post;
+import it.unimib.livinhood.model.post_user.PostUser;
 import it.unimib.livinhood.util.FirestoreParser;
 
 /**
@@ -100,6 +102,31 @@ public class PostRemoteDataSource extends BasePostRemoteDataSource {
                     postCallback.onSuccessFromRemote(postList);
             }
         });
+    }
+
+
+    @Override
+    public void getAllPost() {
+        firestoreGetData.collection("posts")
+                .addSnapshotListener((queryDocumentSnapshots, e) -> {
+                    if (e != null) {
+                        // Errore nella lettura dei documenti da Firestore qui
+                        return;
+                    }
+
+                    // Se queryDocumentSnapshots non è nullo, itera sui documenti della collezione
+                    if (queryDocumentSnapshots != null) {
+                        List<Post> postList = new ArrayList<>();
+                        for (QueryDocumentSnapshot document : queryDocumentSnapshots) {
+                            String jsonString = document.getData().toString();
+                            Log.d(TAG, jsonString);
+                            Post post = FirestoreParser.parsePostFirestoreData(jsonString);
+                            Log.d(TAG, "POSTUSER: " + post);
+                            postList.add(post);
+                        }
+                        postCallback.onSuccessFromRemoteAllPost(postList);
+                    }
+                });
     }
 
 }

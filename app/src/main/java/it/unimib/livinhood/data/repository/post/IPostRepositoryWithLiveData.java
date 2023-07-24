@@ -11,4 +11,6 @@ public interface IPostRepositoryWithLiveData {
     void fetchPost(String topic, int page);
 
     MutableLiveData<Result> getDiscoverPost(String latitude, String longitude);
+
+    MutableLiveData<Result> getAllPost();
 }
