@@ -32,6 +32,7 @@ import com.google.android.gms.location.LocationServices;
 import com.google.android.material.snackbar.Snackbar;
 import com.google.firebase.Timestamp;
 import com.google.firebase.firestore.GeoPoint;
+
 import java.util.HashMap;
 import java.util.Map;
 
@@ -177,50 +178,59 @@ public class AddPostFragment extends AddContentFragment {
 
             boolean isConnected = isConnected();
 
-            if(isConnected){
-            // Create a new Post
-            Map<String, Object> postFirestore = new HashMap<>();
-            postFirestore.put("address", addressFirestore);
-            postFirestore.put("city", addressFirestore.get("city"));
-            postFirestore.put("area", new GeoPoint(lat, lng));
+            String titleTmp = String.valueOf(fragmentAddPostBinding.textInputEditTextPostTitle.getText()).trim();
+            String descriptionTmp = String.valueOf(fragmentAddPostBinding.textInputEditTextPostDescription.getText()).trim();
 
-            String geohash = GeoFireUtils.getGeoHashForLocation(new GeoLocation(lat, lng));
-            geohash = geohash.substring(0, 7);
-            postFirestore.put("geohash", geohash);
+            if (isConnected) {
+                if (!titleTmp.equals("") && !descriptionTmp.equals("")) {
+                    // Create a new Post
+                    Map<String, Object> postFirestore = new HashMap<>();
+                    postFirestore.put("address", addressFirestore);
+                    postFirestore.put("city", addressFirestore.get("city"));
+                    postFirestore.put("area", new GeoPoint(lat, lng));
 
-            String description = String.valueOf(fragmentAddPostBinding.textInputEditTextPostDescription.getText()).trim();
-            description = description.substring(0, 1).toUpperCase() + description.substring(1);
-            postFirestore.put("description", description);
+                    String geohash = GeoFireUtils.getGeoHashForLocation(new GeoLocation(lat, lng));
+                    geohash = geohash.substring(0, 7);
+                    postFirestore.put("geohash", geohash);
 
-            String title = String.valueOf(fragmentAddPostBinding.textInputEditTextPostTitle.getText()).trim();
-            title = title.substring(0, 1).toUpperCase() + title.substring(1);
-            postFirestore.put("title", title);
+                    String description = String.valueOf(fragmentAddPostBinding.textInputEditTextPostDescription.getText()).trim();
+                    description = description.substring(0, 1).toUpperCase() + description.substring(1);
+                    postFirestore.put("description", description);
 
-            Timestamp dateTime = Timestamp.now();
-            postFirestore.put("publishedAt", dateTime);
-            postFirestore.put("likeCount", 0);
+                    String title = String.valueOf(fragmentAddPostBinding.textInputEditTextPostTitle.getText()).trim();
+                    title = title.substring(0, 1).toUpperCase() + title.substring(1);
+                    postFirestore.put("title", title);
 
-            postFirestore.put("postAuthor", getAuthor());
+                    Timestamp dateTime = Timestamp.now();
+                    postFirestore.put("publishedAt", dateTime);
+                    postFirestore.put("likeCount", 0);
 
-            postFirestore.put("postAuthorUsername", getAuthorUsername());
+                    postFirestore.put("postAuthor", getAuthor());
 
-            userViewModel.userUploadPost(postFirestore, chosenImage).observe(getViewLifecycleOwner(), result -> {
-                if (result) {
-                    Navigation.findNavController(view).navigate(
-                            R.id.action_addPostFragment_to_fragment_account);
+                    postFirestore.put("postAuthorUsername", getAuthorUsername());
+
+                    userViewModel.userUploadPost(postFirestore, chosenImage).observe(getViewLifecycleOwner(), result -> {
+                        if (result) {
+                            Navigation.findNavController(view).navigate(
+                                    R.id.action_addPostFragment_to_fragment_account);
+                        } else {
+                            Snackbar.make(requireActivity().findViewById(android.R.id.content),
+                                    R.string.error_uploading_post,
+                                    Snackbar.LENGTH_LONG).show();
+                        }
+                    });
                 } else {
-                    Snackbar.make(requireActivity().findViewById(android.R.id.content),
-                            R.string.error_uploading_post,
-                            Snackbar.LENGTH_LONG).show();
+                    Snackbar snackbar = Snackbar
+                            .make(getView(), R.string.missing_data, Snackbar.LENGTH_LONG);
+                    snackbar.show();
                 }
-            });
-        }else{
+            } else {
                 Snackbar snackbar = Snackbar
                         .make(getView(), R.string.no_connection, Snackbar.LENGTH_LONG);
                 snackbar.show();
             }
-    });
-}
+        });
+    }
 
     /**
      * Checks if the device is connected to Internet.

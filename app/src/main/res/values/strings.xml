@@ -142,6 +142,8 @@
     <string name="report_description">Description of the report</string>
     <string name="save_report">Save report</string>
 
+    <string name="missing_data">Fill out empty fields</string>
+
     <!-- Button -->
     <string name="next">Next</string>
     <string name="back">Back</string>

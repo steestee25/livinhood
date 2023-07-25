@@ -76,4 +76,5 @@
     <string name="back">Indietro</string>
     <string name="email_reset">Controlla la casella di posta per impostare nuovamente la password</string>
     <string name="close">Chiudi</string>
+    <string name="missing_data">Riempi i campi vuoti</string>
 </resources>

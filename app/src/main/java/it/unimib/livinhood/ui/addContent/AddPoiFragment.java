@@ -180,41 +180,50 @@ public class AddPoiFragment extends AddContentFragment {
 
             boolean isConnected = isConnected();
 
+            String nameTmp = String.valueOf(fragmentAddPoiBinding.textInputEditTextPoiName.getText()).trim();
+            String descriptionTmp = String.valueOf(fragmentAddPoiBinding.textInputEditTextPoiDescription.getText()).trim();
+
             if (isConnected) {
-                // Create a new POI
-                Map<String, Object> poiFirestore = new HashMap<>();
-                poiFirestore.put("address", addressFirestore);
-                poiFirestore.put("area", new GeoPoint(lat, lng));
+                if (!nameTmp.equals("") && !descriptionTmp.equals("")) {
+                    // Create a new POI
+                    Map<String, Object> poiFirestore = new HashMap<>();
+                    poiFirestore.put("address", addressFirestore);
+                    poiFirestore.put("area", new GeoPoint(lat, lng));
 
-                String geohash = GeoFireUtils.getGeoHashForLocation(new GeoLocation(lat, lng));
-                geohash = geohash.substring(0, 7);
-                poiFirestore.put("geohash", geohash);
+                    String geohash = GeoFireUtils.getGeoHashForLocation(new GeoLocation(lat, lng));
+                    geohash = geohash.substring(0, 7);
+                    poiFirestore.put("geohash", geohash);
 
-                String description = String.valueOf(fragmentAddPoiBinding.textInputEditTextPoiDescription.getText()).trim();
-                description = description.substring(0, 1).toUpperCase() + description.substring(1);
-                poiFirestore.put("description", description);
+                    String description = String.valueOf(fragmentAddPoiBinding.textInputEditTextPoiDescription.getText()).trim();
+                    description = description.substring(0, 1).toUpperCase() + description.substring(1);
+                    poiFirestore.put("description", description);
 
-                String name = String.valueOf(fragmentAddPoiBinding.textInputEditTextPoiName.getText()).trim();
-                name = name.substring(0, 1).toUpperCase() + name.substring(1);
-                poiFirestore.put("name", name);
+                    String name = String.valueOf(fragmentAddPoiBinding.textInputEditTextPoiName.getText()).trim();
+                    name = name.substring(0, 1).toUpperCase() + name.substring(1);
+                    poiFirestore.put("name", name);
 
-                Timestamp dateTime = Timestamp.now();
-                poiFirestore.put("creationDate", dateTime);
+                    Timestamp dateTime = Timestamp.now();
+                    poiFirestore.put("creationDate", dateTime);
 
-                poiFirestore.put("poiAuthor", getAuthor());
+                    poiFirestore.put("poiAuthor", getAuthor());
 
-                poiFirestore.put("poiAuthorUsername", getAuthorUsername());
+                    poiFirestore.put("poiAuthorUsername", getAuthorUsername());
 
-                userViewModel.userUploadPOI(poiFirestore, chosenImage).observe(getViewLifecycleOwner(), result -> {
-                    if (result) {
-                        Navigation.findNavController(view).navigate(
-                                R.id.action_addPoiFragment_to_fragment_account);
-                    } else {
-                        Snackbar.make(requireActivity().findViewById(android.R.id.content),
-                                R.string.error_uploading_poi,
-                                Snackbar.LENGTH_LONG).show();
-                    }
-                });
+                    userViewModel.userUploadPOI(poiFirestore, chosenImage).observe(getViewLifecycleOwner(), result -> {
+                        if (result) {
+                            Navigation.findNavController(view).navigate(
+                                    R.id.action_addPoiFragment_to_fragment_account);
+                        } else {
+                            Snackbar.make(requireActivity().findViewById(android.R.id.content),
+                                    R.string.error_uploading_poi,
+                                    Snackbar.LENGTH_LONG).show();
+                        }
+                    });
+                } else {
+                    Snackbar snackbar = Snackbar
+                            .make(getView(), R.string.missing_data, Snackbar.LENGTH_LONG);
+                    snackbar.show();
+                }
             } else {
                 Snackbar snackbar = Snackbar
                         .make(getView(), R.string.no_connection, Snackbar.LENGTH_LONG);
