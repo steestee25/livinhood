@@ -2,7 +2,6 @@ package it.unimib.livinhood.data.repository.weather;
 
 import java.util.List;
 
-import it.unimib.livinhood.model.news.News;
 import it.unimib.livinhood.model.weather.Weather;
 
 /**

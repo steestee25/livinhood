@@ -11,25 +11,20 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-import it.unimib.livinhood.data.source.news.BaseNewsLocalDataSource;
-import it.unimib.livinhood.data.source.news.NewsCallback;
 import it.unimib.livinhood.data.source.user.BaseUserAuthenticationRemoteDataSource;
 import it.unimib.livinhood.data.source.user.BaseUserDataRemoteDataSource;
-import it.unimib.livinhood.model.news.News;
-import it.unimib.livinhood.model.news.NewsApiResponse;
 import it.unimib.livinhood.model.Result;
 import it.unimib.livinhood.model.user.User;
 
 /**
  * Repository class to get the user information.
  */
-public class UserRepository implements IUserRepository, UserResponseCallback, NewsCallback {
+public class UserRepository implements IUserRepository, UserResponseCallback {
 
     private static final String TAG = UserRepository.class.getSimpleName();
 
     private final BaseUserAuthenticationRemoteDataSource userRemoteDataSource;
     private final BaseUserDataRemoteDataSource userDataRemoteDataSource;
-    private final BaseNewsLocalDataSource newsLocalDataSource;
     private final MutableLiveData<Result> userMutableLiveData;
     private final MutableLiveData<Result> userFavoriteNewsMutableLiveData;
     private final MutableLiveData<Result> userPreferencesMutableLiveData;
@@ -38,11 +33,9 @@ public class UserRepository implements IUserRepository, UserResponseCallback, Ne
 
     // i parametri sono le classi che può usare come sorgenti
     public UserRepository(BaseUserAuthenticationRemoteDataSource userRemoteDataSource,
-                          BaseUserDataRemoteDataSource userDataRemoteDataSource,
-                          BaseNewsLocalDataSource newsLocalDataSource) {
+                          BaseUserDataRemoteDataSource userDataRemoteDataSource) {
         this.userRemoteDataSource = userRemoteDataSource;
         this.userDataRemoteDataSource = userDataRemoteDataSource;
-        this.newsLocalDataSource = newsLocalDataSource;
         this.userMutableLiveData = new MutableLiveData<>();
         this.userPreferencesMutableLiveData = new MutableLiveData<>();
         this.userPOIMutableLiveData = new MutableLiveData<Boolean>();
@@ -50,7 +43,6 @@ public class UserRepository implements IUserRepository, UserResponseCallback, Ne
         this.userFavoriteNewsMutableLiveData = new MutableLiveData<>();
         this.userRemoteDataSource.setUserResponseCallback(this);
         this.userDataRemoteDataSource.setUserResponseCallback(this);
-        this.newsLocalDataSource.setNewsCallback(this);
     }
 
     @Override
@@ -158,11 +150,6 @@ public class UserRepository implements IUserRepository, UserResponseCallback, Ne
     }
 
     @Override
-    public void onSuccessFromRemoteDatabase(List<News> newsList) {
-        newsLocalDataSource.insertNews(newsList);
-    }
-
-    @Override
     public void onSuccessFromGettingUserPreferences() {
         userPreferencesMutableLiveData.postValue(new Result.UserResponseSuccess(null));
     }
@@ -193,41 +180,9 @@ public class UserRepository implements IUserRepository, UserResponseCallback, Ne
         userPostMutableLiveData.postValue(isUploaded);
     }
 
-
     @Override
     public void onSuccessLogout() {
-        newsLocalDataSource.deleteAll();
-    }
-
-    @Override
-    public void onSuccessFromLocal(NewsApiResponse newsApiResponse) {
-        Result.NewsResponseSuccess result = new Result.NewsResponseSuccess(newsApiResponse);
-        userFavoriteNewsMutableLiveData.postValue(result);
-    }
-
-    @Override
-    public void onSuccessDeletion() {
-        Result.UserResponseSuccess result = new Result.UserResponseSuccess(null);
-        userMutableLiveData.postValue(result);
-    }
-
-    @Override
-    public void onSuccessSynchronization() {
-        userFavoriteNewsMutableLiveData.postValue(new Result.NewsResponseSuccess(null));
-    }
-
-    @Override
-    public void onSuccessFromRemote(NewsApiResponse newsApiResponse, long lastUpdate) {
 
     }
 
-    @Override
-    public void onFailureFromRemote(Exception exception) {
-
-    }
-
-    @Override
-    public void onFailureFromLocal(Exception exception) {
-
-    }
 }

@@ -8,18 +8,10 @@ import androidx.lifecycle.MutableLiveData;
 
 import java.util.List;
 
-import it.unimib.livinhood.data.repository.news.INewsRepositoryWithLiveData;
-import it.unimib.livinhood.data.source.news.BaseNewsLocalDataSource;
-import it.unimib.livinhood.data.source.news.BaseNewsRemoteDataSource;
-import it.unimib.livinhood.data.source.news.NewsCallback;
 import it.unimib.livinhood.data.source.weather.BaseWeatherLocalDataSource;
 import it.unimib.livinhood.data.source.weather.BaseWeatherRemoteDataSource;
 import it.unimib.livinhood.data.source.weather.WeatherCallback;
-import it.unimib.livinhood.model.Post;
 import it.unimib.livinhood.model.Result;
-import it.unimib.livinhood.model.news.News;
-import it.unimib.livinhood.model.news.NewsApiResponse;
-import it.unimib.livinhood.model.post.PostResponse;
 import it.unimib.livinhood.model.weather.Weather;
 import it.unimib.livinhood.model.weather.WeatherApiResponse;
 import it.unimib.livinhood.model.weather.WeatherResponse;

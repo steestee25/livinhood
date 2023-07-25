@@ -3,10 +3,7 @@ package it.unimib.livinhood.util;
 import android.app.Application;
 
 import it.unimib.livinhood.R;
-import it.unimib.livinhood.data.database.NewsRoomDatabase;
 import it.unimib.livinhood.data.database.PostRoomDatabase;
-import it.unimib.livinhood.data.repository.news.INewsRepositoryWithLiveData;
-import it.unimib.livinhood.data.repository.news.NewsRepositoryWithLiveData;
 import it.unimib.livinhood.data.repository.point_of_interest.IPointOfInterestRepositoryWithLiveData;
 import it.unimib.livinhood.data.repository.point_of_interest.PointOfInterestRepositoryWithLiveData;
 import it.unimib.livinhood.data.repository.post.IPostRepositoryWithLiveData;
@@ -17,13 +14,7 @@ import it.unimib.livinhood.data.repository.user.IUserRepository;
 import it.unimib.livinhood.data.repository.user.UserRepository;
 import it.unimib.livinhood.data.repository.weather.IWeatherRepositoryWithLiveData;
 import it.unimib.livinhood.data.repository.weather.WeatherRepositoryWithLiveData;
-import it.unimib.livinhood.data.service.NewsApiService;
 import it.unimib.livinhood.data.service.WeatherApiService;
-import it.unimib.livinhood.data.source.news.BaseNewsLocalDataSource;
-import it.unimib.livinhood.data.source.news.BaseNewsRemoteDataSource;
-import it.unimib.livinhood.data.source.news.NewsLocalDataSource;
-import it.unimib.livinhood.data.source.news.NewsMockRemoteDataSource;
-import it.unimib.livinhood.data.source.news.NewsRemoteDataSource;
 import it.unimib.livinhood.data.source.point_of_interest.BasePointOfInterestLocalDataSource;
 import it.unimib.livinhood.data.source.point_of_interest.BasePointOfInterestRemoteDataSource;
 import it.unimib.livinhood.data.source.point_of_interest.PointOfInterestLocalDataSource;
@@ -82,20 +73,9 @@ public class ServiceLocator {
     }
 
     /**
-     * Returns an instance of NewsApiService class using Retrofit.
+     * Returns an instance of WeatherApiService class using Retrofit.
      *
-     * @return an instance of NewsApiService.
-     */
-    public NewsApiService getNewsApiService() {
-        Retrofit retrofit = new Retrofit.Builder().baseUrl(Constants.NEWS_API_BASE_URL).
-                addConverterFactory(GsonConverterFactory.create()).build();
-        return retrofit.create(NewsApiService.class);
-    }
-
-    /**
-     * Returns an instance of NewsApiService class using Retrofit.
-     *
-     * @return an instance of NewsApiService.
+     * @return an instance of WeatherApiService.
      */
     public WeatherApiService getWeatherApiService() {
         HttpLoggingInterceptor logging = new HttpLoggingInterceptor();
@@ -110,16 +90,6 @@ public class ServiceLocator {
     }
 
     /**
-     * Returns an instance of NewsRoomDatabase class to manage Room database.
-     *
-     * @param application Param for accessing the global application state.
-     * @return An instance of NewsRoomDatabase.
-     */
-    public NewsRoomDatabase getNewsDao(Application application) {
-        return NewsRoomDatabase.getDatabase(application);
-    }
-
-    /**
      * Returns an instance of PostRoomDatabase class to manage Room database.
      *
      * @param application Param for accessing the global application state.
@@ -130,43 +100,11 @@ public class ServiceLocator {
     }
 
     /**
-     * Returns an instance of INewsRepositoryWithLiveData.
+     * Returns an instance of IPostRepositoryWithLiveData.
      *
      * @param application Param for accessing the global application state.
      * @param debugMode   Param to establish if the application is run in debug mode.
-     * @return An instance of INewsRepositoryWithLiveData.
-     */
-    public INewsRepositoryWithLiveData getNewsRepository(Application application, boolean debugMode) {
-        BaseNewsRemoteDataSource newsRemoteDataSource;
-        BaseNewsLocalDataSource newsLocalDataSource;
-        SharedPreferencesUtil sharedPreferencesUtil = new SharedPreferencesUtil(application);
-        DataEncryptionUtil dataEncryptionUtil = new DataEncryptionUtil(application);
-
-        if (debugMode) {
-            JSONParserUtil jsonParserUtil = new JSONParserUtil(application);
-            newsRemoteDataSource =
-                    new NewsMockRemoteDataSource(jsonParserUtil, JSONParserUtil.JsonParserType.GSON);
-        } else {
-            newsRemoteDataSource =
-                    new NewsRemoteDataSource(application.getString(R.string.news_api_key));
-        }
-
-        newsLocalDataSource = new NewsLocalDataSource(getNewsDao(application),
-                sharedPreferencesUtil, dataEncryptionUtil);
-
-
-        /* quando viene richiesto un NewsRepository getNewsRepository(...), esso viene istanziato
-           con le 3 classi */
-        return new NewsRepositoryWithLiveData(newsRemoteDataSource,
-                newsLocalDataSource);
-    }
-
-    /**
-     * Returns an instance of INewsRepositoryWithLiveData.
-     *
-     * @param application Param for accessing the global application state.
-     * @param debugMode   Param to establish if the application is run in debug mode.
-     * @return An instance of INewsRepositoryWithLiveData.
+     * @return An instance of IPostRepositoryWithLiveData.
      */
     public IPostRepositoryWithLiveData getPostRepository(Application application, boolean debugMode) {
         BasePostRemoteDataSource postRemoteDataSource;
@@ -196,10 +134,10 @@ public class ServiceLocator {
     }
 
     /**
-     * Returns an instance of INewsRepositoryWithLiveData.
+     * Returns an instance of IPostUserRepositoryWithLiveData.
      *
      * @param application Param for accessing the global application state.
-     * @return An instance of INewsRepositoryWithLiveData.
+     * @return An instance of IPostUserRepositoryWithLiveData.
      */
     public IPostUserRepositoryWithLiveData getPostUserRepository(Application application) {
         BasePostUserRemoteDataSource postRemoteDataSource;
@@ -219,10 +157,10 @@ public class ServiceLocator {
     }
 
     /**
-     * Returns an instance of INewsRepositoryWithLiveData.
+     * Returns an instance of IPointOfInterestRepositoryWithLiveData.
      *
      * @param application Param for accessing the global application state.
-     * @return An instance of INewsRepositoryWithLiveData.
+     * @return An instance of IPointOfInterestRepositoryWithLiveData.
      */
     public IPointOfInterestRepositoryWithLiveData getPointOfInterestRepository(Application application) {
         BasePointOfInterestRemoteDataSource pointOfInterestRemoteDataSource;
@@ -258,19 +196,15 @@ public class ServiceLocator {
 
         DataEncryptionUtil dataEncryptionUtil = new DataEncryptionUtil(application);
 
-        BaseNewsLocalDataSource newsLocalDataSource =
-                new NewsLocalDataSource(getNewsDao(application), sharedPreferencesUtil,
-                        dataEncryptionUtil);
-
         return new UserRepository(userRemoteAuthenticationDataSource,
-                userDataRemoteDataSource, newsLocalDataSource);
+                userDataRemoteDataSource);
     }
 
     /**
-     * Returns an instance of INewsRepositoryWithLiveData.
+     * Returns an instance of IWeatherRepositoryWithLiveData.
      *
      * @param application Param for accessing the global application state.
-     * @return An instance of INewsRepositoryWithLiveData.
+     * @return An instance of IWeatherRepositoryWithLiveData.
      */
     public IWeatherRepositoryWithLiveData getWeatherRepository(Application application) {
         BaseWeatherRemoteDataSource weatherRemoteDataSource;

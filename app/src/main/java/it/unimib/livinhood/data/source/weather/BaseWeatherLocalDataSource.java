@@ -1,11 +1,5 @@
 package it.unimib.livinhood.data.source.weather;
 
-import java.util.List;
-
-import it.unimib.livinhood.data.source.news.NewsCallback;
-import it.unimib.livinhood.model.news.News;
-import it.unimib.livinhood.model.news.NewsApiResponse;
-import it.unimib.livinhood.model.weather.Weather;
 import it.unimib.livinhood.model.weather.WeatherApiResponse;
 
 /**

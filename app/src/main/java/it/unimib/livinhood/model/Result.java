@@ -1,6 +1,5 @@
 package it.unimib.livinhood.model;
 
-import it.unimib.livinhood.model.news.NewsResponse;
 import it.unimib.livinhood.model.point_of_interest.PointOfInterestResponse;
 import it.unimib.livinhood.model.post.PostResponse;
 import it.unimib.livinhood.model.post_user.PostUserResponse;
@@ -21,26 +20,10 @@ public abstract class Result {
 
     // controllo se è istanza di Success o Error
     public boolean isSuccess() {
-        if (this instanceof NewsResponseSuccess || this instanceof PointOfInterestResponseSuccess || this instanceof PostResponseSuccess || this instanceof PostUserResponseSuccess || this instanceof UserResponseSuccess || this instanceof WeatherResponseSuccess) {
+        if (this instanceof PointOfInterestResponseSuccess || this instanceof PostResponseSuccess || this instanceof PostUserResponseSuccess || this instanceof UserResponseSuccess || this instanceof WeatherResponseSuccess) {
             return true;
         } else {
             return false;
-        }
-    }
-
-    /**
-     * Class that represents a successful action during the interaction
-     * with a Web Service or a local database.
-     */
-    public static final class NewsResponseSuccess extends Result {
-        private final NewsResponse newsResponse;
-
-        public NewsResponseSuccess(NewsResponse newsResponse) {
-            this.newsResponse = newsResponse;
-        }
-
-        public NewsResponse getData() {
-            return newsResponse;
         }
     }
 

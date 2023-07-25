@@ -22,10 +22,7 @@ import java.util.Date;
 import java.util.List;
 
 import it.unimib.livinhood.data.service.WeatherApiService;
-import it.unimib.livinhood.model.news.NewsApiResponse;
 import it.unimib.livinhood.model.weather.Weather;
-import it.unimib.livinhood.model.weather.WeatherApiResponse;
-import it.unimib.livinhood.ui.main.PostUserViewModel;
 import it.unimib.livinhood.util.ServiceLocator;
 import it.unimib.livinhood.util.WeatherParser;
 import okhttp3.ResponseBody;

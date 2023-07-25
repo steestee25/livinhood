@@ -5,7 +5,6 @@ import android.util.Log;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 
-import it.unimib.livinhood.data.repository.news.INewsRepositoryWithLiveData;
 import it.unimib.livinhood.data.repository.weather.IWeatherRepositoryWithLiveData;
 import it.unimib.livinhood.model.Result;
 

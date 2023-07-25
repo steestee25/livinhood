@@ -1,7 +1,5 @@
 package it.unimib.livinhood.data.source.weather;
 
-import it.unimib.livinhood.data.source.news.NewsCallback;
-
 /**
  * Base class to get news from a remote source.
  */

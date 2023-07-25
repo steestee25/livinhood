@@ -4,7 +4,6 @@ import androidx.annotation.NonNull;
 import androidx.lifecycle.ViewModel;
 import androidx.lifecycle.ViewModelProvider;
 
-import it.unimib.livinhood.data.repository.news.INewsRepositoryWithLiveData;
 import it.unimib.livinhood.data.repository.weather.IWeatherRepositoryWithLiveData;
 
 /**
