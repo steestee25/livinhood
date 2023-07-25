@@ -183,46 +183,88 @@ public class DiscoverFragment extends Fragment implements OnMapReadyCallback {
         searchView = view.findViewById(R.id.search_view);
 
         String finalLastUpdate = lastUpdate;
+        String query = "tmp";
+        pointOfInterestViewModel.getPointOfInterest(query, Long.parseLong(finalLastUpdate)).observe(getViewLifecycleOwner(), result -> {
+            if (result != null) {
+                if (result.isSuccess()) {
 
-        searchView.setOnTouchListener(new View.OnTouchListener() {
-            @Override
-            public boolean onTouch(View view, MotionEvent motionEvent) {
-                String query = searchView.getText().toString();
-                pointOfInterestViewModel.getPointOfInterest(query, Long.parseLong(finalLastUpdate)).observe(getViewLifecycleOwner(), result -> {
-                    if (result != null) {
-                        if (result.isSuccess()) {
-
-                            PointOfInterestResponse pointOfInterestResponse = ((Result.PointOfInterestResponseSuccess) result).getData();
-                            List<PointOfInterest> fetchedPost = pointOfInterestResponse.getPointOfInterestList();
+                    PointOfInterestResponse pointOfInterestResponse = ((Result.PointOfInterestResponseSuccess) result).getData();
+                    List<PointOfInterest> fetchedPost = pointOfInterestResponse.getPointOfInterestList();
 
 //                                        Log.d(TAG, "POILIST: " + fetchedPost);
 
-                            pointOfInterestList.clear();
+                    pointOfInterestList.clear();
 //                                        pointOfInterestList.addAll(((Result.PointOfInterestResponseSuccess) result).getData().getPointOfInterestList());
-                            pointOfInterestList.addAll(fetchedPost);
-                            adapter.notifyDataSetChanged();
-                            if (isFirstLoading) {
-                                sharedPreferencesUtil.writeBooleanData(Constants.SHARED_PREFERENCES_FILE_NAME,
-                                        Constants.SHARED_PREFERENCES_FIRST_LOADING, false);
-                            }
-                            Log.d(TAG, "POI LIST: " + pointOfInterestList);
-                            if (pointOfInterestList.isEmpty()) {
+                    pointOfInterestList.addAll(fetchedPost);
+                    adapter.notifyDataSetChanged();
+                    if (isFirstLoading) {
+                        sharedPreferencesUtil.writeBooleanData(Constants.SHARED_PREFERENCES_FILE_NAME,
+                                Constants.SHARED_PREFERENCES_FIRST_LOADING, false);
+                    }
+                    Log.d(TAG, "POI LIST: " + pointOfInterestList);
+                    if (pointOfInterestList.isEmpty()) {
 //                                            cardViewNoPost.setVisibility(View.VISIBLE);
 //                                            cardViewRecyclerView.setVisibility(View.GONE);
-                            }
-                        } else {
-                            ErrorMessagesUtil errorMessagesUtil =
-                                    new ErrorMessagesUtil(requireActivity().getApplication());
-                            Snackbar.make(view, errorMessagesUtil.
-                                            getErrorMessage(((Result.Error) result).getMessage()),
-                                    Snackbar.LENGTH_SHORT).show();
-                        }
-//                progressBar.setVisibility(View.GONE);
                     }
-                });
-                return false;
+                } else {
+                    ErrorMessagesUtil errorMessagesUtil =
+                            new ErrorMessagesUtil(requireActivity().getApplication());
+                    Snackbar.make(view, errorMessagesUtil.
+                                    getErrorMessage(((Result.Error) result).getMessage()),
+                            Snackbar.LENGTH_SHORT).show();
+                }
+//                progressBar.setVisibility(View.GONE);
             }
         });
+
+
+        /*searchView.setOnTouchListener(new View.OnTouchListener() {
+            @Override
+            public boolean onTouch(View view, MotionEvent motionEvent) {
+                String query = searchView.getText().toString();
+
+                return false;
+            }
+        });*/
+
+        List<PointOfInterest> pointOfInterestListTmp = new ArrayList<>();
+
+
+        searchView
+                .getEditText()
+                .setOnEditorActionListener(
+                        (v, actionId, event) -> {
+                            String querySearchView = searchView.getText().toString();
+
+                            Log.d(TAG, "SEARCH: " + querySearchView);
+
+                            List<PointOfInterest> filteredList = new ArrayList<>();
+                            for (PointOfInterest poi : pointOfInterestList) {
+                                if (poi.getName().toLowerCase().contains(querySearchView.toLowerCase())) {
+                                    Log.d(TAG, "DENTRO IF: " + poi);
+                                    filteredList.add(poi);
+                                }
+                            }
+
+                            if (pointOfInterestListTmp.size() == 0 || (pointOfInterestListTmp.size()<pointOfInterestList.size())) {
+                                pointOfInterestListTmp.clear();
+                                pointOfInterestListTmp.addAll(pointOfInterestList);
+                            }
+
+                            if (querySearchView.equals("")){
+                                Log.d(TAG, "VUOTO: " + pointOfInterestListTmp);
+                                pointOfInterestList.clear();
+                                pointOfInterestList.addAll(pointOfInterestListTmp);
+                                Log.d(TAG, "VUOTO: " + pointOfInterestList);
+                            }else {
+
+                                pointOfInterestList.clear();
+                                pointOfInterestList.addAll(filteredList);
+                            }
+                            adapter.notifyDataSetChanged();
+
+                            return false;
+                        });
 
 
         postViewModelMap.getAllPostLiveData().observe(getViewLifecycleOwner(),
