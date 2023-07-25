@@ -115,17 +115,17 @@ public class SettingsFragment extends Fragment {
         // TODO sistemare impostare fragment corretto a cui navigare
 
         fragmentSettingsBinding.cardviewAccount.setOnClickListener(v -> {
-            userViewModel.logout().observe(getViewLifecycleOwner(), result -> {
+            /*userViewModel.logout().observe(getViewLifecycleOwner(), result -> {
                 if (result.isSuccess()) {
-                    /*Navigation.findNavController(view).navigate(
-                            R.id.action_settingsFragment2_to_manageAccountFragment);*/
+                    *//*Navigation.findNavController(view).navigate(
+                            R.id.action_settingsFragment2_to_manageAccountFragment);*//*
 
                 } else {
                     Snackbar.make(view,
                             requireActivity().getString(R.string.unexpected_error),
                             Snackbar.LENGTH_SHORT).show();
                 }
-            });
+            });*/
         });
 
         fragmentSettingsBinding.cardviewPublishedPosts.setOnClickListener(v -> {
@@ -135,34 +135,34 @@ public class SettingsFragment extends Fragment {
         });
 
         fragmentSettingsBinding.cardviewFavoritePosts.setOnClickListener(v -> {
-            userViewModel.logout().observe(getViewLifecycleOwner(), result -> {
+           /* userViewModel.logout().observe(getViewLifecycleOwner(), result -> {
                 if (result.isSuccess()) {
-                    /*Navigation.findNavController(view).navigate(
-                            R.id.action_settingsFragment2_to_addReportFragment);*/
+                    *//*Navigation.findNavController(view).navigate(
+                            R.id.action_settingsFragment2_to_addReportFragment);*//*
                 } else {
                     Snackbar.make(view,
                             requireActivity().getString(R.string.unexpected_error),
                             Snackbar.LENGTH_SHORT).show();
                 }
-            });
+            });*/
         });
 
         fragmentSettingsBinding.cardviewVisitedPlaces.setOnClickListener(v -> {
-            userViewModel.logout().observe(getViewLifecycleOwner(), result -> {
+           /* userViewModel.logout().observe(getViewLifecycleOwner(), result -> {
                 if (result.isSuccess()) {
-                    /*Navigation.findNavController(view).navigate(
-                            R.id.action_settingsFragment2_to_addReportFragment);*/
+                    *//*Navigation.findNavController(view).navigate(
+                            R.id.action_settingsFragment2_to_addReportFragment);*//*
 
                 } else {
                     Snackbar.make(view,
                             requireActivity().getString(R.string.unexpected_error),
                             Snackbar.LENGTH_SHORT).show();
                 }
-            });
+            });*/
         });
 
         fragmentSettingsBinding.cardviewReports.setOnClickListener(v -> {
-            userViewModel.logout().observe(getViewLifecycleOwner(), result -> {
+            /*userViewModel.logout().observe(getViewLifecycleOwner(), result -> {
                 if (result.isSuccess()) {
                     Navigation.findNavController(view).navigate(
                             R.id.action_settingsFragment2_to_addReportFragment);
@@ -172,20 +172,21 @@ public class SettingsFragment extends Fragment {
                             requireActivity().getString(R.string.unexpected_error),
                             Snackbar.LENGTH_SHORT).show();
                 }
-            });
+            });*/
         });
 
-        fragmentSettingsBinding.cardviewLogout.setOnClickListener(v -> userViewModel.logout().observe(getViewLifecycleOwner(), result -> {
-            if (result.isSuccess()) {
-                Navigation.findNavController(view).navigate(
-                        R.id.action_settingsFragment2_to_welcomeActivity);
+        fragmentSettingsBinding.cardviewLogout.setOnClickListener(v ->
+                userViewModel.logout().observe(getViewLifecycleOwner(), result -> {
+                    if (result.isSuccess()) {
+                        Navigation.findNavController(view).navigate(
+                                R.id.action_settingsFragment2_to_welcomeActivity);
 
-            } else {
-                Snackbar.make(view,
-                        requireActivity().getString(R.string.unexpected_error),
-                        Snackbar.LENGTH_SHORT).show();
-            }
-        }));
+                    } else {
+                        Snackbar.make(view,
+                                requireActivity().getString(R.string.unexpected_error),
+                                Snackbar.LENGTH_SHORT).show();
+                    }
+                }));
 
         NavBackStackEntry navBackStackEntry = Navigation.
                 findNavController(view).getPreviousBackStackEntry();

@@ -11,20 +11,25 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+import it.unimib.livinhood.data.source.post.BasePostLocalDataSource;
+import it.unimib.livinhood.data.source.post.PostCallback;
 import it.unimib.livinhood.data.source.user.BaseUserAuthenticationRemoteDataSource;
 import it.unimib.livinhood.data.source.user.BaseUserDataRemoteDataSource;
+import it.unimib.livinhood.model.Post;
 import it.unimib.livinhood.model.Result;
+import it.unimib.livinhood.model.post.PostApiResponse;
 import it.unimib.livinhood.model.user.User;
 
 /**
  * Repository class to get the user information.
  */
-public class UserRepository implements IUserRepository, UserResponseCallback {
+public class UserRepository implements IUserRepository, UserResponseCallback, PostCallback {
 
     private static final String TAG = UserRepository.class.getSimpleName();
 
     private final BaseUserAuthenticationRemoteDataSource userRemoteDataSource;
     private final BaseUserDataRemoteDataSource userDataRemoteDataSource;
+    private final BasePostLocalDataSource postLocalDataSource;
     private final MutableLiveData<Result> userMutableLiveData;
     private final MutableLiveData<Result> userFavoriteNewsMutableLiveData;
     private final MutableLiveData<Result> userPreferencesMutableLiveData;
@@ -33,9 +38,11 @@ public class UserRepository implements IUserRepository, UserResponseCallback {
 
     // i parametri sono le classi che può usare come sorgenti
     public UserRepository(BaseUserAuthenticationRemoteDataSource userRemoteDataSource,
-                          BaseUserDataRemoteDataSource userDataRemoteDataSource) {
+                          BaseUserDataRemoteDataSource userDataRemoteDataSource,
+                          BasePostLocalDataSource postLocalDataSource) {
         this.userRemoteDataSource = userRemoteDataSource;
         this.userDataRemoteDataSource = userDataRemoteDataSource;
+        this.postLocalDataSource = postLocalDataSource;
         this.userMutableLiveData = new MutableLiveData<>();
         this.userPreferencesMutableLiveData = new MutableLiveData<>();
         this.userPOIMutableLiveData = new MutableLiveData<Boolean>();
@@ -43,6 +50,8 @@ public class UserRepository implements IUserRepository, UserResponseCallback {
         this.userFavoriteNewsMutableLiveData = new MutableLiveData<>();
         this.userRemoteDataSource.setUserResponseCallback(this);
         this.userDataRemoteDataSource.setUserResponseCallback(this);
+        this.postLocalDataSource.setPostCallback(this);
+
     }
 
     @Override
@@ -182,7 +191,84 @@ public class UserRepository implements IUserRepository, UserResponseCallback {
 
     @Override
     public void onSuccessLogout() {
+        postLocalDataSource.deleteAll();
+    }
+
+
+    /* PostCallback methods */
+    @Override
+    public void onSuccessFromRemote(PostApiResponse postApiResponse, long lastUpdate) {
 
     }
 
+    @Override
+    public void onSuccessFromRemote(List<Post> postList) {
+
+    }
+
+    @Override
+    public void onSuccessFromRemoteDiscoverPost(PostApiResponse postApiResponse, long lastUpdate) {
+
+    }
+
+    @Override
+    public void onSuccessFromRemoteDiscoverPost(List<Post> postList) {
+
+    }
+
+    @Override
+    public void onFailureFromRemoteDiscoverPost(Exception exception) {
+
+    }
+
+    @Override
+    public void onSuccessFromRemoteAllPost(List<Post> postList) {
+
+    }
+
+    @Override
+    public void onFailureFromRemoteAllPost(Exception exception) {
+
+    }
+
+    @Override
+    public void onFailureFromRemote(Exception exception) {
+
+    }
+
+    @Override
+    public void onSuccessFromLocal(PostApiResponse postApiResponse) {
+
+    }
+
+    @Override
+    public void onFailureFromLocal(Exception exception) {
+
+    }
+
+    @Override
+    public void onSuccessFromCloudReading(List<Post> postList) {
+
+    }
+
+    @Override
+    public void onSuccessFromCloudWriting(Post post) {
+
+    }
+
+    @Override
+    public void onFailureFromCloud(Exception exception) {
+
+    }
+
+    @Override
+    public void onSuccessSynchronization() {
+
+    }
+
+    @Override
+    public void onSuccessDeletion() {
+        Result.UserResponseSuccess result = new Result.UserResponseSuccess(null);
+        userMutableLiveData.postValue(result);
+    }
 }

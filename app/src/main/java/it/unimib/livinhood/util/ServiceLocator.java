@@ -196,8 +196,12 @@ public class ServiceLocator {
 
         DataEncryptionUtil dataEncryptionUtil = new DataEncryptionUtil(application);
 
+        BasePostLocalDataSource postLocalDataSource =
+                new PostLocalDataSource(getPostDao(application), sharedPreferencesUtil,
+                        dataEncryptionUtil);
+
         return new UserRepository(userRemoteAuthenticationDataSource,
-                userDataRemoteDataSource);
+                userDataRemoteDataSource, postLocalDataSource);
     }
 
     /**
