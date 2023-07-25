@@ -205,7 +205,6 @@ public class AddPoiFragment extends AddContentFragment {
 
                 poiFirestore.put("poiAuthorUsername", getAuthorUsername());
 
-                // TODO mettere osservatore che fa tornare ad accountFragment se operazione è andata a buon fine
                 userViewModel.userUploadPOI(poiFirestore, chosenImage).observe(getViewLifecycleOwner(), result -> {
                     if (result) {
                         Navigation.findNavController(view).navigate(

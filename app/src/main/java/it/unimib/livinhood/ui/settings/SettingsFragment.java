@@ -112,7 +112,6 @@ public class SettingsFragment extends Fragment {
             }
         }, getViewLifecycleOwner(), Lifecycle.State.RESUMED);
 
-        // TODO sistemare impostare fragment corretto a cui navigare
 
         fragmentSettingsBinding.cardviewAccount.setOnClickListener(v -> {
             /*userViewModel.logout().observe(getViewLifecycleOwner(), result -> {

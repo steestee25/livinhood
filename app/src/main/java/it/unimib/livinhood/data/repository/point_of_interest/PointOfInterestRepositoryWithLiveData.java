@@ -51,7 +51,6 @@ public class PointOfInterestRepositoryWithLiveData implements IPointOfInterestRe
         this.pointOfInterestLocalDataSource = pointOfInterestLocalDataSource;
         // le DataSource settano la callback con il repository che mi ritrovo
 
-        // TODO sistemare
         this.pointOfInterestRemoteDataSource.setPointOfInterestCallback(this);
         this.pointOfInterestLocalDataSource.setPointOfInterestCallback(this);
     }

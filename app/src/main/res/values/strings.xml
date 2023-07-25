@@ -153,7 +153,6 @@
     <string name="settings">Settings</string>
 
     <!-- Miscellaneous -->
-    <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment" translatable="false">Hello blank fragment</string>
     <string name="frase_tmp" translatable="false">Lorem Ipsum</string>
     <string name="delete">Delete</string>

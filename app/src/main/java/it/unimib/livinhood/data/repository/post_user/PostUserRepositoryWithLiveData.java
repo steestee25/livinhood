@@ -51,7 +51,6 @@ public class PostUserRepositoryWithLiveData implements IPostUserRepositoryWithLi
         this.postUserLocalDataSource = postLocalDataSource;
         // le DataSource settano la callback con il repository che mi ritrovo
 
-        // TODO sistemare
         this.postUserRemoteDataSource.setPostCallback(this);
         this.postUserLocalDataSource.setPostCallback(this);
     }
@@ -63,17 +62,14 @@ public class PostUserRepositoryWithLiveData implements IPostUserRepositoryWithLi
         // It gets the post from the Web Service if the last download
         // of the post has been performed more than FRESH_TIMEOUT value ago
         if (currentTime - lastUpdate > FRESH_TIMEOUT) {
-            // TODO passare userid
             postUserRemoteDataSource.getPostUser(user);
         } else {
-            // TODO controllare se devo passare userid
             postUserLocalDataSource.getPost();
         }
         return allPostUserMutableLiveData;
     }
 
     public void fetchPostUser(String user, int page) {
-        // TODO passare userid
 //        postRemoteDataSource.getPostUser(country, page);
     }
 

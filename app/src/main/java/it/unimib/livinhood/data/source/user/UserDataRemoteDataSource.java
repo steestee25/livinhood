@@ -111,7 +111,6 @@ public class UserDataRemoteDataSource extends BaseUserDataRemoteDataSource {
         collectionName = "pointOfInterests";
 
         // upload image of the pointOfInterest
-        // TODO mettere observer che ottiene link alla immagine
         imageUrl = uploadImage(chosenImage, collectionName);
 
         // Add a new document with a generated ID
@@ -120,7 +119,6 @@ public class UserDataRemoteDataSource extends BaseUserDataRemoteDataSource {
         poiFirestore.put("image", imageUrl);
         poiFirestore.put("poiId", newPOIRef.getId());
 
-        // TODO controllare se esiste già poi uguale (controllare se coordinate area sono le stesse) e ritornare oggetto/risultato
 
         newPOIRef.set(poiFirestore)
                 .addOnSuccessListener(aVoid -> userResponseCallback.onSuccessFromUploadingUserPOI(true))
@@ -132,7 +130,6 @@ public class UserDataRemoteDataSource extends BaseUserDataRemoteDataSource {
         collectionName = "posts";
 
         // upload image of the pointOfInterest
-        // TODO mettere observer che ottiene link alla immagine
         imageUrl = uploadImage(chosenImage, collectionName);
 
         // Add a new document with a generated ID
@@ -141,8 +138,6 @@ public class UserDataRemoteDataSource extends BaseUserDataRemoteDataSource {
         postFirestore.put("image", imageUrl);
         postFirestore.put("postId", newPostRef.getId());
 
-        // TODO controllare se esiste già post uguale (controllare se coordinate area sono le stesse) e ritornare oggetto/risultato
-        // TODO ottenere POI relativo al post
 
         newPostRef.set(postFirestore)
                 .addOnSuccessListener(aVoid -> userResponseCallback.onSuccessFromUploadingUserPost(true))
@@ -172,7 +167,6 @@ public class UserDataRemoteDataSource extends BaseUserDataRemoteDataSource {
         }).addOnSuccessListener(taskSnapshot -> isUploaded.set(true));
 
         String tmp = "https://firebasestorage.googleapis.com/v0/b/livinhood-e6dab.appspot.com/o/" + collectionName + "%2F" + imageId + ".jpg?alt=media&token=210e6820-cf72-4e32-a241-d52d1c3bf123";
-        // TODO implementare controllo
         return tmp;
     }
 
@@ -217,7 +211,6 @@ public class UserDataRemoteDataSource extends BaseUserDataRemoteDataSource {
 
     @Override
     public void saveUserPreferences(String favoriteCountry, Set<String> favoriteTopics, String idToken) {
-        //TODO Add listeners to manage error cases
 
         // con SHARED_PREFERENCES_COUNTRY_OF_INTEREST indico il nome da dare alla collection su firebase
         databaseReference.child(FIREBASE_USERS_COLLECTION).child(idToken).

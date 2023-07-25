@@ -145,7 +145,6 @@ public class UserRepository implements IUserRepository, UserResponseCallback, Po
 
     @Override
     public void onSuccessFromRemoteDatabase(User user) {
-        // TODO sistemare soluzione temporanea
         Map<String, Object> userFirestore = new HashMap<>();
         userFirestore.put("email", user.getEmail());
         userFirestore.put("username", user.getUsername());

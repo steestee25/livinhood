@@ -168,7 +168,6 @@ public class HomeFragment extends Fragment {
                 new PostRecyclerViewAdapter.OnItemClickListener() {
                     @Override
                     public void onPostItemClick(Post post) {
-                        // TODO HOME
                         HomeFragmentDirections.ActionFragmentHomeToPostDetailFragment action =
                                 HomeFragmentDirections.actionFragmentHomeToPostDetailFragment(post);
                         Navigation.findNavController(view).navigate(action);

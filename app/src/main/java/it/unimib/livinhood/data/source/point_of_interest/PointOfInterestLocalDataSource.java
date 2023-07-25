@@ -41,7 +41,6 @@ public class PointOfInterestLocalDataSource extends BasePointOfInterestLocalData
     @Override
     public void getPointOfInterest() {
         PostRoomDatabase.databaseWriteExecutor.execute(() -> {
-            //TODO Fix this instruction
             PointOfInterestApiResponse pointOfInterestApiResponse = new PointOfInterestApiResponse();
             pointOfInterestApiResponse.setPointOfInterestList(pointOfInterestDao.getAll());
             pointOfInterestCallback.onSuccessFromLocal(pointOfInterestApiResponse);

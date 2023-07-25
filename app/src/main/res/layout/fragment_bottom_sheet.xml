@@ -37,7 +37,6 @@
             android:layout_height="match_parent"
             android:orientation="horizontal">
 
-            <!-- TODO rendere responsive i 340dp-->
             <TextView
                 android:id="@+id/text_add_poi"
                 android:layout_width="340dp"
@@ -76,7 +75,6 @@
             android:layout_height="match_parent"
             android:orientation="horizontal">
 
-            <!-- TODO rendere responsive i 340dp-->
             <TextView
                 android:id="@+id/text_add_post"
                 android:layout_width="340dp"
@@ -114,7 +112,6 @@
             android:layout_height="match_parent"
             android:orientation="horizontal">
 
-            <!-- TODO rendere responsive i 340dp-->
             <TextView
                 android:id="@+id/text_add_report"
                 android:layout_width="340dp"

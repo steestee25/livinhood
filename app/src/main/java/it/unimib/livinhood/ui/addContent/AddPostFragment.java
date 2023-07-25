@@ -204,7 +204,6 @@ public class AddPostFragment extends AddContentFragment {
 
             postFirestore.put("postAuthorUsername", getAuthorUsername());
 
-            // TODO mettere osservatore che fa tornare ad accountFragment se operazione è andata a buon fine
             userViewModel.userUploadPost(postFirestore, chosenImage).observe(getViewLifecycleOwner(), result -> {
                 if (result) {
                     Navigation.findNavController(view).navigate(

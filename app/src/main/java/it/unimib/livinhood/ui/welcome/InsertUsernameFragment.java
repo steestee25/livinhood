@@ -78,7 +78,6 @@ public class InsertUsernameFragment extends Fragment {
 
         final TextInputEditText textUsername = view.findViewById(R.id.text_input_edit_text_username);
 
-        // TODO impostare i controlli sullo username
         buttonNext.setOnClickListener(v -> {
             Log.d(TAG, textUsername.getText().toString().trim());
 

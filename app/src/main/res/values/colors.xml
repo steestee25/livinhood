@@ -63,6 +63,5 @@
 
 
     <!-- extra color: not contained in the original palette -->
-    <!-- TODO inserire colore nel tema per differenziarlo tra light e darkv -->
     <color name="md_theme_bottom_sheet_separator">#c9c9c9</color>
 </resources>

@@ -120,12 +120,10 @@ public class UserViewModel extends ViewModel {
     }
 
     public void addPoi(Map<String, Object> poiFirestore, ImageView chosenImage) {
-        // TODO aggiungere controlli se necessari
         userPOIMutableLiveData = userRepository.userUploadPOI(poiFirestore, chosenImage);
     }
 
     public void addPost(Map<String, Object> postFirestore, ImageView chosenImage) {
-        // TODO aggiungere controlli se necessari
         userPostMutableLiveData = userRepository.userUploadPost(postFirestore, chosenImage);
     }
 

@@ -44,7 +44,6 @@ public class PostUserLocalDataSource extends BasePostUserLocalDataSource {
     @Override
     public void getPost() {
         PostRoomDatabase.databaseWriteExecutor.execute(() -> {
-            //TODO Fix this instruction
             PostUserApiResponse postUserApiResponse = new PostUserApiResponse();
             postUserApiResponse.setPostList(postUserDao.getAll());
             postUserCallback.onSuccessFromLocal(postUserApiResponse);
@@ -65,7 +64,6 @@ public class PostUserLocalDataSource extends BasePostUserLocalDataSource {
                 }
             } else {
                 // When the user deleted all favorite news from remote
-                //TODO Check if it works fine and there are not drawbacks
                 List<PostUser> allPost = postUserDao.getAll();
                 for (PostUser n : allPost) {
                     n.setSynchronized(false);

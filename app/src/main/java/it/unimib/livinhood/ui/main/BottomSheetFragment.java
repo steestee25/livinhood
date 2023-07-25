@@ -75,7 +75,6 @@ public class BottomSheetFragment extends BottomSheetDialogFragment {
             dismiss();
         });
 
-        // TODO verificare se conviene usare live data per comunicare click
         cardViewAddPost = view.findViewById(R.id.cardview_bottom_sheet_add_post);
         cardViewAddPost.setOnClickListener(v -> {
             NavHostFragment.findNavController(this).navigate(R.id.action_fragment_account_to_addPostFragment);

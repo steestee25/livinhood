@@ -44,7 +44,6 @@ public class PostLocalDataSource extends BasePostLocalDataSource {
     @Override
     public void getPost() {
         PostRoomDatabase.databaseWriteExecutor.execute(() -> {
-            //TODO Fix this instruction
             PostApiResponse postApiResponse = new PostApiResponse();
             postApiResponse.setPostList(postDao.getAll());
             postCallback.onSuccessFromLocal(postApiResponse);
