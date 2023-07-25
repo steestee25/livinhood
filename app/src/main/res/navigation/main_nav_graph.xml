@@ -69,6 +69,9 @@
         <action
             android:id="@+id/action_settingsFragment2_to_manageAccountFragment"
             app:destination="@id/manageAccountFragment" />
+        <action
+            android:id="@+id/action_settingsFragment2_to_publishedPostsFragment"
+            app:destination="@id/publishedPostsFragment" />
     </fragment>
     <fragment
         android:id="@+id/searchHoodFragment"
@@ -119,6 +122,10 @@
             android:name="post"
             app:argType="it.unimib.livinhood.model.Post" />
     </fragment>
+    <fragment
+        android:id="@+id/publishedPostsFragment"
+        android:name="it.unimib.livinhood.ui.settings.PublishedPostsFragment"
+        android:label="@string/published_posts" />
 
 </navigation>
 
