@@ -17,6 +17,7 @@ public class UserViewModel extends ViewModel {
 
     private final IUserRepository userRepository;
     private MutableLiveData<Result> userMutableLiveData;
+    private MutableLiveData<Boolean> userForgotPasswordMutableLiveData;
     private MutableLiveData<Result> userPreferencesMutableLiveData;
     private MutableLiveData<Boolean> userPOIMutableLiveData;
     private MutableLiveData<Boolean> userPostMutableLiveData;
@@ -126,5 +127,14 @@ public class UserViewModel extends ViewModel {
     public void addPost(Map<String, Object> postFirestore, ImageView chosenImage) {
         // TODO aggiungere controlli se necessari
         userPostMutableLiveData = userRepository.userUploadPost(postFirestore, chosenImage);
+    }
+
+    public MutableLiveData<Boolean> sendEmailToRestorePassowrd(String email) {
+        sendEmail(email);
+        return userForgotPasswordMutableLiveData;
+    }
+
+    private void sendEmail(String email) {
+        userForgotPasswordMutableLiveData = userRepository.sendEmailToRestorePassowrd(email);
     }
 }

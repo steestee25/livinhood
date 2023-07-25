@@ -200,7 +200,7 @@ public class LoginFragment extends Fragment {
         final Button buttonLogin = view.findViewById(R.id.button_login);
         final Button buttonGoogleLogin = view.findViewById(R.id.button_google_login);
         final Button buttonRegister = view.findViewById(R.id.button_register);
-
+        final Button buttonForgotPassword = view.findViewById(R.id.button_forgot_password);
 
         dataEncryptionUtil = new DataEncryptionUtil(requireActivity().getApplication());
 
@@ -278,6 +278,10 @@ public class LoginFragment extends Fragment {
 
         buttonRegister.setOnClickListener(v ->
                 Navigation.findNavController(view).navigate(R.id.action_loginFragment_to_registerFragment));
+
+        buttonForgotPassword.setOnClickListener(v ->
+                Navigation.findNavController(view).navigate(R.id.action_loginFragment_to_forgotPasswordFragment));
+
     }
 
     @Override

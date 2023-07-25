@@ -32,6 +32,11 @@
     <string name="insert_username">Insert your username</string>
     <string name="username" translatable="false">Username</string>
 
+    <!-- ForgotPasswordFragment -->
+    <string name="insert_email">Insert your email</string>
+    <string name="email_reset">Check your inbox to reset your passsword. Then go home to login again.</string>
+    <string name="close">Close</string>
+
     <!-- Favorite places -->
     <string name="fav_places">Favorite places</string>
     <string name="city">City of interest</string>
@@ -139,6 +144,7 @@
 
     <!-- Button -->
     <string name="next">Next</string>
+    <string name="back">Back</string>
 
     <!-- Toolbar Home -->
     <string name="explore" translatable="false">Explore</string>

@@ -8,7 +8,7 @@
     <string name="new_account">Sei Nuovo?</string>
     <string name="register">Registrati</string>
     <string name="error_email">Inserisci un indirizzo email valido</string>
-    <string name="error_password">La password non può essere vuota</string>
+    <string name="error_password">Inserisci la tua mail</string>
     <string name="check_login_data_message">Controlla i dati inseriti</string>
     <string name="signup">Registrati</string>
     <string name="name">Nome</string>
@@ -38,11 +38,6 @@
     <string name="make_report">Segnala necessità manutezione quartiere</string>
     <string name="logout">Esci</string>
     <string name="weather">Meteo</string>
-    <string name="today">Oggi</string>
-    <string name="tuesday">Martedì</string>
-    <string name="wednesday">Mercoledì</string>
-    <string name="thursday">Giovedì</string>
-    <string name="friday">Venerdì</string>
     <string name="add_post">Aggiungi post</string>
     <string name="save_post">Salva post</string>
     <string name="add_image">Aggiungi immagine</string>
@@ -77,4 +72,8 @@
     <string name="no_connection">Meteo</string>
     <string name="report_description">Descrizione della segnalazione</string>
     <string name="report_title">Titolo della segnalazione</string>
+    <string name="insert_email">Inserisci la tua email</string>
+    <string name="back">Indietro</string>
+    <string name="email_reset">Controlla la casella di posta per impostare nuovamente la password</string>
+    <string name="close">Chiudi</string>
 </resources>

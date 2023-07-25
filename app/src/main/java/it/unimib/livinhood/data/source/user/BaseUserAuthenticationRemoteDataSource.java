@@ -21,4 +21,6 @@ public abstract class BaseUserAuthenticationRemoteDataSource {
     public abstract void signIn(String email, String password);
     // genera in automatica il profilo sul database
     public abstract void signInWithGoogle(String idToken);
+
+    public abstract void sendEmailToRestorePassowrd(String email);
 }

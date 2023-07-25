@@ -12,8 +12,10 @@ import androidx.annotation.NonNull;
 
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
+import com.google.firebase.auth.ActionCodeSettings;
 import com.google.firebase.auth.AuthCredential;
 import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseAuthException;
 import com.google.firebase.auth.FirebaseAuthInvalidCredentialsException;
 import com.google.firebase.auth.FirebaseAuthInvalidUserException;
 import com.google.firebase.auth.FirebaseAuthUserCollisionException;
@@ -160,6 +162,23 @@ public class UserAuthenticationRemoteDataSource extends BaseUserAuthenticationRe
                 }
             });
         }
+    }
+
+    @Override
+    public void sendEmailToRestorePassowrd(String email) {
+        // Genera il link di reset della password e invia l'email all'utente
+        firebaseAuth.sendPasswordResetEmail(email)
+                .addOnCompleteListener(new OnCompleteListener<Void>() {
+                    @Override
+                    public void onComplete(@NonNull Task<Void> task) {
+                        if (task.isSuccessful()) {
+                            Log.d("PasswordResetActivity", "Email inviata correttamente.");
+                            userResponseCallback.onSuccessFromSendingEmail(true);
+                        } else {
+                            Log.e("PasswordResetActivity", "Invio email fallito.", task.getException());
+                        }
+                    }
+                });
     }
 
     private String getErrorMessage(Exception exception) {

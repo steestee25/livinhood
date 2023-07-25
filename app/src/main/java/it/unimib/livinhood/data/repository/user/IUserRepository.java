@@ -26,4 +26,5 @@ public interface IUserRepository {
 
     void saveUserData(Map<String, Object> userFirestore);
 
+    MutableLiveData<Boolean> sendEmailToRestorePassowrd(String email);
 }

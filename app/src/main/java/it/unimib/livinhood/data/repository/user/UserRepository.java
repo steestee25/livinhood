@@ -31,6 +31,7 @@ public class UserRepository implements IUserRepository, UserResponseCallback, Po
     private final BaseUserDataRemoteDataSource userDataRemoteDataSource;
     private final BasePostLocalDataSource postLocalDataSource;
     private final MutableLiveData<Result> userMutableLiveData;
+    private final MutableLiveData<Boolean> userForgotPasswordMutableLiveData;
     private final MutableLiveData<Result> userFavoriteNewsMutableLiveData;
     private final MutableLiveData<Result> userPreferencesMutableLiveData;
     private final MutableLiveData<Boolean> userPOIMutableLiveData;
@@ -44,6 +45,7 @@ public class UserRepository implements IUserRepository, UserResponseCallback, Po
         this.userDataRemoteDataSource = userDataRemoteDataSource;
         this.postLocalDataSource = postLocalDataSource;
         this.userMutableLiveData = new MutableLiveData<>();
+        this.userForgotPasswordMutableLiveData = new MutableLiveData<>();
         this.userPreferencesMutableLiveData = new MutableLiveData<>();
         this.userPOIMutableLiveData = new MutableLiveData<Boolean>();
         this.userPostMutableLiveData = new MutableLiveData<Boolean>();
@@ -194,6 +196,16 @@ public class UserRepository implements IUserRepository, UserResponseCallback, Po
         postLocalDataSource.deleteAll();
     }
 
+    @Override
+    public void onSuccessFromSendingEmail(boolean hsaBeenSend) {
+        userForgotPasswordMutableLiveData.postValue(hsaBeenSend);
+    }
+
+    @Override
+    public MutableLiveData<Boolean> sendEmailToRestorePassowrd(String email) {
+        userRemoteDataSource.sendEmailToRestorePassowrd(email);
+        return userForgotPasswordMutableLiveData;
+    }
 
     /* PostCallback methods */
     @Override

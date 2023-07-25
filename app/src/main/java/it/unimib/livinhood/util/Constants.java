@@ -27,10 +27,6 @@ public class Constants {
     public static final String POST_API_TEST_JSON_FILE = "postapi-test.json";
 
     // Constants for NewsApi (https://newsapi.org)
-    public static final String NEWS_API_BASE_URL = "https://newsapi.org/v2/";
-
-
-    // Constants for NewsApi (https://newsapi.org)
     public static final String WEATHER_API_BASE_URL = "https://api.open-meteo.com/v1/";
 
     //Constants for open-meteo.com
@@ -45,9 +41,6 @@ public class Constants {
 
     //Constants for Firestore
     public static final String TOP_HEADLINES_ENDPOINT = "top-headlines";
-    public static final String TOP_HEADLINES_COUNTRY_PARAMETER = "country";
-    public static final String TOP_HEADLINES_PAGE_SIZE_PARAMETER = "pageSize";
-    public static final String TOP_HEADLINES_PAGE_PARAMETER = "page";
     public static final int TOP_HEADLINES_PAGE_SIZE_VALUE = 10;
 
     // Constants for refresh rate of posts

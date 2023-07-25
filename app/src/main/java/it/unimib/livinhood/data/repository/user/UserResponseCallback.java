@@ -16,4 +16,5 @@ public interface UserResponseCallback {
     void onFailureFromRemoteDatabase(String message);
     void onSuccessLogout();
 
+    void onSuccessFromSendingEmail(boolean hsaBeenSend);
 }
