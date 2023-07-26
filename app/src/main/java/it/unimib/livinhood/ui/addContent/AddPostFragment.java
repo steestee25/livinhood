@@ -212,7 +212,7 @@ public class AddPostFragment extends AddContentFragment {
                     userViewModel.userUploadPost(postFirestore, chosenImage).observe(getViewLifecycleOwner(), result -> {
                         if (result) {
                             Navigation.findNavController(view).navigate(R.id.fragment_account);
-                            Snackbar snackbar = Snackbar.make(v, R.string.poi_saved, Snackbar.LENGTH_INDEFINITE);
+                            Snackbar snackbar = Snackbar.make(v, R.string.post_saved, Snackbar.LENGTH_INDEFINITE);
                             snackbar.setAction(R.string.close, v1 -> {
                                 snackbar.dismiss(); // Chiudi lo Snackbar quando l'azione "Chiudi" viene premuta
                             });
