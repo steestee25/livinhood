@@ -4,6 +4,8 @@ import static it.unimib.livinhood.util.Constants.LAST_UPDATE;
 import static it.unimib.livinhood.util.Constants.SHARED_PREFERENCES_FILE_NAME;
 
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.Menu;
@@ -183,8 +185,7 @@ public class DiscoverFragment extends Fragment implements OnMapReadyCallback {
         searchView = view.findViewById(R.id.search_view);
 
         String finalLastUpdate = lastUpdate;
-        String query = "tmp";
-        pointOfInterestViewModel.getPointOfInterest(query, Long.parseLong(finalLastUpdate)).observe(getViewLifecycleOwner(), result -> {
+        pointOfInterestViewModel.getPointOfInterest(Long.parseLong(finalLastUpdate)).observe(getViewLifecycleOwner(), result -> {
             if (result != null) {
                 if (result.isSuccess()) {
 
@@ -218,54 +219,51 @@ public class DiscoverFragment extends Fragment implements OnMapReadyCallback {
         });
 
 
-        /*searchView.setOnTouchListener(new View.OnTouchListener() {
-            @Override
-            public boolean onTouch(View view, MotionEvent motionEvent) {
-                String query = searchView.getText().toString();
-
-                return false;
-            }
-        });*/
-
         List<PointOfInterest> pointOfInterestListTmp = new ArrayList<>();
 
+        searchView.getEditText().addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence charSequence, int i, int i1, int i2) {
+                // Non è necessario alcun codice qui.
+            }
 
-        searchView
-                .getEditText()
-                .setOnEditorActionListener(
-                        (v, actionId, event) -> {
-                            String querySearchView = searchView.getText().toString();
+            @Override
+            public void onTextChanged(CharSequence charSequence, int i, int i1, int i2) {
+                String querySearchView = searchView.getText().toString();
 
-                            Log.d(TAG, "SEARCH: " + querySearchView);
+                Log.d(TAG, "SEARCH: " + querySearchView);
 
-                            List<PointOfInterest> filteredList = new ArrayList<>();
-                            for (PointOfInterest poi : pointOfInterestList) {
-                                if (poi.getName().toLowerCase().contains(querySearchView.toLowerCase())) {
-                                    Log.d(TAG, "DENTRO IF: " + poi);
-                                    filteredList.add(poi);
-                                }
-                            }
+                List<PointOfInterest> filteredList = new ArrayList<>();
+                for (PointOfInterest poi : pointOfInterestList) {
+                    if (poi.getName().toLowerCase().contains(querySearchView.toLowerCase())) {
+                        Log.d(TAG, "DENTRO IF: " + poi);
+                        filteredList.add(poi);
+                    }
+                }
 
-                            if (pointOfInterestListTmp.size() == 0 || (pointOfInterestListTmp.size()<pointOfInterestList.size())) {
-                                pointOfInterestListTmp.clear();
-                                pointOfInterestListTmp.addAll(pointOfInterestList);
-                            }
+                if (pointOfInterestListTmp.size() == 0 || (pointOfInterestListTmp.size()<pointOfInterestList.size())) {
+                    pointOfInterestListTmp.clear();
+                    pointOfInterestListTmp.addAll(pointOfInterestList);
+                }
 
-                            if (querySearchView.equals("")){
-                                Log.d(TAG, "VUOTO: " + pointOfInterestListTmp);
-                                pointOfInterestList.clear();
-                                pointOfInterestList.addAll(pointOfInterestListTmp);
-                                Log.d(TAG, "VUOTO: " + pointOfInterestList);
-                            }else {
+                if (querySearchView.equals("")){
+                    Log.d(TAG, "VUOTO: " + pointOfInterestListTmp);
+                    pointOfInterestList.clear();
+                    pointOfInterestList.addAll(pointOfInterestListTmp);
+                    Log.d(TAG, "VUOTO: " + pointOfInterestList);
+                }else {
 
-                                pointOfInterestList.clear();
-                                pointOfInterestList.addAll(filteredList);
-                            }
-                            adapter.notifyDataSetChanged();
+                    pointOfInterestList.clear();
+                    pointOfInterestList.addAll(filteredList);
+                }
+                adapter.notifyDataSetChanged();
+            }
 
-                            return false;
-                        });
-
+            @Override
+            public void afterTextChanged(Editable editable) {
+                // Non è necessario alcun codice qui.
+            }
+        });
 
         postViewModelMap.getAllPostLiveData().observe(getViewLifecycleOwner(),
                 result -> {

@@ -30,9 +30,9 @@ public class PointOfInterestViewModel extends ViewModel {
      *
      * @return The LiveData object associated with the post list.
      */
-    public MutableLiveData<Result> getPointOfInterest(String query, long lastUpdate) {
+    public MutableLiveData<Result> getPointOfInterest(long lastUpdate) {
         if (pointOfInterestListLiveData == null) {
-            fetchPointOfInterest(query, lastUpdate);
+            fetchPointOfInterest(lastUpdate);
         }
 
         /* dato che chiamata è in background, non è detto che siano subito pronti i dati,
@@ -44,8 +44,8 @@ public class PointOfInterestViewModel extends ViewModel {
      * It uses the Repository to download the post list
      * and to associate it with the LiveData object.
      */
-    private void fetchPointOfInterest(String query, long lastUpdate) {
-        pointOfInterestListLiveData = pointOfInterestRepositoryWithLiveData.fetchPointOfInterest(query, lastUpdate);
+    private void fetchPointOfInterest(long lastUpdate) {
+        pointOfInterestListLiveData = pointOfInterestRepositoryWithLiveData.fetchPointOfInterest(lastUpdate);
     }
 
     public MutableLiveData<Result> getPointOfInterestResponseLiveData() {

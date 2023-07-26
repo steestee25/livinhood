@@ -15,5 +15,5 @@ public abstract class BasePointOfInterestRemoteDataSource {
     public void setPointOfInterestCallback(PointOfInterestCallback pointOfInterestCallback) {
         this.pointOfInterestCallback = pointOfInterestCallback;
     }
-    public abstract void getPointOfInterest(String query);
+    public abstract void getPointOfInterest();
 }
