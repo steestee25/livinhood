@@ -110,19 +110,29 @@ public class UserDataRemoteDataSource extends BaseUserDataRemoteDataSource {
     public void addPoi(Map<String, Object> poiFirestore, ImageView chosenImage) {
         collectionName = "pointOfInterests";
 
+//        Log.d(TAG, "addPoi: PRIMAURL");
+
         // upload image of the pointOfInterest
         imageUrl = uploadImage(chosenImage, collectionName);
 
-        // Add a new document with a generated ID
-        DocumentReference newPOIRef = db.collection(collectionName).document();
+//        Log.d(TAG, "addPoi: DOPOURL"+imageUrl);
 
-        poiFirestore.put("image", imageUrl);
-        poiFirestore.put("poiId", newPOIRef.getId());
+        if (imageUrl != null) {
+//            Log.d(TAG, "addPoi: DENTRO IF");
+            // Add a new document with a generated ID
+            DocumentReference newPOIRef = db.collection(collectionName).document();
+
+            poiFirestore.put("image", imageUrl);
+            poiFirestore.put("poiId", newPOIRef.getId());
 
 
-        newPOIRef.set(poiFirestore)
-                .addOnSuccessListener(aVoid -> userResponseCallback.onSuccessFromUploadingUserPOI(true))
-                .addOnFailureListener(e -> userResponseCallback.onFailureFromUploadingUserPOI(false));
+            newPOIRef.set(poiFirestore)
+                    .addOnSuccessListener(aVoid -> userResponseCallback.onSuccessFromUploadingUserPOI(true))
+                    .addOnFailureListener(e -> userResponseCallback.onFailureFromUploadingUserPOI(false));
+        } else {
+//            Log.d(TAG, "addPoi: FALSE");
+            userResponseCallback.onSuccessFromUploadingUserPOI(false);
+        }
     }
 
     @Override
@@ -132,16 +142,20 @@ public class UserDataRemoteDataSource extends BaseUserDataRemoteDataSource {
         // upload image of the pointOfInterest
         imageUrl = uploadImage(chosenImage, collectionName);
 
-        // Add a new document with a generated ID
-        DocumentReference newPostRef = db.collection(collectionName).document();
+        if (imageUrl != null) {
+            // Add a new document with a generated ID
+            DocumentReference newPostRef = db.collection(collectionName).document();
 
-        postFirestore.put("image", imageUrl);
-        postFirestore.put("postId", newPostRef.getId());
+            postFirestore.put("image", imageUrl);
+            postFirestore.put("postId", newPostRef.getId());
 
 
-        newPostRef.set(postFirestore)
-                .addOnSuccessListener(aVoid -> userResponseCallback.onSuccessFromUploadingUserPost(true))
-                .addOnFailureListener(e -> userResponseCallback.onFailureFromUploadingUserPost(false));
+            newPostRef.set(postFirestore)
+                    .addOnSuccessListener(aVoid -> userResponseCallback.onSuccessFromUploadingUserPost(true))
+                    .addOnFailureListener(e -> userResponseCallback.onFailureFromUploadingUserPost(false));
+        } else {
+            userResponseCallback.onFailureFromUploadingUserPost(false);
+        }
     }
 
     private String uploadImage(ImageView chosenImage, String collectionName) {
@@ -149,24 +163,30 @@ public class UserDataRemoteDataSource extends BaseUserDataRemoteDataSource {
         String imageId = UUID.randomUUID().toString();
 
         // Create a reference to 'pointOfInterests/{imageId}.jpg'
-        StorageReference pointOfInterestsRef = storageRef.child(collectionName + "/" + imageId + ".jpg");
+        StorageReference imageRef = storageRef.child(collectionName + "/" + imageId + ".jpg");
+
+        String tmp = null;
 
         // Get the data from an ImageView as bytes
-        chosenImage.setDrawingCacheEnabled(true);
-        chosenImage.buildDrawingCache();
-        Bitmap bitmap = ((BitmapDrawable) chosenImage.getDrawable()).getBitmap();
-        ByteArrayOutputStream baos = new ByteArrayOutputStream();
-        bitmap.compress(Bitmap.CompressFormat.JPEG, 100, baos);
-        byte[] dataImage = baos.toByteArray();
+        if (chosenImage != null) {
+            Log.d(TAG, "uploadImage: OK");
+            chosenImage.setDrawingCacheEnabled(true);
+            chosenImage.buildDrawingCache();
+            Bitmap bitmap = ((BitmapDrawable) chosenImage.getDrawable()).getBitmap();
+            ByteArrayOutputStream baos = new ByteArrayOutputStream();
+            bitmap.compress(Bitmap.CompressFormat.JPEG, 100, baos);
+            byte[] dataImage = baos.toByteArray();
 
-        AtomicReference<Boolean> isUploaded = new AtomicReference<>(false);
+            AtomicReference<Boolean> isUploaded = new AtomicReference<>(false);
 
-        UploadTask uploadTask = pointOfInterestsRef.putBytes(dataImage);
-        uploadTask.addOnFailureListener(exception -> {
-            // Handle unsuccessful uploads
-        }).addOnSuccessListener(taskSnapshot -> isUploaded.set(true));
+            UploadTask uploadTask = imageRef.putBytes(dataImage);
+            uploadTask.addOnFailureListener(exception -> {
+                // Handle unsuccessful uploads
+            }).addOnSuccessListener(taskSnapshot -> isUploaded.set(true));
 
-        String tmp = "https://firebasestorage.googleapis.com/v0/b/livinhood-e6dab.appspot.com/o/" + collectionName + "%2F" + imageId + ".jpg?alt=media&token=210e6820-cf72-4e32-a241-d52d1c3bf123";
+            tmp = "https://firebasestorage.googleapis.com/v0/b/livinhood-e6dab.appspot.com/o/" + collectionName + "%2F" + imageId + ".jpg?alt=media&token=210e6820-cf72-4e32-a241-d52d1c3bf123";
+        }
+
         return tmp;
     }
 

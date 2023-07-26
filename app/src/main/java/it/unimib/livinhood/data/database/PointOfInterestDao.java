@@ -1,16 +1,13 @@
 package it.unimib.livinhood.data.database;
 
 import androidx.room.Dao;
-import androidx.room.Delete;
 import androidx.room.Insert;
 import androidx.room.OnConflictStrategy;
 import androidx.room.Query;
-import androidx.room.Update;
 
 import java.util.List;
 
 import it.unimib.livinhood.model.point_of_interest.PointOfInterest;
-import it.unimib.livinhood.model.post_user.PostUser;
 
 /**
  * Data Access Object (DAO) that provides methods that can be used to query,

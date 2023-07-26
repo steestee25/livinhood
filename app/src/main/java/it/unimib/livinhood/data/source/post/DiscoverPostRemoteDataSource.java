@@ -90,7 +90,8 @@ public class DiscoverPostRemoteDataSource extends BaseDiscoverPostRemoteDataSour
                                 Date publishedAt1 = doc1.getTimestamp("publishedAt").toDate();
                                 Date publishedAt2 = doc2.getTimestamp("publishedAt").toDate();
 
-                                return publishedAt2.compareTo(publishedAt1); // Ordine decrescente
+                                // Ordine decrescente in base alla data associata al post
+                                return publishedAt2.compareTo(publishedAt1);
                             }
                         });
 

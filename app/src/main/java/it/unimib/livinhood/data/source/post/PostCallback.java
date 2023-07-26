@@ -3,9 +3,7 @@ package it.unimib.livinhood.data.source.post;
 import java.util.List;
 
 import it.unimib.livinhood.model.Post;
-import it.unimib.livinhood.model.Result;
 import it.unimib.livinhood.model.post.PostApiResponse;
-import it.unimib.livinhood.model.post.PostResponse;
 
 /**
  * Interface to send data from DataSource to Repositories

@@ -2,19 +2,14 @@ package it.unimib.livinhood.data.source.point_of_interest;
 
 import android.util.Log;
 
-import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.Query;
 import com.google.firebase.firestore.QueryDocumentSnapshot;
-import com.google.firebase.firestore.QuerySnapshot;
 
 import java.util.ArrayList;
 import java.util.List;
 
-import it.unimib.livinhood.data.source.post_user.BasePostUserRemoteDataSource;
-import it.unimib.livinhood.model.Post;
 import it.unimib.livinhood.model.point_of_interest.PointOfInterest;
-import it.unimib.livinhood.model.post_user.PostUser;
 import it.unimib.livinhood.util.FirestoreParser;
 
 /**

@@ -15,7 +15,6 @@ import it.unimib.livinhood.data.source.point_of_interest.PointOfInterestCallback
 import it.unimib.livinhood.model.Result;
 import it.unimib.livinhood.model.point_of_interest.PointOfInterest;
 import it.unimib.livinhood.model.point_of_interest.PointOfInterestApiResponse;
-import it.unimib.livinhood.model.post_user.PostUser;
 
 /*
 siccome PostRepository...Data implementa PostCallback è registrato per ricevere le notifiche quando

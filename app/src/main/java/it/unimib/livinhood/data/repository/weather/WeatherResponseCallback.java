@@ -6,7 +6,7 @@ import it.unimib.livinhood.model.weather.Weather;
 
 /**
  * Interface to send data from Repositories that implement
- * INewsRepository interface to Activity/Fragment.
+ * IWeatherRepository interface to Activity/Fragment.
  */
 public interface WeatherResponseCallback {
     void onSuccess(List<Weather> weatherList, long lastUpdate);

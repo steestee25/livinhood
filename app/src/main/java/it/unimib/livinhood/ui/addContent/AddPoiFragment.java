@@ -19,6 +19,7 @@ import androidx.lifecycle.Lifecycle;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.Navigation;
 
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.Menu;
 import android.view.MenuInflater;
@@ -209,14 +210,26 @@ public class AddPoiFragment extends AddContentFragment {
 
                     poiFirestore.put("poiAuthorUsername", getAuthorUsername());
 
+                    Log.d(TAG, "onViewCreated: CLICK");
+
                     userViewModel.userUploadPOI(poiFirestore, chosenImage).observe(getViewLifecycleOwner(), result -> {
+                        Log.d(TAG, "onViewCreated: CLICK DENTRO" + result);
+
                         if (result) {
-                            Navigation.findNavController(view).navigate(
-                                    R.id.action_addPoiFragment_to_fragment_account);
+//                            Navigation.findNavController(view).navigate(
+//                                    R.id.action_addPoiFragment_to_fragment_account);
+                            Navigation.findNavController(view).navigate(R.id.fragment_account);
+                            Snackbar snackbar = Snackbar.make(v, R.string.poi_saved, Snackbar.LENGTH_INDEFINITE);
+                            snackbar.setAction(R.string.close, v1 -> {
+                                snackbar.dismiss(); // Chiudi lo Snackbar quando l'azione "Chiudi" viene premuta
+                            });
+                            snackbar.show();
                         } else {
-                            Snackbar.make(requireActivity().findViewById(android.R.id.content),
-                                    R.string.error_uploading_poi,
-                                    Snackbar.LENGTH_LONG).show();
+                            Snackbar snackbar = Snackbar.make(v, R.string.error_uploading_poi, Snackbar.LENGTH_INDEFINITE);
+                            snackbar.setAction(R.string.close, v1 -> {
+                                snackbar.dismiss(); // Chiudi lo Snackbar quando l'azione "Chiudi" viene premuta
+                            });
+                            snackbar.show();
                         }
                     });
                 } else {

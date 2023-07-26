@@ -2,8 +2,6 @@ package it.unimib.livinhood.data.source.post_user;
 
 import java.util.List;
 
-import it.unimib.livinhood.model.Post;
-import it.unimib.livinhood.model.post.PostApiResponse;
 import it.unimib.livinhood.model.post_user.PostUser;
 import it.unimib.livinhood.model.post_user.PostUserApiResponse;
 

@@ -124,8 +124,9 @@
     <string name="poi_get_area">Get position</string>
     <string name="poi_address">Address of the POI</string>
     <string name="save_poi">Save POI</string>
-    <string name="error_uploading_poi">An error occurred while uploading POI</string>
-
+<!--    <string name="error_uploading_poi">An error occurred while uploading POI</string>-->
+    <string name="error_uploading_poi">POI not uploaded. Check that image is not empty or try later</string>
+    <string name="poi_saved">POI correctly uploaded</string>
 
     <!-- AddPost -->
     <string name="add_post">Add post</string>
@@ -134,7 +135,8 @@
     <string name="post_description">Description of the post</string>
     <string name="post_address">Address of the post</string>
     <string name="save_post">Save post</string>
-    <string name="error_uploading_post">An error occurred while uploading post</string>
+    <string name="error_uploading_post">Post not uploaded. Check that image is not empty or try later</string>
+    <string name="post_saved">Post correctly uploaded</string>
 
     <!-- AddReport -->
     <string name="add_report">Add report</string>

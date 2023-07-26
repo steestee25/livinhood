@@ -64,8 +64,11 @@
     <string name="post_description">Descrizione del post</string>
     <string name="post_title">Titolo del post</string>
     <string name="post_address">Indirizzo del post</string>
-    <string name="error_uploading_post">Un errore è avvenuto mentre si caricava il post</string>
-    <string name="error_uploading_poi">Un errore è avvenuto mentre si caricava il POI</string>
+    <string name="error_uploading_post">Post non caricato. Controlla che l\'immagine non sia vuota o prova dopo</string>
+    <string name="post_saved">Post caricato correttamente</string>
+    <!--    <string name="error_uploading_poi">Un errore è avvenuto mentre si caricava il POI</string>-->
+    <string name="error_uploading_poi">POI non caricato. Controlla che l\'immagine non sia vuota o prova dopo</string>
+    <string name="poi_saved">POI caricato correttamente</string>
     <string name="error_retrieving_post">Errore nel recupero dei post</string>
     <string name="view_details">Visualizza dettagli</string>
     <string name="no_post">"Non ci sono post da visualizzare "</string>

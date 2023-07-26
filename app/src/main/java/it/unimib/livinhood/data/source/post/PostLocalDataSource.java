@@ -4,7 +4,6 @@ import static it.unimib.livinhood.util.Constants.ENCRYPTED_DATA_FILE_NAME;
 import static it.unimib.livinhood.util.Constants.ENCRYPTED_SHARED_PREFERENCES_FILE_NAME;
 import static it.unimib.livinhood.util.Constants.LAST_UPDATE;
 import static it.unimib.livinhood.util.Constants.SHARED_PREFERENCES_FILE_NAME;
-import static it.unimib.livinhood.util.Constants.UNEXPECTED_ERROR;
 
 import android.util.Log;
 

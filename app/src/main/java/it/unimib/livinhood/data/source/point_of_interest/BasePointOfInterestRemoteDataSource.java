@@ -1,10 +1,5 @@
 package it.unimib.livinhood.data.source.point_of_interest;
 
-import java.util.List;
-
-import it.unimib.livinhood.data.source.post_user.PostUserCallback;
-import it.unimib.livinhood.model.Post;
-
 /**
  * Base class to get the user favorite news from a remote source.
  */

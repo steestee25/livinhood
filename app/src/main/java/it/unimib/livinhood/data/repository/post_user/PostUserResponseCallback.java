@@ -6,7 +6,7 @@ import it.unimib.livinhood.model.Post;
 
 /**
  * Interface to send data from Repositories (that implement
- * IPostRepository interface) to Activity/Fragment.
+ * IPostRepository interface to Activity/Fragment.
  */
 public interface PostUserResponseCallback {
     void onSuccess(List<Post> newsList, long lastUpdate);

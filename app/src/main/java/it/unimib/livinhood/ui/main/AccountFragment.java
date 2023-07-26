@@ -117,6 +117,60 @@ public class AccountFragment extends Fragment {
 
 //        textViewUsername.setText(getAuthorUsername());
 
+        cardViewRecyclerView = view.findViewById(R.id.cardView_recycler_view);
+        cardViewNoPost = view.findViewById(R.id.cardView_no_post);
+        cardViewNoPost.setVisibility(View.GONE);
+
+        SharedPreferencesUtil sharedPreferencesUtil =
+                new SharedPreferencesUtil(requireActivity().getApplication());
+
+        boolean isFirstLoading = true;
+
+        String lastUpdate = "0";
+        if (sharedPreferencesUtil.readStringData(
+                SHARED_PREFERENCES_FILE_NAME, LAST_UPDATE) != null) {
+            lastUpdate = sharedPreferencesUtil.readStringData(
+                    SHARED_PREFERENCES_FILE_NAME, LAST_UPDATE);
+        }
+
+        String userId = getAuthorId();
+
+        Log.d(TAG, "UserId: " + userId);
+
+        TextView textViewNumberOfPost = view.findViewById(R.id.text_view_number_of_posts);
+
+        // in questo modo, l'osservatore verrà riattaccato ogni volta che il frammento viene creato,
+        // assicurando che la RecyclerView venga aggiornata ogni volta che sono disponibili nuovi dati
+        // così da far aggiornare anche l'immagine del nuovo post
+        postUserViewModel.getPost(userId, Long.parseLong(lastUpdate)).observe(getViewLifecycleOwner(), result -> {
+            if (result != null) {
+                if (result.isSuccess()) {
+                    postList.clear();
+                    postList.addAll(((Result.PostUserResponseSuccess) result).getData().getPostList());
+                    adapter.notifyDataSetChanged();
+
+                    textViewNumberOfPost.setText("" + postList.size());
+
+                    if (isFirstLoading) {
+                        sharedPreferencesUtil.writeBooleanData(Constants.SHARED_PREFERENCES_FILE_NAME,
+                                Constants.SHARED_PREFERENCES_FIRST_LOADING, false);
+                    }
+                    Log.d(TAG, "POSTLIST: " + postList);
+                    if (postList.isEmpty()) {
+                        cardViewNoPost.setVisibility(View.VISIBLE);
+                        cardViewRecyclerView.setVisibility(View.GONE);
+                    }
+                } else {
+                    ErrorMessagesUtil errorMessagesUtil =
+                            new ErrorMessagesUtil(requireActivity().getApplication());
+                    Snackbar.make(view, errorMessagesUtil.
+                                    getErrorMessage(((Result.Error) result).getMessage()),
+                            Snackbar.LENGTH_SHORT).show();
+                }
+//                progressBar.setVisibility(View.GONE);
+            }
+        });
+
         return view;
     }
 
@@ -199,54 +253,8 @@ public class AccountFragment extends Fragment {
 
         recyclerView.setAdapter(adapter);
 
-        SharedPreferencesUtil sharedPreferencesUtil =
-                new SharedPreferencesUtil(requireActivity().getApplication());
 
-//        boolean isFirstLoading = sharedPreferencesUtil.readBooleanData(Constants.SHARED_PREFERENCES_FILE_NAME,
-//                Constants.SHARED_PREFERENCES_FIRST_LOADING);
-        boolean isFirstLoading = true;
 
-        String lastUpdate = "0";
-        if (sharedPreferencesUtil.readStringData(
-                SHARED_PREFERENCES_FILE_NAME, LAST_UPDATE) != null) {
-            lastUpdate = sharedPreferencesUtil.readStringData(
-                    SHARED_PREFERENCES_FILE_NAME, LAST_UPDATE);
-        }
-
-        String userId = getAuthorId();
-
-        Log.d(TAG, "UserId: " + userId);
-
-        TextView textViewNumberOfPost = view.findViewById(R.id.text_view_number_of_posts);
-
-        postUserViewModel.getPost(userId, Long.parseLong(lastUpdate)).observe(getViewLifecycleOwner(), result -> {
-            if (result != null) {
-                if (result.isSuccess()) {
-                    postList.clear();
-                    postList.addAll(((Result.PostUserResponseSuccess) result).getData().getPostList());
-                    adapter.notifyDataSetChanged();
-
-                    textViewNumberOfPost.setText("" + postList.size());
-
-                    if (isFirstLoading) {
-                        sharedPreferencesUtil.writeBooleanData(Constants.SHARED_PREFERENCES_FILE_NAME,
-                                Constants.SHARED_PREFERENCES_FIRST_LOADING, false);
-                    }
-                    Log.d(TAG, "POSTLIST: " + postList);
-                    if (postList.isEmpty()) {
-                        cardViewNoPost.setVisibility(View.VISIBLE);
-                        cardViewRecyclerView.setVisibility(View.GONE);
-                    }
-                } else {
-                    ErrorMessagesUtil errorMessagesUtil =
-                            new ErrorMessagesUtil(requireActivity().getApplication());
-                    Snackbar.make(view, errorMessagesUtil.
-                                    getErrorMessage(((Result.Error) result).getMessage()),
-                            Snackbar.LENGTH_SHORT).show();
-                }
-//                progressBar.setVisibility(View.GONE);
-            }
-        });
 
     }
 

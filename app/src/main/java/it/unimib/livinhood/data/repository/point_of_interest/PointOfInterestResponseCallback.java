@@ -2,7 +2,6 @@ package it.unimib.livinhood.data.repository.point_of_interest;
 
 import java.util.List;
 
-import it.unimib.livinhood.model.Post;
 import it.unimib.livinhood.model.point_of_interest.PointOfInterest;
 
 /**

@@ -1,7 +1,5 @@
 package it.unimib.livinhood.data.repository.user;
 
-import java.util.List;
-
 import it.unimib.livinhood.model.user.User;
 
 public interface UserResponseCallback {

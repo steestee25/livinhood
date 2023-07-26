@@ -1,5 +1,6 @@
 package it.unimib.livinhood.data.repository.user;
 
+import android.util.Log;
 import android.widget.ImageView;
 
 import androidx.lifecycle.MutableLiveData;
@@ -166,11 +167,13 @@ public class UserRepository implements IUserRepository, UserResponseCallback, Po
 
     @Override
     public void onSuccessFromUploadingUserPOI(Boolean isUploaded) {
+//        Log.d(TAG, "onSuccessFromUploadingUserPOI: " + isUploaded);
         userPOIMutableLiveData.postValue(isUploaded);
     }
 
     @Override
     public void onFailureFromUploadingUserPOI(Boolean isUploaded) {
+//        Log.d(TAG, "onFailureFromUploadingUserPOI: " + isUploaded);
         userPOIMutableLiveData.postValue(isUploaded);
     }
 

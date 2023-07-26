@@ -10,7 +10,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 import it.unimib.livinhood.data.source.post.BaseDiscoverPostRemoteDataSource;
-import it.unimib.livinhood.data.source.post_user.BasePostUserRemoteDataSource;
 import it.unimib.livinhood.data.source.post.BasePostLocalDataSource;
 import it.unimib.livinhood.data.source.post.BasePostRemoteDataSource;
 import it.unimib.livinhood.data.source.post.PostCallback;

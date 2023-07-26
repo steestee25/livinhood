@@ -1,9 +1,5 @@
 package it.unimib.livinhood.data.repository.weather;
 
-import static it.unimib.livinhood.util.Constants.FRESH_TIMEOUT;
-
-import android.util.Log;
-
 import androidx.lifecycle.MutableLiveData;
 
 import java.util.List;
