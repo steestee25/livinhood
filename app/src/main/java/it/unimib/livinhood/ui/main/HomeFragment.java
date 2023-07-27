@@ -219,7 +219,7 @@ public class HomeFragment extends Fragment {
                         PostResponse postResponse = ((Result.PostResponseSuccess) result).getData();
                         List<Post> fetchedPost = postResponse.getPostList();
 
-                        Log.d(TAG, "onViewCreated: "+ fetchedPost);
+                        Log.d(TAG, "onViewCreated: " + fetchedPost);
 
                         if (!postViewModel.isLoading()) {
                             if (postViewModel.isFirstLoading()) {
@@ -242,23 +242,6 @@ public class HomeFragment extends Fragment {
                                 postRecyclerViewAdapter.notifyDataSetChanged();
                             }
                             //fragmentHomeBinding.progressBar.setVisibility(View.GONE);
-                        } else {
-                            postViewModel.setLoading(false);
-                            postViewModel.setCurrentResults(postList.size());
-
-                            int initialSize = postList.size();
-
-                            for (int i = 0; i < postList.size(); i++) {
-                                if (postList.get(i) == null) {
-                                    postList.remove(postList.get(i));
-                                }
-                            }
-                            int startIndex = (postViewModel.getPage() * TOP_HEADLINES_PAGE_SIZE_VALUE) -
-                                    TOP_HEADLINES_PAGE_SIZE_VALUE;
-                            for (int i = startIndex; i < fetchedPost.size(); i++) {
-                                postList.add(fetchedPost.get(i));
-                            }
-                            postRecyclerViewAdapter.notifyItemRangeInserted(initialSize, postList.size());
                         }
                     } else {
                         ErrorMessagesUtil errorMessagesUtil =
@@ -270,45 +253,6 @@ public class HomeFragment extends Fragment {
                     }
                 });
 
-        recyclerViewCountryPost.addOnScrollListener(new RecyclerView.OnScrollListener() {
-            @Override
-            public void onScrolled(@NonNull RecyclerView recyclerView, int dx, int dy) {
-                super.onScrolled(recyclerView, dx, dy);
-                boolean isConnected = isConnected();
-
-                if (isConnected && totalItemCount != postViewModel.getTotalResults()) {
-
-                    totalItemCount = layoutManager.getItemCount();
-                    lastVisibleItem = layoutManager.findLastVisibleItemPosition();
-                    visibleItemCount = layoutManager.getChildCount();
-
-                    // Condition to enable the loading of other post while the user is scrolling the list
-                    if (totalItemCount == visibleItemCount ||
-                            (totalItemCount <= (lastVisibleItem + threshold) &&
-                                    dy > 0 &&
-                                    !postViewModel.isLoading()
-                            ) &&
-                                    postViewModel.getPostResponseLiveData().getValue() != null &&
-                                    postViewModel.getCurrentResults() != postViewModel.getTotalResults()
-                    ) {
-                        MutableLiveData<Result> postListMutableLiveData = postViewModel.getPostResponseLiveData();
-
-                        if (postListMutableLiveData.getValue() != null &&
-                                postListMutableLiveData.getValue().isSuccess()) {
-
-                            postViewModel.setLoading(true);
-                            postList.add(null);
-                            postRecyclerViewAdapter.notifyItemRangeInserted(postList.size(),
-                                    postList.size() + 1);
-
-                            int page = postViewModel.getPage() + 1;
-                            postViewModel.setPage(page);
-                            postViewModel.fetchPost(topic);
-                        }
-                    }
-                }
-            }
-        });
     }
 
 
