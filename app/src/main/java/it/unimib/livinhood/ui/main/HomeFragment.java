@@ -158,7 +158,7 @@ public class HomeFragment extends Fragment {
                     R.id.action_fragment_home_to_detailsHomeFragment);
         });*/
 
-        RecyclerView recyclerViewCountryPost = view.findViewById(R.id.recyclerview_home);
+        RecyclerView recyclerViewPost = view.findViewById(R.id.recyclerview_home);
         LinearLayoutManager layoutManager =
                 new LinearLayoutManager(requireContext(),
                         LinearLayoutManager.VERTICAL, false);
@@ -184,8 +184,8 @@ public class HomeFragment extends Fragment {
                         postViewModel.updatePost(postList.get(position));*/
                     }
                 });
-        recyclerViewCountryPost.setLayoutManager(layoutManager);
-        recyclerViewCountryPost.setAdapter(postRecyclerViewAdapter);
+        recyclerViewPost.setLayoutManager(layoutManager);
+        recyclerViewPost.setAdapter(postRecyclerViewAdapter);
 
         String lastUpdate = "0";
         if (sharedPreferencesUtil.readStringData(

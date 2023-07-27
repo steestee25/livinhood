@@ -70,6 +70,7 @@
                         android:orientation="vertical">
 
                         <TextView
+                            android:id="@+id/text_view_username"
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
                             android:includeFontPadding="false"
@@ -88,19 +89,7 @@
                     <LinearLayout
                         android:layout_width="85dp"
                         android:layout_height="wrap_content"
-                        android:layout_gravity="center">
-
-                        <ImageView
-                            android:id="@+id/see_profile_details"
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:layout_marginTop="10dp"
-                            app:layout_constraintEnd_toEndOf="parent"
-                            app:layout_constraintStart_toStartOf="parent"
-                            app:layout_constraintTop_toTopOf="parent"
-                            app:srcCompat="@drawable/ic_baseline_keyboard_arrow_right_24"
-                            android:contentDescription="@string/profile" />
-                    </LinearLayout>
+                        android:layout_gravity="center"/>
 
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
@@ -118,7 +107,7 @@
                 android:id="@+id/cardview_published_posts"
                 style="?attr/materialCardViewElevatedStyle"
                 android:layout_width="match_parent"
-                android:layout_height="400dp"
+                android:layout_height="180dp"
                 android:layout_marginBottom="10dp"
                 app:cardBackgroundColor="?attr/colorSurface">
 
@@ -134,20 +123,10 @@
                         android:layout_marginStart="5dp"
                         android:layout_marginTop="14dp"
                         android:includeFontPadding="false"
-                        android:text="@string/published_posts"
+                        android:text="@string/email"
                         android:textSize="20sp"
                         android:textStyle="bold" />
 
-                    <ImageView
-                        android:id="@+id/a"
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:layout_gravity="center"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toTopOf="parent"
-                        app:srcCompat="@drawable/ic_baseline_keyboard_arrow_right_24"
-                        />
                 </LinearLayout>
 
                 <LinearLayout
@@ -163,19 +142,9 @@
                         android:layout_marginLeft="5dp"
                         android:layout_marginTop="14dp"
                         android:includeFontPadding="false"
-                        android:text="@string/favorite_posts"
+                        android:text="@string/username"
                         android:textSize="20sp"
                         android:textStyle="bold" />
-
-                    <ImageView
-                        android:id="@+id/b"
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:layout_gravity="center"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toTopOf="parent"
-                        app:srcCompat="@drawable/ic_baseline_keyboard_arrow_right_24" />
                 </LinearLayout>
 
                 <LinearLayout
@@ -191,19 +160,9 @@
                         android:layout_marginLeft="5dp"
                         android:layout_marginTop="14dp"
                         android:includeFontPadding="false"
-                        android:text="@string/visited_places_settings"
+                        android:text="@string/password"
                         android:textSize="20sp"
                         android:textStyle="bold" />
-
-                    <ImageView
-                        android:id="@+id/c"
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:layout_gravity="center"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toTopOf="parent"
-                        app:srcCompat="@drawable/ic_baseline_keyboard_arrow_right_24" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
         </LinearLayout>
