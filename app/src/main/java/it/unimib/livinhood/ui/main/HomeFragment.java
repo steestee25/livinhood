@@ -21,9 +21,12 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.view.MenuProvider;
 import androidx.fragment.app.Fragment;
+import androidx.lifecycle.Lifecycle;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.navigation.NavController;
 import androidx.navigation.Navigation;
+import androidx.navigation.fragment.NavHostFragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -143,9 +146,11 @@ public class HomeFragment extends Fragment {
             @Override
             public boolean onMenuItemSelected(@NonNull MenuItem menuItem) {
                 Log.d(TAG, "CLICCATO");
+                Navigation.findNavController(view).navigate(
+                        R.id.action_fragment_home_to_postPreferencesFragment);
                 return false;
             }
-        });
+        }, getViewLifecycleOwner(), Lifecycle.State.RESUMED);
 
         /*final ImageView buttonNextHome = view.findViewById(R.id.imageview_see_details);
         buttonNextHome.setOnClickListener(v -> {
@@ -209,21 +214,32 @@ public class HomeFragment extends Fragment {
                 result -> {
                     if (result.isSuccess()) {
 
+                        Log.d(TAG, "onViewCreated: YESSSS");
+
                         PostResponse postResponse = ((Result.PostResponseSuccess) result).getData();
                         List<Post> fetchedPost = postResponse.getPostList();
+
+                        Log.d(TAG, "onViewCreated: "+ fetchedPost);
 
                         if (!postViewModel.isLoading()) {
                             if (postViewModel.isFirstLoading()) {
                                 postViewModel.setTotalResults(((PostApiResponse) postResponse).getTotalResults());
                                 postViewModel.setFirstLoading(false);
+                                postList.clear();
                                 this.postList.addAll(fetchedPost);
-                                postRecyclerViewAdapter.notifyItemRangeInserted(0,
-                                        this.postList.size());
+                                Log.d(TAG, "onViewCreated: POSTLIST HOME" + postList);
+//                                postRecyclerViewAdapter.notifyItemRangeInserted(0,
+//                                        this.postList.size());
+                                postRecyclerViewAdapter.notifyDataSetChanged();
+
                             } else {
                                 // Updates related to the favorite status of the post
+                                Log.d(TAG, "onViewCreated: POSTLIST ELSE" + postList);
+
                                 postList.clear();
                                 postList.addAll(fetchedPost);
-                                postRecyclerViewAdapter.notifyItemChanged(0, fetchedPost.size());
+//                                postRecyclerViewAdapter.notifyItemChanged(0, fetchedPost.size());
+                                postRecyclerViewAdapter.notifyDataSetChanged();
                             }
                             //fragmentHomeBinding.progressBar.setVisibility(View.GONE);
                         } else {

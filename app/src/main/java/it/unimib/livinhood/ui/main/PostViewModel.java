@@ -40,9 +40,10 @@ public class PostViewModel extends ViewModel {
      * @return The LiveData object associated with the post list.
      */
     public MutableLiveData<Result> getPost(String topic, long lastUpdate) {
-        if (postListLiveData == null) {
+       /* if (postListLiveData == null) {
             fetchPost(topic, lastUpdate);
-        }
+        }*/
+        fetchPost(topic, lastUpdate);
 
         /* dato che chiamata è in background, non è detto che siano subito pronti i dati,
         quindi in HomeFragment devo fare getPost(...).observe(...)*/

@@ -119,39 +119,19 @@ public class PublishedPostsFragment extends Fragment {
         cardViewNoPost = view.findViewById(R.id.cardView_no_post);
         cardViewNoPost.setVisibility(View.GONE);
 
-        // fa comparire il simbolo delle impostazioni nella toolbar
         requireActivity().addMenuProvider(new MenuProvider() {
             @Override
             public void onCreateMenu(@NonNull Menu menu, @NonNull MenuInflater menuInflater) {
                 menu.clear();
-                // It adds the menu item in the toolbar
             }
 
             @Override
             public boolean onMenuItemSelected(@NonNull MenuItem menuItem) {
-                if (menuItem.getItemId() == R.id.settings) {
-                    Log.d(TAG, "Settings menu item pressed");
-                }
-                if (menuItem.getItemId() == R.id.add) {
-                    Log.d(TAG, "Add menu item pressed");
-                    /*Navigation.findNavController(view).navigate(
-                            R.id.action_fragment_account_to_addPostFragment);*/
-
-                    BottomSheetFragment bottomSheetFragment = new BottomSheetFragment();
-                    Bundle args = new Bundle();
-                    args.putInt("imgAddPoi", R.drawable.ic_baseline_add_24);
-                    args.putString("textAddPoi", getString(R.string.add_poi));
-                    args.putInt("imgAddPost", R.drawable.ic_baseline_add_24);
-                    args.putString("textAddPost", getString(R.string.add_post));
-                    args.putInt("imgAddReport", R.drawable.ic_baseline_add_24);
-                    args.putString("textAddReport", getString(R.string.add_report));
-                    bottomSheetFragment.setArguments(args);
-                    bottomSheetFragment.show(getActivity().getSupportFragmentManager(), "bottomSheet");
+                if (menuItem.getItemId() == android.R.id.home) {
+                    Navigation.findNavController(requireView()).navigateUp();
                 }
                 return false;
             }
-            // Use getViewLifecycleOwner() to avoid that the listener
-            // associated with a menu icon is called twice
         }, getViewLifecycleOwner(), Lifecycle.State.RESUMED);
 
         recyclerView = view.findViewById(R.id.recyclerView);
