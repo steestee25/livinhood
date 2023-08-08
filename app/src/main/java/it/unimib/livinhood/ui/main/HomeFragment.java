@@ -16,6 +16,7 @@ import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -30,8 +31,9 @@ import androidx.navigation.fragment.NavHostFragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
 import com.google.android.material.snackbar.Snackbar;
-
 import java.util.ArrayList;
 import java.util.List;
 
@@ -46,6 +48,8 @@ import it.unimib.livinhood.model.Result;
 import it.unimib.livinhood.util.ErrorMessagesUtil;
 import it.unimib.livinhood.util.ServiceLocator;
 import it.unimib.livinhood.util.SharedPreferencesUtil;
+
+import com.google.firebase.messaging.FirebaseMessaging;
 
 /**
  * Fragment that shows the post associated with a Country.
@@ -108,6 +112,23 @@ public class HomeFragment extends Fragment {
                     getString(R.string.unexpected_error), Snackbar.LENGTH_SHORT).show();
         }
         postList = new ArrayList<>();
+
+
+        FirebaseMessaging.getInstance().getToken()
+                .addOnCompleteListener(new OnCompleteListener<String>() {
+                    @Override
+                    public void onComplete(@NonNull Task<String> task) {
+                        if (!task.isSuccessful()) {
+                            Log.w(TAG, "Fetching FCM registration token failed", task.getException());
+                            return;
+                        }
+
+                        // Get new FCM registration token
+                        String token = task.getResult();
+                        Log.d(TAG, "onComplete: " + token);
+                        Toast.makeText(requireActivity(), token, Toast.LENGTH_LONG).show();
+                    }
+                });
 
     }
 
