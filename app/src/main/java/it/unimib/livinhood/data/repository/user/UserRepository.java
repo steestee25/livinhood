@@ -7,6 +7,7 @@ import androidx.lifecycle.MutableLiveData;
 
 import com.google.firebase.Timestamp;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -38,6 +39,8 @@ public class UserRepository implements IUserRepository, UserResponseCallback, Po
     private final MutableLiveData<Boolean> userPOIMutableLiveData;
     private final MutableLiveData<Boolean> userPostMutableLiveData;
 
+    private final MutableLiveData<ArrayList> placesMutableLiveData;
+
     // i parametri sono le classi che può usare come sorgenti
     public UserRepository(BaseUserAuthenticationRemoteDataSource userRemoteDataSource,
                           BaseUserDataRemoteDataSource userDataRemoteDataSource,
@@ -51,6 +54,8 @@ public class UserRepository implements IUserRepository, UserResponseCallback, Po
         this.userPOIMutableLiveData = new MutableLiveData<Boolean>();
         this.userPostMutableLiveData = new MutableLiveData<Boolean>();
         this.userFavoriteNewsMutableLiveData = new MutableLiveData<>();
+        this.placesMutableLiveData = new MutableLiveData<>();
+
         this.userRemoteDataSource.setUserResponseCallback(this);
         this.userDataRemoteDataSource.setUserResponseCallback(this);
         this.postLocalDataSource.setPostCallback(this);

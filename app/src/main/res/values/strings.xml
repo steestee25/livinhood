@@ -38,7 +38,7 @@
     <string name="close">Close</string>
 
     <!-- Favorite places -->
-    <string name="fav_places">Favorite places</string>
+    <string name="fav_place">Favorite place</string>
     <string name="city">City of interest</string>
 
     <string name="mi">Milan</string>
@@ -48,14 +48,36 @@
 
     <string-array name="city_array">
         <item>@string/mi</item>
-        <!--<item>@string/na</item>
+        <item>@string/na</item>
         <item>@string/ro</item>
-        <item>@string/to</item>-->
+        <item>@string/to</item>
     </string-array>
 
-    <string name="bicocca" translatable="false">Bicocca</string>
     <string name="duomo" translatable="false">Duomo</string>
+    <string name="brera" translatable="false">Brera</string>
+    <string name="navigli" translatable="false">Navigli</string>
+    <string name="porta_venezia" translatable="false">Porta Venezia</string>
+    <string name="isola" translatable="false">Isola</string>
+    <string name="porta_romana" translatable="false">Porta Romana</string>
+    <string name="citta_studi" translatable="false">Città studi</string>
     <string name="san_siro" translatable="false">San Siro</string>
+    <string name="naviglio_grande" translatable="false">Naviglio Grande</string>
+    <string name="garibaldi" translatable="false">Garibaldi</string>
+    <string name="bicocca" translatable="false">Bicocca</string>
+
+    <string-array name="hood_array">
+        <item>@string/bicocca</item>
+        <item>@string/brera</item>
+        <item>@string/citta_studi</item>
+        <item>@string/duomo</item>
+        <item>@string/garibaldi</item>
+        <item>@string/isola</item>
+        <item>@string/navigli</item>
+        <item>@string/naviglio_grande</item>
+        <item>@string/porta_romana</item>
+        <item>@string/porta_venezia</item>
+        <item>@string/san_siro</item>
+    </string-array>
 
     <!-- Bottom navigation -->
     <string name="home" translatable="false">Home</string>

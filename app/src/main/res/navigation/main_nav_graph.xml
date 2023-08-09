@@ -132,7 +132,7 @@
     <fragment
         android:id="@+id/postPreferencesFragment"
         android:name="it.unimib.livinhood.ui.home.PostPreferencesFragment"
-        android:label="@string/fav_places" >
+        android:label="@string/fav_place" >
         <action
             android:id="@+id/action_postPreferencesFragment_to_fragment_home"
             app:destination="@id/fragment_home" />

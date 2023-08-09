@@ -12,6 +12,8 @@ import static it.unimib.livinhood.util.Constants.USERNAME;
 
 import android.app.Application;
 import android.content.Intent;
+import android.content.res.Resources;
+import android.os.Build;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.LayoutInflater;
@@ -22,6 +24,8 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.CheckBox;
+import android.widget.CompoundButton;
+import android.widget.LinearLayout;
 import android.widget.Spinner;
 
 import androidx.annotation.NonNull;
@@ -58,9 +62,9 @@ public class PostPreferencesFragment extends Fragment {
     public static final String SANSIRO = "San Siro";
 
     private Spinner spinnerCountries;
-    private CheckBox checkboxBicocca;
-    private CheckBox checkboxDuomo;
-    private CheckBox checkboxSanSiro;
+
+    // Mantiene traccia della casella di controllo selezionata
+    final CheckBox[] casellaSelezionata = new CheckBox[1];
 
     private LinearProgressIndicator linearProgressIndicator;
 
@@ -78,9 +82,6 @@ public class PostPreferencesFragment extends Fragment {
         userViewModel = new ViewModelProvider(this, new UserViewModelFactory(userRepository)).get(UserViewModel.class);
 
         spinnerCountries = rootView.findViewById(R.id.spinner_countries);
-        checkboxBicocca = rootView.findViewById(R.id.checkbox_business);
-        checkboxDuomo = rootView.findViewById(R.id.checkbox_entertainment);
-        checkboxSanSiro = rootView.findViewById(R.id.checkbox_general);
         linearProgressIndicator = rootView.findViewById(R.id.progress_bar);
 
         final Button buttonNext = rootView.findViewById(R.id.button_next);
@@ -91,6 +92,50 @@ public class PostPreferencesFragment extends Fragment {
             linearProgressIndicator.setVisibility(View.GONE);
             setViewsChecked();
         });
+
+        Resources resources = getResources();
+        String[] hoodArray = resources.getStringArray(R.array.hood_array);
+
+        // Manteniamo traccia della casella di controllo selezionata
+        //final CheckBox[] casellaSelezionata = {null};
+
+        // Otteniamo il layout in cui vogliamo aggiungere le checkbox
+        LinearLayout layoutCheckbox = rootView.findViewById(R.id.ll_dynamic_checkbox);
+
+        // Ora ho l'array di stringhe hoodArray a disposizione per l'uso.
+        // Posso iterare attraverso di esso o fare qualsiasi altra operazione necessaria.
+        for (String hood : hoodArray) {
+            // Fai qualcosa con ogni elemento dell'array.
+            CheckBox checkBox = new CheckBox(getContext());
+            checkBox.setText(hood);
+            layoutCheckbox.addView(checkBox);
+
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                checkBox.setButtonTintList(getResources().getColorStateList(R.color.md_theme_light_primary));
+            }
+
+            // Aggiungiamo un listener per l'evento di cambiamento dello stato della checkbox
+            checkBox.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+                @Override
+                public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
+                    if (isChecked) {
+                        // Deseleziona la casella di controllo precedente, se presente
+                        if (casellaSelezionata[0] != null) {
+                            casellaSelezionata[0].setChecked(false);
+                        }
+                        // Imposta la casella di controllo attuale come casella selezionata
+                        casellaSelezionata[0] = checkBox;
+
+                    } else {
+                        // Se la casella di controllo attuale è deselezionata, rimuoviamo il riferimento
+                        if (checkBox == casellaSelezionata[0]) {
+                            casellaSelezionata[0] = null;
+                        }
+                    }
+                }
+            });
+        }
+
 
         buttonNext.setOnClickListener(v -> {
             if (isCountryOfInterestSelected() && isTopicOfInterestSelected()) {
@@ -140,7 +185,7 @@ public class PostPreferencesFragment extends Fragment {
     }
 
     private boolean isTopicOfInterestSelected() {
-        if (checkboxBicocca.isChecked() || checkboxDuomo.isChecked() || checkboxSanSiro.isChecked()) {
+        if (casellaSelezionata!=null) {
             return true;
         }
 
@@ -153,20 +198,8 @@ public class PostPreferencesFragment extends Fragment {
         String countryShortName = getShortNameCountryOfInterest(country);
 
         Set<String> topics = new HashSet<>();
-        String pointOfInterest = null;
-
-        if (checkboxBicocca.isChecked()) {
-            topics.add(BICOCCA);
-            pointOfInterest = BICOCCA;
-        }
-        if (checkboxDuomo.isChecked()) {
-            topics.add(DUOMO);
-            pointOfInterest = DUOMO;
-        }
-        if (checkboxSanSiro.isChecked()) {
-            topics.add(SANSIRO);
-            pointOfInterest = SANSIRO;
-        }
+        topics.add(casellaSelezionata[0].getText().toString());
+        String pointOfInterest = casellaSelezionata[0].getText().toString();
 
         SharedPreferencesUtil sharedPreferencesUtil = new SharedPreferencesUtil(requireActivity().getApplication());
         sharedPreferencesUtil.writeStringData(
@@ -217,44 +250,27 @@ public class PostPreferencesFragment extends Fragment {
         if (countryOfInterest != null) {
             spinnerCountries.setSelection(getSpinnerPositionBasedOnValue(getUserVisibleCountryOfInterest(countryOfInterest)));
         }
-        if (topicsOfInterest != null) {
-            if (topicsOfInterest.contains(BICOCCA)) {
-                checkboxBicocca.setChecked(true);
-                pointOfInterest = BICOCCA;
-            }
-            if (topicsOfInterest.contains(DUOMO)) {
-                checkboxDuomo.setChecked(true);
-                pointOfInterest = DUOMO;
-            }
-            if (topicsOfInterest.contains(SANSIRO)) {
-                checkboxSanSiro.setChecked(true);
-                pointOfInterest = SANSIRO;
+
+        // Otteniamo il layout in cui vogliamo aggiungere le checkbox
+        LinearLayout layoutCheckbox = getView().findViewById(R.id.ll_dynamic_checkbox);
+
+        if (topicsOfInterest != null && pointOfInterest != null) {
+            for (int i = 0; i < layoutCheckbox.getChildCount(); i++) {
+                View child = layoutCheckbox.getChildAt(i);
+                if (child instanceof CheckBox) {
+                    CheckBox checkBox = (CheckBox) child;
+                    String labelText = checkBox.getText().toString();
+                    if (pointOfInterest.equals(labelText)) {
+                        checkBox.setChecked(true);
+                        break;
+                    }
+                }
             }
         }
 
         sharedPreferencesUtil.writeStringData(
                 SHARED_PREFERENCES_FILE_NAME, SHARED_PREFERENCES_TOPIC_OF_INTEREST, pointOfInterest);
 
-        checkboxBicocca.setOnCheckedChangeListener((buttonView, isChecked) -> {
-            if (isChecked) {
-                checkboxDuomo.setChecked(false);
-                checkboxSanSiro.setChecked(false);
-            }
-        });
-
-        checkboxDuomo.setOnCheckedChangeListener((buttonView, isChecked) -> {
-            if (isChecked) {
-                checkboxBicocca.setChecked(false);
-                checkboxSanSiro.setChecked(false);
-            }
-        });
-
-        checkboxSanSiro.setOnCheckedChangeListener((buttonView, isChecked) -> {
-            if (isChecked) {
-                checkboxBicocca.setChecked(false);
-                checkboxDuomo.setChecked(false);
-            }
-        });
     }
 
     private int getSpinnerPositionBasedOnValue(String value) {

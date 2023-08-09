@@ -6,6 +6,7 @@ import android.widget.ImageView;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 
+import java.util.ArrayList;
 import java.util.Map;
 import java.util.Set;
 
@@ -22,6 +23,8 @@ public class UserViewModel extends ViewModel {
     private MutableLiveData<Result> userPreferencesMutableLiveData;
     private MutableLiveData<Boolean> userPOIMutableLiveData;
     private MutableLiveData<Boolean> userPostMutableLiveData;
+
+    private MutableLiveData<ArrayList> placesMutableLiveData;
 
     private boolean authenticationError;
 
@@ -133,4 +136,5 @@ public class UserViewModel extends ViewModel {
     private void sendEmail(String email) {
         userForgotPasswordMutableLiveData = userRepository.sendEmailToRestorePassowrd(email);
     }
+
 }

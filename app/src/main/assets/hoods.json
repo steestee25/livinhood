@@ -1,0 +1,50 @@
+{
+  "cities": [
+    {
+      "city": "Milano",
+      "quartieri": [
+        "Duomo",
+        "Brera",
+        "Navigli",
+        "Porta Venezia",
+        "Isola",
+        "Porta Romana",
+        "Città Studi",
+        "San Siro",
+        "Naviglio Grande",
+        "Garibaldi",
+        "Bicocca"
+      ]
+    },
+    {
+      "city": "Roma",
+      "quartieri": [
+        "Trastevere",
+        "Monti",
+        "Testaccio",
+        "Aventino",
+        "Pigneto",
+        "Esquilino",
+        "San Lorenzo",
+        "Ostiense",
+        "Prati",
+        "Tiburtino"
+      ]
+    },
+    {
+      "city": "Napoli",
+      "quartieri": [
+        "Spaccanapoli",
+        "Chiaia",
+        "Posillipo",
+        "Vomero",
+        "Sanità",
+        "Fuorigrotta",
+        "Pozzuoli",
+        "Mergellina",
+        "Quartieri Spagnoli",
+        "Pianura"
+      ]
+    }
+  ]
+}

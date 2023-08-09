@@ -45,7 +45,7 @@
     <activity
         android:id="@+id/newsPreferencesActivity"
         android:name="it.unimib.livinhood.ui.preferences.PostPreferencesActivity"
-        android:label="@string/fav_places"
+        android:label="@string/fav_place"
         tools:layout="@layout/activity_post_preferences_constraint_layout" />
     <fragment
         android:id="@+id/insertUsernameFragment"

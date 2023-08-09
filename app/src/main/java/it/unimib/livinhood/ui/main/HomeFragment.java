@@ -114,6 +114,7 @@ public class HomeFragment extends Fragment {
         postList = new ArrayList<>();
 
 
+        // TODO spostare codice
         FirebaseMessaging.getInstance().getToken()
                 .addOnCompleteListener(new OnCompleteListener<String>() {
                     @Override

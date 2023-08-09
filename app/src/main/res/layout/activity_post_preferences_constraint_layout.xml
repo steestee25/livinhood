@@ -13,22 +13,22 @@
         android:background="?attr/colorOnPrimary"
         android:minHeight="?attr/actionBarSize"
         android:theme="@style/ThemeOverlay.Material3.Dark"
-        app:popupTheme="@style/ThemeOverlay.Material3.Light"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:titleTextColor="?attr/colorPrimary"
-        app:title="@string/app_name" />
+        app:popupTheme="@style/ThemeOverlay.Material3.Light"
+        app:title="@string/app_name"
+        app:titleTextColor="?attr/colorPrimary" />
 
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:fillViewport="true"
         android:layout_marginTop="?attr/actionBarSize"
-        app:layout_constraintTop_toBottomOf="@id/top_appbar"
+        android:fillViewport="true"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent">
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/top_appbar">
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
@@ -90,8 +90,7 @@
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/cardview_topic"
-                app:layout_constraintVertical_bias="1.0"
-                />
+                app:layout_constraintVertical_bias="1.0" />
 
             <androidx.cardview.widget.CardView
                 android:id="@+id/cardview_topic"
@@ -108,7 +107,7 @@
 
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent">
+                    android:layout_height="477dp">
 
                     <TextView
                         android:id="@+id/textview_topic"
@@ -119,7 +118,7 @@
                         android:layout_marginTop="12dp"
                         android:layout_marginEnd="12dp"
                         android:layout_marginRight="12dp"
-                        android:text="@string/fav_places"
+                        android:text="@string/fav_place"
                         android:textColor="?android:textColorPrimary"
                         android:textSize="24sp"
                         app:layout_constraintEnd_toEndOf="parent"
@@ -127,7 +126,7 @@
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toTopOf="parent" />
 
-                    <CheckBox
+                    <!--<CheckBox
                         android:id="@+id/checkbox_business"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -154,20 +153,32 @@
                         android:text="@string/san_siro"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toBottomOf="@id/checkbox_entertainment" />
+-->
+                    <LinearLayout
+                        android:id="@+id/ll_dynamic_checkbox"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:orientation="vertical"
+                        android:layout_marginTop="65dp"
+                        android:layout_marginStart="12dp"
+                        >
+                    </LinearLayout>
+
                 </androidx.constraintlayout.widget.ConstraintLayout>
             </androidx.cardview.widget.CardView>
         </androidx.constraintlayout.widget.ConstraintLayout>
     </ScrollView>
+
     <com.google.android.material.progressindicator.LinearProgressIndicator
         android:id="@+id/progress_bar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="?attr/actionBarSize"
-        app:indicatorColor="?attr/colorPrimary"
-        app:trackColor="?attr/colorOnPrimary"
         android:indeterminate="true"
         android:visibility="gone"
+        app:indicatorColor="?attr/colorPrimary"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintTop_toTopOf="parent"
+        app:trackColor="?attr/colorOnPrimary" />
 </androidx.constraintlayout.widget.ConstraintLayout>
