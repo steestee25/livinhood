@@ -41,8 +41,32 @@ public class PostRemoteDataSource extends BasePostRemoteDataSource {
             case "Bicocca":
                 centerTmp = new GeoLocation(45.515600, 9.210630);
                 break;
+            case "Brera":
+                centerTmp = new GeoLocation(45.470371, 9.188100);
+                break;
+            case "Città Studi":
+                centerTmp = new GeoLocation(45.477490, 9.228170);
+                break;
             case "Duomo":
                 centerTmp = new GeoLocation(45.4646014, 9.1894915);
+                break;
+            case "Garibaldi":
+                centerTmp = new GeoLocation(45.482500, 9.191020);
+                break;
+            case "Isola":
+                centerTmp = new GeoLocation(45.4875652, 9.1889721);
+                break;
+            case "Navigli":
+                centerTmp = new GeoLocation(45.450176, 9.1708969);
+                break;
+            case "Naviglio Grande":
+                centerTmp = new GeoLocation(45.4317152, 8.8999602);
+                break;
+            case "Porta Romana":
+                centerTmp = new GeoLocation(45.4459571, 9.2148027);
+                break;
+            case "Porta Venezia":
+                centerTmp = new GeoLocation(45.4742821, 9.2052265);
                 break;
             case "San Siro":
                 centerTmp = new GeoLocation(45.4782003, 9.123964);
