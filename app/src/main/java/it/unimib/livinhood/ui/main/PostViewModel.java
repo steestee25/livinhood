@@ -39,27 +39,27 @@ public class PostViewModel extends ViewModel {
      *
      * @return The LiveData object associated with the post list.
      */
-    public MutableLiveData<Result> getPost(String topic, long lastUpdate) {
+    public MutableLiveData<Result> getPost(String topic, long lastUpdate, String lat, String lon) {
        /* if (postListLiveData == null) {
             fetchPost(topic, lastUpdate);
         }*/
-        fetchPost(topic, lastUpdate);
+        fetchPost(topic, lastUpdate, lat, lon);
 
         /* dato che chiamata è in background, non è detto che siano subito pronti i dati,
         quindi in HomeFragment devo fare getPost(...).observe(...)*/
         return postListLiveData;
     }
 
-    public void fetchPost(String topic) {
-        postRepositoryWithLiveData.fetchPost(topic, page);
+    public void fetchPost(String topic, String lat, String lon) {
+        postRepositoryWithLiveData.fetchPost(topic, page, lat, lon);
     }
 
     /**
      * It uses the Repository to download the post list
      * and to associate it with the LiveData object.
      */
-    private void fetchPost(String topic, long lastUpdate) {
-        postListLiveData = postRepositoryWithLiveData.fetchPost(topic, page, lastUpdate);
+    private void fetchPost(String topic, long lastUpdate, String lat, String lon) {
+        postListLiveData = postRepositoryWithLiveData.fetchPost(topic, page, lastUpdate, lat, lon);
     }
 
     /**

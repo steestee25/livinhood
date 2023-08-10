@@ -10,6 +10,8 @@ public class Constants {
     public static final String SHARED_PREFERENCES_CITY_OF_INTEREST = "city_of_interest";
     public static final String SHARED_PREFERENCES_TOPICS_OF_INTEREST = "topics_of_interest";
     public static final String SHARED_PREFERENCES_TOPIC_OF_INTEREST = "topic_of_interest";
+    public static final String SHARED_PREFERENCES_HOOD_LATITUDE = "hood_latitude";
+    public static final String SHARED_PREFERENCES_HOOD_LONGITUDE = "hood_longitude";
     public static final String SHARED_PREFERENCES_FIRST_LOADING = "first_loading";
 
     // Constants for EncryptedSharedPreferences
@@ -25,6 +27,7 @@ public class Constants {
     // Constants for files contained in assets folder
     public static final String NEWS_API_TEST_JSON_FILE = "newsapi-test.json";
     public static final String POST_API_TEST_JSON_FILE = "postapi-test.json";
+    public static final String HOODS_JSON_FILE = "hoods.json";
 
     // Constants for NewsApi (https://newsapi.org)
     public static final String WEATHER_API_BASE_URL = "https://api.open-meteo.com/v1/";

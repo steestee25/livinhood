@@ -34,10 +34,10 @@ public class PostRemoteDataSource extends BasePostRemoteDataSource {
     }
 
     @Override
-    public void getPost(String topic, int page) {
+    public void getPost(String topic, int page, String lat, String lon) {
         // Find the center location based on the topic
-        GeoLocation centerTmp = null;
-        switch (topic) {
+        GeoLocation centerTmp = new GeoLocation(Double.parseDouble(lat), Double.parseDouble(lon));
+        /*switch (topic) {
             case "Bicocca":
                 centerTmp = new GeoLocation(45.515600, 9.210630);
                 break;
@@ -71,7 +71,7 @@ public class PostRemoteDataSource extends BasePostRemoteDataSource {
             case "San Siro":
                 centerTmp = new GeoLocation(45.4782003, 9.123964);
                 break;
-        }
+        }*/
 
         final GeoLocation center = centerTmp;
 

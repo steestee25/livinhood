@@ -29,7 +29,7 @@ public class PostMockRemoteDataSource extends BasePostRemoteDataSource {
     // fa parsing del file JSON
     // il metodo da usare è definito in JSONParserUtil
     @Override
-    public void getPost(String country, int page) {
+    public void getPost(String country, int page, String lat, String lon) {
         PostApiResponse postApiResponse = null;
 
         switch (jsonParserType) {

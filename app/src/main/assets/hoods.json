@@ -1,50 +1,184 @@
 {
-  "cities": [
+  "hoods": [
     {
       "city": "Milano",
-      "quartieri": [
-        "Duomo",
-        "Brera",
-        "Navigli",
-        "Porta Venezia",
-        "Isola",
-        "Porta Romana",
-        "Città Studi",
-        "San Siro",
-        "Naviglio Grande",
-        "Garibaldi",
-        "Bicocca"
-      ]
+      "name": "Bicocca",
+      "lat": 45.514461,
+      "lon": 9.211873
     },
     {
-      "city": "Roma",
-      "quartieri": [
-        "Trastevere",
-        "Monti",
-        "Testaccio",
-        "Aventino",
-        "Pigneto",
-        "Esquilino",
-        "San Lorenzo",
-        "Ostiense",
-        "Prati",
-        "Tiburtino"
-      ]
+      "city": "Milano",
+      "name": "Brera",
+      "lat": 45.472045,
+      "lon": 9.187147
+    },
+    {
+      "city": "Milano",
+      "name": "Città Studi",
+      "lat": 45.474965,
+      "lon": 9.223515
+    },
+    {
+      "city": "Milano",
+      "name": "Duomo",
+      "lat": 45.464211,
+      "lon": 9.191383
+    },
+    {
+      "city": "Milano",
+      "name": "Garibaldi",
+      "lat": 45.486621,
+      "lon": 9.188648
+    },
+    {
+      "city": "Milano",
+      "name": "Isola",
+      "lat": 45.486258,
+      "lon": 9.186338
+    },
+    {
+      "city": "Milano",
+      "name": "Navigli",
+      "lat": 45.447057,
+      "lon": 9.177587
+    },
+    {
+      "city": "Milano",
+      "name": "Naviglio Grande",
+      "lat": 45.448125,
+      "lon": 9.169188
+    },
+    {
+      "city": "Milano",
+      "name": "Porta Romana",
+      "lat": 45.462482,
+      "lon": 9.200174
+    },
+    {
+      "city": "Milano",
+      "name": "Porta Venezia",
+      "lat": 45.474903,
+      "lon": 9.203544
+    },
+    {
+      "city": "Milano",
+      "name": "San Siro",
+      "lat": 45.478415,
+      "lon": 9.129035
     },
     {
       "city": "Napoli",
-      "quartieri": [
-        "Spaccanapoli",
-        "Chiaia",
-        "Posillipo",
-        "Vomero",
-        "Sanità",
-        "Fuorigrotta",
-        "Pozzuoli",
-        "Mergellina",
-        "Quartieri Spagnoli",
-        "Pianura"
-      ]
+      "name": "Chiaia",
+      "lat": 40.838975,
+      "lon": 14.228806
+    },
+    {
+      "city": "Napoli",
+      "name": "Fuorigrotta",
+      "lat": 40.827933,
+      "lon": 14.190897
+    },
+    {
+      "city": "Napoli",
+      "name": "Mergellina",
+      "lat": 40.805111,
+      "lon": 14.216400
+    },
+    {
+      "city": "Napoli",
+      "name": "Pianura",
+      "lat": 40.846605,
+      "lon": 14.170788
+    },
+    {
+      "city": "Napoli",
+      "name": "Pozzuoli",
+      "lat": 40.831907,
+      "lon": 14.115127
+    },
+    {
+      "city": "Napoli",
+      "name": "Quartieri Spagnoli",
+      "lat": 40.839575,
+      "lon": 14.247974
+    },
+    {
+      "city": "Napoli",
+      "name": "Sanità",
+      "lat": 40.857341,
+      "lon": 14.265590
+    },
+    {
+      "city": "Napoli",
+      "name": "Spaccanapoli",
+      "lat": 40.851771,
+      "lon": 14.268089
+    },
+    {
+      "city": "Napoli",
+      "name": "Vomero",
+      "lat": 40.832118,
+      "lon": 14.217104
+    },
+    {
+      "city": "Roma",
+      "name": "Aventino",
+      "lat": 41.883641,
+      "lon": 12.480940
+    },
+    {
+      "city": "Roma",
+      "name": "Esquilino",
+      "lat": 41.895322,
+      "lon": 12.505485
+    },
+    {
+      "city": "Roma",
+      "name": "Monti",
+      "lat": 41.894802,
+      "lon": 12.494961
+    },
+    {
+      "city": "Roma",
+      "name": "Ostiense",
+      "lat": 41.862802,
+      "lon": 12.480023
+    },
+    {
+      "city": "Roma",
+      "name": "Pigneto",
+      "lat": 41.884701,
+      "lon": 12.522642
+    },
+    {
+      "city": "Roma",
+      "name": "Prati",
+      "lat": 41.908820,
+      "lon": 12.466660
+    },
+    {
+      "city": "Roma",
+      "name": "San Lorenzo",
+      "lat": 41.897918,
+      "lon": 12.514706
+    },
+    {
+      "city": "Roma",
+      "name": "Testaccio",
+      "lat": 41.877474,
+      "lon": 12.479497
+    },
+    {
+      "city": "Roma",
+      "name": "Tiburtino",
+      "lat": 41.901387,
+      "lon": 12.542179
+    },
+    {
+      "city": "Roma",
+      "name": "Trastevere",
+      "lat": 41.887550,
+      "lon": 12.466771
     }
   ]
 }

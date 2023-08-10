@@ -6,6 +6,8 @@ import static it.unimib.livinhood.util.Constants.ID_TOKEN;
 import static it.unimib.livinhood.util.Constants.SHARED_PREFERENCES_CITY_OF_INTEREST;
 import static it.unimib.livinhood.util.Constants.SHARED_PREFERENCES_FILE_NAME;
 import static it.unimib.livinhood.util.Constants.SHARED_PREFERENCES_FIRST_LOADING;
+import static it.unimib.livinhood.util.Constants.SHARED_PREFERENCES_HOOD_LATITUDE;
+import static it.unimib.livinhood.util.Constants.SHARED_PREFERENCES_HOOD_LONGITUDE;
 import static it.unimib.livinhood.util.Constants.SHARED_PREFERENCES_TOPICS_OF_INTEREST;
 import static it.unimib.livinhood.util.Constants.SHARED_PREFERENCES_TOPIC_OF_INTEREST;
 import static it.unimib.livinhood.util.Constants.USERNAME;
@@ -42,14 +44,17 @@ import com.google.android.material.snackbar.Snackbar;
 import java.io.IOException;
 import java.security.GeneralSecurityException;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 import it.unimib.livinhood.R;
 import it.unimib.livinhood.data.repository.user.IUserRepository;
+import it.unimib.livinhood.model.Hood;
 import it.unimib.livinhood.ui.main.MainActivityWithBottomNavigationView;
 import it.unimib.livinhood.ui.welcome.UserViewModel;
 import it.unimib.livinhood.ui.welcome.UserViewModelFactory;
 import it.unimib.livinhood.util.DataEncryptionUtil;
+import it.unimib.livinhood.util.HoodsParser;
 import it.unimib.livinhood.util.ServiceLocator;
 import it.unimib.livinhood.util.SharedPreferencesUtil;
 
@@ -65,6 +70,8 @@ public class PostPreferencesFragment extends Fragment {
 
     // Mantiene traccia della casella di controllo selezionata
     final CheckBox[] casellaSelezionata = new CheckBox[1];
+    final Double[] lat = new Double[1];
+    final Double[] lon = new Double[1];
 
     private LinearProgressIndicator linearProgressIndicator;
 
@@ -93,21 +100,24 @@ public class PostPreferencesFragment extends Fragment {
             setViewsChecked();
         });
 
+        String city = spinnerCountries.getSelectedItem().toString();
+
         Resources resources = getResources();
         String[] hoodArray = resources.getStringArray(R.array.hood_array);
 
         // Manteniamo traccia della casella di controllo selezionata
         //final CheckBox[] casellaSelezionata = {null};
+        List<Hood> hoods = HoodsParser.parseHoods((Application) requireContext().getApplicationContext(), city);
 
         // Otteniamo il layout in cui vogliamo aggiungere le checkbox
         LinearLayout layoutCheckbox = rootView.findViewById(R.id.ll_dynamic_checkbox);
 
         // Ora ho l'array di stringhe hoodArray a disposizione per l'uso.
         // Posso iterare attraverso di esso o fare qualsiasi altra operazione necessaria.
-        for (String hood : hoodArray) {
+        for (Hood hood : hoods) {
             // Fai qualcosa con ogni elemento dell'array.
             CheckBox checkBox = new CheckBox(getContext());
-            checkBox.setText(hood);
+            checkBox.setText(hood.getName());
             layoutCheckbox.addView(checkBox);
 
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
@@ -125,7 +135,8 @@ public class PostPreferencesFragment extends Fragment {
                         }
                         // Imposta la casella di controllo attuale come casella selezionata
                         casellaSelezionata[0] = checkBox;
-
+                        lat[0] = hood.getLat();
+                        lon[0] = hood.getLon();
                     } else {
                         // Se la casella di controllo attuale è deselezionata, rimuoviamo il riferimento
                         if (checkBox == casellaSelezionata[0]) {
@@ -211,6 +222,13 @@ public class PostPreferencesFragment extends Fragment {
 
         sharedPreferencesUtil.writeStringData(
                 SHARED_PREFERENCES_FILE_NAME, SHARED_PREFERENCES_TOPIC_OF_INTEREST, pointOfInterest);
+
+        sharedPreferencesUtil.writeStringData(
+                SHARED_PREFERENCES_FILE_NAME, SHARED_PREFERENCES_HOOD_LATITUDE, lat[0].toString());
+
+        sharedPreferencesUtil.writeStringData(
+                SHARED_PREFERENCES_FILE_NAME, SHARED_PREFERENCES_HOOD_LONGITUDE, lon[0].toString());
+
 
         sharedPreferencesUtil.writeBooleanData(SHARED_PREFERENCES_FILE_NAME,
                 SHARED_PREFERENCES_FIRST_LOADING, true);

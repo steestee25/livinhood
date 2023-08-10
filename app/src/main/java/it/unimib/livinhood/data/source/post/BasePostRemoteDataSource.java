@@ -10,7 +10,7 @@ public abstract class BasePostRemoteDataSource {
         this.postCallback = postCallback;
     }
 
-    public abstract void getPost(String country, int page);
+    public abstract void getPost(String country, int page, String lat, String lon);
 
     public void getAllPost() {
     }

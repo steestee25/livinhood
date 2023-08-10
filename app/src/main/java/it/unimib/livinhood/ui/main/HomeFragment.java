@@ -2,6 +2,8 @@ package it.unimib.livinhood.ui.main;
 
 import static it.unimib.livinhood.util.Constants.LAST_UPDATE;
 import static it.unimib.livinhood.util.Constants.SHARED_PREFERENCES_FILE_NAME;
+import static it.unimib.livinhood.util.Constants.SHARED_PREFERENCES_HOOD_LATITUDE;
+import static it.unimib.livinhood.util.Constants.SHARED_PREFERENCES_HOOD_LONGITUDE;
 import static it.unimib.livinhood.util.Constants.SHARED_PREFERENCES_TOPIC_OF_INTEREST;
 import static it.unimib.livinhood.util.Constants.TOP_HEADLINES_PAGE_SIZE_VALUE;
 
@@ -222,7 +224,11 @@ public class HomeFragment extends Fragment {
         else
             Log.d(TAG, "ERRORE");
 
+        String lat = sharedPreferencesUtil.readStringData(
+                SHARED_PREFERENCES_FILE_NAME, SHARED_PREFERENCES_HOOD_LATITUDE);
 
+        String lon = sharedPreferencesUtil.readStringData(
+                SHARED_PREFERENCES_FILE_NAME, SHARED_PREFERENCES_HOOD_LONGITUDE);
         //fragmentHomeBinding.progressBar.setVisibility(View.VISIBLE);
 
         // Observe the LiveData associated with the MutableLiveData containing all the post
@@ -232,7 +238,7 @@ public class HomeFragment extends Fragment {
         // In this case, getViewLifecycleOwner() refers to
         // androidx.fragment.app.FragmentViewLifecycleOwner and not to the Fragment itself.
         // You can read more details here: https://stackoverflow.com/a/58663143/4255576
-        postViewModel.getPost(topic, Long.parseLong(lastUpdate)).observe(getViewLifecycleOwner(),
+        postViewModel.getPost(topic, Long.parseLong(lastUpdate), lat, lon).observe(getViewLifecycleOwner(),
                 result -> {
                     if (result.isSuccess()) {
 
