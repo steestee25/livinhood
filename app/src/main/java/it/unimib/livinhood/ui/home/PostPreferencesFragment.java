@@ -13,8 +13,6 @@ import static it.unimib.livinhood.util.Constants.SHARED_PREFERENCES_TOPIC_OF_INT
 import static it.unimib.livinhood.util.Constants.USERNAME;
 
 import android.app.Application;
-import android.content.Intent;
-import android.content.res.Resources;
 import android.os.Build;
 import android.os.Bundle;
 import android.util.Log;
@@ -24,6 +22,8 @@ import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.CompoundButton;
@@ -50,7 +50,6 @@ import java.util.Set;
 import it.unimib.livinhood.R;
 import it.unimib.livinhood.data.repository.user.IUserRepository;
 import it.unimib.livinhood.model.Hood;
-import it.unimib.livinhood.ui.main.MainActivityWithBottomNavigationView;
 import it.unimib.livinhood.ui.welcome.UserViewModel;
 import it.unimib.livinhood.ui.welcome.UserViewModelFactory;
 import it.unimib.livinhood.util.DataEncryptionUtil;
@@ -100,53 +99,61 @@ public class PostPreferencesFragment extends Fragment {
             setViewsChecked();
         });
 
-        String city = spinnerCountries.getSelectedItem().toString();
+        final String[] city = {spinnerCountries.getSelectedItem().toString()};
 
-        Resources resources = getResources();
-        String[] hoodArray = resources.getStringArray(R.array.hood_array);
+        ArrayAdapter<CharSequence> adapter = ArrayAdapter.createFromResource(
+                requireContext(),  // Usa requireContext() per ottenere il contesto del Fragment
+                R.array.city_array,
+                android.R.layout.simple_spinner_item
+        );
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        spinnerCountries.setAdapter(adapter);
 
-        // Manteniamo traccia della casella di controllo selezionata
-        //final CheckBox[] casellaSelezionata = {null};
-        List<Hood> hoods = HoodsParser.parseHoods((Application) requireContext().getApplicationContext(), city);
 
-        // Otteniamo il layout in cui vogliamo aggiungere le checkbox
-        LinearLayout layoutCheckbox = rootView.findViewById(R.id.ll_dynamic_checkbox);
+        spinnerCountries.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> parentView, View selectedItemView, int position, long id) {
+                LinearLayout layoutCheckbox = rootView.findViewById(R.id.ll_dynamic_checkbox);
 
-        // Ora ho l'array di stringhe hoodArray a disposizione per l'uso.
-        // Posso iterare attraverso di esso o fare qualsiasi altra operazione necessaria.
-        for (Hood hood : hoods) {
-            // Fai qualcosa con ogni elemento dell'array.
-            CheckBox checkBox = new CheckBox(getContext());
-            checkBox.setText(hood.getName());
-            layoutCheckbox.addView(checkBox);
+                layoutCheckbox.removeAllViews();
+                city[0] = parentView.getItemAtPosition(position).toString();
 
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-                checkBox.setButtonTintList(getResources().getColorStateList(R.color.md_theme_light_primary));
+                List<Hood> hoods = HoodsParser.parseHoods(requireActivity().getApplication(), city[0]);
+
+                for (Hood hood : hoods) {
+                    CheckBox checkBox = new CheckBox(requireContext());
+                    checkBox.setText(hood.getName());
+                    layoutCheckbox.addView(checkBox);
+
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                        checkBox.setButtonTintList(requireContext().getColorStateList(R.color.md_theme_light_primary));
+                    }
+
+                    checkBox.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+                        @Override
+                        public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
+                            if (isChecked) {
+                                if (casellaSelezionata[0] != null) {
+                                    casellaSelezionata[0].setChecked(false);
+                                }
+                                casellaSelezionata[0] = checkBox;
+                                lat[0] = hood.getLat();
+                                lon[0] = hood.getLon();
+                            } else {
+                                if (checkBox == casellaSelezionata[0]) {
+                                    casellaSelezionata[0] = null;
+                                }
+                            }
+                        }
+                    });
+                }
             }
 
-            // Aggiungiamo un listener per l'evento di cambiamento dello stato della checkbox
-            checkBox.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
-                @Override
-                public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
-                    if (isChecked) {
-                        // Deseleziona la casella di controllo precedente, se presente
-                        if (casellaSelezionata[0] != null) {
-                            casellaSelezionata[0].setChecked(false);
-                        }
-                        // Imposta la casella di controllo attuale come casella selezionata
-                        casellaSelezionata[0] = checkBox;
-                        lat[0] = hood.getLat();
-                        lon[0] = hood.getLon();
-                    } else {
-                        // Se la casella di controllo attuale è deselezionata, rimuoviamo il riferimento
-                        if (checkBox == casellaSelezionata[0]) {
-                            casellaSelezionata[0] = null;
-                        }
-                    }
-                }
-            });
-        }
-
+            @Override
+            public void onNothingSelected(AdapterView<?> parentView) {
+                // Gestisci il caso in cui non è selezionato nulla
+            }
+        });
 
         buttonNext.setOnClickListener(v -> {
             if (isCountryOfInterestSelected() && isTopicOfInterestSelected()) {
@@ -178,6 +185,9 @@ public class PostPreferencesFragment extends Fragment {
                 return false;
             }
         }, getViewLifecycleOwner(), Lifecycle.State.RESUMED);
+
+        // permette di aggiornare la checkbox selezionata in precedenza
+        setViewsChecked();
     }
 
     @Override
@@ -196,7 +206,7 @@ public class PostPreferencesFragment extends Fragment {
     }
 
     private boolean isTopicOfInterestSelected() {
-        if (casellaSelezionata!=null) {
+        if (casellaSelezionata[0] != null) {
             return true;
         }
 
@@ -278,8 +288,10 @@ public class PostPreferencesFragment extends Fragment {
                 if (child instanceof CheckBox) {
                     CheckBox checkBox = (CheckBox) child;
                     String labelText = checkBox.getText().toString();
+                    Log.d(TAG, "labelText: "+ labelText);
                     if (pointOfInterest.equals(labelText)) {
                         checkBox.setChecked(true);
+                        Log.d(TAG, "setViewsChecked: TRUE");
                         break;
                     }
                 }

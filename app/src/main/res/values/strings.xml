@@ -41,10 +41,10 @@
     <string name="fav_place">Favorite place</string>
     <string name="city">City of interest</string>
 
-    <string name="mi">Milan</string>
-    <string name="na">Naples</string>
-    <string name="ro">Rome</string>
-    <string name="to">Turin</string>
+    <string name="mi" translatable="false">Milano</string>
+    <string name="na" translatable="false">Napoli</string>
+    <string name="ro" translatable="false">Roma</string>
+    <string name="to" translatable="false">Torino</string>
 
     <string-array name="city_array">
         <item>@string/mi</item>

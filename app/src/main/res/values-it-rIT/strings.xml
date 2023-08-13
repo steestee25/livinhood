@@ -20,10 +20,6 @@
     <string name="next">Procedi</string>
     <string name="fav_place">Luogo preferito</string>
     <string name="city">Città di interesse</string>
-    <string name="mi">Milano</string>
-    <string name="na">Napoli</string>
-    <string name="ro">Roma</string>
-    <string name="to">Torino</string>
     <string name="visited_places">luoghi visitati</string>
     <string name="settings">Impostazioni</string>
     <string name="delete">Cancella</string>

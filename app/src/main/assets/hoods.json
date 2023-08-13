@@ -179,6 +179,60 @@
       "name": "Trastevere",
       "lat": 41.887550,
       "lon": 12.466771
+    },
+    {
+      "city": "Torino",
+      "name": "Aurora",
+      "lat": 45.085620,
+      "lon": 7.669126
+    },
+    {
+      "city": "Torino",
+      "name": "Barriera di Milano",
+      "lat": 45.087062,
+      "lon": 7.661354
+    },
+    {
+      "city": "Torino",
+      "name": "Cenisia",
+      "lat": 45.074040,
+      "lon": 7.664717
+    },
+    {
+      "city": "Torino",
+      "name": "Crocetta",
+      "lat": 45.055711,
+      "lon": 7.676289
+    },
+    {
+      "city": "Torino",
+      "name": "Lingotto",
+      "lat": 45.030811,
+      "lon": 7.662389
+    },
+    {
+      "city": "Torino",
+      "name": "Mirafiori",
+      "lat": 45.017659,
+      "lon": 7.628221
+    },
+    {
+      "city": "Torino",
+      "name": "Pozzo Strada",
+      "lat": 45.049440,
+      "lon": 7.643597
+    },
+    {
+      "city": "Torino",
+      "name": "San Donato",
+      "lat": 45.058894,
+      "lon": 7.698347
+    },
+    {
+      "city": "Torino",
+      "name": "Vanchiglia",
+      "lat": 45.063068,
+      "lon": 7.679240
     }
   ]
 }
