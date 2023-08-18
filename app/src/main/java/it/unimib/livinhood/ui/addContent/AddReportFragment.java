@@ -1,7 +1,6 @@
 package it.unimib.livinhood.ui.addContent;
 
 import android.content.Context;
-import android.content.Intent;
 import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
 import android.os.Bundle;
@@ -22,9 +21,25 @@ import androidx.lifecycle.Lifecycle;
 import androidx.navigation.Navigation;
 
 import com.google.android.material.snackbar.Snackbar;
+import com.google.gson.JsonObject;
 
+import org.json.JSONException;
+import org.json.JSONObject;
+
+import java.io.IOException;
+import java.util.List;
+
+import io.grpc.internal.JsonParser;
 import it.unimib.livinhood.R;
-import it.unimib.livinhood.ui.main.MainActivityWithBottomNavigationView;
+import it.unimib.livinhood.data.service.SendNotificationApiService;
+import it.unimib.livinhood.model.weather.Weather;
+import it.unimib.livinhood.util.ServiceLocator;
+import it.unimib.livinhood.util.WeatherParser;
+import okhttp3.RequestBody;
+import okhttp3.ResponseBody;
+import retrofit2.Call;
+import retrofit2.Callback;
+import retrofit2.Response;
 
 
 public class AddReportFragment extends Fragment {
@@ -79,6 +94,59 @@ public class AddReportFragment extends Fragment {
                         .make(getView(), R.string.no_connection, Snackbar.LENGTH_LONG);
                 snackbar.show();
             }
+
+            SendNotificationApiService notificationApiService = ServiceLocator.getInstance().getNotificationApiService();
+
+            // Creazione del corpo della richiesta con i dettagli della notifica
+            JsonObject notificationBody = new JsonObject();
+            notificationBody.addProperty("to", "f5F0hr3xSOqCg48nyhHxcF:APA91bHZLSJZcu7sPoFKjRFsz9LM6zXjbTZ89GmnNU2WwBbA7SfcHpLYXKgtSQlMNw5IC-TOGxqjSRpVRy0dNQ53R9AKAKt8VU2a5veo_wNYIP31Bl2-AsTm-0_9ZEY0uJwpgDSHqYoq");
+
+            JsonObject notification = new JsonObject();
+            notification.addProperty("title", "Prova");
+            notification.addProperty("body", "Body della notifica");
+
+            notificationBody.add("notification", notification);
+
+
+            // Effettua la chiamata POST utilizzando Retrofit
+            Call<RequestBody> notificationResponseCall = notificationApiService.postNotification(notificationBody,
+                    "application/json",
+                    "key=AAAALRWeOPc:APA91bFqaCe930T2RwKmWnryiUtYkoFICPlLbGqIqL6ITBhfVwRZ86QV-dN8puJdyd2nQX6Oieh_goimKuFP7qQgJho5fwGeB47lezlgtPX_cW14oHjkyJ2dWYtV4WKHNKBWTjBn_Mxf");
+
+            // Esegue la chiamata in un thread di background
+            notificationResponseCall.enqueue(new Callback<RequestBody>() {
+                @Override
+                public void onResponse(@NonNull Call<RequestBody> call, @NonNull Response<RequestBody> response) {
+                    Log.d(TAG, "Response Code: " + response.code());
+
+                    if (response.isSuccessful()) {
+                        Log.d(TAG, "onResponse: " + response.isSuccessful());
+//                        try {
+//                            String responseBody = response.body().string();
+//                            JSONObject json = new JSONObject(responseBody);
+//
+//                            Log.d(TAG, "onResponse: " + json.toString());
+//
+//                            // Esegui ulteriori azioni con i dati ricevuti
+//
+//                        } catch (IOException | JSONException e) {
+//                            e.printStackTrace();
+//                        }
+                    } else {
+                        try {
+                            Log.d(TAG, "onResponse Error: " + response.errorBody().string());
+                        } catch (IOException e) {
+                            e.printStackTrace();
+                        }
+                        // Gestisci errori se la risposta non è come previsto
+                    }
+                }
+
+                @Override
+                public void onFailure(Call<RequestBody> call, Throwable t) {
+
+                }
+            });
         });
     }
 

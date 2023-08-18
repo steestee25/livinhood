@@ -14,6 +14,7 @@ import it.unimib.livinhood.data.repository.user.IUserRepository;
 import it.unimib.livinhood.data.repository.user.UserRepository;
 import it.unimib.livinhood.data.repository.weather.IWeatherRepositoryWithLiveData;
 import it.unimib.livinhood.data.repository.weather.WeatherRepositoryWithLiveData;
+import it.unimib.livinhood.data.service.SendNotificationApiService;
 import it.unimib.livinhood.data.service.WeatherApiService;
 import it.unimib.livinhood.data.source.point_of_interest.BasePointOfInterestLocalDataSource;
 import it.unimib.livinhood.data.source.point_of_interest.BasePointOfInterestRemoteDataSource;
@@ -87,6 +88,23 @@ public class ServiceLocator {
         Retrofit retrofit = new Retrofit.Builder().baseUrl(Constants.WEATHER_API_BASE_URL).
                 addConverterFactory(GsonConverterFactory.create()).client(httpClient.build()).build();
         return retrofit.create(WeatherApiService.class);
+    }
+
+    /**
+     * Returns an instance of WeatherApiService class using Retrofit.
+     *
+     * @return an instance of WeatherApiService.
+     */
+    public SendNotificationApiService getNotificationApiService() {
+        HttpLoggingInterceptor logging = new HttpLoggingInterceptor();
+        logging.setLevel(HttpLoggingInterceptor.Level.BODY);
+
+        OkHttpClient.Builder httpClient = new OkHttpClient.Builder();
+        httpClient.addInterceptor(logging); // Aggiungi l'interceptor alle richieste HTTP
+
+        Retrofit retrofit = new Retrofit.Builder().baseUrl(Constants.NOTIFICATION_API_BASE_URL).
+                addConverterFactory(GsonConverterFactory.create()).client(httpClient.build()).build();
+        return retrofit.create(SendNotificationApiService.class);
     }
 
     /**
