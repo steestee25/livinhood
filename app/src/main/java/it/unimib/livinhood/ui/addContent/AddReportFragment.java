@@ -1,8 +1,13 @@
 package it.unimib.livinhood.ui.addContent;
 
+import android.Manifest;
+import android.app.Activity;
 import android.content.Context;
+import android.content.Intent;
 import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
+import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.LayoutInflater;
@@ -13,26 +18,41 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.view.MenuProvider;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.Lifecycle;
+import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.Navigation;
 
+import com.firebase.geofire.GeoFireUtils;
+import com.firebase.geofire.GeoLocation;
+import com.google.android.gms.location.FusedLocationProviderClient;
+import com.google.android.gms.location.LocationServices;
 import com.google.android.material.snackbar.Snackbar;
+import com.google.firebase.Timestamp;
+import com.google.firebase.firestore.GeoPoint;
 import com.google.gson.JsonObject;
 
 import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.io.IOException;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import io.grpc.internal.JsonParser;
 import it.unimib.livinhood.R;
+import it.unimib.livinhood.data.repository.user.IUserRepository;
 import it.unimib.livinhood.data.service.SendNotificationApiService;
+import it.unimib.livinhood.databinding.FragmentAddReportBinding;
 import it.unimib.livinhood.model.weather.Weather;
+import it.unimib.livinhood.ui.welcome.UserViewModel;
+import it.unimib.livinhood.ui.welcome.UserViewModelFactory;
 import it.unimib.livinhood.util.ServiceLocator;
 import it.unimib.livinhood.util.WeatherParser;
 import okhttp3.RequestBody;
@@ -42,9 +62,15 @@ import retrofit2.Callback;
 import retrofit2.Response;
 
 
-public class AddReportFragment extends Fragment {
+public class AddReportFragment extends AddContentFragment {
 
     private static final String TAG = AddReportFragment.class.getSimpleName();
+
+    private FragmentAddReportBinding fragmentAddReportBinding;
+
+    private UserViewModel userViewModel;
+
+    private FusedLocationProviderClient fusedLocationClient;
 
     public AddReportFragment() {
         // Required empty public constructor
@@ -57,13 +83,73 @@ public class AddReportFragment extends Fragment {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        IUserRepository userRepository = ServiceLocator.getInstance().
+                getUserRepository(getActivity().getApplication());
+        userViewModel = new ViewModelProvider(
+                this, new UserViewModelFactory(userRepository)).get(UserViewModel.class);
     }
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
-        // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_add_report, container, false);
+        fragmentAddReportBinding = FragmentAddReportBinding.inflate(inflater, container, false);
+
+        galleryLauncher = registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
+            if (result.getResultCode() == Activity.RESULT_OK) {
+                Intent data = result.getData();
+                if (data != null) {
+                    Uri selectedImageUri = data.getData();
+                    // show chosen image using URI
+                    fragmentAddReportBinding.imageviewChosenImage.setImageURI(selectedImageUri);
+
+                    // hide icon to add an image
+                    fragmentAddReportBinding.imageviewAddReport.setVisibility(View.GONE);
+
+                    fragmentAddReportBinding.textInputLayoutReportAddress.setVisibility(View.GONE);
+
+                    chosenImage = fragmentAddReportBinding.imageviewChosenImage;
+                }
+            }
+        });
+
+        fragmentAddReportBinding.cardviewAddReport.setOnClickListener(v -> openGallery());
+
+        // get permission
+        ActivityResultLauncher<String[]> locationPermissionRequest =
+                registerForActivityResult(new ActivityResultContracts
+                                .RequestMultiplePermissions(), result -> {
+                            Boolean fineLocationGranted = null;
+                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+                                fineLocationGranted = result.getOrDefault(
+                                        Manifest.permission.ACCESS_FINE_LOCATION, false);
+                            }
+                            Boolean coarseLocationGranted = null;
+                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+                                coarseLocationGranted = result.getOrDefault(
+                                        Manifest.permission.ACCESS_COARSE_LOCATION, false);
+                            }
+                            if (fineLocationGranted != null && fineLocationGranted) {
+                                // Precise location access granted.
+                            } else if (coarseLocationGranted != null && coarseLocationGranted) {
+                                // Only approximate location access granted.
+                            } else {
+                                // No location access granted.
+                            }
+                        }
+                );
+
+        locationPermissionRequest.launch(new String[]{
+                Manifest.permission.ACCESS_FINE_LOCATION,
+                Manifest.permission.ACCESS_COARSE_LOCATION
+        });
+
+        fusedLocationClient = LocationServices.getFusedLocationProviderClient(getContext());
+
+        fragmentAddReportBinding.buttonSaveReport.setVisibility(View.GONE);
+        fragmentAddReportBinding.textInputLayoutReportAddress.setVisibility(View.GONE);
+
+
+        return fragmentAddReportBinding.getRoot();
     }
 
     @Override
@@ -84,84 +170,86 @@ public class AddReportFragment extends Fragment {
             }
         }, getViewLifecycleOwner(), Lifecycle.State.RESUMED);
 
-        Button buttonAddReport = view.findViewById(R.id.button_add_report);
-        buttonAddReport.setOnClickListener(v -> {
+        fragmentAddReportBinding.extendedFabArea.setOnClickListener(v -> {
+            fusedLocationClient.getLastLocation()
+                    .addOnSuccessListener((Activity) getContext(), location -> {
+                        fragmentAddReportBinding.buttonSaveReport.setVisibility(View.VISIBLE);
+                        fragmentAddReportBinding.textInputLayoutReportAddress.setVisibility(View.VISIBLE);
+
+                        if (location != null) {
+
+                            lng = location.getLongitude();
+                            lat = location.getLatitude();
+
+                            String textViewAddress = makeAddress(lat, lng);
+
+                            fragmentAddReportBinding.textInputEditTextReportAddress.setText(textViewAddress);
+                        }
+                    });
+        });
+
+        fragmentAddReportBinding.buttonSaveReport.setOnClickListener(v -> {
             boolean isConnected = isConnected();
 
+            String nameTmp = String.valueOf(fragmentAddReportBinding.textInputEditTextReportName.getText()).trim();
+            String descriptionTmp = String.valueOf(fragmentAddReportBinding.textInputEditTextReportDescription.getText()).trim();
+
             if (isConnected) {
+                if (!nameTmp.equals("") && !descriptionTmp.equals("")) {
+                    Map<String, Object> reportFirestore = new HashMap<>();
+                    reportFirestore.put("address", addressFirestore);
+                    reportFirestore.put("area", new GeoPoint(lat, lng));
+
+                    String geohash = GeoFireUtils.getGeoHashForLocation(new GeoLocation(lat, lng));
+                    geohash = geohash.substring(0, 7);
+                    reportFirestore.put("geohash", geohash);
+
+                    String description = String.valueOf(fragmentAddReportBinding.textInputEditTextReportDescription.getText()).trim();
+                    description = description.substring(0, 1).toUpperCase() + description.substring(1);
+                    reportFirestore.put("description", description);
+
+                    String name = String.valueOf(fragmentAddReportBinding.textInputEditTextReportName.getText()).trim();
+                    name = name.substring(0, 1).toUpperCase() + name.substring(1);
+                    reportFirestore.put("name", name);
+
+                    Timestamp dateTime = Timestamp.now();
+                    reportFirestore.put("creationDate", dateTime);
+
+                    reportFirestore.put("reportAuthor", getAuthor());
+
+                    reportFirestore.put("reportAuthorUsername", getAuthorUsername());
+
+
+                    userViewModel.userUploadReport(reportFirestore, chosenImage).observe(getViewLifecycleOwner(), result -> {
+                        if (result) {
+                            Log.d(TAG, "onViewCreated: " + result);
+//                            Navigation.findNavController(view).navigate(
+//                                    R.id.action_addPoiFragment_to_fragment_account);
+                            Navigation.findNavController(view).navigate(R.id.fragment_account);
+                            Snackbar snackbar = Snackbar.make(v, R.string.report_saved, Snackbar.LENGTH_INDEFINITE);
+                            snackbar.setAction(R.string.close, v1 -> {
+                                snackbar.dismiss(); // Chiudi lo Snackbar quando l'azione "Chiudi" viene premuta
+                            });
+                            snackbar.show();
+                        } else {
+                            Log.d(TAG, "onViewCreated: " + result);
+                            Snackbar snackbar = Snackbar.make(v, R.string.error_uploading_report, Snackbar.LENGTH_INDEFINITE);
+                            snackbar.setAction(R.string.close, v1 -> {
+                                snackbar.dismiss(); // Chiudi lo Snackbar quando l'azione "Chiudi" viene premuta
+                            });
+                            snackbar.show();
+                        }
+                    });
+                } else {
+                    Snackbar snackbar = Snackbar
+                            .make(getView(), R.string.missing_data, Snackbar.LENGTH_LONG);
+                    snackbar.show();
+                }
             } else {
                 Snackbar snackbar = Snackbar
                         .make(getView(), R.string.no_connection, Snackbar.LENGTH_LONG);
                 snackbar.show();
             }
-
-            SendNotificationApiService notificationApiService = ServiceLocator.getInstance().getNotificationApiService();
-
-            // Creazione del corpo della richiesta con i dettagli della notifica
-            JsonObject notificationBody = new JsonObject();
-            notificationBody.addProperty("to", "f5F0hr3xSOqCg48nyhHxcF:APA91bHZLSJZcu7sPoFKjRFsz9LM6zXjbTZ89GmnNU2WwBbA7SfcHpLYXKgtSQlMNw5IC-TOGxqjSRpVRy0dNQ53R9AKAKt8VU2a5veo_wNYIP31Bl2-AsTm-0_9ZEY0uJwpgDSHqYoq");
-
-            JsonObject notification = new JsonObject();
-            notification.addProperty("title", "Prova");
-            notification.addProperty("body", "Body della notifica");
-
-            notificationBody.add("notification", notification);
-
-
-            // Effettua la chiamata POST utilizzando Retrofit
-            Call<RequestBody> notificationResponseCall = notificationApiService.postNotification(notificationBody,
-                    "application/json",
-                    "key=AAAALRWeOPc:APA91bFqaCe930T2RwKmWnryiUtYkoFICPlLbGqIqL6ITBhfVwRZ86QV-dN8puJdyd2nQX6Oieh_goimKuFP7qQgJho5fwGeB47lezlgtPX_cW14oHjkyJ2dWYtV4WKHNKBWTjBn_Mxf");
-
-            // Esegue la chiamata in un thread di background
-            notificationResponseCall.enqueue(new Callback<RequestBody>() {
-                @Override
-                public void onResponse(@NonNull Call<RequestBody> call, @NonNull Response<RequestBody> response) {
-                    Log.d(TAG, "Response Code: " + response.code());
-
-                    if (response.isSuccessful()) {
-                        Log.d(TAG, "onResponse: " + response.isSuccessful());
-//                        try {
-//                            String responseBody = response.body().string();
-//                            JSONObject json = new JSONObject(responseBody);
-//
-//                            Log.d(TAG, "onResponse: " + json.toString());
-//
-//                            // Esegui ulteriori azioni con i dati ricevuti
-//
-//                        } catch (IOException | JSONException e) {
-//                            e.printStackTrace();
-//                        }
-                    } else {
-                        try {
-                            Log.d(TAG, "onResponse Error: " + response.errorBody().string());
-                        } catch (IOException e) {
-                            e.printStackTrace();
-                        }
-                        // Gestisci errori se la risposta non è come previsto
-                    }
-                }
-
-                @Override
-                public void onFailure(Call<RequestBody> call, Throwable t) {
-
-                }
-            });
         });
     }
-
-    /**
-     * Checks if the device is connected to Internet.
-     * See: https://developer.android.com/training/monitoring-device-state/connectivity-status-type#DetermineConnection
-     *
-     * @return true if the device is connected to Internet; false otherwise.
-     */
-    private boolean isConnected() {
-        ConnectivityManager cm =
-                (ConnectivityManager) requireActivity().getSystemService(Context.CONNECTIVITY_SERVICE);
-
-        NetworkInfo activeNetwork = cm.getActiveNetworkInfo();
-        return activeNetwork != null && activeNetwork.isConnectedOrConnecting();
-    }
-
 }

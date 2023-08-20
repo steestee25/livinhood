@@ -4,6 +4,7 @@ import static it.unimib.livinhood.util.Constants.ENCRYPTED_SHARED_PREFERENCES_FI
 import static it.unimib.livinhood.util.Constants.ID_TOKEN;
 import static it.unimib.livinhood.util.Constants.USERNAME;
 
+import android.content.Context;
 import android.content.Intent;
 import android.location.Address;
 import android.location.Geocoder;
@@ -11,6 +12,8 @@ import android.location.Geocoder;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.fragment.app.Fragment;
 
+import android.net.ConnectivityManager;
+import android.net.NetworkInfo;
 import android.provider.MediaStore;
 import android.widget.ImageView;
 
@@ -110,4 +113,19 @@ public abstract class AddContentFragment extends Fragment {
         Intent intent = new Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
         galleryLauncher.launch(intent);
     }
+
+    /**
+     * Checks if the device is connected to Internet.
+     * See: https://developer.android.com/training/monitoring-device-state/connectivity-status-type#DetermineConnection
+     *
+     * @return true if the device is connected to Internet; false otherwise.
+     */
+    boolean isConnected() {
+        ConnectivityManager cm =
+                (ConnectivityManager) requireActivity().getSystemService(Context.CONNECTIVITY_SERVICE);
+
+        NetworkInfo activeNetwork = cm.getActiveNetworkInfo();
+        return activeNetwork != null && activeNetwork.isConnectedOrConnecting();
+    }
+
 }

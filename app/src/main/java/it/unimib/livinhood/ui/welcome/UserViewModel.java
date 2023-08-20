@@ -23,6 +23,7 @@ public class UserViewModel extends ViewModel {
     private MutableLiveData<Result> userPreferencesMutableLiveData;
     private MutableLiveData<Boolean> userPOIMutableLiveData;
     private MutableLiveData<Boolean> userPostMutableLiveData;
+    private MutableLiveData<Boolean> userReportMutableLiveData;
 
     private MutableLiveData<ArrayList> placesMutableLiveData;
 
@@ -59,6 +60,12 @@ public class UserViewModel extends ViewModel {
     public MutableLiveData<Boolean> userUploadPost(Map<String, Object> postFirestore, ImageView chosenImage) {
         addPost(postFirestore, chosenImage);
         return userPostMutableLiveData;
+    }
+
+    // chiama metodo addReport(passando reportFirestore e chosenImage)
+    public MutableLiveData<Boolean> userUploadReport(Map<String, Object> reportFirestore, ImageView chosenImage) {
+        addReport(reportFirestore, chosenImage);
+        return userReportMutableLiveData;
     }
 
     public void saveUserPreferences(String favoriteCountry, Set<String> favoriteTopics, String idToken) {
@@ -126,6 +133,10 @@ public class UserViewModel extends ViewModel {
 
     public void addPost(Map<String, Object> postFirestore, ImageView chosenImage) {
         userPostMutableLiveData = userRepository.userUploadPost(postFirestore, chosenImage);
+    }
+
+    private void addReport(Map<String, Object> reportFirestore, ImageView chosenImage) {
+        userReportMutableLiveData = userRepository.userUploadReport(reportFirestore, chosenImage);
     }
 
     public MutableLiveData<Boolean> sendEmailToRestorePassowrd(String email) {

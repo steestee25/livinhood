@@ -38,6 +38,7 @@ public class UserRepository implements IUserRepository, UserResponseCallback, Po
     private final MutableLiveData<Result> userPreferencesMutableLiveData;
     private final MutableLiveData<Boolean> userPOIMutableLiveData;
     private final MutableLiveData<Boolean> userPostMutableLiveData;
+    private final MutableLiveData<Boolean> userReportMutableLiveData;
 
     private final MutableLiveData<ArrayList> placesMutableLiveData;
 
@@ -53,6 +54,7 @@ public class UserRepository implements IUserRepository, UserResponseCallback, Po
         this.userPreferencesMutableLiveData = new MutableLiveData<>();
         this.userPOIMutableLiveData = new MutableLiveData<Boolean>();
         this.userPostMutableLiveData = new MutableLiveData<Boolean>();
+        this.userReportMutableLiveData = new MutableLiveData<Boolean>();
         this.userFavoriteNewsMutableLiveData = new MutableLiveData<>();
         this.placesMutableLiveData = new MutableLiveData<>();
 
@@ -108,6 +110,12 @@ public class UserRepository implements IUserRepository, UserResponseCallback, Po
     public MutableLiveData<Boolean> userUploadPost(Map<String, Object> postFirestore, ImageView chosenImage) {
         userDataRemoteDataSource.addPost(postFirestore, chosenImage);
         return userPostMutableLiveData;
+    }
+
+    @Override
+    public MutableLiveData<Boolean> userUploadReport(Map<String, Object> reportFirestore, ImageView chosenImage) {
+        userDataRemoteDataSource.addReport(reportFirestore, chosenImage);
+        return userReportMutableLiveData;
     }
 
     @Override
@@ -196,6 +204,16 @@ public class UserRepository implements IUserRepository, UserResponseCallback, Po
     @Override
     public void onFailureFromUploadingUserPost(Boolean isUploaded) {
         userPostMutableLiveData.postValue(isUploaded);
+    }
+
+    @Override
+    public void onSuccessFromUploadingUserReport(Boolean isUploaded) {
+        userReportMutableLiveData.postValue(isUploaded);
+    }
+
+    @Override
+    public void onFailureFromUploadingUserReport(Boolean isUploaded) {
+        userReportMutableLiveData.postValue(isUploaded);
     }
 
     @Override

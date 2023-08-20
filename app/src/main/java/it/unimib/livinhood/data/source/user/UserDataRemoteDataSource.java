@@ -27,8 +27,10 @@ import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.storage.FirebaseStorage;
 import com.google.firebase.storage.StorageReference;
 import com.google.firebase.storage.UploadTask;
+import com.google.gson.JsonObject;
 
 import java.io.ByteArrayOutputStream;
+import java.io.IOException;
 import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -38,8 +40,14 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.atomic.AtomicReference;
 
+import it.unimib.livinhood.data.service.SendNotificationApiService;
 import it.unimib.livinhood.model.user.User;
+import it.unimib.livinhood.util.ServiceLocator;
 import it.unimib.livinhood.util.SharedPreferencesUtil;
+import okhttp3.RequestBody;
+import retrofit2.Call;
+import retrofit2.Callback;
+import retrofit2.Response;
 
 /**
  * Class that gets the user information using Firebase Realtime Database.
@@ -158,6 +166,76 @@ public class UserDataRemoteDataSource extends BaseUserDataRemoteDataSource {
                     .addOnFailureListener(e -> userResponseCallback.onFailureFromUploadingUserPost(false));
         } else {
             userResponseCallback.onFailureFromUploadingUserPost(false);
+        }
+    }
+
+    @Override
+    public void addReport(Map<String, Object> reportFirestore, ImageView chosenImage) {
+        collectionName = "reports";
+
+        // upload image of the pointOfInterest
+        imageUrl = uploadImage(chosenImage, collectionName);
+
+        if (imageUrl != null) {
+            // Add a new document with a generated ID
+            DocumentReference newReportRef = db.collection(collectionName).document();
+
+            reportFirestore.put("image", imageUrl);
+            reportFirestore.put("reportId", newReportRef.getId());
+
+            Log.d(TAG, "addReport: " + imageUrl);
+
+            newReportRef.set(reportFirestore)
+                    .addOnSuccessListener(aVoid -> {
+                        userResponseCallback.onSuccessFromUploadingUserReport(true);
+
+                        SendNotificationApiService notificationApiService = ServiceLocator.getInstance().getNotificationApiService();
+
+                        // Creazione del corpo della richiesta con i dettagli della notifica
+                        JsonObject notificationBody = new JsonObject();
+                        notificationBody.addProperty("to", "f5F0hr3xSOqCg48nyhHxcF:APA91bHZLSJZcu7sPoFKjRFsz9LM6zXjbTZ89GmnNU2WwBbA7SfcHpLYXKgtSQlMNw5IC-TOGxqjSRpVRy0dNQ53R9AKAKt8VU2a5veo_wNYIP31Bl2-AsTm-0_9ZEY0uJwpgDSHqYoq");
+
+                        JsonObject notification = new JsonObject();
+                        notification.addProperty("title", reportFirestore.get("name").toString());
+                        notification.addProperty("body", reportFirestore.get("description").toString());
+                        notification.addProperty("image", imageUrl);
+
+
+                        notificationBody.add("notification", notification);
+
+
+                        // Effettua la chiamata POST utilizzando Retrofit
+                        Call<RequestBody> notificationResponseCall = notificationApiService.postNotification(notificationBody,
+                                "application/json",
+                                "key=AAAALRWeOPc:APA91bFqaCe930T2RwKmWnryiUtYkoFICPlLbGqIqL6ITBhfVwRZ86QV-dN8puJdyd2nQX6Oieh_goimKuFP7qQgJho5fwGeB47lezlgtPX_cW14oHjkyJ2dWYtV4WKHNKBWTjBn_Mxf");
+
+                        // Esegue la chiamata in un thread di background
+                        notificationResponseCall.enqueue(new Callback<RequestBody>() {
+                            @Override
+                            public void onResponse(@NonNull Call<RequestBody> call, @NonNull Response<RequestBody> response) {
+                                Log.d(TAG, "Response Code: " + response.code());
+
+                                if (response.isSuccessful()) {
+                                    Log.d(TAG, "onResponse: " + response.isSuccessful());
+                                } else {
+                                    try {
+                                        Log.d(TAG, "onResponse Error: " + response.errorBody().string());
+                                    } catch (IOException e) {
+                                        e.printStackTrace();
+                                    }
+                                    // Gestisci errori se la risposta non è come previsto
+                                }
+                            }
+
+                            @Override
+                            public void onFailure(Call<RequestBody> call, Throwable t) {
+
+                            }
+                        });
+                    })
+                    .addOnFailureListener(e -> userResponseCallback.onFailureFromUploadingUserReport(false));
+        } else {
+            userResponseCallback.onFailureFromUploadingUserReport(false);
         }
     }
 

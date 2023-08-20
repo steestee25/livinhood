@@ -17,6 +17,7 @@ public interface IUserRepository {
     MutableLiveData<Result> getUserPreferences(String idToken);
     MutableLiveData<Boolean> userUploadPOI(Map<String, Object> poiFirestore, ImageView chosenImage);
     MutableLiveData<Boolean> userUploadPost(Map<String, Object> postFirestore, ImageView chosenImage);
+    MutableLiveData<Boolean> userUploadReport(Map<String, Object> reportFirestore, ImageView chosenImage);
 
     MutableLiveData<Result> logout();
     User getLoggedUser();
@@ -28,4 +29,5 @@ public interface IUserRepository {
     void saveUserData(Map<String, Object> userFirestore);
 
     MutableLiveData<Boolean> sendEmailToRestorePassowrd(String email);
+
 }

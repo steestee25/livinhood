@@ -75,7 +75,7 @@
                 app:layout_constraintTop_toBottomOf="@+id/cardview_add_report">
 
                 <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/text_input_edit_text_poi_name"
+                    android:id="@+id/text_input_edit_text_report_name"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:hint="@string/report_title"
@@ -100,9 +100,38 @@
                     android:inputType="textMultiLine" />
             </com.google.android.material.textfield.TextInputLayout>
 
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/text_input_layout_report_address"
+                android:layout_width="match_parent"
+                android:layout_height="65dp"
+                android:layout_marginTop="10dp"
+                app:endIconMode="clear_text"
+                app:errorEnabled="true"
+                app:layout_constraintTop_toBottomOf="@+id/text_input_layout_report_description">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/text_input_edit_text_report_address"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:focusable="false"
+                    android:hint="@string/report_address"
+                    android:includeFontPadding="false"
+                    android:inputType="textMultiLine" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
+                android:id="@+id/extended_fab_area"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:contentDescription="@string/poi_get_area"
+                android:text="@string/poi_get_area"
+                app:icon="@drawable/ic_baseline_place_24"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/text_input_layout_report_address" />
 
             <Button
-                android:id="@+id/button_add_report"
+                android:id="@+id/button_save_report"
                 style="@style/Widget.Material3.Button.ElevatedButton"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -112,7 +141,7 @@
                 android:textColor="?attr/colorOnPrimary"
                 android:textSize="14sp"
                 app:rippleColor="?attr/colorPrimaryContainer"
-                app:layout_constraintTop_toBottomOf="@+id/text_input_layout_report_description"
+                app:layout_constraintTop_toBottomOf="@+id/extended_fab_area"
                 app:layout_constraintEnd_toEndOf="parent"
                 />
         </androidx.constraintlayout.widget.ConstraintLayout>

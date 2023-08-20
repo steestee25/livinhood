@@ -238,20 +238,6 @@ public class AddPostFragment extends AddContentFragment {
         });
     }
 
-    /**
-     * Checks if the device is connected to Internet.
-     * See: https://developer.android.com/training/monitoring-device-state/connectivity-status-type#DetermineConnection
-     *
-     * @return true if the device is connected to Internet; false otherwise.
-     */
-    private boolean isConnected() {
-        ConnectivityManager cm =
-                (ConnectivityManager) requireActivity().getSystemService(Context.CONNECTIVITY_SERVICE);
-
-        NetworkInfo activeNetwork = cm.getActiveNetworkInfo();
-        return activeNetwork != null && activeNetwork.isConnectedOrConnecting();
-    }
-
     @Override
     public void onDestroyView() {
         super.onDestroyView();

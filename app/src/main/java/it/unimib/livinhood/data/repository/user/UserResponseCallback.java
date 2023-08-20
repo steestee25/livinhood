@@ -11,8 +11,11 @@ public interface UserResponseCallback {
     void onFailureFromUploadingUserPOI(Boolean isUploaded);
     void onSuccessFromUploadingUserPost(Boolean isUploaded);
     void onFailureFromUploadingUserPost(Boolean isUploaded);
+    void onSuccessFromUploadingUserReport(Boolean isUploaded);
+    void onFailureFromUploadingUserReport(Boolean isUploaded);
     void onFailureFromRemoteDatabase(String message);
     void onSuccessLogout();
 
     void onSuccessFromSendingEmail(boolean hsaBeenSend);
+
 }
