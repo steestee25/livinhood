@@ -2,10 +2,13 @@ package it.unimib.livinhood.data.source.user;
 
 import static it.unimib.livinhood.util.Constants.FIREBASE_REALTIME_DATABASE;
 import static it.unimib.livinhood.util.Constants.FIREBASE_USERS_COLLECTION;
+import static it.unimib.livinhood.util.Constants.LAST_UPDATE;
 import static it.unimib.livinhood.util.Constants.NOTIFICATION_CONTENT;
 import static it.unimib.livinhood.util.Constants.NOTIFICATION_SERVER_API_KEY;
 import static it.unimib.livinhood.util.Constants.SHARED_PREFERENCES_CITY_OF_INTEREST;
 import static it.unimib.livinhood.util.Constants.SHARED_PREFERENCES_FILE_NAME;
+import static it.unimib.livinhood.util.Constants.SHARED_PREFERENCES_HOOD_LATITUDE;
+import static it.unimib.livinhood.util.Constants.SHARED_PREFERENCES_HOOD_LONGITUDE;
 import static it.unimib.livinhood.util.Constants.SHARED_PREFERENCES_TOPICS_OF_INTEREST;
 
 import android.graphics.Bitmap;
@@ -27,6 +30,7 @@ import com.google.firebase.database.ValueEventListener;
 import com.google.firebase.firestore.DocumentReference;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.firestore.GeoPoint;
 import com.google.firebase.firestore.QueryDocumentSnapshot;
 import com.google.firebase.firestore.QuerySnapshot;
 import com.google.firebase.messaging.FirebaseMessaging;
@@ -390,11 +394,15 @@ public class UserDataRemoteDataSource extends BaseUserDataRemoteDataSource {
         databaseReference.child(FIREBASE_USERS_COLLECTION).child(idToken).
                 child(SHARED_PREFERENCES_TOPICS_OF_INTEREST).setValue(new ArrayList<>(favoriteTopics));
 
+        Double lat = Double.parseDouble(sharedPreferencesUtil.readStringData(SHARED_PREFERENCES_FILE_NAME, SHARED_PREFERENCES_HOOD_LATITUDE));
+        Double lng = Double.parseDouble(sharedPreferencesUtil.readStringData(SHARED_PREFERENCES_FILE_NAME, SHARED_PREFERENCES_HOOD_LONGITUDE));
+
+        GeoPoint area = new GeoPoint(lat, lng);
 
         DocumentReference userRef = db.collection("users").document(idToken);
 
         userRef
-                .update("cityOfInterest", favoriteCountry, "cityHoodOfInterest", new ArrayList<>(favoriteTopics))
+                .update("area", area, "cityOfInterest", favoriteCountry, "cityHoodOfInterest", new ArrayList<>(favoriteTopics))
                 .addOnSuccessListener(new OnSuccessListener<Void>() {
                     @Override
                     public void onSuccess(Void aVoid) {
