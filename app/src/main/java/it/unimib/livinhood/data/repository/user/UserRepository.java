@@ -115,6 +115,7 @@ public class UserRepository implements IUserRepository, UserResponseCallback, Po
     @Override
     public MutableLiveData<Boolean> userUploadReport(Map<String, Object> reportFirestore, ImageView chosenImage) {
         userDataRemoteDataSource.addReport(reportFirestore, chosenImage);
+        userDataRemoteDataSource.addReport(reportFirestore, chosenImage);
         return userReportMutableLiveData;
     }
 

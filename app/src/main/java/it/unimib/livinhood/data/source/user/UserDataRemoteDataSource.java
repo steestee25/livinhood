@@ -8,8 +8,6 @@ import static it.unimib.livinhood.util.Constants.SHARED_PREFERENCES_CITY_OF_INTE
 import static it.unimib.livinhood.util.Constants.SHARED_PREFERENCES_FILE_NAME;
 import static it.unimib.livinhood.util.Constants.SHARED_PREFERENCES_TOPICS_OF_INTEREST;
 
-import android.content.Context;
-import android.content.res.AssetManager;
 import android.graphics.Bitmap;
 import android.graphics.drawable.BitmapDrawable;
 import android.util.Log;
@@ -18,6 +16,8 @@ import android.widget.ImageView;
 import androidx.annotation.NonNull;
 
 import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.OnFailureListener;
+import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.android.gms.tasks.Task;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
@@ -25,7 +25,11 @@ import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.ValueEventListener;
 import com.google.firebase.firestore.DocumentReference;
+import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.firestore.QueryDocumentSnapshot;
+import com.google.firebase.firestore.QuerySnapshot;
+import com.google.firebase.messaging.FirebaseMessaging;
 import com.google.firebase.storage.FirebaseStorage;
 import com.google.firebase.storage.StorageReference;
 import com.google.firebase.storage.UploadTask;
@@ -33,7 +37,6 @@ import com.google.gson.JsonObject;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
-import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -124,6 +127,24 @@ public class UserDataRemoteDataSource extends BaseUserDataRemoteDataSource {
                 .addOnFailureListener(e -> Log.w(TAG, "Error saving user data", e));
     }
 
+    private void getNotificationId(final NotificationIdCallback callback) {
+        FirebaseMessaging.getInstance().getToken()
+                .addOnCompleteListener(new OnCompleteListener<String>() {
+                    @Override
+                    public void onComplete(@NonNull Task<String> task) {
+                        if (!task.isSuccessful()) {
+                            Log.w(TAG, "Fetching FCM registration token failed", task.getException());
+                            callback.onNotificationIdReceived(null); // Gestisci il fallimento restituendo null
+                        } else {
+                            // Get new FCM registration token
+                            String token = task.getResult();
+                            Log.d(TAG, "onComplete: " + token);
+                            callback.onNotificationIdReceived(token); // Restituisci il token di successo
+                        }
+                    }
+                });
+    }
+
     @Override
     public void addPoi(Map<String, Object> poiFirestore, ImageView chosenImage) {
         collectionName = "pointOfInterests";
@@ -204,7 +225,7 @@ public class UserDataRemoteDataSource extends BaseUserDataRemoteDataSource {
         }
     }
 
-    private void sendNotification(String namreportName, String reportDescription){
+    private void sendNotification(String namreportName, String reportDescription) {
         // Creazione del corpo della richiesta con i dettagli della notifica
         JsonObject notificationBody = new JsonObject();
         notificationBody.addProperty("to", "f5F0hr3xSOqCg48nyhHxcF:APA91bHZLSJZcu7sPoFKjRFsz9LM6zXjbTZ89GmnNU2WwBbA7SfcHpLYXKgtSQlMNw5IC-TOGxqjSRpVRy0dNQ53R9AKAKt8VU2a5veo_wNYIP31Bl2-AsTm-0_9ZEY0uJwpgDSHqYoq");
@@ -280,7 +301,7 @@ public class UserDataRemoteDataSource extends BaseUserDataRemoteDataSource {
 
     @Override
     public void getUserPreferences(String idToken) {
-        databaseReference.child(FIREBASE_USERS_COLLECTION).child(idToken).
+        /*databaseReference.child(FIREBASE_USERS_COLLECTION).child(idToken).
                 child(SHARED_PREFERENCES_CITY_OF_INTEREST).get().addOnCompleteListener(task -> {
                     if (task.isSuccessful()) {
                         String countryOfInterest = task.getResult().getValue(String.class);
@@ -314,7 +335,47 @@ public class UserDataRemoteDataSource extends BaseUserDataRemoteDataSource {
                                     }
                                 });
                     }
-                });
+                });*/
+
+        // Utilizzo di Firestore per scaricare dati
+        db.collection("users").document(idToken).get().addOnCompleteListener(new OnCompleteListener<DocumentSnapshot>() {
+            @Override
+            public void onComplete(@NonNull Task<DocumentSnapshot> task) {
+                if (task.isSuccessful()) {
+                    DocumentSnapshot document = task.getResult();
+
+                    // Recupero del campo "cityOfInterest" dal documento
+                    String countryOfInterest = document.getString("cityOfInterest");
+
+                    // Salvataggio nel tuo SharedPreferences
+                    sharedPreferencesUtil.writeStringData(
+                            SHARED_PREFERENCES_FILE_NAME,
+                            SHARED_PREFERENCES_CITY_OF_INTEREST,
+                            countryOfInterest
+                    );
+
+                    // Recupero della lista "topicsOfInterest" dal documento
+                    List<String> favoriteTopics = (List<String>) document.get("topicsOfInterest");
+
+                    // Verifica e salvataggio della lista nei tuoi SharedPreferences
+                    if (favoriteTopics != null && !favoriteTopics.isEmpty()) {
+                        Set<String> favoriteNewsSet = new HashSet<>(favoriteTopics);
+                        sharedPreferencesUtil.writeStringSetData(
+                                SHARED_PREFERENCES_FILE_NAME,
+                                SHARED_PREFERENCES_TOPICS_OF_INTEREST,
+                                favoriteNewsSet
+                        );
+                    }
+
+                    // Chiamata alla callback di successo
+                    userResponseCallback.onSuccessFromGettingUserPreferences();
+                } else {
+                    // Gestione dell'errore, ad esempio stampando un log
+                    Log.e(TAG, "Errore nel recupero dei dati da Firestore", task.getException());
+                }
+            }
+        });
+
     }
 
     @Override
@@ -328,6 +389,51 @@ public class UserDataRemoteDataSource extends BaseUserDataRemoteDataSource {
         // quindi converto in Arraylist dichiarandone una nuova e passando come argomento il set      
         databaseReference.child(FIREBASE_USERS_COLLECTION).child(idToken).
                 child(SHARED_PREFERENCES_TOPICS_OF_INTEREST).setValue(new ArrayList<>(favoriteTopics));
+
+
+        DocumentReference userRef = db.collection("users").document(idToken);
+
+        userRef
+                .update("cityOfInterest", favoriteCountry, "cityHoodOfInterest", new ArrayList<>(favoriteTopics))
+                .addOnSuccessListener(new OnSuccessListener<Void>() {
+                    @Override
+                    public void onSuccess(Void aVoid) {
+                        Log.d(TAG, "DocumentSnapshot successfully updated!");
+                    }
+                })
+                .addOnFailureListener(new OnFailureListener() {
+                    @Override
+                    public void onFailure(@NonNull Exception e) {
+                        Log.w(TAG, "Error updating document", e);
+                    }
+                });
+
+        getNotificationId(new NotificationIdCallback() {
+            @Override
+            public void onNotificationIdReceived(String notificationId) {
+                if (notificationId != null) {
+                    userRef
+                            .update("notificationId", notificationId)
+                            .addOnSuccessListener(new OnSuccessListener<Void>() {
+                                @Override
+                                public void onSuccess(Void aVoid) {
+                                    Log.d(TAG, "DocumentSnapshot successfully updated!");
+                                }
+                            })
+                            .addOnFailureListener(new OnFailureListener() {
+                                @Override
+                                public void onFailure(@NonNull Exception e) {
+                                    Log.w(TAG, "Error updating document", e);
+                                }
+                            });
+                }
+            }
+        });
+    }
+
+    public interface NotificationIdCallback {
+        void onNotificationIdReceived(String notificationId);
     }
 
 }
+
