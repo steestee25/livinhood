@@ -2,6 +2,8 @@ package it.unimib.livinhood.data.source.user;
 
 import static it.unimib.livinhood.util.Constants.FIREBASE_REALTIME_DATABASE;
 import static it.unimib.livinhood.util.Constants.FIREBASE_USERS_COLLECTION;
+import static it.unimib.livinhood.util.Constants.NOTIFICATION_CONTENT;
+import static it.unimib.livinhood.util.Constants.NOTIFICATION_SERVER_API_KEY;
 import static it.unimib.livinhood.util.Constants.SHARED_PREFERENCES_CITY_OF_INTEREST;
 import static it.unimib.livinhood.util.Constants.SHARED_PREFERENCES_FILE_NAME;
 import static it.unimib.livinhood.util.Constants.SHARED_PREFERENCES_TOPICS_OF_INTEREST;
@@ -62,6 +64,8 @@ public class UserDataRemoteDataSource extends BaseUserDataRemoteDataSource {
 
     private final StorageReference storageRef;
 
+    SendNotificationApiService notificationApiService;
+
     private String collectionName = null;
     private String imageUrl = null;
 
@@ -76,6 +80,9 @@ public class UserDataRemoteDataSource extends BaseUserDataRemoteDataSource {
         FirebaseStorage storage = FirebaseStorage.getInstance();
         // Create a storage reference from app
         storageRef = storage.getReference();
+
+        notificationApiService = ServiceLocator.getInstance().getNotificationApiService();
+
     }
 
     @Override
@@ -189,54 +196,54 @@ public class UserDataRemoteDataSource extends BaseUserDataRemoteDataSource {
                     .addOnSuccessListener(aVoid -> {
                         userResponseCallback.onSuccessFromUploadingUserReport(true);
 
-                        SendNotificationApiService notificationApiService = ServiceLocator.getInstance().getNotificationApiService();
-
-                        // Creazione del corpo della richiesta con i dettagli della notifica
-                        JsonObject notificationBody = new JsonObject();
-                        notificationBody.addProperty("to", "f5F0hr3xSOqCg48nyhHxcF:APA91bHZLSJZcu7sPoFKjRFsz9LM6zXjbTZ89GmnNU2WwBbA7SfcHpLYXKgtSQlMNw5IC-TOGxqjSRpVRy0dNQ53R9AKAKt8VU2a5veo_wNYIP31Bl2-AsTm-0_9ZEY0uJwpgDSHqYoq");
-
-                        JsonObject notification = new JsonObject();
-                        notification.addProperty("title", reportFirestore.get("name").toString());
-                        notification.addProperty("body", reportFirestore.get("description").toString());
-                        notification.addProperty("image", imageUrl);
-
-
-                        notificationBody.add("notification", notification);
-
-
-                        // Effettua la chiamata POST utilizzando Retrofit
-                        Call<RequestBody> notificationResponseCall = notificationApiService.postNotification(notificationBody,
-                                "application/json",
-                                "key=AAAALRWeOPc:APA91bFqaCe930T2RwKmWnryiUtYkoFICPlLbGqIqL6ITBhfVwRZ86QV-dN8puJdyd2nQX6Oieh_goimKuFP7qQgJho5fwGeB47lezlgtPX_cW14oHjkyJ2dWYtV4WKHNKBWTjBn_Mxf");
-
-                        // Esegue la chiamata in un thread di background
-                        notificationResponseCall.enqueue(new Callback<RequestBody>() {
-                            @Override
-                            public void onResponse(@NonNull Call<RequestBody> call, @NonNull Response<RequestBody> response) {
-                                Log.d(TAG, "Response Code: " + response.code());
-
-                                if (response.isSuccessful()) {
-                                    Log.d(TAG, "onResponse: " + response.isSuccessful());
-                                } else {
-                                    try {
-                                        Log.d(TAG, "onResponse Error: " + response.errorBody().string());
-                                    } catch (IOException e) {
-                                        e.printStackTrace();
-                                    }
-                                    // Gestisci errori se la risposta non è come previsto
-                                }
-                            }
-
-                            @Override
-                            public void onFailure(Call<RequestBody> call, Throwable t) {
-
-                            }
-                        });
+                        sendNotification(reportFirestore.get("name").toString(), reportFirestore.get("description").toString());
                     })
                     .addOnFailureListener(e -> userResponseCallback.onFailureFromUploadingUserReport(false));
         } else {
             userResponseCallback.onFailureFromUploadingUserReport(false);
         }
+    }
+
+    private void sendNotification(String namreportName, String reportDescription){
+        // Creazione del corpo della richiesta con i dettagli della notifica
+        JsonObject notificationBody = new JsonObject();
+        notificationBody.addProperty("to", "f5F0hr3xSOqCg48nyhHxcF:APA91bHZLSJZcu7sPoFKjRFsz9LM6zXjbTZ89GmnNU2WwBbA7SfcHpLYXKgtSQlMNw5IC-TOGxqjSRpVRy0dNQ53R9AKAKt8VU2a5veo_wNYIP31Bl2-AsTm-0_9ZEY0uJwpgDSHqYoq");
+
+        JsonObject notification = new JsonObject();
+        notification.addProperty("title", namreportName);
+        notification.addProperty("body", reportDescription);
+        notification.addProperty("image", imageUrl);
+
+        notificationBody.add("notification", notification);
+
+        // Effettua la chiamata POST utilizzando Retrofit
+        Call<RequestBody> notificationResponseCall = notificationApiService.postNotification(notificationBody,
+                NOTIFICATION_CONTENT,
+                NOTIFICATION_SERVER_API_KEY);
+
+        // Esegue la chiamata in un thread di background
+        notificationResponseCall.enqueue(new Callback<RequestBody>() {
+            @Override
+            public void onResponse(@NonNull Call<RequestBody> call, @NonNull Response<RequestBody> response) {
+                Log.d(TAG, "Response Code: " + response.code());
+
+                if (response.isSuccessful()) {
+                    Log.d(TAG, "onResponse: " + response.isSuccessful());
+                } else {
+                    try {
+                        Log.d(TAG, "onResponse Error: " + response.errorBody().string());
+                    } catch (IOException e) {
+                        e.printStackTrace();
+                    }
+                    // Gestisci errori se la risposta non è come previsto
+                }
+            }
+
+            @Override
+            public void onFailure(Call<RequestBody> call, Throwable t) {
+
+            }
+        });
     }
 
     private String uploadImage(ImageView chosenImage, String collectionName) {

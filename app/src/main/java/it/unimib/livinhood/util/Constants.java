@@ -44,6 +44,8 @@ public class Constants {
 
     // Constants for sending notifications
     public static final String NOTIFICATION_API_BASE_URL = "https://fcm.googleapis.com/fcm/";
+    public static final String NOTIFICATION_CONTENT = "application/json";
+    public static final String NOTIFICATION_SERVER_API_KEY = "key=AAAALRWeOPc:APA91bFqaCe930T2RwKmWnryiUtYkoFICPlLbGqIqL6ITBhfVwRZ86QV-dN8puJdyd2nQX6Oieh_goimKuFP7qQgJho5fwGeB47lezlgtPX_cW14oHjkyJ2dWYtV4WKHNKBWTjBn_Mxf";
 
     // Constants for Firestore
     public static final String TOP_HEADLINES_ENDPOINT = "top-headlines";
