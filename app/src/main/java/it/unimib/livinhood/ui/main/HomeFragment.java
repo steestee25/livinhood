@@ -151,11 +151,37 @@ public class HomeFragment extends Fragment {
 
             @Override
             public boolean onMenuItemSelected(@NonNull MenuItem menuItem) {
+                int itemId = menuItem.getItemId();
+
+                switch (itemId) {
+                    case R.id.report:
+                        // Esegui azioni specifiche per il primo elemento del menu
+                        Log.d(TAG, "Primo elemento del menu cliccato");
+                        // Puoi aggiungere qui la logica per gestire questo elemento del menu
+                        Navigation.findNavController(view).navigate(
+                                R.id.action_fragment_home_to_homeReportFragment);
+                        break;
+                    case R.id.explore:
+                        Navigation.findNavController(view).navigate(
+                                R.id.action_fragment_home_to_postPreferencesFragment);
+                        break;
+                    // Aggiungi altri casi per gli altri elementi del menu se necessario
+
+                    default:
+                        // Se l'ID non corrisponde a nessun elemento del menu noto, non fare nulla
+                        break;
+                }
+
+                return false; // Restituisce true se l'evento del menu è stato gestito, altrimenti restituisci false
+            }
+
+            /*@Override
+            public boolean onMenuItemSelected(@NonNull MenuItem menuItem) {
                 Log.d(TAG, "CLICCATO");
                 Navigation.findNavController(view).navigate(
                         R.id.action_fragment_home_to_postPreferencesFragment);
                 return false;
-            }
+            }*/
         }, getViewLifecycleOwner(), Lifecycle.State.RESUMED);
 
         /*final ImageView buttonNextHome = view.findViewById(R.id.imageview_see_details);

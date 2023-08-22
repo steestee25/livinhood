@@ -16,6 +16,9 @@
         <action
             android:id="@+id/action_fragment_home_to_postPreferencesFragment"
             app:destination="@id/postPreferencesFragment" />
+        <action
+            android:id="@+id/action_fragment_home_to_homeReportFragment"
+            app:destination="@id/homeReportFragment" />
     </fragment>
     <fragment
         android:id="@+id/fragment_discover"
@@ -135,6 +138,14 @@
         android:label="@string/fav_place" >
         <action
             android:id="@+id/action_postPreferencesFragment_to_fragment_home"
+            app:destination="@id/fragment_home" />
+    </fragment>
+    <fragment
+        android:id="@+id/homeReportFragment"
+        android:name="it.unimib.livinhood.ui.home.HomeReportFragment"
+        android:label="HomeReportFragment" >
+        <action
+            android:id="@+id/action_homeReportFragment_to_fragment_home"
             app:destination="@id/fragment_home" />
     </fragment>
 
