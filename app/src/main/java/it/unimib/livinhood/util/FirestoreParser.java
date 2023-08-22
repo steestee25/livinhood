@@ -334,7 +334,7 @@ public class FirestoreParser {
 
         /* ottiene description */
         inputTmp = inputTmp.substring(inputTmp.indexOf("description=") + 11);
-        String description = inputTmp.substring(inputTmp.indexOf("=") + 1, inputTmp.indexOf("poiId")-2);
+        String description = inputTmp.substring(inputTmp.indexOf("=") + 1, inputTmp.indexOf("poiId") - 2);
         pointOfInterest.setDescription(description);
 
 
@@ -366,5 +366,14 @@ public class FirestoreParser {
         return pointOfInterest;
     }
 
+    public static String parseReportToGetNotificationIdFirestoreData(String jsonString) {
+        String inputTmp = jsonString;
 
+        /* ottiene notificationId */
+        inputTmp = inputTmp.substring(inputTmp.indexOf("notificationId") + 14);
+
+        String notificationId = inputTmp.substring(inputTmp.indexOf("=") + 1, inputTmp.indexOf(","));
+
+        return notificationId;
+    }
 }

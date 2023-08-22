@@ -77,6 +77,6 @@
     <string name="close">Chiudi</string>
     <string name="missing_data">Riempi i campi vuoti</string>
     <string name="error_uploading_report">Segnalazione caricata correttamente</string>
-    <string name="report_saved">Segnalazione non caricata. Controlla che l\'immagine non sia vuota o prova dopo</string>
+    <string name="report_saved">Segnalazione caricata correttamente</string>
     <string name="report_address">Indirizzo della segnalazione</string>
 </resources>

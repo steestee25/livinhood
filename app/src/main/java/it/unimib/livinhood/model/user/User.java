@@ -9,6 +9,7 @@ public class User implements Parcelable {
     private String username;
     private String email;
     private String idToken;
+    private String notificationId;
 
     public User(String name, String email, String idToken) {
         this.username = name;
@@ -41,6 +42,14 @@ public class User implements Parcelable {
 
     public void setIdToken(String idToken) {
         this.idToken = idToken;
+    }
+
+    public String getNotificationId() {
+        return notificationId;
+    }
+
+    public void setNotificationId(String notificationId) {
+        this.notificationId = notificationId;
     }
 
     @Override

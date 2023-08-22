@@ -18,6 +18,8 @@ import android.widget.ImageView;
 
 import androidx.annotation.NonNull;
 
+import com.firebase.geofire.GeoFireUtils;
+import com.firebase.geofire.GeoLocation;
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.OnFailureListener;
 import com.google.android.gms.tasks.OnSuccessListener;
@@ -27,10 +29,15 @@ import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.ValueEventListener;
+import com.google.firebase.database.annotations.Nullable;
 import com.google.firebase.firestore.DocumentReference;
 import com.google.firebase.firestore.DocumentSnapshot;
+import com.google.firebase.firestore.EventListener;
 import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.firestore.FirebaseFirestoreException;
 import com.google.firebase.firestore.GeoPoint;
+import com.google.firebase.firestore.ListenerRegistration;
+import com.google.firebase.firestore.Query;
 import com.google.firebase.firestore.QueryDocumentSnapshot;
 import com.google.firebase.firestore.QuerySnapshot;
 import com.google.firebase.messaging.FirebaseMessaging;
@@ -50,7 +57,9 @@ import java.util.UUID;
 import java.util.concurrent.atomic.AtomicReference;
 
 import it.unimib.livinhood.data.service.SendNotificationApiService;
+import it.unimib.livinhood.model.Post;
 import it.unimib.livinhood.model.user.User;
+import it.unimib.livinhood.util.FirestoreParser;
 import it.unimib.livinhood.util.ServiceLocator;
 import it.unimib.livinhood.util.SharedPreferencesUtil;
 import okhttp3.RequestBody;
@@ -70,6 +79,9 @@ public class UserDataRemoteDataSource extends BaseUserDataRemoteDataSource {
     private final SharedPreferencesUtil sharedPreferencesUtil;
 
     private final StorageReference storageRef;
+
+    private final FirebaseFirestore firestoreGetData = FirebaseFirestore.getInstance();
+    private ListenerRegistration listenerRegistration;
 
     SendNotificationApiService notificationApiService;
 
@@ -217,11 +229,36 @@ public class UserDataRemoteDataSource extends BaseUserDataRemoteDataSource {
 
             Log.d(TAG, "addReport: " + imageUrl);
 
+            GeoPoint area = (GeoPoint) reportFirestore.get("area");
+
+            Double lat = area.getLatitude();
+            Double lon = area.getLongitude();
+
+//            Log.d(TAG, "addReport: "+area);
+//            Log.d(TAG, "addReport: "+lat);
+//            Log.d(TAG, "addReport: "+lon);
+
+
             newReportRef.set(reportFirestore)
                     .addOnSuccessListener(aVoid -> {
                         userResponseCallback.onSuccessFromUploadingUserReport(true);
 
-                        sendNotification(reportFirestore.get("name").toString(), reportFirestore.get("description").toString());
+                        // Retrieve notification IDs asynchronously
+                        getNotificationIds(lat, lon, new NotificationIdsCallback() {
+                            @Override
+                            public void onNotificationIdsReady(List<String> notificationIds) {
+                                if (notificationIds != null){
+                                    Log.d(TAG, "onNotificationIdsReady: " + notificationIds);
+
+                                    for (String notificationId: notificationIds) {
+                                        Log.d(TAG, "dentro for: " + notificationId);
+                                        sendNotification(notificationId, reportFirestore.get("name").toString(), reportFirestore.get("description").toString());
+                                    }
+                                }
+                            }
+                        });
+
+
                     })
                     .addOnFailureListener(e -> userResponseCallback.onFailureFromUploadingUserReport(false));
         } else {
@@ -229,13 +266,61 @@ public class UserDataRemoteDataSource extends BaseUserDataRemoteDataSource {
         }
     }
 
-    private void sendNotification(String namreportName, String reportDescription) {
+    private void getNotificationIds(Double lat, Double lon, NotificationIdsCallback callback) {
+        // Find the center location based on the topic
+        GeoLocation centerTmp = new GeoLocation(lat, lon);
+        final GeoLocation center = centerTmp;
+
+        // cerca post all'interno di 2km di raggio da center
+        final double radiusInM = 2 * 1000;
+
+        // Create a reference to the "posts" collection
+        final Query query = firestoreGetData.collection("users");
+
+        Set<String> notificationIdSet = new HashSet<>();
+
+        // Add the snapshot listener
+        listenerRegistration = query.addSnapshotListener(new EventListener<QuerySnapshot>() {
+            @Override
+            public void onEvent(@Nullable QuerySnapshot snapshots, @Nullable FirebaseFirestoreException e) {
+                if (e != null) {
+                    Log.w(TAG, "Listen failed.", e);
+                    return;
+                }
+
+                // Iterate through the documents in the snapshot
+                for (DocumentSnapshot document : snapshots) {
+                    // Get the GeoPoint from the document
+                    GeoPoint area = document.getGeoPoint("area");
+                    if (area != null) {
+                        GeoLocation docLocation = new GeoLocation(area.getLatitude(), area.getLongitude());
+                        double distanceInM = GeoFireUtils.getDistanceBetween(docLocation, center);
+
+                        // Check if the document is within the specified radius
+                        if (distanceInM <= radiusInM) {
+                            String jsonString = document.getData().toString();
+//                            Log.d(TAG, "onEvent: "+jsonString);
+                            String notificationId = FirestoreParser.parseReportToGetNotificationIdFirestoreData(jsonString);
+                            Log.d(TAG, "onEvent: "+notificationId);
+                            notificationIdSet.add(notificationId);
+                        }
+
+                    }
+                }
+                // Notify the callback with the list of notification IDs
+                callback.onNotificationIdsReady(new ArrayList<>(notificationIdSet));
+            }
+        });
+    }
+
+    private void sendNotification(String notificationId, String reportName, String reportDescription) {
         // Creazione del corpo della richiesta con i dettagli della notifica
         JsonObject notificationBody = new JsonObject();
-        notificationBody.addProperty("to", "f5F0hr3xSOqCg48nyhHxcF:APA91bHZLSJZcu7sPoFKjRFsz9LM6zXjbTZ89GmnNU2WwBbA7SfcHpLYXKgtSQlMNw5IC-TOGxqjSRpVRy0dNQ53R9AKAKt8VU2a5veo_wNYIP31Bl2-AsTm-0_9ZEY0uJwpgDSHqYoq");
+        //notificationBody.addProperty("to", "f5F0hr3xSOqCg48nyhHxcF:APA91bHZLSJZcu7sPoFKjRFsz9LM6zXjbTZ89GmnNU2WwBbA7SfcHpLYXKgtSQlMNw5IC-TOGxqjSRpVRy0dNQ53R9AKAKt8VU2a5veo_wNYIP31Bl2-AsTm-0_9ZEY0uJwpgDSHqYoq");
+        notificationBody.addProperty("to", notificationId);
 
         JsonObject notification = new JsonObject();
-        notification.addProperty("title", namreportName);
+        notification.addProperty("title", reportName);
         notification.addProperty("body", reportDescription);
         notification.addProperty("image", imageUrl);
 
@@ -441,6 +526,11 @@ public class UserDataRemoteDataSource extends BaseUserDataRemoteDataSource {
 
     public interface NotificationIdCallback {
         void onNotificationIdReceived(String notificationId);
+    }
+
+    // Add a callback interface to handle the notification IDs
+    public interface NotificationIdsCallback {
+        void onNotificationIdsReady(List<String> notificationIds);
     }
 
 }
