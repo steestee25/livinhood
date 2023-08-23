@@ -112,6 +112,7 @@
 
     <!-- SearchHood -->
     <string name="weather">Weather</string>
+    <string name="content_description_weather_cover_image" translatable="false">Weather cover image</string>
 
     <!-- Video -->
 

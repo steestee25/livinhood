@@ -1,78 +1,64 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     style="?attr/materialCardViewElevatedStyle"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content"
+    android:layout_height="match_parent"
     android:layout_margin="8dp"
     android:background="?android:selectableItemBackground"
-    android:descendantFocusability="blocksDescendants">
-
-    <!-- android:descendantFocusability="blocksDescendants" (inserted above)
-         enables the listener associated with a ListView item when it contains
-         other Widgets that have their own OnClickListener (e.g., Button) -->
+    android:descendantFocusability="blocksDescendants"
+    android:orientation="vertical">
 
     <LinearLayout
         android:id="@+id/layout_image"
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="35dp"
+        android:orientation="vertical">
 
-        <androidx.cardview.widget.CardView
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:layout_marginStart="12dp"
-            android:layout_marginTop="7dp"
-            android:layout_marginRight="7dp"
-            app:cardCornerRadius="8dp">
+        <ImageView
+            android:id="@+id/imageview_weather"
+            android:layout_width="60dp"
+            android:layout_height="60dp"
+            android:adjustViewBounds="true"
+            android:contentDescription="@string/content_description_weather_cover_image"
+            app:srcCompat="@drawable/weather_sun" />
 
-            <ImageView
-                android:id="@+id/imageview_weather"
-                android:layout_width="60dp"
-                android:layout_height="60dp"
-                android:adjustViewBounds="true"
-                android:contentDescription="@string/content_description_post_cover_image"
-                android:scaleType="fitCenter"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent"
-                app:srcCompat="@drawable/weather_sun" />
-        </androidx.cardview.widget.CardView>
     </LinearLayout>
 
-    <TextView
-        android:id="@+id/textview_weather_date"
-        android:layout_width="0dp"
+    <com.google.android.material.chip.Chip
+        android:id="@+id/chip_weather_date"
+        style="@style/Widget.Material3.Chip.Assist.Elevated"
+        android:layout_width="138dp"
         android:layout_height="wrap_content"
-        android:layout_marginStart="7dp"
-        android:layout_marginTop="10dp"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/layout_image"
-        tools:ignore="NotSibling"
-        tools:text="@string/post_list_item_author" />
+        android:backgroundTint="?attr/colorSecondaryContainer"
+        android:clickable="false"
+        android:textAlignment="center" />
 
-    <TextView
-        android:id="@+id/textview_temp_max"
-        android:layout_width="0dp"
+    <com.google.android.material.chip.ChipGroup
+        android:id="@+id/chipGroup"
+        android:layout_width="match_parent"
+        android:layout_marginTop="-10dp"
         android:layout_height="wrap_content"
-        android:layout_marginStart="7dp"
-        android:layout_marginTop="5dp"
-        android:textStyle="bold"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/textview_weather_date"
-        tools:text="@string/post_list_item_title" />
+        android:orientation="horizontal">
 
-    <TextView
-        android:id="@+id/textview_temp_min"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="7dp"
-        android:layout_marginTop="5dp"
-        android:layout_marginBottom="15dp"
-        android:textColor="?attr/colorSecondary"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/textview_temp_max"
-        tools:text="@string/news_list_item_date" />
+        <com.google.android.material.chip.Chip
+            android:id="@+id/chip_temp_min"
+            style="@style/Widget.Material3.Chip.Assist.Elevated"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:backgroundTint="?attr/colorTertiaryContainer"
+            android:clickable="false" />
 
+        <com.google.android.material.chip.Chip
+            android:id="@+id/chip_temp_max"
+            style="@style/Widget.Material3.Chip.Assist.Elevated"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:backgroundTint="?attr/colorErrorContainer"
+            android:clickable="false" />
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+    </com.google.android.material.chip.ChipGroup>
+</LinearLayout>

@@ -94,7 +94,13 @@ public class WeatherParser {
 
             weather.setDate(time[i]);
             weather.setWeatherCode(weathercode[i]);
+
+            if (!tempMax[i].contains("."))
+                tempMax[i] = tempMax[i] + ".0";
             weather.setTempMax(tempMax[i]);
+
+            if (!tempMin[i].contains("."))
+                tempMin[i] = tempMin[i] + ".0";
             weather.setTempMin(tempMin[i]);
             weather.setUrlToImage(imageFromCode.get(weather.getWeatherCode()));
 

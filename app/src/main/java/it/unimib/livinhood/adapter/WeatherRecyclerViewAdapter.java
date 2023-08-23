@@ -68,7 +68,7 @@ public class WeatherRecyclerViewAdapter extends RecyclerView.Adapter<RecyclerVie
             return new WeatherViewHolder(view);
         } else {
             view = LayoutInflater.from(parent.getContext()).
-                    inflate(R.layout.news_loading_item, parent, false);
+                    inflate(R.layout.loading_item, parent, false);
             return new LoadingWeatherViewHolder(view);
         }
     }
@@ -102,9 +102,9 @@ public class WeatherRecyclerViewAdapter extends RecyclerView.Adapter<RecyclerVie
 
         public WeatherViewHolder(@NonNull View itemView) {
             super(itemView);
-            textViewDate = itemView.findViewById(R.id.textview_weather_date);
-            textViewTempMax = itemView.findViewById(R.id.textview_temp_max);
-            textViewTempMin = itemView.findViewById(R.id.textview_temp_min);
+            textViewDate = itemView.findViewById(R.id.chip_weather_date);
+            textViewTempMax = itemView.findViewById(R.id.chip_temp_max);
+            textViewTempMin = itemView.findViewById(R.id.chip_temp_min);
             imageViewWeather = itemView.findViewById(R.id.imageview_weather);
             //imageViewFavoriteNews = itemView.findViewById(R.id.imageview_favorite_news);
             itemView.setOnClickListener(this);
