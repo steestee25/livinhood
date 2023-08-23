@@ -10,6 +10,8 @@ import it.unimib.livinhood.data.repository.post.IPostRepositoryWithLiveData;
 import it.unimib.livinhood.data.repository.post.PostRepositoryWithLiveData;
 import it.unimib.livinhood.data.repository.post_user.IPostUserRepositoryWithLiveData;
 import it.unimib.livinhood.data.repository.post_user.PostUserRepositoryWithLiveData;
+import it.unimib.livinhood.data.repository.report.IReportRepositoryWithLiveData;
+import it.unimib.livinhood.data.repository.report.ReportRepositoryWithLiveData;
 import it.unimib.livinhood.data.repository.user.IUserRepository;
 import it.unimib.livinhood.data.repository.user.UserRepository;
 import it.unimib.livinhood.data.repository.weather.IWeatherRepositoryWithLiveData;
@@ -31,6 +33,10 @@ import it.unimib.livinhood.data.source.post_user.PostUserRemoteDataSource;
 import it.unimib.livinhood.data.source.post.PostLocalDataSource;
 import it.unimib.livinhood.data.source.post.PostMockRemoteDataSource;
 import it.unimib.livinhood.data.source.post.PostRemoteDataSource;
+import it.unimib.livinhood.data.source.report.BaseReportLocalDataSource;
+import it.unimib.livinhood.data.source.report.BaseReportRemoteDataSource;
+import it.unimib.livinhood.data.source.report.ReportLocalDataSource;
+import it.unimib.livinhood.data.source.report.ReportRemoteDataSource;
 import it.unimib.livinhood.data.source.user.BaseUserAuthenticationRemoteDataSource;
 import it.unimib.livinhood.data.source.user.BaseUserDataRemoteDataSource;
 import it.unimib.livinhood.data.source.user.UserAuthenticationRemoteDataSource;
@@ -195,6 +201,28 @@ public class ServiceLocator {
         /* quando viene richiesto un NewsRepository getNewsRepository(...), esso viene istanziato
            con le 2 classi */
         return new PointOfInterestRepositoryWithLiveData(pointOfInterestRemoteDataSource, pointOfInteresetLocalDataSource);
+    }
+
+    /**
+     * Returns an instance of IReportRepositoryWithLiveData.
+     *
+     * @param application Param for accessing the global application state.
+     * @return An instance of IPostRepositoryWithLiveData.
+     */
+    public IReportRepositoryWithLiveData geReportRepository(Application application) {
+        BaseReportRemoteDataSource reportRemoteDataSource;
+        BaseReportLocalDataSource reportLocalDataSource;
+        SharedPreferencesUtil sharedPreferencesUtil = new SharedPreferencesUtil(application);
+        DataEncryptionUtil dataEncryptionUtil = new DataEncryptionUtil(application);
+
+        reportRemoteDataSource = new ReportRemoteDataSource();
+
+        reportLocalDataSource = new ReportLocalDataSource(getPostDao(application),
+                sharedPreferencesUtil, dataEncryptionUtil);
+
+        /* quando viene richiesto un NewsRepository getNewsRepository(...), esso viene istanziato
+           con le 3 classi */
+        return new ReportRepositoryWithLiveData(reportRemoteDataSource, reportLocalDataSource);
     }
 
     /**

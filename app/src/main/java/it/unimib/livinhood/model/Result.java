@@ -3,6 +3,7 @@ package it.unimib.livinhood.model;
 import it.unimib.livinhood.model.point_of_interest.PointOfInterestResponse;
 import it.unimib.livinhood.model.post.PostResponse;
 import it.unimib.livinhood.model.post_user.PostUserResponse;
+import it.unimib.livinhood.model.report.ReportResponse;
 import it.unimib.livinhood.model.user.User;
 import it.unimib.livinhood.model.weather.Weather;
 import it.unimib.livinhood.model.weather.WeatherResponse;
@@ -20,7 +21,7 @@ public abstract class Result {
 
     // controllo se è istanza di Success o Error
     public boolean isSuccess() {
-        if (this instanceof PointOfInterestResponseSuccess || this instanceof PostResponseSuccess || this instanceof PostUserResponseSuccess || this instanceof UserResponseSuccess || this instanceof WeatherResponseSuccess) {
+        if (this instanceof PointOfInterestResponseSuccess || this instanceof PostResponseSuccess || this instanceof PostUserResponseSuccess || this instanceof ReportResponseSuccess || this instanceof UserResponseSuccess || this instanceof WeatherResponseSuccess) {
             return true;
         } else {
             return false;
@@ -72,6 +73,22 @@ public abstract class Result {
 
         public PostUserResponse getData() {
             return postUserResponse;
+        }
+    }
+
+    /**
+     * Class that represents a successful action during the interaction
+     * with a Web Service or a local database.
+     */
+    public static final class ReportResponseSuccess extends Result {
+        private final ReportResponse reportResponse;
+
+        public ReportResponseSuccess(ReportResponse reportResponse) {
+            this.reportResponse = reportResponse;
+        }
+
+        public ReportResponse getData() {
+            return reportResponse;
         }
     }
 

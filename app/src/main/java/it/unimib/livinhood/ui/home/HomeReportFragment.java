@@ -36,12 +36,16 @@ import java.util.zip.Inflater;
 
 import it.unimib.livinhood.R;
 import it.unimib.livinhood.adapter.PostRecyclerViewAdapter;
+import it.unimib.livinhood.adapter.ReportRecyclerViewAdapter;
 import it.unimib.livinhood.data.repository.post.IPostRepositoryWithLiveData;
+import it.unimib.livinhood.data.repository.report.IReportRepositoryWithLiveData;
 import it.unimib.livinhood.databinding.FragmentHomeReportBinding;
-import it.unimib.livinhood.model.Post;
 import it.unimib.livinhood.model.Result;
 import it.unimib.livinhood.model.post.PostApiResponse;
 import it.unimib.livinhood.model.post.PostResponse;
+import it.unimib.livinhood.model.report.Report;
+import it.unimib.livinhood.model.report.ReportApiResponse;
+import it.unimib.livinhood.model.report.ReportResponse;
 import it.unimib.livinhood.ui.main.HomeFragmentDirections;
 import it.unimib.livinhood.ui.main.MainActivityWithBottomNavigationView;
 import it.unimib.livinhood.ui.main.PostViewModel;
@@ -59,21 +63,10 @@ public class HomeReportFragment extends Fragment {
 
     private FragmentHomeReportBinding fragmentHomeReportBinding;
 
-    private List<Post> postList;
-    private PostRecyclerViewAdapter postRecyclerViewAdapter;
-    private PostViewModel postViewModel;
+    private List<Report> reportList;
+    private ReportRecyclerViewAdapter reportRecyclerViewAdapter;
+    private ReportViewModel reportViewModel;
     private SharedPreferencesUtil sharedPreferencesUtil;
-
-    private int totalItemCount; // Total number of post
-    private int lastVisibleItem; // The position of the last visible post item
-    private int visibleItemCount; // Number or total visible post items
-
-    // Based on this value, the process of loading more post is anticipated or postponed
-    // Look at the if condition at line 237 to see how it is used
-    private final int threshold = 1;
-
-    private String actionBarTitle = null;
-    //private Toolbar toolbar;
 
     public HomeReportFragment() {
         // Required empty public constructor
@@ -94,23 +87,22 @@ public class HomeReportFragment extends Fragment {
         super.onCreate(savedInstanceState);
         sharedPreferencesUtil = new SharedPreferencesUtil(requireActivity().getApplication());
 
-        IPostRepositoryWithLiveData postRepositoryWithLiveData =
-                ServiceLocator.getInstance().getPostRepository(
-                        requireActivity().getApplication(),
-                        requireActivity().getApplication().getResources().getBoolean(R.bool.debug_mode)
+        IReportRepositoryWithLiveData reportRepositoryWithLiveData =
+                ServiceLocator.getInstance().geReportRepository(
+                        requireActivity().getApplication()
                 );
 
-        if (postRepositoryWithLiveData != null) {
+        if (reportRepositoryWithLiveData != null) {
             // This is the way to create a ViewModel with custom parameters
             // (see PostViewModelFactory class for the implementation details)
-            postViewModel = new ViewModelProvider(
+            reportViewModel = new ViewModelProvider(
                     requireActivity(),
-                    new PostViewModelFactory(postRepositoryWithLiveData)).get(PostViewModel.class);
+                    new ReportViewModelFactory(reportRepositoryWithLiveData)).get(ReportViewModel.class);
         } else {
             Snackbar.make(requireActivity().findViewById(android.R.id.content),
                     getString(R.string.unexpected_error), Snackbar.LENGTH_SHORT).show();
         }
-        postList = new ArrayList<>();
+        reportList = new ArrayList<>();
 
     }
 
@@ -154,6 +146,100 @@ public class HomeReportFragment extends Fragment {
 
         }, getViewLifecycleOwner(), Lifecycle.State.RESUMED);
 
+        RecyclerView recyclerViewPost = view.findViewById(R.id.recyclerview_home_report);
+        LinearLayoutManager layoutManager =
+                new LinearLayoutManager(requireContext(),
+                        LinearLayoutManager.VERTICAL, false);
+
+        // Use one of these three methods to get the list of Report
+        // 1) getPostListWithJsonReader(), 2) getPostListJSONObjectArray(),
+        // 3) getPostListWithWithGSon()
+        //List<Report> reportList = getPostListWithWithGSon();
+
+        reportRecyclerViewAdapter = new ReportRecyclerViewAdapter(reportList,
+                requireActivity().getApplication(),
+                new ReportRecyclerViewAdapter.OnItemClickListener() {
+                    @Override
+                    public void onReportItemClick(Report report) {
+                       /* HomeFragmentDirections.ActionFragmentHomeToPostDetailFragment action =
+                                HomeFragmentDirections.actionFragmentHomeToPostDetailFragment(report);
+                        Navigation.findNavController(view).navigate(action);*/
+                        Log.d(TAG, "onReportItemClick: CLICK");
+                    }
+
+                    @Override
+                    public void onFavoriteButtonPressed(int position) {
+                        /*reportList.get(position).setFavorite(!reportList.get(position).isFavorite());
+                        reportViewModel.updatePost(reportList.get(position));*/
+                    }
+                });
+        recyclerViewPost.setLayoutManager(layoutManager);
+        recyclerViewPost.setAdapter(reportRecyclerViewAdapter);
+
+
+        String lastUpdate = "0";
+        if (sharedPreferencesUtil.readStringData(
+                SHARED_PREFERENCES_FILE_NAME, LAST_UPDATE) != null) {
+            lastUpdate = sharedPreferencesUtil.readStringData(
+                    SHARED_PREFERENCES_FILE_NAME, LAST_UPDATE);
+        }
+
+        if (reportViewModel != null)
+            Log.d(TAG, "HOME: " + reportViewModel.toString());
+        else
+            Log.d(TAG, "ERRORE");
+
+        String lat = sharedPreferencesUtil.readStringData(
+                SHARED_PREFERENCES_FILE_NAME, SHARED_PREFERENCES_HOOD_LATITUDE);
+
+        String lon = sharedPreferencesUtil.readStringData(
+                SHARED_PREFERENCES_FILE_NAME, SHARED_PREFERENCES_HOOD_LONGITUDE);
+        //fragmentHomeBinding.progressBar.setVisibility(View.VISIBLE);
+
+
+        reportViewModel.getReport(topic, Long.parseLong(lastUpdate), lat, lon).observe(getViewLifecycleOwner(),
+                result -> {
+                    if (result.isSuccess()) {
+
+                        Log.d(TAG, "onViewCreated: YESSSS");
+
+                        ReportResponse reportResponse = ((Result.ReportResponseSuccess) result).getData();
+                        List<Report> fetchedReport = reportResponse.getReportList();
+
+                        Log.d(TAG, "onViewCreated: " + fetchedReport);
+
+                        if (!reportViewModel.isLoading()) {
+                            if (reportViewModel.isFirstLoading()) {
+                                reportViewModel.setTotalResults(((ReportApiResponse) reportResponse).getTotalResults());
+                                reportViewModel.setFirstLoading(false);
+                                reportList.clear();
+                                this.reportList.addAll(fetchedReport);
+                                Log.d(TAG, "onViewCreated: POSTLIST HOME" + reportList);
+//                                reportRecyclerViewAdapter.notifyItemRangeInserted(0,
+//                                        this.reportList.size());
+                                reportRecyclerViewAdapter.notifyDataSetChanged();
+
+                            } else {
+                                // Updates related to the favorite status of the post
+                                Log.d(TAG, "onViewCreated: POSTLIST ELSE" + reportList);
+
+                                reportList.clear();
+                                reportList.addAll(fetchedReport);
+//                                reportRecyclerViewAdapter.notifyItemChanged(0, fetchedPost.size());
+                                reportRecyclerViewAdapter.notifyDataSetChanged();
+                            }
+                            //fragmentHomeBinding.progressBar.setVisibility(View.GONE);
+                        }
+                    } else {
+                        ErrorMessagesUtil errorMessagesUtil =
+                                new ErrorMessagesUtil(requireActivity().getApplication());
+                        Snackbar.make(view, errorMessagesUtil.
+                                        getErrorMessage(((Result.Error) result).getMessage()),
+                                Snackbar.LENGTH_SHORT).show();
+                        //fragmentHomeBinding.progressBar.setVisibility(View.GONE);
+                    }
+                });
+
         /*final ImageView buttonNextHome = view.findViewById(R.id.imageview_see_details);
         buttonNextHome.setOnClickListener(v -> {
             Navigation.findNavController(v).navigate(
@@ -165,16 +251,16 @@ public class HomeReportFragment extends Fragment {
                 new LinearLayoutManager(requireContext(),
                         LinearLayoutManager.VERTICAL, false);
 
-        // Use one of these three methods to get the list of Post
+        // Use one of these three methods to get the list of Report
         // 1) getPostListWithJsonReader(), 2) getPostListJSONObjectArray(),
         // 3) getPostListWithWithGSon()
-        //List<Post> postList = getPostListWithWithGSon();
+        //List<Report> reportList = getPostListWithWithGSon();
 
-        postRecyclerViewAdapter = new PostRecyclerViewAdapter(postList,
+        reportRecyclerViewAdapter = new PostRecyclerViewAdapter(reportList,
                 requireActivity().getApplication(),
                 new PostRecyclerViewAdapter.OnItemClickListener() {
                     @Override
-                    public void onPostItemClick(Post post) {
+                    public void onPostItemClick(Report post) {
                         HomeFragmentDirections.ActionFragmentHomeToPostDetailFragment action =
                                 HomeFragmentDirections.actionFragmentHomeToPostDetailFragment(post);
                         Navigation.findNavController(view).navigate(action);
@@ -182,12 +268,12 @@ public class HomeReportFragment extends Fragment {
 
                     @Override
                     public void onFavoriteButtonPressed(int position) {
-                        *//*postList.get(position).setFavorite(!postList.get(position).isFavorite());
-                        postViewModel.updatePost(postList.get(position));*//*
+                        *//*reportList.get(position).setFavorite(!reportList.get(position).isFavorite());
+                        reportViewModel.updatePost(reportList.get(position));*//*
                     }
                 });
         recyclerViewPost.setLayoutManager(layoutManager);
-        recyclerViewPost.setAdapter(postRecyclerViewAdapter);
+        recyclerViewPost.setAdapter(reportRecyclerViewAdapter);
 
         String lastUpdate = "0";
         if (sharedPreferencesUtil.readStringData(
@@ -197,8 +283,8 @@ public class HomeReportFragment extends Fragment {
         }
 
 
-        if (postViewModel != null)
-            Log.d(TAG, "HOME: " + postViewModel.toString());
+        if (reportViewModel != null)
+            Log.d(TAG, "HOME: " + reportViewModel.toString());
         else
             Log.d(TAG, "ERRORE");
 
@@ -216,36 +302,36 @@ public class HomeReportFragment extends Fragment {
         // In this case, getViewLifecycleOwner() refers to
         // androidx.fragment.app.FragmentViewLifecycleOwner and not to the Fragment itself.
         // You can read more details here: https://stackoverflow.com/a/58663143/4255576
-        postViewModel.getPost(topic, Long.parseLong(lastUpdate), lat, lon).observe(getViewLifecycleOwner(),
+        reportViewModel.getPost(topic, Long.parseLong(lastUpdate), lat, lon).observe(getViewLifecycleOwner(),
                 result -> {
                     if (result.isSuccess()) {
 
                         Log.d(TAG, "onViewCreated: YESSSS");
 
                         PostResponse postResponse = ((Result.PostResponseSuccess) result).getData();
-                        List<Post> fetchedPost = postResponse.getPostList();
+                        List<Report> fetchedPost = postResponse.getPostList();
 
                         Log.d(TAG, "onViewCreated: " + fetchedPost);
 
-                        if (!postViewModel.isLoading()) {
-                            if (postViewModel.isFirstLoading()) {
-                                postViewModel.setTotalResults(((PostApiResponse) postResponse).getTotalResults());
-                                postViewModel.setFirstLoading(false);
-                                postList.clear();
-                                this.postList.addAll(fetchedPost);
-                                Log.d(TAG, "onViewCreated: POSTLIST HOME" + postList);
-//                                postRecyclerViewAdapter.notifyItemRangeInserted(0,
-//                                        this.postList.size());
-                                postRecyclerViewAdapter.notifyDataSetChanged();
+                        if (!reportViewModel.isLoading()) {
+                            if (reportViewModel.isFirstLoading()) {
+                                reportViewModel.setTotalResults(((PostApiResponse) postResponse).getTotalResults());
+                                reportViewModel.setFirstLoading(false);
+                                reportList.clear();
+                                this.reportList.addAll(fetchedPost);
+                                Log.d(TAG, "onViewCreated: POSTLIST HOME" + reportList);
+//                                reportRecyclerViewAdapter.notifyItemRangeInserted(0,
+//                                        this.reportList.size());
+                                reportRecyclerViewAdapter.notifyDataSetChanged();
 
                             } else {
                                 // Updates related to the favorite status of the post
-                                Log.d(TAG, "onViewCreated: POSTLIST ELSE" + postList);
+                                Log.d(TAG, "onViewCreated: POSTLIST ELSE" + reportList);
 
-                                postList.clear();
-                                postList.addAll(fetchedPost);
-//                                postRecyclerViewAdapter.notifyItemChanged(0, fetchedPost.size());
-                                postRecyclerViewAdapter.notifyDataSetChanged();
+                                reportList.clear();
+                                reportList.addAll(fetchedPost);
+//                                reportRecyclerViewAdapter.notifyItemChanged(0, fetchedPost.size());
+                                reportRecyclerViewAdapter.notifyDataSetChanged();
                             }
                             //fragmentHomeBinding.progressBar.setVisibility(View.GONE);
                         }
@@ -279,8 +365,8 @@ public class HomeReportFragment extends Fragment {
     @Override
     public void onDestroy() {
         super.onDestroy();
-        postViewModel.setFirstLoading(true);
-        postViewModel.setLoading(false);
+        reportViewModel.setFirstLoading(true);
+        reportViewModel.setLoading(false);
     }
 
     @Override

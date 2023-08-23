@@ -1,10 +1,13 @@
 package it.unimib.livinhood.util;
 
+import android.util.Log;
+
 import java.util.HashMap;
 
 import it.unimib.livinhood.model.Post;
 import it.unimib.livinhood.model.point_of_interest.PointOfInterest;
 import it.unimib.livinhood.model.post_user.PostUser;
+import it.unimib.livinhood.model.report.Report;
 
 public class FirestoreParser {
     private static final String TAG = FirestoreParser.class.getSimpleName();
@@ -375,5 +378,99 @@ public class FirestoreParser {
         String notificationId = inputTmp.substring(inputTmp.indexOf("=") + 1, inputTmp.indexOf(","));
 
         return notificationId;
+    }
+
+    public static Report parseReportFirestoreData(String jsonString)  {
+        String inputTmp = jsonString;
+        Report report = new Report();
+
+        /* ottiene area */
+        HashMap<String, String> area = new HashMap<String, String>();
+
+        String[] areaValues = inputTmp.substring(inputTmp.indexOf("area") + 16, inputTmp.indexOf("}")).split(", ");
+
+        area.put("Latitude", areaValues[0].substring(areaValues[0].indexOf("=") + 1));
+        area.put("Longitude", areaValues[1].substring(areaValues[1].indexOf("=") + 1));
+
+        report.setLatitude(area.get("Latitude"));
+        report.setLongitude(area.get("Longitude"));
+
+
+        /* ottiene reportAuthor */
+        inputTmp = inputTmp.substring(inputTmp.indexOf("reportAuthor=") + 12);
+        String reportAuthor = inputTmp.substring(inputTmp.indexOf("=") + 1, inputTmp.indexOf(","));
+        report.setAuthor(reportAuthor);
+
+
+        /* ottiene image */
+        inputTmp = inputTmp.substring(inputTmp.indexOf("image=") + 6);
+
+        String image = inputTmp.substring(inputTmp.indexOf("h"), inputTmp.indexOf(","));
+        report.setUrlToImage(image);
+
+
+        /* ottiene reportAuthorUsername */
+        inputTmp = inputTmp.substring(inputTmp.indexOf("reportAuthorUsername=") + 20);
+        String poiAuthorUsername = inputTmp.substring(inputTmp.indexOf("=") + 1, inputTmp.indexOf(","));
+        report.setAuthorUsername(poiAuthorUsername);
+
+
+        /* ottiene address */
+        inputTmp = inputTmp.substring(inputTmp.indexOf("address=") + 7);
+
+        HashMap<String, String> address = new HashMap<String, String>();
+
+        String[] addressValues = inputTmp.substring(inputTmp.indexOf("{"), inputTmp.indexOf("fullAddress")).split(", ");
+        address.put("Number", addressValues[0].substring(addressValues[0].indexOf("=") + 1));
+        address.put("Address", addressValues[1].substring(addressValues[1].indexOf("=") + 1));
+        address.put("City", addressValues[2].substring(addressValues[2].indexOf("=") + 1));
+
+        inputTmp = inputTmp.substring(inputTmp.indexOf("fullAddress=") + 11);
+        String fullAddress = inputTmp.substring(inputTmp.indexOf("=") + 1, inputTmp.indexOf("}"));
+        address.put("FullAddress", fullAddress);
+
+
+        /* ottiene reportId */
+        inputTmp = inputTmp.substring(inputTmp.indexOf("reportId=") + 8);
+        String reportId = inputTmp.substring(inputTmp.indexOf("=") + 1, inputTmp.indexOf(","));
+
+
+        /* ottiene geohash */
+        inputTmp = inputTmp.substring(inputTmp.indexOf("geohash=") + 7);
+        String geohash = inputTmp.substring(inputTmp.indexOf("=") + 1, inputTmp.indexOf(","));
+        report.setGeohash(geohash);
+
+
+        /* ottiene title */
+        inputTmp = inputTmp.substring(inputTmp.indexOf("name=") + 4);
+        String name = inputTmp.substring(inputTmp.indexOf("=") + 1, inputTmp.indexOf(","));
+        report.setTitle(name);
+
+
+        /* ottiene description */
+        inputTmp = inputTmp.substring(inputTmp.indexOf("description=") + 11);
+        String description = inputTmp.substring(inputTmp.indexOf("=") + 1, inputTmp.indexOf("creationDate") - 2);
+        report.setDescription(description);
+
+
+        /* ottiene timestamp */
+        inputTmp = inputTmp.substring(inputTmp.indexOf("creationDate=") + 12);
+        String publishedAtSeconds = inputTmp.substring(inputTmp.indexOf("(") + 9, inputTmp.indexOf(", n"));
+        inputTmp = inputTmp.substring(inputTmp.indexOf(","));
+        String publishedAtNanoSeconds = inputTmp.substring(inputTmp.indexOf("nanoseconds=") + 12, inputTmp.indexOf(")"));
+
+        Long seconds = Long.parseLong(publishedAtSeconds);
+        Integer nanoseconds = Integer.parseInt(publishedAtNanoSeconds);
+
+        // Crea un oggetto Timestamp utilizzando i valori estratti
+        java.sql.Timestamp timestamp = new java.sql.Timestamp(seconds * 1000);
+        timestamp.setNanos(nanoseconds);
+
+        // Converti il timestamp in un oggetto Date
+        java.util.Date dateTmp = new java.util.Date(timestamp.getTime());
+        String date = getDateToShow(dateTmp.toString());
+        report.setDate(date);
+
+        return report;
     }
 }
