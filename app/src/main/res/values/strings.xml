@@ -161,6 +161,7 @@
     <string name="post_saved">Post correctly uploaded</string>
 
     <!-- AddReport -->
+    <string name="reports">Reports</string>
     <string name="add_report">Add report</string>
     <string name="report_title">Report title</string>
     <string name="report_description">Description of the report</string>

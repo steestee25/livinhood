@@ -17,6 +17,7 @@ public class VideoFragment extends Fragment {
 
     private static final String TAG = VideoFragment.class.getSimpleName();
 
+
     public VideoFragment() {
         // Required empty public constructor
     }

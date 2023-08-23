@@ -6,15 +6,86 @@
     android:layout_height="match_parent"
     tools:context=".ui.main.HomeFragment">
 
+    <!-- CardView esterna -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/mainCardView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        style="?attr/materialCardViewElevatedStyle"
+        app:cardBackgroundColor="?attr/colorSurface"
+        android:layout_margin="8dp"
+        >
+
+        <!-- Layout principale -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:padding="8dp">
+
+            <!-- Prima CardView figlia -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/iconCardView1"
+                android:layout_width="0dp"
+                android:layout_height="50dp"
+                android:clickable="true"
+                style="?attr/materialCardViewElevatedStyle"
+                android:layout_weight="1"
+                android:layout_marginRight="4dp"
+                app:cardBackgroundColor="?attr/colorSurfaceVariant">
+
+                <!-- Inserisci qui la tua prima icona -->
+                <ImageView
+                    android:layout_width="50dp"
+                    android:layout_height="50dp"
+                    android:padding="8dp"
+                    android:layout_gravity="center"
+                    android:src="@drawable/ic_launcher_round" />
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Seconda CardView figlia -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/iconCardView2"
+                android:layout_width="0dp"
+                android:layout_height="50dp"
+                android:clickable="true"
+                style="?attr/materialCardViewElevatedStyle"
+                android:layout_weight="1"
+                app:cardBackgroundColor="?attr/colorOnSurfaceInverse">
+
+                <!-- Inserisci qui la tua seconda icona -->
+                <ImageView
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:padding="8dp"
+                    android:layout_gravity="center"
+                    android:src="@drawable/ic_baseline_reports" />
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recyclerview_home"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
+        android:layout_marginTop="65dp"
         android:layout_marginBottom="?attr/actionBarSize"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerview_home_report"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginTop="65dp"
+        android:layout_marginBottom="?attr/actionBarSize"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:visibility="gone"/>
 
     <ProgressBar
         android:id="@+id/progress_bar"

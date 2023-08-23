@@ -79,4 +79,5 @@
     <string name="error_uploading_report">Segnalazione caricata correttamente</string>
     <string name="report_saved">Segnalazione caricata correttamente</string>
     <string name="report_address">Indirizzo della segnalazione</string>
+    <string name="report">Segnalazioni</string>
 </resources>

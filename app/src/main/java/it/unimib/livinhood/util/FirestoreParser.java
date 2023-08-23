@@ -396,23 +396,11 @@ public class FirestoreParser {
         report.setLongitude(area.get("Longitude"));
 
 
-        /* ottiene reportAuthor */
-        inputTmp = inputTmp.substring(inputTmp.indexOf("reportAuthor=") + 12);
-        String reportAuthor = inputTmp.substring(inputTmp.indexOf("=") + 1, inputTmp.indexOf(","));
-        report.setAuthor(reportAuthor);
-
-
         /* ottiene image */
         inputTmp = inputTmp.substring(inputTmp.indexOf("image=") + 6);
 
         String image = inputTmp.substring(inputTmp.indexOf("h"), inputTmp.indexOf(","));
         report.setUrlToImage(image);
-
-
-        /* ottiene reportAuthorUsername */
-        inputTmp = inputTmp.substring(inputTmp.indexOf("reportAuthorUsername=") + 20);
-        String poiAuthorUsername = inputTmp.substring(inputTmp.indexOf("=") + 1, inputTmp.indexOf(","));
-        report.setAuthorUsername(poiAuthorUsername);
 
 
         /* ottiene address */
@@ -470,6 +458,19 @@ public class FirestoreParser {
         java.util.Date dateTmp = new java.util.Date(timestamp.getTime());
         String date = getDateToShow(dateTmp.toString());
         report.setDate(date);
+
+        /* ottiene reportAuthor */
+        inputTmp = jsonString;
+        inputTmp = inputTmp.substring(inputTmp.indexOf("reportAuthor=") + 12);
+        String reportAuthor = inputTmp.substring(inputTmp.indexOf("=") + 1, inputTmp.indexOf(","));
+        report.setAuthor(reportAuthor);
+
+
+        /* ottiene reportAuthorUsername */
+        inputTmp = jsonString;
+        inputTmp = inputTmp.substring(inputTmp.indexOf("reportAuthorUsername=") + 20);
+        String poiAuthorUsername = inputTmp.substring(inputTmp.indexOf("=") + 1, inputTmp.indexOf(","));
+        report.setAuthorUsername(poiAuthorUsername);
 
         return report;
     }

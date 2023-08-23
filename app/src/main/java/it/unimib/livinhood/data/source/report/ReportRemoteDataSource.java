@@ -68,6 +68,7 @@ public class ReportRemoteDataSource extends BaseReportRemoteDataSource {
                     // Check if the document is within the specified radius
                     if (distanceInM <= radiusInM) {
                         String jsonString = document.getData().toString();
+                        Log.d(TAG, "onEvent: "+ jsonString);
                         Report report = FirestoreParser.parseReportFirestoreData(jsonString);
                         reportList.add(report);
                     }

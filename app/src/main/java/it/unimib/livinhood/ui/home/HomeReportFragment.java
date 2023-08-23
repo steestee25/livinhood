@@ -126,7 +126,7 @@ public class HomeReportFragment extends Fragment {
                 SHARED_PREFERENCES_FILE_NAME, SHARED_PREFERENCES_TOPIC_OF_INTEREST);
 //        Log.d(TAG, "ACTIONBARTITLE: " + pointOfInterest);
 
-        ((MainActivityWithBottomNavigationView) getActivity()).getSupportActionBar().setTitle(pointOfInterest);
+        ((MainActivityWithBottomNavigationView) getActivity()).getSupportActionBar().setTitle(pointOfInterest + " - " +  getResources().getString(R.string.reports));
 
         String topic = pointOfInterest;
 
@@ -146,7 +146,7 @@ public class HomeReportFragment extends Fragment {
 
         }, getViewLifecycleOwner(), Lifecycle.State.RESUMED);
 
-        RecyclerView recyclerViewPost = view.findViewById(R.id.recyclerview_home_report);
+        RecyclerView recyclerViewReport = view.findViewById(R.id.recyclerview_home_report);
         LinearLayoutManager layoutManager =
                 new LinearLayoutManager(requireContext(),
                         LinearLayoutManager.VERTICAL, false);
@@ -173,8 +173,8 @@ public class HomeReportFragment extends Fragment {
                         reportViewModel.updatePost(reportList.get(position));*/
                     }
                 });
-        recyclerViewPost.setLayoutManager(layoutManager);
-        recyclerViewPost.setAdapter(reportRecyclerViewAdapter);
+        recyclerViewReport.setLayoutManager(layoutManager);
+        recyclerViewReport.setAdapter(reportRecyclerViewAdapter);
 
 
         String lastUpdate = "0";
