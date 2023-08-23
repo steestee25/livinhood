@@ -1,4 +1,4 @@
-package it.unimib.livinhood.ui.home;
+package it.unimib.livinhood.ui.home.postDetail;
 
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -120,6 +120,9 @@ public class PostDetailFragment extends Fragment {
 
         args.putString("textTitle", String.valueOf(post.getTitle()));
         args.putString("textDescription", String.valueOf(post.getDescription()));
+
+        args.putString("date", String.valueOf(post.getDate()));
+
         bottomSheetFragment.setArguments(args);
         bottomSheetFragment.show(getActivity().getSupportFragmentManager(), "bottomSheet");
 

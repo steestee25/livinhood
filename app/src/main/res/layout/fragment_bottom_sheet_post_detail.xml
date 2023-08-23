@@ -4,8 +4,8 @@
     android:layout_width="match_parent"
     android:layout_height="500dp"
     android:background="@drawable/rounded_corner"
-    android:orientation="vertical"
     android:nestedScrollingEnabled="true"
+    android:orientation="vertical"
     android:padding="16dp">
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -26,13 +26,13 @@
     </androidx.constraintlayout.widget.ConstraintLayout>
 
     <com.google.android.material.card.MaterialCardView
-        android:id="@+id/cardview_bottom_sheet_add_poi"
+        android:id="@+id/cardview_bottom_sheet_post_detail"
         style="?attr/materialCardViewElevatedStyle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginBottom="10dp"
         android:minHeight="60dp"
-        app:cardBackgroundColor="?attr/colorOnSurfaceInverse">
+        app:cardBackgroundColor="?attr/colorOnPrimary">
         >
 
         <LinearLayout
@@ -41,12 +41,12 @@
             android:orientation="vertical">
 
             <TextView
-                android:id="@+id/text_add_post"
+                android:id="@+id/text_view_username"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:layout_gravity="center"
                 android:layout_marginLeft="8dp"
-                android:layout_marginTop="10dp"
+                android:layout_marginTop="15dp"
                 android:backgroundTint="?attr/colorOnSurfaceInverse"
                 android:includeFontPadding="false"
                 android:textSize="20dp"
@@ -55,43 +55,53 @@
 
             <View
                 android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:layout_marginLeft="10dp"
-                android:layout_marginRight="10dp"
-                android:layout_marginTop="10dp"
-                android:background="@color/md_theme_bottom_sheet_separator"/>
+                android:layout_height="0.8dp"
+                android:layout_marginLeft="30dp"
+                android:layout_marginTop="15dp"
+                android:layout_marginRight="40dp"
+                android:background="@color/md_theme_bottom_sheet_separator" />
 
             <TextView
-                android:id="@+id/text_add_report"
+                android:id="@+id/text_view_title"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:layout_gravity="center"
                 android:layout_marginLeft="8dp"
-                android:layout_marginTop="10dp"
+                android:layout_marginTop="15dp"
                 android:includeFontPadding="false"
                 android:textSize="20dp"
-                android:textStyle="bold"
                 tools:text="Title" />
 
             <View
                 android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:layout_marginLeft="10dp"
-                android:layout_marginRight="10dp"
-                android:layout_marginTop="10dp"
-                android:background="@color/md_theme_bottom_sheet_separator"/>
+                android:layout_height="0.8dp"
+                android:layout_marginLeft="30dp"
+                android:layout_marginTop="15dp"
+                android:layout_marginRight="40dp"
+                android:background="@color/md_theme_bottom_sheet_separator" />
 
             <TextView
-                android:id="@+id/text_description"
+                android:id="@+id/text_view_description"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
                 android:layout_marginLeft="13dp"
+                android:layout_marginTop="15dp"
                 android:layout_marginRight="13dp"
-                android:layout_marginTop="10dp"
                 android:layout_marginBottom="3dp"
                 android:textSize="20dp"
                 tools:text="Description" />
+
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_date"
+                style="@style/Widget.Material3.Chip.Assist.Elevated"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="13dp"
+                android:clickable="false"
+                android:text="@string/highlighted" />
+
         </LinearLayout>
 
     </com.google.android.material.card.MaterialCardView>

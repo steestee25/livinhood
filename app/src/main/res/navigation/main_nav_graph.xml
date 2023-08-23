@@ -17,8 +17,8 @@
             android:id="@+id/action_fragment_home_to_postPreferencesFragment"
             app:destination="@id/postPreferencesFragment" />
         <action
-            android:id="@+id/action_fragment_home_to_homeReportFragment"
-            app:destination="@id/homeReportFragment" />
+            android:id="@+id/action_fragment_home_to_reportDetailFragment"
+            app:destination="@id/reportDetailFragment" />
     </fragment>
     <fragment
         android:id="@+id/fragment_discover"
@@ -123,7 +123,7 @@
     </fragment>
     <fragment
         android:id="@+id/postDetailFragment"
-        android:name="it.unimib.livinhood.ui.home.PostDetailFragment">
+        android:name="it.unimib.livinhood.ui.home.postDetail.PostDetailFragment">
         <argument
             android:name="post"
             app:argType="it.unimib.livinhood.model.Post" />
@@ -141,12 +141,12 @@
             app:destination="@id/fragment_home" />
     </fragment>
     <fragment
-        android:id="@+id/homeReportFragment"
-        android:name="it.unimib.livinhood.ui.home.HomeReportFragment"
-        android:label="HomeReportFragment" >
-        <action
-            android:id="@+id/action_homeReportFragment_to_fragment_home"
-            app:destination="@id/fragment_home" />
+        android:id="@+id/reportDetailFragment"
+        android:name="it.unimib.livinhood.ui.home.reportDetail.ReportDetailFragment"
+        android:label="ReportDetailFragment" >
+        <argument
+            android:name="report"
+            app:argType="it.unimib.livinhood.model.report.Report" />
     </fragment>
 
 </navigation>

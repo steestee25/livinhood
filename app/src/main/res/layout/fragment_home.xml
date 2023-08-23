@@ -36,8 +36,8 @@
 
                 <!-- Inserisci qui la tua prima icona -->
                 <ImageView
-                    android:layout_width="50dp"
-                    android:layout_height="50dp"
+                    android:layout_width="55dp"
+                    android:layout_height="55dp"
                     android:padding="8dp"
                     android:layout_gravity="center"
                     android:src="@drawable/ic_launcher_round" />
@@ -55,11 +55,11 @@
 
                 <!-- Inserisci qui la tua seconda icona -->
                 <ImageView
-                    android:layout_width="48dp"
-                    android:layout_height="48dp"
+                    android:layout_width="50dp"
+                    android:layout_height="50dp"
                     android:padding="8dp"
                     android:layout_gravity="center"
-                    android:src="@drawable/ic_baseline_reports" />
+                    android:src="@drawable/ic_baseline_reports_new" />
             </com.google.android.material.card.MaterialCardView>
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>

@@ -1,6 +1,5 @@
-package it.unimib.livinhood.ui.home;
+package it.unimib.livinhood.ui.home.reportDetail;
 
-import android.graphics.drawable.Drawable;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -20,26 +19,28 @@ import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
 
 import it.unimib.livinhood.R;
 
-public class BottomSheetPostDetailFragment extends BottomSheetDialogFragment implements OnMapReadyCallback {
-    private static final String TAG = BottomSheetPostDetailFragment.class.getSimpleName();
+public class BottomSheetReportDetailFragment extends BottomSheetDialogFragment implements OnMapReadyCallback {
+    private static final String TAG = BottomSheetReportDetailFragment.class.getSimpleName();
 
     private TextView textViewAuthor;
     private TextView textViewTitle;
-
     private TextView textViewDescription;
+    private TextView textViewDate;
 
     private String textLatitude;
     private String textLongitude;
     private String textTitle;
+    private String textDescription;
+    private String textDate;
 
     private GoogleMap mMap;
 
-    public BottomSheetPostDetailFragment() {
+    public BottomSheetReportDetailFragment() {
         // Required empty public constructor
     }
 
-    public static BottomSheetPostDetailFragment newInstance() {
-        return new BottomSheetPostDetailFragment();
+    public static BottomSheetReportDetailFragment newInstance() {
+        return new BottomSheetReportDetailFragment();
     }
 
     @Override
@@ -51,7 +52,7 @@ public class BottomSheetPostDetailFragment extends BottomSheetDialogFragment imp
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
         // Inflate the layout for this fragment
-        View view = inflater.inflate(R.layout.fragment_bottom_sheet_post_detail, container, false);
+        View view = inflater.inflate(R.layout.fragment_bottom_sheet_report_detail, container, false);
         SupportMapFragment mapFragment = (SupportMapFragment) getChildFragmentManager()
                 .findFragmentById(R.id.map_bottom_sheet);
         if (mapFragment != null) {
@@ -65,10 +66,11 @@ public class BottomSheetPostDetailFragment extends BottomSheetDialogFragment imp
         super.onViewCreated(view, savedInstanceState);
 
         //imageViewAddPost = view.findViewById(R.id.image_add_post);
-        textViewAuthor = view.findViewById(R.id.text_add_post);
+        textViewAuthor = view.findViewById(R.id.text_view_username);
         //imageViewAddReport = view.findViewById(R.id.image_add_report);
-        textViewTitle = view.findViewById(R.id.text_add_report);
-        textViewDescription = view.findViewById(R.id.text_description);
+        textViewTitle = view.findViewById(R.id.text_view_title);
+        textViewDescription = view.findViewById(R.id.text_view_description);
+        textViewDescription = view.findViewById(R.id.chip_date);
 
         Bundle bundle = getArguments();
         if (bundle != null) {
@@ -81,8 +83,12 @@ public class BottomSheetPostDetailFragment extends BottomSheetDialogFragment imp
 
             textTitle = bundle.getString("textTitle");
             textViewTitle.setText(textTitle);
-            String textDescription = bundle.getString("textDescription");
+
+            textDescription = bundle.getString("textDescription");
             textViewDescription.setText(textDescription);
+
+            textDate = bundle.getString("date");
+            textViewDate.setText(textDate);
         }
     }
 

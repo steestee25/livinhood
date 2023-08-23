@@ -183,13 +183,6 @@ public class HomeFragment extends Fragment {
                 int itemId = menuItem.getItemId();
 
                 switch (itemId) {
-                    case R.id.report:
-                        // Esegui azioni specifiche per il primo elemento del menu
-                        Log.d(TAG, "Primo elemento del menu cliccato");
-                        // Puoi aggiungere qui la logica per gestire questo elemento del menu
-                        Navigation.findNavController(view).navigate(
-                                R.id.action_fragment_home_to_homeReportFragment);
-                        break;
                     case R.id.explore:
                         Navigation.findNavController(view).navigate(
                                 R.id.action_fragment_home_to_postPreferencesFragment);
@@ -221,10 +214,9 @@ public class HomeFragment extends Fragment {
                 new ReportRecyclerViewAdapter.OnItemClickListener() {
                     @Override
                     public void onReportItemClick(Report report) {
-                       /* HomeFragmentDirections.ActionFragmentHomeToPostDetailFragment action =
-                                HomeFragmentDirections.actionFragmentHomeToPostDetailFragment(report);
-                        Navigation.findNavController(view).navigate(action);*/
-                        Log.d(TAG, "onReportItemClick: CLICK");
+                        HomeFragmentDirections.ActionFragmentHomeToReportDetailFragment action =
+                                HomeFragmentDirections.actionFragmentHomeToReportDetailFragment(report);
+                        Navigation.findNavController(view).navigate(action);
                     }
 
                     @Override
