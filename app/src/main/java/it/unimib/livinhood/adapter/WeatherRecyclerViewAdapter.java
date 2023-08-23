@@ -118,7 +118,7 @@ public class WeatherRecyclerViewAdapter extends RecyclerView.Adapter<RecyclerVie
 
             Glide.with(application)
                     .load(weather.getUrlToImage())
-                    .placeholder(R.drawable.snowflake)
+                    .placeholder(R.drawable.weather_sun)
                     .into(imageViewWeather);
         }
 
