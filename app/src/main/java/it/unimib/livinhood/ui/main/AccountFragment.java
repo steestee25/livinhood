@@ -78,6 +78,7 @@ public class AccountFragment extends Fragment {
     private ReportUserViewModel reportUserViewModel;
 
     private TextView textViewPostOrReport;
+    private TextView textViewNoPostOrReport;
 
     private MaterialCardView iconCardView1;
     private MaterialCardView iconCardView2;
@@ -157,6 +158,8 @@ public class AccountFragment extends Fragment {
         cardViewRecyclerView = view.findViewById(R.id.cardView_recycler_view);
         cardViewNoPost = view.findViewById(R.id.cardView_no_post);
         cardViewNoPost.setVisibility(View.GONE);
+
+        textViewNoPostOrReport = view.findViewById(R.id.no_post_or_report);
 
         String username = null;
         // recupero idToken
@@ -314,6 +317,7 @@ public class AccountFragment extends Fragment {
                             }
                             Log.d(TAG, "POSTLIST: " + postList);
                             if (postList.isEmpty()) {
+                                textViewNoPostOrReport.setText(R.string.no_post);
                                 cardViewNoPost.setVisibility(View.VISIBLE);
                                 cardViewRecyclerView.setVisibility(View.GONE);
                             }
@@ -392,6 +396,7 @@ public class AccountFragment extends Fragment {
                     }
                     Log.d(TAG, "POSTLIST: " + postList);
                     if (postList.isEmpty()) {
+                        textViewNoPostOrReport.setText(R.string.no_report);
                         cardViewNoPost.setVisibility(View.VISIBLE);
                         cardViewRecyclerView.setVisibility(View.GONE);
                     }

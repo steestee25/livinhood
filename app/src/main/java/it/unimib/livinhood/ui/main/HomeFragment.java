@@ -4,6 +4,7 @@ import static it.unimib.livinhood.util.Constants.LAST_UPDATE;
 import static it.unimib.livinhood.util.Constants.SHARED_PREFERENCES_FILE_NAME;
 import static it.unimib.livinhood.util.Constants.SHARED_PREFERENCES_HOOD_LATITUDE;
 import static it.unimib.livinhood.util.Constants.SHARED_PREFERENCES_HOOD_LONGITUDE;
+import static it.unimib.livinhood.util.Constants.SHARED_PREFERENCES_POST_OR_REPORT_HOME;
 import static it.unimib.livinhood.util.Constants.SHARED_PREFERENCES_TOPIC_OF_INTEREST;
 import static it.unimib.livinhood.util.Constants.TOP_HEADLINES_PAGE_SIZE_VALUE;
 
@@ -56,6 +57,7 @@ import it.unimib.livinhood.model.report.ReportApiResponse;
 import it.unimib.livinhood.model.report.ReportResponse;
 import it.unimib.livinhood.ui.home.ReportViewModel;
 import it.unimib.livinhood.ui.home.ReportViewModelFactory;
+import it.unimib.livinhood.util.Constants;
 import it.unimib.livinhood.util.ErrorMessagesUtil;
 import it.unimib.livinhood.util.ServiceLocator;
 import it.unimib.livinhood.util.SharedPreferencesUtil;
@@ -155,6 +157,8 @@ public class HomeFragment extends Fragment {
         /*toolbar = getActivity().findViewById(R.id.top_appbar);
         toolbar.setVisibility(View.GONE);
 */
+        sharedPreferencesUtil.writeStringData(Constants.SHARED_PREFERENCES_FILE_NAME,
+                Constants.SHARED_PREFERENCES_POST_OR_REPORT_HOME, "true");
         return fragmentHomeBinding.getRoot();
     }
 
@@ -261,214 +265,166 @@ public class HomeFragment extends Fragment {
                     SHARED_PREFERENCES_FILE_NAME, LAST_UPDATE);
         }
 
+        String checkClick = "false";
+        final boolean isCardView1Clicked[] = new boolean[1];
+        if (sharedPreferencesUtil.readStringData(
+                SHARED_PREFERENCES_FILE_NAME, SHARED_PREFERENCES_POST_OR_REPORT_HOME) != null) {
+            checkClick = sharedPreferencesUtil.readStringData(
+                    SHARED_PREFERENCES_FILE_NAME, SHARED_PREFERENCES_POST_OR_REPORT_HOME);
+            if (checkClick.equals("true")) {
+                isCardView1Clicked[0] = true;
+            } else {
+                isCardView1Clicked[0] = false;
+            }
+        } else {
+            isCardView1Clicked[0] = true;
+        }
+
+
         iconCardView1 = view.findViewById(R.id.iconCardView1);
         iconCardView2 = view.findViewById(R.id.iconCardView2);
 
         String finalLastUpdate = lastUpdate;
-        iconCardView1.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                iconCardView1.setCardBackgroundColor(getResources().getColor(R.color.md_theme_light_surfaceVariant));
-                iconCardView2.setCardBackgroundColor(getResources().getColor(R.color.md_theme_light_inverseOnSurface));
-
-                fragmentHomeBinding.recyclerviewHome.setVisibility(View.VISIBLE);
-                fragmentHomeBinding.recyclerviewHomeReport.setVisibility(View.GONE);
-
-                if (postViewModel != null)
-                    Log.d(TAG, "HOME: " + postViewModel.toString());
-                else
-                    Log.d(TAG, "ERRORE");
-
-                String lat = sharedPreferencesUtil.readStringData(
-                        SHARED_PREFERENCES_FILE_NAME, SHARED_PREFERENCES_HOOD_LATITUDE);
-
-                String lon = sharedPreferencesUtil.readStringData(
-                        SHARED_PREFERENCES_FILE_NAME, SHARED_PREFERENCES_HOOD_LONGITUDE);
-                //fragmentHomeBinding.progressBar.setVisibility(View.VISIBLE);
-
-                // Observe the LiveData associated with the MutableLiveData containing all the post
-                // returned by the method getPost(String, long) of PostViewModel class.
-                // Pay attention to which LifecycleOwner you give as value to
-                // the method observe(LifecycleOwner, Observer).
-                // In this case, getViewLifecycleOwner() refers to
-                // androidx.fragment.app.FragmentViewLifecycleOwner and not to the Fragment itself.
-                // You can read more details here: https://stackoverflow.com/a/58663143/4255576
-                postViewModel.getPost(topic, Long.parseLong(finalLastUpdate), lat, lon).observe(getViewLifecycleOwner(),
-                        result -> {
-                            if (result.isSuccess()) {
-
-                                Log.d(TAG, "onViewCreated: YESSSS");
-
-                                PostResponse postResponse = ((Result.PostResponseSuccess) result).getData();
-                                List<Post> fetchedPost = postResponse.getPostList();
-
-                                Log.d(TAG, "onViewCreated: " + fetchedPost);
-
-                                if (!postViewModel.isLoading()) {
-                                    if (postViewModel.isFirstLoading()) {
-                                        postViewModel.setTotalResults(((PostApiResponse) postResponse).getTotalResults());
-                                        postViewModel.setFirstLoading(false);
-                                        postList.clear();
-                                        postList.addAll(fetchedPost);
-                                        Log.d(TAG, "onViewCreated: POSTLIST HOME" + postList);
-//                                postRecyclerViewAdapter.notifyItemRangeInserted(0,
-//                                        this.postList.size());
-                                        postRecyclerViewAdapter.notifyDataSetChanged();
-
-                                    } else {
-                                        // Updates related to the favorite status of the post
-                                        Log.d(TAG, "onViewCreated: POSTLIST ELSE" + postList);
-
-                                        postList.clear();
-                                        postList.addAll(fetchedPost);
-//                                postRecyclerViewAdapter.notifyItemChanged(0, fetchedPost.size());
-                                        postRecyclerViewAdapter.notifyDataSetChanged();
-                                    }
-                                    //fragmentHomeBinding.progressBar.setVisibility(View.GONE);
-                                }
-                            } else {
-                                ErrorMessagesUtil errorMessagesUtil =
-                                        new ErrorMessagesUtil(requireActivity().getApplication());
-                                Snackbar.make(view, errorMessagesUtil.
-                                                getErrorMessage(((Result.Error) result).getMessage()),
-                                        Snackbar.LENGTH_SHORT).show();
-                                //fragmentHomeBinding.progressBar.setVisibility(View.GONE);
-                            }
-                        });
-            }
-        });
-
-        String finalLastUpdate1 = lastUpdate;
-        iconCardView2.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                iconCardView2.setCardBackgroundColor(getResources().getColor(R.color.md_theme_light_surfaceVariant));
-                iconCardView1.setCardBackgroundColor(getResources().getColor(R.color.md_theme_light_inverseOnSurface));
-
-                fragmentHomeBinding.recyclerviewHomeReport.setVisibility(View.VISIBLE);
-                fragmentHomeBinding.recyclerviewHome.setVisibility(View.GONE);
-
-                if (reportViewModel != null)
-                    Log.d(TAG, "HOME: " + reportViewModel.toString());
-                else
-                    Log.d(TAG, "ERRORE");
-
-                String lat = sharedPreferencesUtil.readStringData(
-                        SHARED_PREFERENCES_FILE_NAME, SHARED_PREFERENCES_HOOD_LATITUDE);
-
-                String lon = sharedPreferencesUtil.readStringData(
-                        SHARED_PREFERENCES_FILE_NAME, SHARED_PREFERENCES_HOOD_LONGITUDE);
-                //fragmentHomeBinding.progressBar.setVisibility(View.VISIBLE);
-
-
-                reportViewModel.getReport(topic, Long.parseLong(finalLastUpdate1), lat, lon).observe(getViewLifecycleOwner(),
-                        result -> {
-                            if (result.isSuccess()) {
-
-                                Log.d(TAG, "onViewCreated: YESSSS");
-
-                                ReportResponse reportResponse = ((Result.ReportResponseSuccess) result).getData();
-                                List<Report> fetchedReport = reportResponse.getReportList();
-
-                                Log.d(TAG, "onViewCreated: " + fetchedReport);
-
-                                if (!reportViewModel.isLoading()) {
-                                    if (reportViewModel.isFirstLoading()) {
-                                        reportViewModel.setTotalResults(((ReportApiResponse) reportResponse).getTotalResults());
-                                        reportViewModel.setFirstLoading(false);
-                                        reportList.clear();
-                                        reportList.addAll(fetchedReport);
-                                        Log.d(TAG, "onViewCreated: POSTLIST HOME" + reportList);
-//                                reportRecyclerViewAdapter.notifyItemRangeInserted(0,
-//                                        this.reportList.size());
-                                        reportRecyclerViewAdapter.notifyDataSetChanged();
-
-                                    } else {
-                                        // Updates related to the favorite status of the post
-                                        Log.d(TAG, "onViewCreated: POSTLIST ELSE" + reportList);
-
-                                        reportList.clear();
-                                        reportList.addAll(fetchedReport);
-//                                reportRecyclerViewAdapter.notifyItemChanged(0, fetchedPost.size());
-                                        reportRecyclerViewAdapter.notifyDataSetChanged();
-                                    }
-                                    //fragmentHomeBinding.progressBar.setVisibility(View.GONE);
-                                }
-                            } else {
-                                ErrorMessagesUtil errorMessagesUtil =
-                                        new ErrorMessagesUtil(requireActivity().getApplication());
-                                Snackbar.make(view, errorMessagesUtil.
-                                                getErrorMessage(((Result.Error) result).getMessage()),
-                                        Snackbar.LENGTH_SHORT).show();
-                                //fragmentHomeBinding.progressBar.setVisibility(View.GONE);
-                            }
-                        });
-            }
-        });
-
-        if (postViewModel != null)
-            Log.d(TAG, "HOME: " + postViewModel.toString());
-        else
-            Log.d(TAG, "ERRORE");
 
         String lat = sharedPreferencesUtil.readStringData(
                 SHARED_PREFERENCES_FILE_NAME, SHARED_PREFERENCES_HOOD_LATITUDE);
 
         String lon = sharedPreferencesUtil.readStringData(
                 SHARED_PREFERENCES_FILE_NAME, SHARED_PREFERENCES_HOOD_LONGITUDE);
-        //fragmentHomeBinding.progressBar.setVisibility(View.VISIBLE);
 
-        // Observe the LiveData associated with the MutableLiveData containing all the post
-        // returned by the method getPost(String, long) of PostViewModel class.
-        // Pay attention to which LifecycleOwner you give as value to
-        // the method observe(LifecycleOwner, Observer).
-        // In this case, getViewLifecycleOwner() refers to
-        // androidx.fragment.app.FragmentViewLifecycleOwner and not to the Fragment itself.
-        // You can read more details here: https://stackoverflow.com/a/58663143/4255576
-        postViewModel.getPost(topic, Long.parseLong(finalLastUpdate), lat, lon).observe(getViewLifecycleOwner(),
-                result -> {
-                    if (result.isSuccess()) {
+        iconCardView1.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                isCardView1Clicked[0] = true;
 
-                        Log.d(TAG, "onViewCreated: YESSSS");
+                sharedPreferencesUtil.writeStringData(Constants.SHARED_PREFERENCES_FILE_NAME,
+                        Constants.SHARED_PREFERENCES_POST_OR_REPORT_HOME, "true");
 
-                        PostResponse postResponse = ((Result.PostResponseSuccess) result).getData();
-                        List<Post> fetchedPost = postResponse.getPostList();
 
-                        Log.d(TAG, "onViewCreated: " + fetchedPost);
+                updateUI(isCardView1Clicked[0], view, topic, finalLastUpdate, lat, lon);
+            }
+        });
 
-                        if (!postViewModel.isLoading()) {
-                            if (postViewModel.isFirstLoading()) {
-                                postViewModel.setTotalResults(((PostApiResponse) postResponse).getTotalResults());
-                                postViewModel.setFirstLoading(false);
-                                postList.clear();
-                                postList.addAll(fetchedPost);
-                                Log.d(TAG, "onViewCreated: POSTLIST HOME" + postList);
+        iconCardView2.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                isCardView1Clicked[0] = false;
+
+                sharedPreferencesUtil.writeStringData(Constants.SHARED_PREFERENCES_FILE_NAME,
+                        Constants.SHARED_PREFERENCES_POST_OR_REPORT_HOME, "false");
+
+                updateUI(isCardView1Clicked[0], view, topic, finalLastUpdate, lat, lon);
+            }
+        });
+
+        updateUI(isCardView1Clicked[0], view, topic, finalLastUpdate, lat, lon);
+
+    }
+
+    private void updateUI(boolean isCardView1Clicked, View view, String topic, String lastUpdate, String lat, String lon) {
+        if (isCardView1Clicked) {
+            iconCardView1.setCardBackgroundColor(getResources().getColor(R.color.md_theme_light_surfaceVariant));
+            iconCardView2.setCardBackgroundColor(getResources().getColor(R.color.md_theme_light_inverseOnSurface));
+
+            fragmentHomeBinding.recyclerviewHome.setVisibility(View.VISIBLE);
+            fragmentHomeBinding.recyclerviewHomeReport.setVisibility(View.GONE);
+
+            // Observe the LiveData associated with the MutableLiveData containing all the post
+            // returned by the method getPost(String, long) of PostViewModel class.
+            // Pay attention to which LifecycleOwner you give as value to
+            // the method observe(LifecycleOwner, Observer).
+            // In this case, getViewLifecycleOwner() refers to
+            // androidx.fragment.app.FragmentViewLifecycleOwner and not to the Fragment itself.
+            // You can read more details here: https://stackoverflow.com/a/58663143/4255576
+            postViewModel.getPost(topic, Long.parseLong(lastUpdate), lat, lon).observe(getViewLifecycleOwner(),
+                    result -> {
+                        if (result.isSuccess()) {
+
+                            PostResponse postResponse = ((Result.PostResponseSuccess) result).getData();
+                            List<Post> fetchedPost = postResponse.getPostList();
+
+
+                            if (!postViewModel.isLoading()) {
+                                if (postViewModel.isFirstLoading()) {
+                                    postViewModel.setTotalResults(((PostApiResponse) postResponse).getTotalResults());
+                                    postViewModel.setFirstLoading(false);
+                                    postList.clear();
+                                    postList.addAll(fetchedPost);
+                                    Log.d(TAG, "onViewCreated: POSTLIST HOME" + postList);
 //                                postRecyclerViewAdapter.notifyItemRangeInserted(0,
 //                                        this.postList.size());
-                                postRecyclerViewAdapter.notifyDataSetChanged();
+                                    postRecyclerViewAdapter.notifyDataSetChanged();
 
-                            } else {
-                                // Updates related to the favorite status of the post
-                                Log.d(TAG, "onViewCreated: POSTLIST ELSE" + postList);
+                                } else {
+                                    // Updates related to the favorite status of the post
+                                    Log.d(TAG, "onViewCreated: POSTLIST ELSE" + postList);
 
-                                postList.clear();
-                                postList.addAll(fetchedPost);
+                                    postList.clear();
+                                    postList.addAll(fetchedPost);
 //                                postRecyclerViewAdapter.notifyItemChanged(0, fetchedPost.size());
-                                postRecyclerViewAdapter.notifyDataSetChanged();
+                                    postRecyclerViewAdapter.notifyDataSetChanged();
+                                }
+                                //fragmentHomeBinding.progressBar.setVisibility(View.GONE);
                             }
+                        } else {
+                            ErrorMessagesUtil errorMessagesUtil =
+                                    new ErrorMessagesUtil(requireActivity().getApplication());
+                            Snackbar.make(view, errorMessagesUtil.
+                                            getErrorMessage(((Result.Error) result).getMessage()),
+                                    Snackbar.LENGTH_SHORT).show();
                             //fragmentHomeBinding.progressBar.setVisibility(View.GONE);
                         }
-                    } else {
-                        ErrorMessagesUtil errorMessagesUtil =
-                                new ErrorMessagesUtil(requireActivity().getApplication());
-                        Snackbar.make(view, errorMessagesUtil.
-                                        getErrorMessage(((Result.Error) result).getMessage()),
-                                Snackbar.LENGTH_SHORT).show();
-                        //fragmentHomeBinding.progressBar.setVisibility(View.GONE);
-                    }
-                });
+                    });
+        } else {
+            iconCardView2.setCardBackgroundColor(getResources().getColor(R.color.md_theme_light_surfaceVariant));
+            iconCardView1.setCardBackgroundColor(getResources().getColor(R.color.md_theme_light_inverseOnSurface));
 
+            fragmentHomeBinding.recyclerviewHomeReport.setVisibility(View.VISIBLE);
+            fragmentHomeBinding.recyclerviewHome.setVisibility(View.GONE);
 
+            reportViewModel.getReport(topic, Long.parseLong(lastUpdate), lat, lon).observe(getViewLifecycleOwner(),
+                    result -> {
+                        if (result.isSuccess()) {
+
+                            Log.d(TAG, "onViewCreated: YESSSS");
+
+                            ReportResponse reportResponse = ((Result.ReportResponseSuccess) result).getData();
+                            List<Report> fetchedReport = reportResponse.getReportList();
+
+                            Log.d(TAG, "onViewCreated: " + fetchedReport);
+
+                            if (!reportViewModel.isLoading()) {
+                                if (reportViewModel.isFirstLoading()) {
+                                    reportViewModel.setTotalResults(((ReportApiResponse) reportResponse).getTotalResults());
+                                    reportViewModel.setFirstLoading(false);
+                                    reportList.clear();
+                                    reportList.addAll(fetchedReport);
+                                    Log.d(TAG, "onViewCreated: POSTLIST HOME" + reportList);
+//                                reportRecyclerViewAdapter.notifyItemRangeInserted(0,
+//                                        this.reportList.size());
+                                    reportRecyclerViewAdapter.notifyDataSetChanged();
+
+                                } else {
+                                    // Updates related to the favorite status of the post
+                                    Log.d(TAG, "onViewCreated: POSTLIST ELSE" + reportList);
+
+                                    reportList.clear();
+                                    reportList.addAll(fetchedReport);
+//                                reportRecyclerViewAdapter.notifyItemChanged(0, fetchedPost.size());
+                                    reportRecyclerViewAdapter.notifyDataSetChanged();
+                                }
+                                //fragmentHomeBinding.progressBar.setVisibility(View.GONE);
+                            }
+                        } else {
+                            ErrorMessagesUtil errorMessagesUtil =
+                                    new ErrorMessagesUtil(requireActivity().getApplication());
+                            Snackbar.make(view, errorMessagesUtil.
+                                            getErrorMessage(((Result.Error) result).getMessage()),
+                                    Snackbar.LENGTH_SHORT).show();
+                            //fragmentHomeBinding.progressBar.setVisibility(View.GONE);
+                        }
+                    });
+        }
     }
 
 
@@ -491,6 +447,7 @@ public class HomeFragment extends Fragment {
         super.onDestroy();
         postViewModel.setFirstLoading(true);
         postViewModel.setLoading(false);
+
     }
 
     @Override

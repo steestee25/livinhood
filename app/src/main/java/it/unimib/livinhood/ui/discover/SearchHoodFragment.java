@@ -1,8 +1,5 @@
 package it.unimib.livinhood.ui.discover;
 
-import static it.unimib.livinhood.util.Constants.LAST_UPDATE;
-import static it.unimib.livinhood.util.Constants.SHARED_PREFERENCES_FILE_NAME;
-
 import android.os.Bundle;
 import android.util.Log;
 import android.view.LayoutInflater;
@@ -35,9 +32,7 @@ import java.util.List;
 import it.unimib.livinhood.R;
 import it.unimib.livinhood.adapter.DiscoverPostRecyclerViewAdapter;
 import it.unimib.livinhood.adapter.DiscoverReportRecyclerViewAdapter;
-import it.unimib.livinhood.adapter.ReportRecyclerViewAdapter;
 import it.unimib.livinhood.adapter.WeatherRecyclerViewAdapter;
-import it.unimib.livinhood.data.repository.post_user.IPostUserRepositoryWithLiveData;
 import it.unimib.livinhood.data.repository.weather.IWeatherRepositoryWithLiveData;
 import it.unimib.livinhood.databinding.FragmentSearchHoodBinding;
 import it.unimib.livinhood.model.Post;
@@ -45,21 +40,16 @@ import it.unimib.livinhood.model.Result;
 import it.unimib.livinhood.model.point_of_interest.PointOfInterest;
 import it.unimib.livinhood.model.post.PostResponse;
 import it.unimib.livinhood.model.report.Report;
-import it.unimib.livinhood.model.report.ReportApiResponse;
 import it.unimib.livinhood.model.report.ReportResponse;
 import it.unimib.livinhood.model.weather.Weather;
 import it.unimib.livinhood.model.weather.WeatherResponse;
 import it.unimib.livinhood.ui.home.ReportViewModel;
-import it.unimib.livinhood.ui.main.HomeFragmentDirections;
 import it.unimib.livinhood.ui.main.MainActivityWithBottomNavigationView;
-import it.unimib.livinhood.ui.main.PostUserViewModel;
-import it.unimib.livinhood.ui.main.PostUserViewModelFactory;
 import it.unimib.livinhood.ui.main.PostViewModel;
 import it.unimib.livinhood.ui.main.WeatherViewModel;
 import it.unimib.livinhood.ui.main.WeatherViewModelFactory;
 import it.unimib.livinhood.util.ErrorMessagesUtil;
 import it.unimib.livinhood.util.ServiceLocator;
-import it.unimib.livinhood.util.SharedPreferencesUtil;
 
 
 public class SearchHoodFragment extends Fragment {
@@ -339,6 +329,7 @@ public class SearchHoodFragment extends Fragment {
                         reportRecyclerViewAdapter.notifyDataSetChanged();
 
                         if (reportList.isEmpty()) {
+                            fragmentSearchHoodBinding.noPostOrReport.setText(R.string.no_report);
                             fragmentSearchHoodBinding.cardViewNoPost.setVisibility(View.VISIBLE);
                             fragmentSearchHoodBinding.cardviewShPost.setVisibility(View.GONE);
                         } else {
@@ -368,6 +359,7 @@ public class SearchHoodFragment extends Fragment {
                         adapter.notifyDataSetChanged();
 
                         if (postList.isEmpty()) {
+                            fragmentSearchHoodBinding.noPostOrReport.setText(R.string.no_report);
                             fragmentSearchHoodBinding.cardViewNoPost.setVisibility(View.VISIBLE);
                             fragmentSearchHoodBinding.cardviewShPost.setVisibility(View.GONE);
                         } else {

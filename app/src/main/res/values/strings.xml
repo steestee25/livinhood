@@ -196,6 +196,7 @@
 
     <string name="error_retrieving_post">Error in retrieving the post</string>
     <string name="no_post">There are no posts to show here</string>
+    <string name="no_report">There are no reports to show here</string>
     <string name="no_connection">Seems yuo are not connected to the Internet</string>
     <string name="report">report</string>
 

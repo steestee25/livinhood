@@ -13,6 +13,7 @@ public class Constants {
     public static final String SHARED_PREFERENCES_HOOD_LATITUDE = "hood_latitude";
     public static final String SHARED_PREFERENCES_HOOD_LONGITUDE = "hood_longitude";
     public static final String SHARED_PREFERENCES_FIRST_LOADING = "first_loading";
+    public static final String SHARED_PREFERENCES_POST_OR_REPORT_HOME = "post_or_report";
 
     // Constants for EncryptedSharedPreferences
     public static final String ENCRYPTED_SHARED_PREFERENCES_FILE_NAME = "it.unimib.livinhood.encrypted_preferences";

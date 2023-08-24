@@ -240,6 +240,7 @@
                         app:srcCompat="@drawable/no_post" />
 
                     <TextView
+                        android:id="@+id/no_post_or_report"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
                         android:textColor="@color/md_theme_light_outline"

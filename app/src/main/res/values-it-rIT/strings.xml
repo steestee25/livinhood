@@ -81,4 +81,5 @@
     <string name="report_address">Indirizzo della segnalazione</string>
     <string name="reports">Segnalazioni</string>
     <string name="report">segnalazioni</string>
+    <string name="no_report">Non ci sono segnalazioni da visualizzare</string>
 </resources>
