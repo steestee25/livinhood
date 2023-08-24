@@ -33,4 +33,6 @@ public interface ReportCallback {
     void onSuccessSynchronization();
 
     void onSuccessDeletion();
+
+    void onSuccessFromRemoteDiscoverReport(List<Report> reportList);
 }

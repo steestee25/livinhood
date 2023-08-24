@@ -131,6 +131,14 @@
                     android:layout_marginTop="5dp"
                     android:layout_marginBottom="5dp" />
 
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/recyclerView_sh_report"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_marginLeft="8dp"
+                    android:layout_marginTop="5dp"
+                    android:layout_marginBottom="5dp"
+                    android:visibility="gone"/>
             </com.google.android.material.card.MaterialCardView>
 
             <com.google.android.material.card.MaterialCardView

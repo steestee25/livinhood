@@ -13,6 +13,7 @@ public abstract class BaseReportRemoteDataSource {
 
     public abstract void getReport(String country, int page, String lat, String lon);
 
-    public void getAllReport() {
-    }
+    public abstract void getAllReport();
+
+    public abstract void getDiscoverReport(String latitude, String longitude);
 }

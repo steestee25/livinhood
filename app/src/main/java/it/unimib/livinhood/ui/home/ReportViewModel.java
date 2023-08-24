@@ -63,6 +63,30 @@ public class ReportViewModel extends ViewModel {
 
     /**
      * Returns the LiveData object associated with the
+     * list of favorite news to the Fragment/Activity.
+     *
+     * @return The LiveData object associated with the list of favorite news.
+     */
+    public MutableLiveData<Result> getDiscoverReportLiveData(String latitude, String longitude) {
+//        if (discoverPostListLiveData == null) {
+//            getDiscoverPost(latitude, longitude);
+//        }
+
+        // esegue chiamata con nuove coordinate ogni volta che si sceglie un pointOfInterest
+        getDiscoverReport(latitude, longitude);
+        return discoverReportListLiveData;
+    }
+
+    /**
+     * It uses the Repository to get the list of favorite news
+     * and to associate it with the LiveData object.
+     */
+    private void getDiscoverReport(String latitude, String longitude) {
+        discoverReportListLiveData = reportRepositoryWithLiveData.getDiscoverReport(latitude, longitude);
+    }
+
+    /**
+     * Returns the LiveData object associated with the
      * report list to the Fragment/Activity.
      *
      * @return The LiveData object associated with the report list.

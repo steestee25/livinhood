@@ -28,21 +28,21 @@ public class DiscoverPostRecyclerViewAdapter extends RecyclerView.Adapter<Recycl
         void onFavoriteButtonPressed(int position);
     }
 
-    private final List<Post> userPostList;
+    private final List<Post> postList;
     private final Application application;
     private final OnItemClickListener onItemClickListener;
     private final int columns = 3;
 
-    public DiscoverPostRecyclerViewAdapter(List<Post> userPostList, Application application,
+    public DiscoverPostRecyclerViewAdapter(List<Post> postList, Application application,
                                            OnItemClickListener onItemClickListener) {
-        this.userPostList = userPostList;
+        this.postList = postList;
         this.application = application;
         this.onItemClickListener = onItemClickListener;
     }
 
     @Override
     public int getItemViewType(int position) {
-        if (userPostList.get(position) == null) {
+        if (postList.get(position) == null) {
             return LOADING_VIEW_TYPE;
         } else {
             return POST_VIEW_TYPE;
@@ -68,7 +68,7 @@ public class DiscoverPostRecyclerViewAdapter extends RecyclerView.Adapter<Recycl
     @Override
     public void onBindViewHolder(@NonNull RecyclerView.ViewHolder holder, int position) {
         if (holder instanceof PostViewHolder) {
-            ((PostViewHolder) holder).bind(userPostList.get(position));
+            ((PostViewHolder) holder).bind(postList.get(position));
         } else if (holder instanceof LoadingPostViewHolder) {
             ((LoadingPostViewHolder) holder).activate();
         }
@@ -76,8 +76,8 @@ public class DiscoverPostRecyclerViewAdapter extends RecyclerView.Adapter<Recycl
 
     @Override
     public int getItemCount() {
-        if (userPostList != null) {
-            return userPostList.size();
+        if (postList != null) {
+            return postList.size();
         }
         return 0;
     }
@@ -110,10 +110,10 @@ public class DiscoverPostRecyclerViewAdapter extends RecyclerView.Adapter<Recycl
         @Override
         public void onClick(View v) {
             if (v.getId() == R.id.imageview_favorite_post) {
-                setImageViewFavoritePost(!userPostList.get(getAdapterPosition()).isFavorite());
+                setImageViewFavoritePost(!postList.get(getAdapterPosition()).isFavorite());
                 onItemClickListener.onFavoriteButtonPressed(getAdapterPosition());
             } else {
-                onItemClickListener.onPostItemClick(userPostList.get(getAdapterPosition()));
+                onItemClickListener.onPostItemClick(postList.get(getAdapterPosition()));
             }
         }
 

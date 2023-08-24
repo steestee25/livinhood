@@ -13,6 +13,7 @@ import it.unimib.livinhood.data.source.report.BaseReportLocalDataSource;
 import it.unimib.livinhood.data.source.report.BaseReportRemoteDataSource;
 import it.unimib.livinhood.data.source.report.ReportCallback;
 import it.unimib.livinhood.model.Result;
+import it.unimib.livinhood.model.post.PostResponse;
 import it.unimib.livinhood.model.report.Report;
 import it.unimib.livinhood.model.report.ReportApiResponse;
 import it.unimib.livinhood.model.report.ReportResponse;
@@ -32,6 +33,7 @@ public class ReportRepositoryWithLiveData implements IReportRepositoryWithLiveDa
     private static final String TAG = ReportRepositoryWithLiveData.class.getSimpleName();
 
     private final MutableLiveData<Result> allReportMutableLiveData;
+    private final MutableLiveData<Result> discoverReportMutableLiveData;
     private final MutableLiveData<Result> allReportMutableLiveDataForMap;
     private final BaseReportRemoteDataSource reportRemoteDataSource;
     private final BaseReportLocalDataSource reportLocalDataSource;
@@ -47,6 +49,7 @@ public class ReportRepositoryWithLiveData implements IReportRepositoryWithLiveDa
     ) {
 
         allReportMutableLiveData = new MutableLiveData<>();
+        discoverReportMutableLiveData = new MutableLiveData<>();
         allReportMutableLiveDataForMap = new MutableLiveData<>();
 
         this.reportRemoteDataSource = reportRemoteDataSource;
@@ -82,6 +85,12 @@ public class ReportRepositoryWithLiveData implements IReportRepositoryWithLiveDa
     public MutableLiveData<Result> getAllReport() {
         reportRemoteDataSource.getAllReport();
         return allReportMutableLiveDataForMap;
+    }
+
+    @Override
+    public MutableLiveData<Result> getDiscoverReport(String latitude, String longitude) {
+        reportRemoteDataSource.getDiscoverReport(latitude, longitude);
+        return discoverReportMutableLiveData;
     }
 
 
@@ -171,5 +180,11 @@ public class ReportRepositoryWithLiveData implements IReportRepositoryWithLiveDa
     @Override
     public void onSuccessDeletion() {
 
+    }
+
+    @Override
+    public void onSuccessFromRemoteDiscoverReport(List<Report> reportList) {
+        if (reportList != null)
+            discoverReportMutableLiveData.postValue(new Result.ReportResponseSuccess(new ReportResponse(reportList)));
     }
 }

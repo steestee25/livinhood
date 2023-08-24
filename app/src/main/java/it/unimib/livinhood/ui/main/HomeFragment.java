@@ -187,10 +187,7 @@ public class HomeFragment extends Fragment {
                         Navigation.findNavController(view).navigate(
                                 R.id.action_fragment_home_to_postPreferencesFragment);
                         break;
-                    // Aggiungi altri casi per gli altri elementi del menu se necessario
-
                     default:
-                        // Se l'ID non corrisponde a nessun elemento del menu noto, non fare nulla
                         break;
                 }
 
