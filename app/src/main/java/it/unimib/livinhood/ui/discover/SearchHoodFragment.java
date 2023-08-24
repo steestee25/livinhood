@@ -11,6 +11,7 @@ import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -24,6 +25,7 @@ import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.bottomnavigation.BottomNavigationView;
+import com.google.android.material.card.MaterialCardView;
 import com.google.android.material.snackbar.Snackbar;
 
 import java.util.ArrayList;
@@ -67,6 +69,11 @@ public class SearchHoodFragment extends Fragment {
     private WeatherRecyclerViewAdapter weatherAdapter;
     private List<Weather> weatherList;
     private WeatherViewModel weatherViewModel;
+
+    private TextView textViewPostOrReport;
+
+    private MaterialCardView iconCardView1;
+    private MaterialCardView iconCardView2;
 
     public SearchHoodFragment() {
         // Required empty public constructor
@@ -237,6 +244,32 @@ public class SearchHoodFragment extends Fragment {
 
 
         //        fragmentSearchHoodBinding.textviewShPointOfInterest.setText(pointOfInterest.getName());
+
+        iconCardView1 = view.findViewById(R.id.iconCardView1);
+        iconCardView2 = view.findViewById(R.id.iconCardView2);
+
+        textViewPostOrReport = view.findViewById(R.id.text_view_post_or_report);
+
+        iconCardView1.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                iconCardView1.setCardBackgroundColor(getResources().getColor(R.color.md_theme_light_surfaceVariant));
+                iconCardView2.setCardBackgroundColor(getResources().getColor(R.color.md_theme_light_inverseOnSurface));
+
+                textViewPostOrReport.setText(R.string.post);
+            }
+        });
+
+        iconCardView2.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                iconCardView2.setCardBackgroundColor(getResources().getColor(R.color.md_theme_light_surfaceVariant));
+                iconCardView1.setCardBackgroundColor(getResources().getColor(R.color.md_theme_light_inverseOnSurface));
+
+                textViewPostOrReport.setText(R.string.report);
+
+            }
+        });
 
     }
 }

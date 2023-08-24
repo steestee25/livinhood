@@ -1,64 +1,71 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    style="?attr/materialCardViewElevatedStyle"
+    android:backgroundTint="?attr/colorOnSurfaceInverse"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
+    android:layout_height="wrap_content"
     android:layout_margin="8dp"
-    android:background="?android:selectableItemBackground"
-    android:descendantFocusability="blocksDescendants"
-    android:orientation="vertical">
+    app:cardCornerRadius="8dp"
+  >
 
     <LinearLayout
-        android:id="@+id/layout_image"
+        style="?attr/materialCardViewElevatedStyle"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginLeft="35dp"
+        android:layout_height="match_parent"
+        android:layout_margin="8dp"
+        android:background="?android:selectableItemBackground"
+        android:descendantFocusability="blocksDescendants"
         android:orientation="vertical">
 
-        <ImageView
-            android:id="@+id/imageview_weather"
-            android:layout_width="60dp"
-            android:layout_height="60dp"
-            android:adjustViewBounds="true"
-            android:contentDescription="@string/content_description_weather_cover_image"
-            app:srcCompat="@drawable/weather_sun" />
+        <LinearLayout
+            android:id="@+id/layout_image"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="35dp"
+            android:orientation="vertical">
 
+            <ImageView
+                android:id="@+id/imageview_weather"
+                android:layout_width="60dp"
+                android:layout_height="60dp"
+                android:adjustViewBounds="true"
+                android:contentDescription="@string/content_description_weather_cover_image"
+                app:srcCompat="@drawable/weather_sun" />
+
+        </LinearLayout>
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/chip_weather_date"
+            style="@style/Widget.Material3.Chip.Assist.Elevated"
+            android:layout_width="138dp"
+            android:layout_height="wrap_content"
+            android:backgroundTint="?attr/colorSecondaryContainer"
+            android:clickable="false"
+            android:textAlignment="center" />
+
+        <com.google.android.material.chip.ChipGroup
+            android:id="@+id/chipGroup"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="-10dp"
+            android:orientation="horizontal">
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_temp_min"
+                style="@style/Widget.Material3.Chip.Assist.Elevated"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:backgroundTint="?attr/colorTertiaryContainer"
+                android:clickable="false" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_temp_max"
+                style="@style/Widget.Material3.Chip.Assist.Elevated"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:backgroundTint="?attr/colorErrorContainer"
+                android:clickable="false" />
+
+        </com.google.android.material.chip.ChipGroup>
     </LinearLayout>
-
-    <com.google.android.material.chip.Chip
-        android:id="@+id/chip_weather_date"
-        style="@style/Widget.Material3.Chip.Assist.Elevated"
-        android:layout_width="138dp"
-        android:layout_height="wrap_content"
-        android:backgroundTint="?attr/colorSecondaryContainer"
-        android:clickable="false"
-        android:textAlignment="center" />
-
-    <com.google.android.material.chip.ChipGroup
-        android:id="@+id/chipGroup"
-        android:layout_width="match_parent"
-        android:layout_marginTop="-10dp"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal">
-
-        <com.google.android.material.chip.Chip
-            android:id="@+id/chip_temp_min"
-            style="@style/Widget.Material3.Chip.Assist.Elevated"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:backgroundTint="?attr/colorTertiaryContainer"
-            android:clickable="false" />
-
-        <com.google.android.material.chip.Chip
-            android:id="@+id/chip_temp_max"
-            style="@style/Widget.Material3.Chip.Assist.Elevated"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:backgroundTint="?attr/colorErrorContainer"
-            android:clickable="false" />
-
-    </com.google.android.material.chip.ChipGroup>
-</LinearLayout>
+</androidx.cardview.widget.CardView>

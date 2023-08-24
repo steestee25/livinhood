@@ -41,6 +41,7 @@ import it.unimib.livinhood.data.repository.post_user.IPostUserRepositoryWithLive
 import it.unimib.livinhood.data.repository.user.IUserRepository;
 import it.unimib.livinhood.model.Result;
 import it.unimib.livinhood.model.post_user.PostUser;
+import it.unimib.livinhood.ui.home.ReportViewModel;
 import it.unimib.livinhood.ui.welcome.UserViewModel;
 import it.unimib.livinhood.ui.welcome.UserViewModelFactory;
 import it.unimib.livinhood.util.Constants;
@@ -56,6 +57,7 @@ public class AccountFragment extends Fragment {
 
     private UserViewModel userViewModel;
     private PostUserViewModel postUserViewModel;
+    private ReportViewModel reportViewModel;
 
     DataEncryptionUtil dataEncryptionUtil;
     private TextView textViewUsername;
@@ -69,6 +71,10 @@ public class AccountFragment extends Fragment {
     private PostUserRecyclerViewAdapter adapter;
     private List<PostUser> postList;
 
+    private TextView textViewPostOrReport;
+
+    private MaterialCardView iconCardView1;
+    private MaterialCardView iconCardView2;
 
     public AccountFragment() {
         // Required empty public constructor
@@ -89,7 +95,6 @@ public class AccountFragment extends Fragment {
                 requireActivity(),
                 new UserViewModelFactory(userRepository)).get(UserViewModel.class);
 
-
         IPostUserRepositoryWithLiveData postUserRepositoryWithLiveData =
                 ServiceLocator.getInstance().getPostUserRepository(
                         requireActivity().getApplication());
@@ -105,6 +110,9 @@ public class AccountFragment extends Fragment {
                     getString(R.string.unexpected_error), Snackbar.LENGTH_SHORT).show();
         }
         postList = new ArrayList<>();
+
+        //reportViewModel = new ViewModelProvider(requireActivity()).get(ReportViewModel.class);
+
 
         dataEncryptionUtil = new DataEncryptionUtil(requireActivity().getApplication());
     }
@@ -170,7 +178,6 @@ public class AccountFragment extends Fragment {
 //                progressBar.setVisibility(View.GONE);
             }
         });
-
         return view;
     }
 
@@ -253,8 +260,31 @@ public class AccountFragment extends Fragment {
 
         recyclerView.setAdapter(adapter);
 
+        iconCardView1 = view.findViewById(R.id.iconCardView1);
+        iconCardView2 = view.findViewById(R.id.iconCardView2);
 
+        textViewPostOrReport = view.findViewById(R.id.text_view_post_or_report);
 
+        iconCardView1.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                iconCardView1.setCardBackgroundColor(getResources().getColor(R.color.md_theme_light_surfaceVariant));
+                iconCardView2.setCardBackgroundColor(getResources().getColor(R.color.md_theme_light_inverseOnSurface));
+
+                textViewPostOrReport.setText(R.string.post);
+            }
+        });
+
+        iconCardView2.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                iconCardView2.setCardBackgroundColor(getResources().getColor(R.color.md_theme_light_surfaceVariant));
+                iconCardView1.setCardBackgroundColor(getResources().getColor(R.color.md_theme_light_inverseOnSurface));
+
+                textViewPostOrReport.setText(R.string.report);
+
+            }
+        });
 
     }
 
