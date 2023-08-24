@@ -128,6 +128,8 @@
     <!-- ManageAccount -->
     <string name="manage_account">Manage account</string>
     <string name="your_data">Your data</string>
+    <string name="your_password">Your password</string>
+    <string name="placeholder_password" translatable="false">••••••</string>
 
     <!-- Settings -->
     <string name="user" translatable="false">mike22</string>
@@ -135,6 +137,7 @@
     <string name="your_account">Your account</string>
     <string name="your_places">Your Places</string>
     <string name="published_posts">Published posts</string>
+    <string name="published_reports">Published reports</string>
     <string name="favorite_posts">Favorite posts</string>
     <string name="visited_places_settings">Visited places</string>
     <string name="your_reports">Your reports</string>
@@ -183,6 +186,9 @@
 
     <!-- Toolbar -->
     <string name="settings">Settings</string>
+
+    <!-- Toolbar Account -->
+    <string name="edit_account" translatable="false">Edit Account</string>
 
     <!-- Miscellaneous -->
     <string name="hello_blank_fragment" translatable="false">Hello blank fragment</string>

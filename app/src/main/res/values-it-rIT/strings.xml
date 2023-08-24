@@ -82,4 +82,6 @@
     <string name="reports">Segnalazioni</string>
     <string name="report">segnalazioni</string>
     <string name="no_report">Non ci sono segnalazioni da visualizzare</string>
+    <string name="your_password">La tua password</string>
+    <string name="published_reports">Segnalazioni pubblicate</string>
 </resources>
