@@ -21,10 +21,9 @@ public class PostUserRemoteDataSource extends BasePostUserRemoteDataSource {
     private static final String TAG = PostUserRemoteDataSource.class.getSimpleName();
 
     private final FirebaseFirestore firestoreGetData = FirebaseFirestore.getInstance();
-    private final String idToken;
 
-    public PostUserRemoteDataSource(String idToken) {
-        this.idToken = idToken;
+    public PostUserRemoteDataSource() {
+
     }
 
     @Override

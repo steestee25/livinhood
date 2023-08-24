@@ -16,7 +16,7 @@ import com.bumptech.glide.Glide;
 import java.util.List;
 
 import it.unimib.livinhood.R;
-import it.unimib.livinhood.model.post_user.PostUser;
+import it.unimib.livinhood.model.report_user.ReportUser;
 
 public class ReportUserRecyclerViewAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
 
@@ -24,25 +24,25 @@ public class ReportUserRecyclerViewAdapter extends RecyclerView.Adapter<Recycler
     private static final int LOADING_VIEW_TYPE = 1;
 
     public interface OnItemClickListener {
-        void onPostItemClick(PostUser post);
+        void onReportUserItemClick(ReportUser reportUser);
         void onFavoriteButtonPressed(int position);
     }
 
-    private final List<PostUser> userReportList;
+    private final List<ReportUser> reportUserList;
     private final Application application;
     private final OnItemClickListener onItemClickListener;
     private final int columns = 3;
 
-    public ReportUserRecyclerViewAdapter(List<PostUser> userReportList, Application application,
+    public ReportUserRecyclerViewAdapter(List<ReportUser> reportUserList, Application application,
                                          OnItemClickListener onItemClickListener) {
-        this.userReportList = userReportList;
+        this.reportUserList = reportUserList;
         this.application = application;
         this.onItemClickListener = onItemClickListener;
     }
 
     @Override
     public int getItemViewType(int position) {
-        if (userReportList.get(position) == null) {
+        if (reportUserList.get(position) == null) {
             return LOADING_VIEW_TYPE;
         } else {
             return REPORT_VIEW_TYPE;
@@ -57,38 +57,38 @@ public class ReportUserRecyclerViewAdapter extends RecyclerView.Adapter<Recycler
         if (viewType == REPORT_VIEW_TYPE) {
             view = LayoutInflater.from(parent.getContext()).
                     inflate(R.layout.fragment_my_grid_item, parent, false);
-            return new ReportViewHolder(view);
+            return new ReportUserViewHolder(view);
         } else {
             view = LayoutInflater.from(parent.getContext()).
                     inflate(R.layout.post_loading_item, parent, false);
-            return new ReportUserRecyclerViewAdapter.LoadingReportViewHolder(view);
+            return new ReportUserRecyclerViewAdapter.LoadingReportUserViewHolder(view);
         }
     }
 
     @Override
     public void onBindViewHolder(@NonNull RecyclerView.ViewHolder holder, int position) {
-        if (holder instanceof ReportViewHolder) {
-            ((ReportViewHolder) holder).bind(userReportList.get(position));
-        } else if (holder instanceof LoadingReportViewHolder) {
-            ((LoadingReportViewHolder) holder).activate();
+        if (holder instanceof ReportUserViewHolder) {
+            ((ReportUserViewHolder) holder).bind(reportUserList.get(position));
+        } else if (holder instanceof LoadingReportUserViewHolder) {
+            ((LoadingReportUserViewHolder) holder).activate();
         }
     }
 
     @Override
     public int getItemCount() {
-        if (userReportList != null) {
-            return userReportList.size();
+        if (reportUserList != null) {
+            return reportUserList.size();
         }
         return 0;
     }
 
-    public class ReportViewHolder extends RecyclerView.ViewHolder implements View.OnClickListener {
+    public class ReportUserViewHolder extends RecyclerView.ViewHolder implements View.OnClickListener {
         private final TextView textViewAuthor;
         private final TextView textViewTitle;
         private final TextView textViewDate;
         private final ImageView imageViewReportCoverImage;
 
-        public ReportViewHolder(@NonNull View itemView) {
+        public ReportUserViewHolder(@NonNull View itemView) {
             super(itemView);
             textViewAuthor = itemView.findViewById(R.id.textview_author_username);
             textViewTitle = itemView.findViewById(R.id.textview_title);
@@ -97,7 +97,7 @@ public class ReportUserRecyclerViewAdapter extends RecyclerView.Adapter<Recycler
             itemView.setOnClickListener(this);
         }
 
-        public void bind(PostUser post) {
+        public void bind(ReportUser post) {
 //            textViewAuthor.setText(post.getAuthor());
 //            textViewTitle.setText(post.getTitle());
 //            setImageViewFavoritePost(postList.get(getAdapterPosition()).isFavorite());
@@ -110,10 +110,10 @@ public class ReportUserRecyclerViewAdapter extends RecyclerView.Adapter<Recycler
         @Override
         public void onClick(View v) {
             if (v.getId() == R.id.imageview_favorite_post) {
-                setImageViewFavoritePost(!userReportList.get(getAdapterPosition()).isFavorite());
+                setImageViewFavoritePost(!reportUserList.get(getAdapterPosition()).isFavorite());
                 onItemClickListener.onFavoriteButtonPressed(getAdapterPosition());
             } else {
-                onItemClickListener.onPostItemClick(userReportList.get(getAdapterPosition()));
+                onItemClickListener.onReportUserItemClick(reportUserList.get(getAdapterPosition()));
             }
         }
 
@@ -130,10 +130,10 @@ public class ReportUserRecyclerViewAdapter extends RecyclerView.Adapter<Recycler
         }
     }
 
-    public static class LoadingReportViewHolder extends RecyclerView.ViewHolder {
+    public static class LoadingReportUserViewHolder extends RecyclerView.ViewHolder {
         private final ProgressBar progressBar;
 
-        LoadingReportViewHolder(View view) {
+        LoadingReportUserViewHolder(View view) {
             super(view);
             progressBar = view.findViewById(R.id.progressbar_loading_news);
         }

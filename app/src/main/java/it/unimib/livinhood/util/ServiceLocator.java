@@ -12,6 +12,8 @@ import it.unimib.livinhood.data.repository.post_user.IPostUserRepositoryWithLive
 import it.unimib.livinhood.data.repository.post_user.PostUserRepositoryWithLiveData;
 import it.unimib.livinhood.data.repository.report.IReportRepositoryWithLiveData;
 import it.unimib.livinhood.data.repository.report.ReportRepositoryWithLiveData;
+import it.unimib.livinhood.data.repository.report_user.IReportUserRepositoryWithLiveData;
+import it.unimib.livinhood.data.repository.report_user.ReportUserRepositoryWithLiveData;
 import it.unimib.livinhood.data.repository.user.IUserRepository;
 import it.unimib.livinhood.data.repository.user.UserRepository;
 import it.unimib.livinhood.data.repository.weather.IWeatherRepositoryWithLiveData;
@@ -37,6 +39,10 @@ import it.unimib.livinhood.data.source.report.BaseReportLocalDataSource;
 import it.unimib.livinhood.data.source.report.BaseReportRemoteDataSource;
 import it.unimib.livinhood.data.source.report.ReportLocalDataSource;
 import it.unimib.livinhood.data.source.report.ReportRemoteDataSource;
+import it.unimib.livinhood.data.source.report_user.BaseReportUserLocalDataSource;
+import it.unimib.livinhood.data.source.report_user.BaseReportUserRemoteDataSource;
+import it.unimib.livinhood.data.source.report_user.ReportUserLocalDataSource;
+import it.unimib.livinhood.data.source.report_user.ReportUserRemoteDataSource;
 import it.unimib.livinhood.data.source.user.BaseUserAuthenticationRemoteDataSource;
 import it.unimib.livinhood.data.source.user.BaseUserDataRemoteDataSource;
 import it.unimib.livinhood.data.source.user.UserAuthenticationRemoteDataSource;
@@ -170,7 +176,7 @@ public class ServiceLocator {
         DataEncryptionUtil dataEncryptionUtil = new DataEncryptionUtil(application);
 
         postRemoteDataSource =
-                new PostUserRemoteDataSource(application.getString(R.string.news_api_key));
+                new PostUserRemoteDataSource();
 
         postLocalDataSource = new PostUserLocalDataSource(getPostDao(application),
                 sharedPreferencesUtil, dataEncryptionUtil);
@@ -223,6 +229,28 @@ public class ServiceLocator {
         /* quando viene richiesto un NewsRepository getNewsRepository(...), esso viene istanziato
            con le 3 classi */
         return new ReportRepositoryWithLiveData(reportRemoteDataSource, reportLocalDataSource);
+    }
+
+    /**
+     * Returns an instance of IPostUserRepositoryWithLiveData.
+     *
+     * @param application Param for accessing the global application state.
+     * @return An instance of IPostUserRepositoryWithLiveData.
+     */
+    public IReportUserRepositoryWithLiveData getReportUserRepository(Application application) {
+        BaseReportUserRemoteDataSource reportUserRemoteDataSource;
+        BaseReportUserLocalDataSource reportUserLocalDataSource;
+        SharedPreferencesUtil sharedPreferencesUtil = new SharedPreferencesUtil(application);
+        DataEncryptionUtil dataEncryptionUtil = new DataEncryptionUtil(application);
+
+        reportUserRemoteDataSource = new ReportUserRemoteDataSource();
+
+        reportUserLocalDataSource = new ReportUserLocalDataSource(getPostDao(application),
+                sharedPreferencesUtil, dataEncryptionUtil);
+
+        /* quando viene richiesto un NewsRepository getNewsRepository(...), esso viene istanziato
+           con le 2 classi */
+        return new ReportUserRepositoryWithLiveData(reportUserRemoteDataSource, reportUserLocalDataSource);
     }
 
     /**

@@ -25,6 +25,7 @@ import androidx.lifecycle.Lifecycle;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.Navigation;
 import androidx.recyclerview.widget.GridLayoutManager;
+import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.card.MaterialCardView;
@@ -37,11 +38,13 @@ import java.util.List;
 
 import it.unimib.livinhood.R;
 import it.unimib.livinhood.adapter.PostUserRecyclerViewAdapter;
+import it.unimib.livinhood.adapter.ReportUserRecyclerViewAdapter;
 import it.unimib.livinhood.data.repository.post_user.IPostUserRepositoryWithLiveData;
+import it.unimib.livinhood.data.repository.report_user.IReportUserRepositoryWithLiveData;
 import it.unimib.livinhood.data.repository.user.IUserRepository;
 import it.unimib.livinhood.model.Result;
 import it.unimib.livinhood.model.post_user.PostUser;
-import it.unimib.livinhood.ui.home.ReportViewModel;
+import it.unimib.livinhood.model.report_user.ReportUser;
 import it.unimib.livinhood.ui.welcome.UserViewModel;
 import it.unimib.livinhood.ui.welcome.UserViewModelFactory;
 import it.unimib.livinhood.util.Constants;
@@ -57,7 +60,6 @@ public class AccountFragment extends Fragment {
 
     private UserViewModel userViewModel;
     private PostUserViewModel postUserViewModel;
-    private ReportViewModel reportViewModel;
 
     DataEncryptionUtil dataEncryptionUtil;
     private TextView textViewUsername;
@@ -70,6 +72,10 @@ public class AccountFragment extends Fragment {
     private RecyclerView recyclerView;
     private PostUserRecyclerViewAdapter adapter;
     private List<PostUser> postList;
+
+    private List<ReportUser> reportUserList;
+    private ReportUserRecyclerViewAdapter reportUserRecyclerViewAdapter;
+    private ReportUserViewModel reportUserViewModel;
 
     private TextView textViewPostOrReport;
 
@@ -111,8 +117,23 @@ public class AccountFragment extends Fragment {
         }
         postList = new ArrayList<>();
 
-        //reportViewModel = new ViewModelProvider(requireActivity()).get(ReportViewModel.class);
+        IReportUserRepositoryWithLiveData reportUserRepositoryWithLiveData =
+                ServiceLocator.getInstance().getReportUserRepository(
+                        requireActivity().getApplication()
+                );
 
+
+        if (reportUserRepositoryWithLiveData != null) {
+            // This is the way to create a ViewModel with custom parameters
+            // (see PostViewModelFactory class for the implementation details)
+            reportUserViewModel = new ViewModelProvider(
+                    requireActivity(),
+                    new ReportUserViewModelFactory(reportUserRepositoryWithLiveData)).get(ReportUserViewModel.class);
+        } else {
+            Snackbar.make(requireActivity().findViewById(android.R.id.content),
+                    getString(R.string.unexpected_error), Snackbar.LENGTH_SHORT).show();
+        }
+        reportUserList = new ArrayList<>();
 
         dataEncryptionUtil = new DataEncryptionUtil(requireActivity().getApplication());
     }
@@ -125,59 +146,6 @@ public class AccountFragment extends Fragment {
 
 //        textViewUsername.setText(getAuthorUsername());
 
-        cardViewRecyclerView = view.findViewById(R.id.cardView_recycler_view);
-        cardViewNoPost = view.findViewById(R.id.cardView_no_post);
-        cardViewNoPost.setVisibility(View.GONE);
-
-        SharedPreferencesUtil sharedPreferencesUtil =
-                new SharedPreferencesUtil(requireActivity().getApplication());
-
-        boolean isFirstLoading = true;
-
-        String lastUpdate = "0";
-        if (sharedPreferencesUtil.readStringData(
-                SHARED_PREFERENCES_FILE_NAME, LAST_UPDATE) != null) {
-            lastUpdate = sharedPreferencesUtil.readStringData(
-                    SHARED_PREFERENCES_FILE_NAME, LAST_UPDATE);
-        }
-
-        String userId = getAuthorId();
-
-        Log.d(TAG, "UserId: " + userId);
-
-        TextView textViewNumberOfPost = view.findViewById(R.id.text_view_number_of_posts);
-
-        // in questo modo, l'osservatore verrà riattaccato ogni volta che il frammento viene creato,
-        // assicurando che la RecyclerView venga aggiornata ogni volta che sono disponibili nuovi dati
-        // così da far aggiornare anche l'immagine del nuovo post
-        postUserViewModel.getPost(userId, Long.parseLong(lastUpdate)).observe(getViewLifecycleOwner(), result -> {
-            if (result != null) {
-                if (result.isSuccess()) {
-                    postList.clear();
-                    postList.addAll(((Result.PostUserResponseSuccess) result).getData().getPostList());
-                    adapter.notifyDataSetChanged();
-
-                    textViewNumberOfPost.setText("" + postList.size());
-
-                    if (isFirstLoading) {
-                        sharedPreferencesUtil.writeBooleanData(Constants.SHARED_PREFERENCES_FILE_NAME,
-                                Constants.SHARED_PREFERENCES_FIRST_LOADING, false);
-                    }
-                    Log.d(TAG, "POSTLIST: " + postList);
-                    if (postList.isEmpty()) {
-                        cardViewNoPost.setVisibility(View.VISIBLE);
-                        cardViewRecyclerView.setVisibility(View.GONE);
-                    }
-                } else {
-                    ErrorMessagesUtil errorMessagesUtil =
-                            new ErrorMessagesUtil(requireActivity().getApplication());
-                    Snackbar.make(view, errorMessagesUtil.
-                                    getErrorMessage(((Result.Error) result).getMessage()),
-                            Snackbar.LENGTH_SHORT).show();
-                }
-//                progressBar.setVisibility(View.GONE);
-            }
-        });
         return view;
     }
 
@@ -260,29 +228,181 @@ public class AccountFragment extends Fragment {
 
         recyclerView.setAdapter(adapter);
 
+        RecyclerView recyclerViewReport = view.findViewById(R.id.recyclerview_report);
+        LinearLayoutManager layoutManagerReportUser =
+                new LinearLayoutManager(requireContext(),
+                        LinearLayoutManager.VERTICAL, false);
+
+        reportUserRecyclerViewAdapter = new ReportUserRecyclerViewAdapter(reportUserList,
+                requireActivity().getApplication(),
+                new ReportUserRecyclerViewAdapter.OnItemClickListener() {
+                    @Override
+                    public void onReportUserItemClick(ReportUser reportUser) {
+                        /*SearchHoodFragmentDirections.ActionSearchHoodFragmentToReportDetailFragment action =
+                                SearchHoodFragmentDirections.actionSearchHoodFragmentToReportDetailFragment(report);
+                        Navigation.findNavController(view).navigate(action);*/
+                        Snackbar snackbar = Snackbar
+                                .make(getView(), reportUser.getTitle(), Snackbar.LENGTH_LONG);
+                        snackbar.show();
+                    }
+
+                    @Override
+                    public void onFavoriteButtonPressed(int position) {
+                        /*reportList.get(position).setFavorite(!reportList.get(position).isFavorite());
+                        reportViewModel.updatePost(reportList.get(position));*/
+                    }
+                });
+        recyclerViewReport.setLayoutManager(layoutManagerReportUser);
+        recyclerViewReport.setAdapter(reportUserRecyclerViewAdapter);
+
+
+        cardViewRecyclerView = view.findViewById(R.id.cardView_recycler_view);
+        cardViewNoPost = view.findViewById(R.id.cardView_no_post);
+        cardViewNoPost.setVisibility(View.GONE);
+
+        SharedPreferencesUtil sharedPreferencesUtil =
+                new SharedPreferencesUtil(requireActivity().getApplication());
+
+        boolean isFirstLoading = true;
+
+        String lastUpdate = "0";
+        if (sharedPreferencesUtil.readStringData(
+                SHARED_PREFERENCES_FILE_NAME, LAST_UPDATE) != null) {
+            lastUpdate = sharedPreferencesUtil.readStringData(
+                    SHARED_PREFERENCES_FILE_NAME, LAST_UPDATE);
+        }
+
+        String userId = getAuthorId();
+
+        Log.d(TAG, "UserId: " + userId);
+
+        TextView textViewNumberOfPost = view.findViewById(R.id.text_view_number_of_posts);
+
+
         iconCardView1 = view.findViewById(R.id.iconCardView1);
         iconCardView2 = view.findViewById(R.id.iconCardView2);
 
         textViewPostOrReport = view.findViewById(R.id.text_view_post_or_report);
 
+        String finalLastUpdate = lastUpdate;
         iconCardView1.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 iconCardView1.setCardBackgroundColor(getResources().getColor(R.color.md_theme_light_surfaceVariant));
                 iconCardView2.setCardBackgroundColor(getResources().getColor(R.color.md_theme_light_inverseOnSurface));
 
+                recyclerView.setVisibility(View.VISIBLE);
+                recyclerViewReport.setVisibility(View.GONE);
+
                 textViewPostOrReport.setText(R.string.post);
+
+                // in questo modo, l'osservatore verrà riattaccato ogni volta che il frammento viene creato,
+                // assicurando che la RecyclerView venga aggiornata ogni volta che sono disponibili nuovi dati
+                // così da far aggiornare anche l'immagine del nuovo post
+                postUserViewModel.getPost(userId, Long.parseLong(finalLastUpdate)).observe(getViewLifecycleOwner(), result -> {
+                    if (result != null) {
+                        if (result.isSuccess()) {
+                            postList.clear();
+                            postList.addAll(((Result.PostUserResponseSuccess) result).getData().getPostList());
+                            adapter.notifyDataSetChanged();
+
+                            textViewNumberOfPost.setText("" + postList.size());
+
+                            if (isFirstLoading) {
+                                sharedPreferencesUtil.writeBooleanData(Constants.SHARED_PREFERENCES_FILE_NAME,
+                                        Constants.SHARED_PREFERENCES_FIRST_LOADING, false);
+                            }
+                            Log.d(TAG, "POSTLIST: " + postList);
+                            if (postList.isEmpty()) {
+                                cardViewNoPost.setVisibility(View.VISIBLE);
+                                cardViewRecyclerView.setVisibility(View.GONE);
+                            }
+                        } else {
+                            ErrorMessagesUtil errorMessagesUtil =
+                                    new ErrorMessagesUtil(requireActivity().getApplication());
+                            Snackbar.make(view, errorMessagesUtil.
+                                            getErrorMessage(((Result.Error) result).getMessage()),
+                                    Snackbar.LENGTH_SHORT).show();
+                        }
+//                progressBar.setVisibility(View.GONE);
+                    }
+                });
             }
         });
 
+        String finalLastUpdate1 = lastUpdate;
         iconCardView2.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 iconCardView2.setCardBackgroundColor(getResources().getColor(R.color.md_theme_light_surfaceVariant));
                 iconCardView1.setCardBackgroundColor(getResources().getColor(R.color.md_theme_light_inverseOnSurface));
 
+                recyclerView.setVisibility(View.GONE);
+                recyclerViewReport.setVisibility(View.VISIBLE);
+
                 textViewPostOrReport.setText(R.string.report);
 
+                // in questo modo, l'osservatore verrà riattaccato ogni volta che il frammento viene creato,
+                // assicurando che la RecyclerView venga aggiornata ogni volta che sono disponibili nuovi dati
+                // così da far aggiornare anche l'immagine del nuovo post
+                reportUserViewModel.getReportUser(userId, Long.parseLong(finalLastUpdate1)).observe(getViewLifecycleOwner(), result -> {
+                    if (result != null) {
+                        if (result.isSuccess()) {
+                            reportUserList.clear();
+                            reportUserList.addAll(((Result.ReportUserResponseSuccess) result).getData().getReportUserList());
+                            reportUserRecyclerViewAdapter.notifyDataSetChanged();
+
+                            if (isFirstLoading) {
+                                sharedPreferencesUtil.writeBooleanData(Constants.SHARED_PREFERENCES_FILE_NAME,
+                                        Constants.SHARED_PREFERENCES_FIRST_LOADING, false);
+                            }
+                            Log.d(TAG, "POSTLIST: " + reportUserList);
+                            if (reportUserList.isEmpty()) {
+                                cardViewNoPost.setVisibility(View.VISIBLE);
+                                cardViewRecyclerView.setVisibility(View.GONE);
+                            }
+                        } else {
+                            ErrorMessagesUtil errorMessagesUtil =
+                                    new ErrorMessagesUtil(requireActivity().getApplication());
+                            Snackbar.make(view, errorMessagesUtil.
+                                            getErrorMessage(((Result.Error) result).getMessage()),
+                                    Snackbar.LENGTH_SHORT).show();
+                        }
+//                progressBar.setVisibility(View.GONE);
+                    }
+                });
+            }
+        });
+
+        // in questo modo, l'osservatore verrà riattaccato ogni volta che il frammento viene creato,
+        // assicurando che la RecyclerView venga aggiornata ogni volta che sono disponibili nuovi dati
+        // così da far aggiornare anche l'immagine del nuovo post
+        postUserViewModel.getPost(userId, Long.parseLong(lastUpdate)).observe(getViewLifecycleOwner(), result -> {
+            if (result != null) {
+                if (result.isSuccess()) {
+                    postList.clear();
+                    postList.addAll(((Result.PostUserResponseSuccess) result).getData().getPostList());
+                    adapter.notifyDataSetChanged();
+
+                    textViewNumberOfPost.setText("" + postList.size());
+
+                    if (isFirstLoading) {
+                        sharedPreferencesUtil.writeBooleanData(Constants.SHARED_PREFERENCES_FILE_NAME,
+                                Constants.SHARED_PREFERENCES_FIRST_LOADING, false);
+                    }
+                    Log.d(TAG, "POSTLIST: " + postList);
+                    if (postList.isEmpty()) {
+                        cardViewNoPost.setVisibility(View.VISIBLE);
+                        cardViewRecyclerView.setVisibility(View.GONE);
+                    }
+                } else {
+                    ErrorMessagesUtil errorMessagesUtil =
+                            new ErrorMessagesUtil(requireActivity().getApplication());
+                    Snackbar.make(view, errorMessagesUtil.
+                                    getErrorMessage(((Result.Error) result).getMessage()),
+                            Snackbar.LENGTH_SHORT).show();
+                }
+//                progressBar.setVisibility(View.GONE);
             }
         });
 
