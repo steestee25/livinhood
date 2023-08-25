@@ -232,47 +232,11 @@
                 android:textStyle="bold" />
 
             <com.google.android.material.card.MaterialCardView
-                android:id="@+id/cardview_reports"
-                style="?attr/materialCardViewElevatedStyle"
-                android:layout_width="match_parent"
-                android:layout_height="65dp"
-                android:layout_marginBottom="10dp"
-                app:cardBackgroundColor="?attr/colorSurface">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:orientation="horizontal">
-
-                    <TextView
-                        android:layout_width="370dp"
-                        android:layout_height="match_parent"
-                        android:includeFontPadding="false"
-                        android:layout_gravity="center"
-                        android:text="@string/make_report"
-                        android:layout_marginTop="6dp"
-                        android:layout_marginLeft="5dp"
-                        android:textSize="20dp"
-                        android:textStyle="bold" />
-
-                    <ImageView
-                        android:id="@+id/d"
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:layout_gravity="center"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toTopOf="parent"
-                        app:srcCompat="@drawable/ic_baseline_keyboard_arrow_right_24" />
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
-
-            <com.google.android.material.card.MaterialCardView
                 android:id="@+id/cardview_published_reports"
                 style="?attr/materialCardViewElevatedStyle"
                 android:layout_width="match_parent"
                 android:layout_height="65dp"
-                android:layout_marginBottom="40dp"
+                android:layout_marginBottom="10dp"
                 app:cardBackgroundColor="?attr/colorSurface">
 
                 <LinearLayout
@@ -293,6 +257,42 @@
 
                     <ImageView
                         android:id="@+id/f"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="center"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:srcCompat="@drawable/ic_baseline_keyboard_arrow_right_24" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardview_reports"
+                style="?attr/materialCardViewElevatedStyle"
+                android:layout_width="match_parent"
+                android:layout_height="65dp"
+                android:layout_marginBottom="40dp"
+                app:cardBackgroundColor="?attr/colorSurface">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="370dp"
+                        android:layout_height="match_parent"
+                        android:includeFontPadding="false"
+                        android:layout_gravity="center"
+                        android:text="@string/make_report"
+                        android:layout_marginTop="6dp"
+                        android:layout_marginLeft="5dp"
+                        android:textSize="20dp"
+                        android:textStyle="bold" />
+
+                    <ImageView
+                        android:id="@+id/d"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
                         android:layout_gravity="center"

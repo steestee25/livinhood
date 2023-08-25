@@ -340,7 +340,7 @@ public class AccountFragment extends Fragment {
         iconCardView2.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                iconCardView2.setCardBackgroundColor(getResources().getColor(R.color.md_theme_button_report));
+                iconCardView2.setCardBackgroundColor(getResources().getColor(R.color.md_theme_button_post));
                 iconCardView1.setCardBackgroundColor(getResources().getColor(R.color.md_theme_button_report));
 
                 recyclerView.setVisibility(View.GONE);
