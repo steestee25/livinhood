@@ -6,6 +6,7 @@ import static it.unimib.livinhood.util.Constants.LAST_UPDATE;
 import static it.unimib.livinhood.util.Constants.SHARED_PREFERENCES_FILE_NAME;
 import static it.unimib.livinhood.util.Constants.USERNAME;
 
+import android.graphics.Color;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.LayoutInflater;
@@ -287,12 +288,13 @@ public class AccountFragment extends Fragment {
 
         textViewPostOrReport = view.findViewById(R.id.text_view_post_or_report);
 
+
         String finalLastUpdate = lastUpdate;
         iconCardView1.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                iconCardView1.setCardBackgroundColor(getResources().getColor(R.color.md_theme_light_surfaceVariant));
-                iconCardView2.setCardBackgroundColor(getResources().getColor(R.color.md_theme_light_inverseOnSurface));
+                iconCardView1.setCardBackgroundColor(getResources().getColor(R.color.md_theme_button_post));
+                iconCardView2.setCardBackgroundColor(getResources().getColor(R.color.md_theme_button_report));
 
                 recyclerView.setVisibility(View.VISIBLE);
                 recyclerViewReport.setVisibility(View.GONE);
@@ -338,8 +340,8 @@ public class AccountFragment extends Fragment {
         iconCardView2.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                iconCardView2.setCardBackgroundColor(getResources().getColor(R.color.md_theme_light_surfaceVariant));
-                iconCardView1.setCardBackgroundColor(getResources().getColor(R.color.md_theme_light_inverseOnSurface));
+                iconCardView2.setCardBackgroundColor(getResources().getColor(R.color.md_theme_button_report));
+                iconCardView1.setCardBackgroundColor(getResources().getColor(R.color.md_theme_button_report));
 
                 recyclerView.setVisibility(View.GONE);
                 recyclerViewReport.setVisibility(View.VISIBLE);

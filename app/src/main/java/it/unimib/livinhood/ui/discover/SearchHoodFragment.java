@@ -1,5 +1,6 @@
 package it.unimib.livinhood.ui.discover;
 
+import android.graphics.Color;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.LayoutInflater;
@@ -269,8 +270,8 @@ public class SearchHoodFragment extends Fragment {
         iconCardView1.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                iconCardView1.setCardBackgroundColor(getResources().getColor(R.color.md_theme_light_surfaceVariant));
-                iconCardView2.setCardBackgroundColor(getResources().getColor(R.color.md_theme_light_inverseOnSurface));
+                iconCardView1.setCardBackgroundColor(getResources().getColor(R.color.md_theme_button_post));
+                iconCardView2.setCardBackgroundColor(getResources().getColor(R.color.md_theme_button_report));
 
                 fragmentSearchHoodBinding.recyclerViewShPost.setVisibility(View.VISIBLE);
                 fragmentSearchHoodBinding.recyclerViewShReport.setVisibility(View.GONE);
@@ -310,8 +311,8 @@ public class SearchHoodFragment extends Fragment {
         iconCardView2.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                iconCardView2.setCardBackgroundColor(getResources().getColor(R.color.md_theme_light_surfaceVariant));
-                iconCardView1.setCardBackgroundColor(getResources().getColor(R.color.md_theme_light_inverseOnSurface));
+                iconCardView2.setCardBackgroundColor(getResources().getColor(R.color.md_theme_button_post));
+                iconCardView1.setCardBackgroundColor(getResources().getColor(R.color.md_theme_button_report));
 
                 fragmentSearchHoodBinding.recyclerViewShPost.setVisibility(View.GONE);
                 fragmentSearchHoodBinding.recyclerViewShReport.setVisibility(View.VISIBLE);

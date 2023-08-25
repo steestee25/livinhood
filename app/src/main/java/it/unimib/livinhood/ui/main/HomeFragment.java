@@ -9,6 +9,7 @@ import static it.unimib.livinhood.util.Constants.SHARED_PREFERENCES_TOPIC_OF_INT
 import static it.unimib.livinhood.util.Constants.TOP_HEADLINES_PAGE_SIZE_VALUE;
 
 import android.content.Context;
+import android.graphics.Color;
 import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
 import android.os.Bundle;
@@ -323,8 +324,8 @@ public class HomeFragment extends Fragment {
 
     private void updateUI(boolean isCardView1Clicked, View view, String topic, String lastUpdate, String lat, String lon) {
         if (isCardView1Clicked) {
-            iconCardView1.setCardBackgroundColor(getResources().getColor(R.color.md_theme_light_surfaceVariant));
-            iconCardView2.setCardBackgroundColor(getResources().getColor(R.color.md_theme_light_inverseOnSurface));
+            iconCardView1.setCardBackgroundColor(getResources().getColor(R.color.md_theme_button_post));
+            iconCardView2.setCardBackgroundColor(getResources().getColor(R.color.md_theme_button_report));
 
             fragmentHomeBinding.recyclerviewHome.setVisibility(View.VISIBLE);
             fragmentHomeBinding.recyclerviewHomeReport.setVisibility(View.GONE);
@@ -376,8 +377,8 @@ public class HomeFragment extends Fragment {
                         }
                     });
         } else {
-            iconCardView2.setCardBackgroundColor(getResources().getColor(R.color.md_theme_light_surfaceVariant));
-            iconCardView1.setCardBackgroundColor(getResources().getColor(R.color.md_theme_light_inverseOnSurface));
+            iconCardView2.setCardBackgroundColor(getResources().getColor(R.color.md_theme_button_post));
+            iconCardView1.setCardBackgroundColor(getResources().getColor(R.color.md_theme_button_report));
 
             fragmentHomeBinding.recyclerviewHomeReport.setVisibility(View.VISIBLE);
             fragmentHomeBinding.recyclerviewHome.setVisibility(View.GONE);

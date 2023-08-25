@@ -64,4 +64,6 @@
 
     <!-- extra color: not contained in the original palette -->
     <color name="md_theme_bottom_sheet_separator">#c9c9c9</color>
+    <color name="md_theme_button_post">#d4e6df</color>
+    <color name="md_theme_button_report">#f8f8f8</color>
 </resources>

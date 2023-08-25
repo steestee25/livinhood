@@ -12,6 +12,7 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
+import com.google.android.material.chip.Chip;
 
 import java.util.List;
 
@@ -85,14 +86,14 @@ public class PointOfInterestRecyclerViewAdapter extends RecyclerView.Adapter<Rec
     public class PointOfInterestViewHolder extends RecyclerView.ViewHolder implements View.OnClickListener {
         private final TextView textViewAuthor;
         private final TextView textViewTitle;
-        private final TextView textViewDate;
+        private final Chip textViewDate;
         private final ImageView imageViewPointOfInterestCoverImage;
 
         public PointOfInterestViewHolder(@NonNull View itemView) {
             super(itemView);
             textViewAuthor = itemView.findViewById(R.id.textview_author_username);
             textViewTitle = itemView.findViewById(R.id.textview_point_of_interest);
-            textViewDate = itemView.findViewById(R.id.textview_date);
+            textViewDate = itemView.findViewById(R.id.chip_date);
             imageViewPointOfInterestCoverImage = itemView.findViewById(R.id.imageview_point_of_interest);
             itemView.setOnClickListener(this);
         }

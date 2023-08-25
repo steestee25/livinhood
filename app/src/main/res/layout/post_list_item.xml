@@ -77,33 +77,20 @@
             android:orientation="horizontal"
             app:layout_constraintTop_toBottomOf="@id/textview_title">
 
-            <TextView
-                android:id="@+id/textview_date"
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_date"
+                style="@style/Widget.Material3.Chip.Assist.Elevated"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="16dp"
+                android:layout_marginStart="15dp"
                 android:layout_marginTop="8dp"
                 android:layout_marginBottom="15dp"
-                android:textAppearance="?attr/textAppearanceBodySmall"
-                android:textColor="?attr/colorSecondary"
+                android:clickable="false"
                 app:layout_constraintEnd_toStartOf="@+id/imageview_favorite_post"
                 app:layout_constraintStart_toStartOf="parent"
-                android:textSize="15dp"
-                tools:text="@string/news_list_item_date" />
+                android:backgroundTint="?attr/colorSecondaryContainer"
+                android:text="@string/news_list_item_date" />
 
-            <TextView
-                android:id="@+id/textview_time"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="16dp"
-                android:layout_marginTop="8dp"
-                android:textAppearance="?attr/textAppearanceBodySmall"
-                android:textColor="?attr/colorSecondary"
-                app:layout_constraintEnd_toStartOf="@+id/imageview_favorite_post"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/textview_date"
-                android:textSize="15dp"
-                tools:text="@string/news_list_item_date" />
         </LinearLayout>
 
         <ImageView

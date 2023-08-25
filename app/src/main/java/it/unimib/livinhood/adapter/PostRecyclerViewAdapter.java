@@ -12,6 +12,7 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
+import com.google.android.material.chip.Chip;
 
 import java.util.List;
 
@@ -96,7 +97,7 @@ public class PostRecyclerViewAdapter extends RecyclerView.Adapter<RecyclerView.V
     public class PostViewHolder extends RecyclerView.ViewHolder implements View.OnClickListener{
         private final TextView textViewAuthorUsername;
         private final TextView textViewTitle;
-        private final TextView textViewDate;
+        private final Chip textViewDate;
         private final ImageView imageViewPostCoverImage;
         //private final ImageView imageViewFavoritePost;
 
@@ -104,7 +105,7 @@ public class PostRecyclerViewAdapter extends RecyclerView.Adapter<RecyclerView.V
             super(itemView);
             textViewAuthorUsername = itemView.findViewById(R.id.textview_author_username);
             textViewTitle = itemView.findViewById(R.id.textview_title);
-            textViewDate = itemView.findViewById(R.id.textview_date);
+            textViewDate = itemView.findViewById(R.id.chip_date);
             imageViewPostCoverImage = itemView.findViewById(R.id.imageview_post_cover_image);
             //imageViewFavoritePost = itemView.findViewById(R.id.imageview_favorite_post);
             itemView.setOnClickListener(this);
