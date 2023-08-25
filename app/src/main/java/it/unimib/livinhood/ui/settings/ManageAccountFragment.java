@@ -107,8 +107,8 @@ public class ManageAccountFragment extends Fragment {
 
                 switch (itemId) {
                     case R.id.edit_account:
-                        Navigation.findNavController(view).navigate(
-                                R.id.action_fragment_home_to_postPreferencesFragment);
+                        /*Navigation.findNavController(view).navigate(
+                                R.id.action_fragment_home_to_postPreferencesFragment);*/
                         break;
                     case android.R.id.home:
                         Navigation.findNavController(requireView()).navigateUp();
