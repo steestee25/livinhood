@@ -66,7 +66,29 @@ public class ForgotPasswordFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
-        fragmentForgotPasswordBinding.buttonHomeLogin.setVisibility(View.GONE);
+        requireActivity().addMenuProvider(new MenuProvider() {
+            @Override
+            public void onCreateMenu(@NonNull Menu menu, @NonNull MenuInflater menuInflater) {
+                menu.clear();
+            }
+
+            @Override
+            public boolean onMenuItemSelected(@NonNull MenuItem menuItem) {
+                int itemId = menuItem.getItemId();
+
+                switch (itemId) {
+                    case android.R.id.home:
+                        Log.d(TAG, "onMenuItemSelected: CLICK");
+                        Navigation.findNavController(requireView()).navigateUp();
+                        break;
+                    default:
+                        break;
+                }
+
+                return false; // Restituisce true se l'evento del menu è stato gestito, altrimenti restituisci false
+            }
+        }, getViewLifecycleOwner(), Lifecycle.State.RESUMED);
+
         dataEncryptionUtil = new DataEncryptionUtil(requireActivity().getApplication());
 
         fragmentForgotPasswordBinding.buttonNext.setOnClickListener(v -> {
@@ -75,7 +97,6 @@ public class ForgotPasswordFragment extends Fragment {
                 if (!userViewModel.isAuthenticationError()) {
                     userViewModel.sendEmailToRestorePassowrd(email).observe(getViewLifecycleOwner(), result -> {
                         if (result) {
-                            fragmentForgotPasswordBinding.buttonHomeLogin.setVisibility(View.VISIBLE);
                             fragmentForgotPasswordBinding.buttonNext.setVisibility(View.GONE);
 //                            Snackbar snackbar = Snackbar.make(requireActivity().findViewById(android.R.id.content),
 //                                    R.string.email_reset,
@@ -99,10 +120,6 @@ public class ForgotPasswordFragment extends Fragment {
             }
         });
 
-        fragmentForgotPasswordBinding.buttonHomeLogin.setOnClickListener(v -> {
-            Navigation.findNavController(view).navigate(
-                    R.id.action_forgotPasswordFragment_to_loginFragment2);
-        });
     }
 
     /**

@@ -34,7 +34,7 @@
 
     <!-- ForgotPasswordFragment -->
     <string name="insert_email">Insert your email</string>
-    <string name="email_reset">Check your inbox to reset your passsword. Then go home to login again.</string>
+    <string name="email_reset">Check your inbox to reset your passsword.</string>
     <string name="close">Close</string>
 
     <!-- Favorite places -->
@@ -191,7 +191,7 @@
     <string name="edit_account" translatable="false">Edit Account</string>
 
     <!-- Miscellaneous -->
-    <string name="hello_blank_fragment" translatable="false">Hello blank fragment</string>
+    <string name="blank_fragment" translatable="false">Hello blank fragment</string>
     <string name="frase_tmp" translatable="false">Lorem Ipsum</string>
     <string name="delete">Delete</string>
 

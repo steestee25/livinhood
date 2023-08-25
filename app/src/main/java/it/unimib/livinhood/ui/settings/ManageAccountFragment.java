@@ -80,6 +80,8 @@ public class ManageAccountFragment extends Fragment {
         fragmentManageAccountBinding.textViewUsername.setText(username);
         fragmentManageAccountBinding.textViewYourEmail.setText(email);
         fragmentManageAccountBinding.textViewYourUsername.setText(username);
+        fragmentManageAccountBinding.buttonForgotPassword.setVisibility(view.GONE);
+
 
         if (password != null) {
             StringBuilder hiddenPassword = new StringBuilder();
@@ -88,6 +90,7 @@ public class ManageAccountFragment extends Fragment {
             }
 
             fragmentManageAccountBinding.textViewYourPassword.setText(hiddenPassword.toString());
+            fragmentManageAccountBinding.buttonForgotPassword.setVisibility(view.VISIBLE);
         }
 
         requireActivity().addMenuProvider(new MenuProvider() {
@@ -103,7 +106,7 @@ public class ManageAccountFragment extends Fragment {
                 int itemId = menuItem.getItemId();
 
                 switch (itemId) {
-                    case R.id.explore:
+                    case R.id.edit_account:
                         Navigation.findNavController(view).navigate(
                                 R.id.action_fragment_home_to_postPreferencesFragment);
                         break;
@@ -119,19 +122,9 @@ public class ManageAccountFragment extends Fragment {
         }, getViewLifecycleOwner(), Lifecycle.State.RESUMED);
 
 
-        /*requireActivity().addMenuProvider(new MenuProvider() {
-            @Override
-            public void onCreateMenu(@NonNull Menu menu, @NonNull MenuInflater menuInflater) {
-                menu.clear();
-            }
-
-            @Override
-            public boolean onMenuItemSelected(@NonNull MenuItem menuItem) {
-                if (menuItem.getItemId() == android.R.id.home) {
-                    Navigation.findNavController(requireView()).navigateUp();
-                }
-                return false;
-            }
-        }, getViewLifecycleOwner(), Lifecycle.State.RESUMED);*/
+        fragmentManageAccountBinding.buttonForgotPassword.setOnClickListener(view1 -> {
+            Navigation.findNavController(view1).navigate(
+                    R.id.action_manageAccountFragment_to_forgotPasswordFragment2);
+        });
     }
 }

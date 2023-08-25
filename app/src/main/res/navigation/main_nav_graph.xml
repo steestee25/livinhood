@@ -115,7 +115,11 @@
         android:id="@+id/manageAccountFragment"
         android:name="it.unimib.livinhood.ui.settings.ManageAccountFragment"
         android:label="@string/manage_account"
-        tools:layout="@layout/fragment_manage_account" />
+        tools:layout="@layout/fragment_manage_account" >
+        <action
+            android:id="@+id/action_manageAccountFragment_to_forgotPasswordFragment2"
+            app:destination="@id/forgotPasswordFragment2" />
+    </fragment>
     <fragment
         android:id="@+id/addPoiFragment"
         android:name="it.unimib.livinhood.ui.addContent.AddPoiFragment"
@@ -151,6 +155,10 @@
             android:name="report"
             app:argType="it.unimib.livinhood.model.report.Report" />
     </fragment>
+    <fragment
+        android:id="@+id/forgotPasswordFragment2"
+        android:name="it.unimib.livinhood.ui.welcome.ForgotPasswordFragment"
+        android:label="@string/forgot_password" />
 
 </navigation>
 
