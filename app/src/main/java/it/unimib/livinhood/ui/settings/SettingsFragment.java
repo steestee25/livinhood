@@ -137,32 +137,30 @@ public class SettingsFragment extends Fragment {
             });*/
         });
 
-        fragmentSettingsBinding.cardviewVisitedPlaces.setOnClickListener(v -> {
-           /* userViewModel.logout().observe(getViewLifecycleOwner(), result -> {
+        /*fragmentSettingsBinding.cardviewVisitedPlaces.setOnClickListener(v -> {
+           *//* userViewModel.logout().observe(getViewLifecycleOwner(), result -> {
                 if (result.isSuccess()) {
-                    *//*Navigation.findNavController(view).navigate(
-                            R.id.action_settingsFragment2_to_addReportFragment);*//*
+                    *//**//*Navigation.findNavController(view).navigate(
+                            R.id.action_settingsFragment2_to_addReportFragment);*//**//*
 
                 } else {
                     Snackbar.make(view,
                             requireActivity().getString(R.string.unexpected_error),
                             Snackbar.LENGTH_SHORT).show();
                 }
-            });*/
+            });*//*
+        });*/
+
+        fragmentSettingsBinding.cardviewPublishedReports.setOnClickListener(v -> {
+            Navigation.findNavController(view).navigate(
+                    R.id.action_settingsFragment_to_publishedReportsFragment);
+
         });
 
-        fragmentSettingsBinding.cardviewReports.setOnClickListener(v -> {
-            /*userViewModel.logout().observe(getViewLifecycleOwner(), result -> {
-                if (result.isSuccess()) {
-                    Navigation.findNavController(view).navigate(
-                            R.id.action_settingsFragment2_to_addReportFragment);
+        fragmentSettingsBinding.cardviewAddReports.setOnClickListener(v -> {
+            Navigation.findNavController(view).navigate(
+                    R.id.action_settingsFragment_to_addReportFragment);
 
-                } else {
-                    Snackbar.make(view,
-                            requireActivity().getString(R.string.unexpected_error),
-                            Snackbar.LENGTH_SHORT).show();
-                }
-            });*/
         });
 
         fragmentSettingsBinding.cardviewLogout.setOnClickListener(v ->

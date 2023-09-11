@@ -73,7 +73,7 @@
             app:destination="@id/welcomeActivity"
             app:launchSingleTop="true" />
         <action
-            android:id="@+id/action_settingsFragment2_to_addReportFragment"
+            android:id="@+id/action_settingsFragment_to_addReportFragment"
             app:destination="@id/addReportFragment" />
         <action
             android:id="@+id/action_settingsFragment2_to_manageAccountFragment"
@@ -81,6 +81,9 @@
         <action
             android:id="@+id/action_settingsFragment2_to_publishedPostsFragment"
             app:destination="@id/publishedPostsFragment" />
+        <action
+            android:id="@+id/action_settingsFragment_to_publishedReportsFragment"
+            app:destination="@id/publishedReportsFragment" />
     </fragment>
     <fragment
         android:id="@+id/searchHoodFragment"
@@ -173,6 +176,10 @@
             android:id="@+id/action_chipUseLocationFragment_to_reportDetailFragment"
             app:destination="@id/reportDetailFragment" />
     </fragment>
+    <fragment
+        android:id="@+id/publishedReportsFragment"
+        android:name="it.unimib.livinhood.ui.settings.PublishedReportsFragment"
+        android:label="PublishedReportsFragment" />
 
 </navigation>
 

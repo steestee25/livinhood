@@ -155,7 +155,7 @@
                 style="?attr/materialCardViewElevatedStyle"
                 android:layout_width="match_parent"
                 android:layout_height="65dp"
-                android:layout_marginBottom="10dp"
+                android:layout_marginBottom="35dp"
                 app:cardBackgroundColor="?attr/colorSurface">
 
                 <LinearLayout
@@ -186,7 +186,7 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <com.google.android.material.card.MaterialCardView
+           <!-- <com.google.android.material.card.MaterialCardView
                 android:id="@+id/cardview_visited_places"
                 style="?attr/materialCardViewElevatedStyle"
                 android:layout_width="match_parent"
@@ -220,7 +220,7 @@
                         app:layout_constraintTop_toTopOf="parent"
                         app:srcCompat="@drawable/ic_baseline_keyboard_arrow_right_24" />
                 </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
+            </com.google.android.material.card.MaterialCardView>-->
 
             <TextView
                 android:layout_width="wrap_content"
@@ -268,7 +268,7 @@
             </com.google.android.material.card.MaterialCardView>
 
             <com.google.android.material.card.MaterialCardView
-                android:id="@+id/cardview_reports"
+                android:id="@+id/cardview_add_reports"
                 style="?attr/materialCardViewElevatedStyle"
                 android:layout_width="match_parent"
                 android:layout_height="65dp"

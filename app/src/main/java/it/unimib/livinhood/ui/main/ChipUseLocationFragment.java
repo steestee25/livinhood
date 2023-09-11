@@ -297,11 +297,6 @@ public class ChipUseLocationFragment extends Fragment {
                 new LinearLayoutManager(requireContext(),
                         LinearLayoutManager.VERTICAL, false);
 
-        // Use one of these three methods to get the list of Post
-        // 1) getPostListWithJsonReader(), 2) getPostListJSONObjectArray(),
-        // 3) getPostListWithWithGSon()
-        //List<Post> postList = getPostListWithWithGSon();
-
         postRecyclerViewAdapter = new PostRecyclerViewAdapter(postList,
                 requireActivity().getApplication(),
                 new PostRecyclerViewAdapter.OnItemClickListener() {
@@ -359,7 +354,7 @@ public class ChipUseLocationFragment extends Fragment {
                 findNavController(view).getPreviousBackStackEntry();
 
         // Logic to highlight the correct tab in BottomNavigationView when the user
-        // goes to SettingsFragment from a tab which is not AccountFragment
+        // goes to ChipUseLocationFragment from a tab which is not DiscoverFragment
         if (navBackStackEntry != null &&
                 navBackStackEntry.getDestination().getId() == R.id.fragment_discover) {
             ((BottomNavigationView) requireActivity().findViewById(R.id.bottom_navigation)).
