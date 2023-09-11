@@ -12,6 +12,7 @@ import java.util.List;
 import it.unimib.livinhood.data.source.report.BaseReportLocalDataSource;
 import it.unimib.livinhood.data.source.report.BaseReportRemoteDataSource;
 import it.unimib.livinhood.data.source.report.ReportCallback;
+import it.unimib.livinhood.model.Post;
 import it.unimib.livinhood.model.Result;
 import it.unimib.livinhood.model.post.PostResponse;
 import it.unimib.livinhood.model.report.Report;
@@ -35,6 +36,7 @@ public class ReportRepositoryWithLiveData implements IReportRepositoryWithLiveDa
     private final MutableLiveData<Result> allReportMutableLiveData;
     private final MutableLiveData<Result> discoverReportMutableLiveData;
     private final MutableLiveData<Result> allReportMutableLiveDataForMap;
+    private final MutableLiveData<Result> reportMutableLiveDataUseLocation;
     private final BaseReportRemoteDataSource reportRemoteDataSource;
     private final BaseReportLocalDataSource reportLocalDataSource;
 
@@ -51,6 +53,7 @@ public class ReportRepositoryWithLiveData implements IReportRepositoryWithLiveDa
         allReportMutableLiveData = new MutableLiveData<>();
         discoverReportMutableLiveData = new MutableLiveData<>();
         allReportMutableLiveDataForMap = new MutableLiveData<>();
+        reportMutableLiveDataUseLocation = new MutableLiveData<>();
 
         this.reportRemoteDataSource = reportRemoteDataSource;
         this.reportLocalDataSource = reportLocalDataSource;
@@ -93,6 +96,12 @@ public class ReportRepositoryWithLiveData implements IReportRepositoryWithLiveDa
         return discoverReportMutableLiveData;
     }
 
+    @Override
+    public MutableLiveData<Result> fetchReportUseLocation(Double lat, Double lon) {
+        reportRemoteDataSource.getReportUseLocation(lat, lon);
+        return reportMutableLiveDataUseLocation;
+    }
+
 
     @Override
     public void onSuccessFromRemote(ReportApiResponse reportApiResponse, long lastUpdate) {
@@ -117,6 +126,13 @@ public class ReportRepositoryWithLiveData implements IReportRepositoryWithLiveDa
     public void onFailureFromRemoteAllReport(Exception exception) {
         Result.Error result = new Result.Error(exception.getMessage());
         allReportMutableLiveDataForMap.postValue(result);
+    }
+
+    @Override
+    public void onSuccessFromRemoteUseLocation(List<Report> reportList) {
+        if (reportList != null) {
+            reportMutableLiveDataUseLocation.postValue(new Result.ReportResponseSuccess(new ReportResponse(reportList)));
+        }
     }
 
     @Override

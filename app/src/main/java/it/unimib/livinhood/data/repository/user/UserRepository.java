@@ -269,6 +269,11 @@ public class UserRepository implements IUserRepository, UserResponseCallback, Po
     }
 
     @Override
+    public void onSuccessFromRemoteUseLocation(List<Post> postList) {
+
+    }
+
+    @Override
     public void onFailureFromRemote(Exception exception) {
 
     }

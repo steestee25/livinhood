@@ -198,4 +198,52 @@ public class ReportRemoteDataSource extends BaseReportRemoteDataSource {
                 });
     }
 
+    @Override
+    public void getReportUseLocation(Double lat, Double lon) {
+        // Find the center location based on the topic
+        GeoLocation centerTmp = new GeoLocation(lat, lon);
+        final GeoLocation center = centerTmp;
+
+        // cerca post all'interno di 2km di raggio da center
+        final double radiusInM = 2 * 1000;
+
+        // Create a reference to the "posts" collection
+        final Query query = firestoreGetData.collection("reports")
+                .orderBy("creationDate", Query.Direction.DESCENDING);
+
+        // Add the snapshot listener
+        listenerRegistration = query.addSnapshotListener(new EventListener<QuerySnapshot>() {
+            @Override
+            public void onEvent(@Nullable QuerySnapshot snapshots, @Nullable FirebaseFirestoreException e) {
+                if (e != null) {
+                    Log.w(TAG, "Listen failed.", e);
+                    return;
+                }
+
+                List<Report> reportList = new ArrayList<>();
+
+                // Iterate through the documents in the snapshot
+                for (DocumentSnapshot document : snapshots) {
+                    // Get the GeoPoint from the document
+                    GeoPoint area = document.getGeoPoint("area");
+                    GeoLocation docLocation = new GeoLocation(area.getLatitude(), area.getLongitude());
+                    double distanceInM = GeoFireUtils.getDistanceBetween(docLocation, center);
+
+                    // Check if the document is within the specified radius
+                    if (distanceInM <= radiusInM) {
+                        String jsonString = document.getData().toString();
+                        Report report = FirestoreParser.parseReportFirestoreData(jsonString);
+                        reportList.add(report);
+                    }
+                }
+
+                Log.d(TAG, "DIMENSIONE MATCHING DOCS USE LOCATION: " + reportList.size());
+                Log.d(TAG, "POSTLISTUSELOCATION: " + reportList);
+
+                if (reportCallback != null)
+                    reportCallback.onSuccessFromRemoteUseLocation(reportList);
+            }
+        });
+    }
+
 }

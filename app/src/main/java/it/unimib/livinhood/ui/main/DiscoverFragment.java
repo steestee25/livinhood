@@ -32,6 +32,7 @@ import com.google.android.gms.maps.SupportMapFragment;
 import com.google.android.gms.maps.model.LatLng;
 import com.google.android.gms.maps.model.Marker;
 import com.google.android.gms.maps.model.MarkerOptions;
+import com.google.android.material.chip.Chip;
 import com.google.android.material.search.SearchBar;
 import com.google.android.material.search.SearchView;
 import com.google.android.material.snackbar.Snackbar;
@@ -287,6 +288,12 @@ public class DiscoverFragment extends Fragment implements OnMapReadyCallback {
                         //fragmentHomeBinding.progressBar.setVisibility(View.GONE);
                     }
                 });
+
+        Chip chipUseLocation = view.findViewById(R.id.chip_use_location);
+        chipUseLocation.setOnClickListener(view1 -> {
+            Navigation.findNavController(view1).navigate(
+                    R.id.action_fragment_discover_to_chipUseLocationFragment);
+        });
 
         /*final Button buttonNextDiscover = view.findViewById(R.id.button_next_discover);
         buttonNextDiscover.setOnClickListener(v -> {

@@ -31,6 +31,9 @@
         <action
             android:id="@+id/action_fragment_discover_to_postDetailFragment"
             app:destination="@id/postDetailFragment" />
+        <action
+            android:id="@+id/action_fragment_discover_to_chipUseLocationFragment"
+            app:destination="@id/chipUseLocationFragment" />
     </fragment>
     <fragment
         android:id="@+id/fragment_account"
@@ -159,6 +162,17 @@
         android:id="@+id/forgotPasswordFragment2"
         android:name="it.unimib.livinhood.ui.welcome.ForgotPasswordFragment"
         android:label="@string/forgot_password" />
+    <fragment
+        android:id="@+id/chipUseLocationFragment"
+        android:name="it.unimib.livinhood.ui.main.ChipUseLocationFragment"
+        android:label="ChipUseLocationFragment" >
+        <action
+            android:id="@+id/action_chipUseLocationFragment_to_postDetailFragment"
+            app:destination="@id/postDetailFragment" />
+        <action
+            android:id="@+id/action_chipUseLocationFragment_to_reportDetailFragment"
+            app:destination="@id/reportDetailFragment" />
+    </fragment>
 
 </navigation>
 

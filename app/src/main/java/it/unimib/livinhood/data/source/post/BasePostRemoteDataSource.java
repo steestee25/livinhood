@@ -12,6 +12,7 @@ public abstract class BasePostRemoteDataSource {
 
     public abstract void getPost(String country, int page, String lat, String lon);
 
-    public void getAllPost() {
-    }
+    public abstract void getAllPost();
+
+    public abstract void getPostUseLocation(Double lat, Double lon);
 }

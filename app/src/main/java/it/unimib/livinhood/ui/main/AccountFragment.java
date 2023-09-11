@@ -233,9 +233,10 @@ public class AccountFragment extends Fragment {
         recyclerView.setAdapter(adapter);
 
         RecyclerView recyclerViewReport = view.findViewById(R.id.recyclerview_report);
-        LinearLayoutManager layoutManagerReportUser =
+        /*LinearLayoutManager layoutManagerReportUser =
                 new LinearLayoutManager(requireContext(),
-                        LinearLayoutManager.VERTICAL, false);
+                        LinearLayoutManager.VERTICAL, false);*/
+        recyclerViewReport.setLayoutManager(new GridLayoutManager(requireContext(), 3));
 
         reportUserRecyclerViewAdapter = new ReportUserRecyclerViewAdapter(reportUserList,
                 requireActivity().getApplication(),
@@ -256,7 +257,7 @@ public class AccountFragment extends Fragment {
                         reportViewModel.updatePost(reportList.get(position));*/
                     }
                 });
-        recyclerViewReport.setLayoutManager(layoutManagerReportUser);
+//        recyclerViewReport.setLayoutManager(layoutManagerReportUser);
         recyclerViewReport.setAdapter(reportUserRecyclerViewAdapter);
 
 

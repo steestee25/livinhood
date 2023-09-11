@@ -13,4 +13,7 @@ public interface IPostRepositoryWithLiveData {
     MutableLiveData<Result> getDiscoverPost(String latitude, String longitude);
 
     MutableLiveData<Result> getAllPost();
+
+    MutableLiveData<Result> fetchPostUseLocation(Double lat, Double lon);
+
 }

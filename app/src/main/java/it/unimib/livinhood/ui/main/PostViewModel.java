@@ -25,6 +25,7 @@ public class PostViewModel extends ViewModel {
     private MutableLiveData<Result> postListLiveData;
     private MutableLiveData<Result> discoverPostListLiveData;
     private MutableLiveData<Result> postListLiveDataForMap;
+    private MutableLiveData<Result> postListLiveDataUseLocation;
 
     public PostViewModel(IPostRepositoryWithLiveData iPostRepositoryWithLiveData) {
         this.postRepositoryWithLiveData = iPostRepositoryWithLiveData;
@@ -50,8 +51,23 @@ public class PostViewModel extends ViewModel {
         return postListLiveData;
     }
 
+    public MutableLiveData<Result> getPostUseLocation(Double lat, Double lon) {
+       /* if (postListLiveData == null) {
+            fetchPost(topic, lastUpdate);
+        }*/
+        fetchPostUseLocation(lat, lon);
+
+        /* dato che chiamata è in background, non è detto che siano subito pronti i dati,
+        quindi in HomeFragment devo fare getPost(...).observe(...)*/
+        return postListLiveDataUseLocation;
+    }
+
     public void fetchPost(String topic, String lat, String lon) {
         postRepositoryWithLiveData.fetchPost(topic, page, lat, lon);
+    }
+
+    public void fetchPostUseLocation(Double lat, Double lon) {
+        postListLiveDataUseLocation = postRepositoryWithLiveData.fetchPostUseLocation(lat, lon);
     }
 
     /**

@@ -24,6 +24,7 @@ public class ReportViewModel extends ViewModel {
     private MutableLiveData<Result> reportListLiveData;
     private MutableLiveData<Result> discoverReportListLiveData;
     private MutableLiveData<Result> reportListLiveDataForMap;
+    private MutableLiveData<Result> reportListLiveDataUseLocation;
 
     public ReportViewModel(IReportRepositoryWithLiveData iReportRepositoryWithLiveData) {
         this.reportRepositoryWithLiveData = iReportRepositoryWithLiveData;
@@ -49,8 +50,23 @@ public class ReportViewModel extends ViewModel {
         return reportListLiveData;
     }
 
+    public MutableLiveData<Result> getReportUseLocation(Double lat, Double lon) {
+       /* if (postListLiveData == null) {
+            fetchPost(topic, lastUpdate);
+        }*/
+        fetchReportUseLocation(lat, lon);
+
+        /* dato che chiamata è in background, non è detto che siano subito pronti i dati,
+        quindi in HomeFragment devo fare getPost(...).observe(...)*/
+        return reportListLiveDataUseLocation;
+    }
+
     public void fetchReport(String topic, String lat, String lon) {
         reportRepositoryWithLiveData.fetchReport(topic, page, lat, lon);
+    }
+
+    public void fetchReportUseLocation(Double lat, Double lon) {
+        reportListLiveDataUseLocation = reportRepositoryWithLiveData.fetchReportUseLocation(lat, lon);
     }
 
     /**

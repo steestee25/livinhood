@@ -13,4 +13,6 @@ public interface IReportRepositoryWithLiveData {
     MutableLiveData<Result> getAllReport();
 
     MutableLiveData<Result> getDiscoverReport(String latitude, String longitude);
+
+    MutableLiveData<Result> fetchReportUseLocation(Double lat, Double lon);
 }

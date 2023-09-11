@@ -35,4 +35,7 @@ public interface ReportCallback {
     void onSuccessDeletion();
 
     void onSuccessFromRemoteDiscoverReport(List<Report> reportList);
+
+    void onSuccessFromRemoteUseLocation(List<Report> reportList);
+
 }

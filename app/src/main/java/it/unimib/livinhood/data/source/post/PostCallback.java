@@ -24,6 +24,8 @@ public interface PostCallback {
 
     void onFailureFromRemoteAllPost(Exception exception);
 
+    void onSuccessFromRemoteUseLocation(List<Post> postList);
+
     void onFailureFromRemote(Exception exception);
 
     void onSuccessFromLocal(PostApiResponse postApiResponse);

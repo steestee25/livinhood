@@ -16,4 +16,6 @@ public abstract class BaseReportRemoteDataSource {
     public abstract void getAllReport();
 
     public abstract void getDiscoverReport(String latitude, String longitude);
+
+    public abstract void getReportUseLocation(Double lat, Double lon);
 }
