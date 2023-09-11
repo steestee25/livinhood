@@ -273,18 +273,13 @@ public class ChipUseLocationFragment extends Fragment {
                 new LinearLayoutManager(requireContext(),
                         LinearLayoutManager.VERTICAL, false);
 
-        // Use one of these three methods to get the list of Report
-        // 1) getPostListWithJsonReader(), 2) getPostListJSONObjectArray(),
-        // 3) getPostListWithWithGSon()
-        //List<Report> reportList = getPostListWithWithGSon();
-
         reportRecyclerViewAdapter = new ReportRecyclerViewAdapter(reportList,
                 requireActivity().getApplication(),
                 new ReportRecyclerViewAdapter.OnItemClickListener() {
                     @Override
                     public void onReportItemClick(Report report) {
-                        HomeFragmentDirections.ActionFragmentHomeToReportDetailFragment action =
-                                HomeFragmentDirections.actionFragmentHomeToReportDetailFragment(report);
+                        ChipUseLocationFragmentDirections.ActionChipUseLocationFragmentToReportDetailFragment action =
+                                ChipUseLocationFragmentDirections.actionChipUseLocationFragmentToReportDetailFragment(report);
                         Navigation.findNavController(view).navigate(action);
                     }
 
