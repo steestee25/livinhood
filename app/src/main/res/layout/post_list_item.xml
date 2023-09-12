@@ -94,7 +94,7 @@
         </LinearLayout>
 
         <ImageView
-            android:id="@+id/imageview_see_details"
+            android:id="@+id/imageview_favorite_post"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginEnd="8dp"
@@ -102,7 +102,7 @@
             android:contentDescription="@string/content_description"
             android:focusable="true"
             android:padding="8dp"
-            android:src="@drawable/ic_baseline_keyboard_arrow_right_24"
+            android:src="@drawable/ic_baseline_favorite_border_24"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent" />
     </androidx.constraintlayout.widget.ConstraintLayout>

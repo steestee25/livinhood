@@ -206,11 +206,6 @@ public class HomeFragment extends Fragment {
                 new LinearLayoutManager(requireContext(),
                         LinearLayoutManager.VERTICAL, false);
 
-        // Use one of these three methods to get the list of Report
-        // 1) getPostListWithJsonReader(), 2) getPostListJSONObjectArray(),
-        // 3) getPostListWithWithGSon()
-        //List<Report> reportList = getPostListWithWithGSon();
-
         reportRecyclerViewAdapter = new ReportRecyclerViewAdapter(reportList,
                 requireActivity().getApplication(),
                 new ReportRecyclerViewAdapter.OnItemClickListener() {
@@ -235,11 +230,6 @@ public class HomeFragment extends Fragment {
                 new LinearLayoutManager(requireContext(),
                         LinearLayoutManager.VERTICAL, false);
 
-        // Use one of these three methods to get the list of Post
-        // 1) getPostListWithJsonReader(), 2) getPostListJSONObjectArray(),
-        // 3) getPostListWithWithGSon()
-        //List<Post> postList = getPostListWithWithGSon();
-
         postRecyclerViewAdapter = new PostRecyclerViewAdapter(postList,
                 requireActivity().getApplication(),
                 new PostRecyclerViewAdapter.OnItemClickListener() {
@@ -252,8 +242,9 @@ public class HomeFragment extends Fragment {
 
                     @Override
                     public void onFavoriteButtonPressed(int position) {
-                        /*postList.get(position).setFavorite(!postList.get(position).isFavorite());
-                        postViewModel.updatePost(postList.get(position));*/
+                        //postList.get(position).setFavorite(!postList.get(position).isFavorite());
+                        //Log.d(TAG, "onFavoriteButtonPressed: "+position);
+                        //postViewModel.updatePost(postList.get(position));
                     }
                 });
         recyclerViewPost.setLayoutManager(layoutManager);

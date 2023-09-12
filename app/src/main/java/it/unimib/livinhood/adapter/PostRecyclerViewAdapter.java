@@ -1,6 +1,7 @@
 package it.unimib.livinhood.adapter;
 
 import android.app.Application;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -9,6 +10,7 @@ import android.widget.ProgressBar;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
+import androidx.appcompat.content.res.AppCompatResources;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
@@ -18,6 +20,7 @@ import java.util.List;
 
 import it.unimib.livinhood.R;
 import it.unimib.livinhood.model.Post;
+import it.unimib.livinhood.ui.main.DiscoverFragment;
 
 /**
  * Custom adapter that extends RecyclerView.Adapter to show an ArrayList of Post
@@ -99,7 +102,9 @@ public class PostRecyclerViewAdapter extends RecyclerView.Adapter<RecyclerView.V
         private final TextView textViewTitle;
         private final Chip textViewDate;
         private final ImageView imageViewPostCoverImage;
-        //private final ImageView imageViewFavoritePost;
+        private final ImageView imageViewFavoritePost;
+
+        private final String TAG = PostViewHolder.class.getSimpleName();
 
         public PostViewHolder(@NonNull View itemView) {
             super(itemView);
@@ -107,7 +112,7 @@ public class PostRecyclerViewAdapter extends RecyclerView.Adapter<RecyclerView.V
             textViewTitle = itemView.findViewById(R.id.textview_title);
             textViewDate = itemView.findViewById(R.id.chip_date);
             imageViewPostCoverImage = itemView.findViewById(R.id.imageview_post_cover_image);
-            //imageViewFavoritePost = itemView.findViewById(R.id.imageview_favorite_post);
+            imageViewFavoritePost = itemView.findViewById(R.id.imageview_favorite_post);
             itemView.setOnClickListener(this);
             //imageViewFavoritePost.setOnClickListener(this);
         }
@@ -135,13 +140,13 @@ public class PostRecyclerViewAdapter extends RecyclerView.Adapter<RecyclerView.V
 
         private void setImageViewFavoritePost(boolean isFavorite) {
             if (isFavorite) {
-                /*imageViewFavoritePost.setImageDrawable(
+                imageViewFavoritePost.setImageDrawable(
                         AppCompatResources.getDrawable(application,
-                                R.drawable.ic_baseline_favorite_24));*/
+                                R.drawable.ic_baseline_favorite_24));
             } else {
-                /*imageViewFavoritePost.setImageDrawable(
+                imageViewFavoritePost.setImageDrawable(
                         AppCompatResources.getDrawable(application,
-                                R.drawable.ic_baseline_favorite_border_24));*/
+                                R.drawable.ic_baseline_favorite_border_24));
             }
         }
     }

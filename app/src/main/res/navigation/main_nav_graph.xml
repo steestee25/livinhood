@@ -144,7 +144,11 @@
     <fragment
         android:id="@+id/publishedPostsFragment"
         android:name="it.unimib.livinhood.ui.settings.PublishedPostsFragment"
-        android:label="@string/published_posts" />
+        android:label="@string/published_posts" >
+        <action
+            android:id="@+id/action_publishedPostsFragment_to_postUserDetailFragment"
+            app:destination="@id/postUserDetailFragment" />
+    </fragment>
     <fragment
         android:id="@+id/postPreferencesFragment"
         android:name="it.unimib.livinhood.ui.home.PostPreferencesFragment"
@@ -180,6 +184,14 @@
         android:id="@+id/publishedReportsFragment"
         android:name="it.unimib.livinhood.ui.settings.PublishedReportsFragment"
         android:label="PublishedReportsFragment" />
+    <fragment
+        android:id="@+id/postUserDetailFragment"
+        android:name="it.unimib.livinhood.ui.home.postUser.PostUserDetailFragment"
+        android:label="PostUserDetailFragment" >
+        <argument
+            android:name="PostUser"
+            app:argType="it.unimib.livinhood.model.post_user.PostUser" />
+    </fragment>
 
 </navigation>
 

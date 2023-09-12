@@ -41,6 +41,7 @@ import it.unimib.livinhood.data.repository.post_user.IPostUserRepositoryWithLive
 import it.unimib.livinhood.model.Result;
 import it.unimib.livinhood.model.post_user.PostUser;
 import it.unimib.livinhood.ui.main.BottomSheetFragment;
+import it.unimib.livinhood.ui.main.HomeFragmentDirections;
 import it.unimib.livinhood.ui.main.PostUserViewModel;
 import it.unimib.livinhood.ui.main.PostUserViewModelFactory;
 import it.unimib.livinhood.util.Constants;
@@ -64,7 +65,7 @@ public class PublishedPostsFragment extends Fragment {
 
     private RecyclerView recyclerView;
     private PostUserRecyclerViewAdapter adapter;
-    private List<PostUser> postList;
+    private List<PostUser> postUserList;
 
 
     public PublishedPostsFragment() {
@@ -94,7 +95,7 @@ public class PublishedPostsFragment extends Fragment {
             Snackbar.make(requireActivity().findViewById(android.R.id.content),
                     getString(R.string.unexpected_error), Snackbar.LENGTH_SHORT).show();
         }
-        postList = new ArrayList<>();
+        postUserList = new ArrayList<>();
 
         dataEncryptionUtil = new DataEncryptionUtil(requireActivity().getApplication());
     }
@@ -137,12 +138,16 @@ public class PublishedPostsFragment extends Fragment {
         recyclerView = view.findViewById(R.id.recyclerView);
         recyclerView.setLayoutManager(new GridLayoutManager(requireContext(), 3));
 
-        adapter = new PostUserRecyclerViewAdapter(postList, requireActivity().getApplication(), new PostUserRecyclerViewAdapter.OnItemClickListener() {
+        adapter = new PostUserRecyclerViewAdapter(postUserList, requireActivity().getApplication(), new PostUserRecyclerViewAdapter.OnItemClickListener() {
             @Override
-            public void onPostItemClick(PostUser post) {
-                Snackbar snackbar = Snackbar
+            public void onPostItemClick(PostUser postUser) {
+                Log.d(TAG, "onPostItemClick: " + postUser);
+                PublishedPostsFragmentDirections.ActionPublishedPostsFragmentToPostUserDetailFragment action =
+                        PublishedPostsFragmentDirections.actionPublishedPostsFragmentToPostUserDetailFragment(postUser);
+                Navigation.findNavController(view).navigate(action);
+                /*Snackbar snackbar = Snackbar
                         .make(getView(), post.getTitle(), Snackbar.LENGTH_LONG);
-                snackbar.show();
+                snackbar.show();*/
             }
 
             @Override
@@ -174,16 +179,16 @@ public class PublishedPostsFragment extends Fragment {
         postUserViewModel.getPost(userId, Long.parseLong(lastUpdate)).observe(getViewLifecycleOwner(), result -> {
             if (result != null) {
                 if (result.isSuccess()) {
-                    postList.clear();
-                    postList.addAll(((Result.PostUserResponseSuccess) result).getData().getPostList());
+                    postUserList.clear();
+                    postUserList.addAll(((Result.PostUserResponseSuccess) result).getData().getPostList());
                     adapter.notifyDataSetChanged();
 
                     if (isFirstLoading) {
                         sharedPreferencesUtil.writeBooleanData(Constants.SHARED_PREFERENCES_FILE_NAME,
                                 Constants.SHARED_PREFERENCES_FIRST_LOADING, false);
                     }
-                    Log.d(TAG, "POSTLIST: " + postList);
-                    if (postList.isEmpty()) {
+                    Log.d(TAG, "POSTLIST: " + postUserList);
+                    if (postUserList.isEmpty()) {
                         cardViewNoPost.setVisibility(View.VISIBLE);
                         cardViewRecyclerView.setVisibility(View.GONE);
                     }
