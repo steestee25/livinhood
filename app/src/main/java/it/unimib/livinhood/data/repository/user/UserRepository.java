@@ -1,6 +1,5 @@
 package it.unimib.livinhood.data.repository.user;
 
-import android.util.Log;
 import android.widget.ImageView;
 
 import androidx.lifecycle.MutableLiveData;
@@ -39,6 +38,7 @@ public class UserRepository implements IUserRepository, UserResponseCallback, Po
     private final MutableLiveData<Boolean> userPOIMutableLiveData;
     private final MutableLiveData<Boolean> userPostMutableLiveData;
     private final MutableLiveData<Boolean> userReportMutableLiveData;
+    private final MutableLiveData<Boolean> userUpdatePostMutableLiveData;
 
     private final MutableLiveData<ArrayList> placesMutableLiveData;
 
@@ -57,6 +57,7 @@ public class UserRepository implements IUserRepository, UserResponseCallback, Po
         this.userReportMutableLiveData = new MutableLiveData<Boolean>();
         this.userFavoriteNewsMutableLiveData = new MutableLiveData<>();
         this.placesMutableLiveData = new MutableLiveData<>();
+        this.userUpdatePostMutableLiveData = new MutableLiveData<Boolean>();
 
         this.userRemoteDataSource.setUserResponseCallback(this);
         this.userDataRemoteDataSource.setUserResponseCallback(this);
@@ -145,6 +146,12 @@ public class UserRepository implements IUserRepository, UserResponseCallback, Po
     }
 
     @Override
+    public MutableLiveData<Boolean> updatePost(Map<String, Object> postFirestore) {
+        userDataRemoteDataSource.updatePost(postFirestore);
+        return userUpdatePostMutableLiveData;
+    }
+
+    @Override
     public void onSuccessFromAuthentication(User user) {
         if (user != null) {
             userDataRemoteDataSource.saveUserData(user);
@@ -224,6 +231,16 @@ public class UserRepository implements IUserRepository, UserResponseCallback, Po
     @Override
     public void onSuccessFromSendingEmail(boolean hsaBeenSend) {
         userForgotPasswordMutableLiveData.postValue(hsaBeenSend);
+    }
+
+    @Override
+    public void onSuccessFromUpdatingUserPost(boolean hasBeenUpdated) {
+        userUpdatePostMutableLiveData.postValue(hasBeenUpdated);
+    }
+
+    @Override
+    public void onFailureFromUpdatingUserPost(boolean hasBeenUpdated) {
+        userUpdatePostMutableLiveData.postValue(hasBeenUpdated);
     }
 
     @Override

@@ -163,7 +163,9 @@
     <string name="post_address">Address of the post</string>
     <string name="save_post">Save post</string>
     <string name="error_uploading_post">Post not uploaded. Check that image is not empty or try later</string>
+    <string name="error_updating_post">Post not updated. Check that fields are not empty or try later</string>
     <string name="post_saved">Post correctly uploaded</string>
+    <string name="post_updated">Post correctly updated</string>
 
     <!-- AddReport -->
     <string name="reports">Reports</string>

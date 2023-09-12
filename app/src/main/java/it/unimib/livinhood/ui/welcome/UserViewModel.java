@@ -3,6 +3,7 @@ package it.unimib.livinhood.ui.welcome;
 import android.util.Log;
 import android.widget.ImageView;
 
+import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 
@@ -24,6 +25,7 @@ public class UserViewModel extends ViewModel {
     private MutableLiveData<Boolean> userPOIMutableLiveData;
     private MutableLiveData<Boolean> userPostMutableLiveData;
     private MutableLiveData<Boolean> userReportMutableLiveData;
+    private MutableLiveData<Boolean> userUpdatePostMutableLiveData;
 
     private MutableLiveData<ArrayList> placesMutableLiveData;
 
@@ -148,4 +150,11 @@ public class UserViewModel extends ViewModel {
         userForgotPasswordMutableLiveData = userRepository.sendEmailToRestorePassowrd(email);
     }
 
+    public MutableLiveData<Boolean> userUpdatePost(Map<String, Object> postFirestore) {
+        updatePost(postFirestore);
+        return userUpdatePostMutableLiveData;
+    }
+    public void updatePost(Map<String, Object> postFirestore) {
+        userUpdatePostMutableLiveData = userRepository.updatePost(postFirestore);
+    }
 }

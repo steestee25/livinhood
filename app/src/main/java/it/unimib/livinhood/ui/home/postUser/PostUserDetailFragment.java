@@ -117,6 +117,8 @@ public class PostUserDetailFragment extends Fragment {
 
         BottomSheetPostUserDetailFragment bottomSheetFragment = new BottomSheetPostUserDetailFragment();
         Bundle args = new Bundle();
+        args.putString("textPostUserId", String.valueOf(postUser.getFirestoreID()));
+
         args.putString("textAuthorUsername", String.valueOf(postUser.getAuthorUsername()));
 
         args.putString("textLatitude", String.valueOf(postUser.getLatitude()));

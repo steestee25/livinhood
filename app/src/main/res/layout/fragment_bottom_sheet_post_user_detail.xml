@@ -40,24 +40,41 @@
             android:layout_height="match_parent"
             android:orientation="vertical">
 
-            <TextView
-                android:id="@+id/text_view_username"
+            <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:layout_gravity="center"
-                android:layout_marginLeft="8dp"
-                android:layout_marginTop="15dp"
-                android:backgroundTint="?attr/colorOnSurfaceInverse"
-                android:includeFontPadding="false"
-                android:textSize="20dp"
-                android:textStyle="bold"
-                tools:text="Author" />
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/text_view_username"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:layout_gravity="center_vertical"
+                    android:layout_marginLeft="8dp"
+                    android:layout_marginTop="15dp"
+                    android:backgroundTint="?attr/colorOnSurfaceInverse"
+                    android:includeFontPadding="false"
+                    android:textSize="20dp"
+                    android:textStyle="bold"
+                    tools:text="Author" />
+
+                <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
+                    android:id="@+id/extended_fab_area_edit"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_marginRight="8dp"
+                    android:layout_marginTop="10dp"
+                    android:contentDescription="@string/view_details"
+                    app:icon="@drawable/ic_baseline_edit_24" />
+
+            </LinearLayout>
 
             <View
                 android:layout_width="match_parent"
                 android:layout_height="0.8dp"
                 android:layout_marginLeft="30dp"
-                android:layout_marginTop="15dp"
+                android:layout_marginTop="10dp"
                 android:layout_marginRight="40dp"
                 android:background="@color/md_theme_bottom_sheet_separator" />
 
@@ -69,10 +86,10 @@
                 android:layout_marginLeft="8dp"
                 android:layout_marginTop="15dp"
                 android:layout_marginRight="8dp"
+                android:enabled="false"
                 android:includeFontPadding="false"
                 android:textSize="20dp"
                 app:endIconMode="clear_text"
-                android:enabled="false"
                 app:errorEnabled="true">
 
                 <com.google.android.material.textfield.TextInputEditText
@@ -99,10 +116,10 @@
                 android:layout_marginLeft="8dp"
                 android:layout_marginTop="15dp"
                 android:layout_marginRight="8dp"
+                android:enabled="false"
                 android:includeFontPadding="false"
                 android:textSize="20dp"
                 app:endIconMode="clear_text"
-                android:enabled="false"
                 app:errorEnabled="true">
 
                 <com.google.android.material.textfield.TextInputEditText

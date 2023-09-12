@@ -4,7 +4,6 @@ import android.widget.ImageView;
 
 import androidx.lifecycle.MutableLiveData;
 
-import java.util.ArrayList;
 import java.util.Map;
 import java.util.Set;
 
@@ -30,4 +29,5 @@ public interface IUserRepository {
 
     MutableLiveData<Boolean> sendEmailToRestorePassowrd(String email);
 
+    MutableLiveData<Boolean> updatePost(Map<String, Object> postFirestore);
 }

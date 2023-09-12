@@ -18,4 +18,7 @@ public interface UserResponseCallback {
 
     void onSuccessFromSendingEmail(boolean hsaBeenSend);
 
+    void onSuccessFromUpdatingUserPost(boolean hasBeenUpdated);
+
+    void onFailureFromUpdatingUserPost(boolean hasBeenUpdated);
 }

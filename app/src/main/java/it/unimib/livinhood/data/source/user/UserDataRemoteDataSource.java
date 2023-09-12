@@ -266,6 +266,29 @@ public class UserDataRemoteDataSource extends BaseUserDataRemoteDataSource {
         }
     }
 
+    @Override
+    public void updatePost(Map<String, Object> postFirestore) {
+        Log.d(TAG, "updatePost: "+ postFirestore.get("id"));
+        DocumentReference userRef = db.collection("posts").document((String) postFirestore.get("id"));
+
+        userRef
+                .update("title", postFirestore.get("title"), "description", postFirestore.get("description"))
+                .addOnSuccessListener(new OnSuccessListener<Void>() {
+                    @Override
+                    public void onSuccess(Void aVoid) {
+                        userResponseCallback.onSuccessFromUpdatingUserPost(true);
+                        Log.d(TAG, "DocumentSnapshot successfully updated!");
+                    }
+                })
+                .addOnFailureListener(new OnFailureListener() {
+                    @Override
+                    public void onFailure(@NonNull Exception e) {
+                        userResponseCallback.onFailureFromUpdatingUserPost(true);
+                        Log.w(TAG, "Error updating document", e);
+                    }
+                });
+    }
+
     private void getNotificationIds(Double lat, Double lon, NotificationIdsCallback callback) {
         // Find the center location based on the topic
         GeoLocation centerTmp = new GeoLocation(lat, lon);

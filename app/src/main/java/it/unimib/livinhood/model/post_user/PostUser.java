@@ -20,6 +20,9 @@ public class PostUser implements Parcelable {
     @PrimaryKey(autoGenerate = true)
     private long id;
 
+    @ColumnInfo(name = "firestoreId")
+    private String firestoreID;
+
     private String latitude;
     private String longitude;
     @ColumnInfo(name = "geohash")
@@ -42,7 +45,8 @@ public class PostUser implements Parcelable {
     @ColumnInfo(name = "is_synchronized")
     private boolean isSynchronized;
 
-    public PostUser() {}
+    public PostUser() {
+    }
 
     public PostUser(String author, String title, String description, String urlToImage, String date, String content, boolean isFavorite, boolean isSynchronized) {
         this.author = author;
@@ -65,6 +69,14 @@ public class PostUser implements Parcelable {
 
     public void setId(long id) {
         this.id = id;
+    }
+
+    public String getFirestoreID() {
+        return firestoreID;
+    }
+
+    public void setFirestoreID(String firestoreID) {
+        this.firestoreID = firestoreID;
     }
 
     public void setLatitude(String latitude) {

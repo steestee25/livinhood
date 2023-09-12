@@ -84,4 +84,6 @@
     <string name="no_report">Non ci sono segnalazioni da visualizzare</string>
     <string name="your_password">La tua password</string>
     <string name="published_reports">Segnalazioni pubblicate</string>
+    <string name="post_updated">Post aggiornato correttamente</string>
+    <string name="error_updating_post">Post non aggiornato. Controlla che i campi di testo non siano vuoi o prova dopo</string>
 </resources>

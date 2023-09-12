@@ -258,7 +258,7 @@ public class FirestoreParser {
         /* ottiene postId */
         inputTmp = inputTmp.substring(inputTmp.indexOf("postId=") + 6);
         String postId = inputTmp.substring(inputTmp.indexOf("=") + 1, inputTmp.indexOf(","));
-//                            postUser.setPostId(postId);
+        postUser.setFirestoreID(postId);
 
 
         /* ottiene title */

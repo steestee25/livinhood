@@ -1,6 +1,10 @@
 package it.unimib.livinhood.ui.home.postUser;
 
+import android.content.Context;
+import android.net.ConnectivityManager;
+import android.net.NetworkInfo;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -8,6 +12,7 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.lifecycle.ViewModelProvider;
 
 import com.google.android.gms.maps.CameraUpdateFactory;
 import com.google.android.gms.maps.GoogleMap;
@@ -16,17 +21,32 @@ import com.google.android.gms.maps.SupportMapFragment;
 import com.google.android.gms.maps.model.LatLng;
 import com.google.android.gms.maps.model.MarkerOptions;
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
+import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton;
+import com.google.android.material.snackbar.Snackbar;
 import com.google.android.material.textfield.TextInputEditText;
+import com.google.android.material.textfield.TextInputLayout;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicReference;
 
 import it.unimib.livinhood.R;
+import it.unimib.livinhood.data.repository.user.IUserRepository;
+import it.unimib.livinhood.ui.welcome.UserViewModel;
+import it.unimib.livinhood.ui.welcome.UserViewModelFactory;
+import it.unimib.livinhood.util.ServiceLocator;
 
 public class BottomSheetPostUserDetailFragment extends BottomSheetDialogFragment implements OnMapReadyCallback {
     private static final String TAG = BottomSheetPostUserDetailFragment.class.getSimpleName();
 
     private TextView textViewAuthor;
-    private TextInputEditText textViewTitle;
-    private TextInputEditText textViewDescription;
+    private TextInputLayout textLayoutTitle;
+    private TextInputEditText textEditTitle;
+    private TextInputLayout textLayoutDescription;
+    private TextInputEditText textEditDescription;
     private TextView textViewDate;
+    private ExtendedFloatingActionButton efabEdit;
 
     private String textLatitude;
     private String textLongitude;
@@ -44,9 +64,17 @@ public class BottomSheetPostUserDetailFragment extends BottomSheetDialogFragment
         return new BottomSheetPostUserDetailFragment();
     }
 
+    private UserViewModel userViewModel;
+
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
+        IUserRepository userRepository = ServiceLocator.getInstance().
+                getUserRepository(requireActivity().getApplication());
+        userViewModel = new ViewModelProvider(
+                requireActivity(),
+                new UserViewModelFactory(userRepository)).get(UserViewModel.class);
     }
 
     @Override
@@ -66,12 +94,13 @@ public class BottomSheetPostUserDetailFragment extends BottomSheetDialogFragment
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
-        //imageViewAddPost = view.findViewById(R.id.image_add_post);
         textViewAuthor = view.findViewById(R.id.text_view_username);
-        //imageViewAddReport = view.findViewById(R.id.image_add_report);
-        textViewTitle = view.findViewById(R.id.text_input_edit_text_title);
-        textViewDescription = view.findViewById(R.id.text_input_edit_text_description);
+        textLayoutTitle = view.findViewById(R.id.text_input_title);
+        textEditTitle = view.findViewById(R.id.text_input_edit_text_title);
+        textLayoutDescription = view.findViewById(R.id.text_input_description);
+        textEditDescription = view.findViewById(R.id.text_input_edit_text_description);
         textViewDate = view.findViewById(R.id.chip_date);
+        efabEdit = view.findViewById(R.id.extended_fab_area_edit);
 
         Bundle bundle = getArguments();
         if (bundle != null) {
@@ -83,15 +112,74 @@ public class BottomSheetPostUserDetailFragment extends BottomSheetDialogFragment
             textLongitude = bundle.getString("textLongitude");
 
             textTitle = bundle.getString("textTitle");
-            textViewTitle.setText(textTitle);
+            textEditTitle.setText(textTitle);
 
             textDescription = bundle.getString("textDescription");
-            textViewDescription.setText(textDescription);
+            textEditDescription.setText(textDescription);
 
             textDate = bundle.getString("date");
             textViewDate.setText(textDate);
 
         }
+
+        AtomicBoolean editOrSave = new AtomicBoolean(false);
+
+        efabEdit.setOnClickListener(v -> {
+            if (editOrSave.get() == false) {
+                textLayoutTitle.setEnabled(true);
+                textLayoutDescription.setEnabled(true);
+                efabEdit.setIcon(getResources().getDrawable(R.drawable.ic_baseline_done_24));
+                editOrSave.set(true);
+            } else {
+                textLayoutTitle.setEnabled(false);
+                textLayoutDescription.setEnabled(false);
+                efabEdit.setIcon(getResources().getDrawable(R.drawable.ic_baseline_edit_24));
+                editOrSave.set(false);
+
+                AtomicReference<String> oldTitle = new AtomicReference<>(bundle.getString("textTitle"));
+                AtomicReference<String> oldDescription = new AtomicReference<>(bundle.getString("textDescription"));
+
+                String newTitle = textEditTitle.getText().toString();
+                String newDescription = textEditDescription.getText().toString();
+
+                boolean isConnected = isConnected();
+
+                if (isConnected) {
+                    if (!oldTitle.equals(textEditTitle.getText().toString()) || !oldDescription.equals(textEditDescription.getText().toString())) {
+                        String id = bundle.getString("textPostUserId");
+
+                        Map<String, Object> postFirestore = new HashMap<>();
+                        postFirestore.put("id", id);
+                        postFirestore.put("title", newTitle);
+                        postFirestore.put("description", newDescription);
+
+                        Log.d(TAG, "userViewModel: " + userViewModel);
+                        userViewModel.userUpdatePost(postFirestore).observe(getViewLifecycleOwner(), result -> {
+                            if (result) {
+                                // update oldTitle and oldDescription
+                                oldTitle.set(newTitle);
+                                oldDescription.set(newDescription);
+                                Snackbar snackbar = Snackbar.make(v, R.string.post_updated, Snackbar.LENGTH_INDEFINITE);
+                                snackbar.setAction(R.string.close, v1 -> {
+                                    snackbar.dismiss(); // Chiudi lo Snackbar quando l'azione "Chiudi" viene premuta
+                                });
+                                snackbar.show();
+                            } else {
+                                Snackbar snackbar = Snackbar.make(v, R.string.error_updating_post, Snackbar.LENGTH_INDEFINITE);
+                                snackbar.setAction(R.string.close, v1 -> {
+                                    snackbar.dismiss(); // Chiudi lo Snackbar quando l'azione "Chiudi" viene premuta
+                                });
+                                snackbar.show();
+                            }
+                        });
+                    }
+                } else {
+                    Snackbar snackbar = Snackbar
+                            .make(getView(), R.string.no_connection, Snackbar.LENGTH_LONG);
+                    snackbar.show();
+                }
+            }
+        });
     }
 
     @Override
@@ -105,4 +193,19 @@ public class BottomSheetPostUserDetailFragment extends BottomSheetDialogFragment
         float zoomLevel = 20.0f;
         mMap.moveCamera(CameraUpdateFactory.newLatLngZoom(latLng, zoomLevel));
     }
+
+    /**
+     * Checks if the device is connected to Internet.
+     * See: https://developer.android.com/training/monitoring-device-state/connectivity-status-type#DetermineConnection
+     *
+     * @return true if the device is connected to Internet; false otherwise.
+     */
+    boolean isConnected() {
+        ConnectivityManager cm =
+                (ConnectivityManager) requireActivity().getSystemService(Context.CONNECTIVITY_SERVICE);
+
+        NetworkInfo activeNetwork = cm.getActiveNetworkInfo();
+        return activeNetwork != null && activeNetwork.isConnectedOrConnecting();
+    }
+
 }
