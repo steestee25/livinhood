@@ -89,4 +89,7 @@
     <string name="missing_image">Carica un\'immage</string>
     <string name="error_deleting_post">Post non eliminato. Prova più tardi</string>
     <string name="post_deleted">Post eliminato correttamente</string>
+    <string name="ask_dialog_cancel">Annulla</string>
+    <string name="ask_dialog_confirm">Conferma</string>
+    <string name="ask_dialog_question_delete">Sicuro di voler cancellare il post?</string>
 </resources>

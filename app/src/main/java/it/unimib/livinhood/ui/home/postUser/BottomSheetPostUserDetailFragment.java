@@ -3,6 +3,7 @@ package it.unimib.livinhood.ui.home.postUser;
 import android.content.Context;
 import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
+import android.os.Build;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.LayoutInflater;
@@ -12,6 +13,7 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.Navigation;
 
@@ -34,11 +36,13 @@ import java.util.concurrent.atomic.AtomicReference;
 
 import it.unimib.livinhood.R;
 import it.unimib.livinhood.data.repository.user.IUserRepository;
+import it.unimib.livinhood.dialogFragment.AskDialogFragment;
+import it.unimib.livinhood.dialogFragment.OnDialogResultListener;
 import it.unimib.livinhood.ui.welcome.UserViewModel;
 import it.unimib.livinhood.ui.welcome.UserViewModelFactory;
 import it.unimib.livinhood.util.ServiceLocator;
 
-public class BottomSheetPostUserDetailFragment extends BottomSheetDialogFragment implements OnMapReadyCallback {
+public class BottomSheetPostUserDetailFragment extends BottomSheetDialogFragment implements OnMapReadyCallback, OnDialogResultListener {
     private static final String TAG = BottomSheetPostUserDetailFragment.class.getSimpleName();
 
     private TextView textViewAuthor;
@@ -77,6 +81,7 @@ public class BottomSheetPostUserDetailFragment extends BottomSheetDialogFragment
         userViewModel = new ViewModelProvider(
                 requireActivity(),
                 new UserViewModelFactory(userRepository)).get(UserViewModel.class);
+
     }
 
     @Override
@@ -126,22 +131,14 @@ public class BottomSheetPostUserDetailFragment extends BottomSheetDialogFragment
         }
 
         efabDelete.setOnClickListener(v -> {
-            userViewModel.userDeletePost(bundle.getString("textPostUserId")).observe(getViewLifecycleOwner(), result -> {
-                if (result) {
-                    Navigation.findNavController(view).navigate(R.id.fragment_account);
-                    Snackbar snackbar = Snackbar.make(v, R.string.post_deleted, Snackbar.LENGTH_INDEFINITE);
-                    snackbar.setAction(R.string.close, v1 -> {
-                        snackbar.dismiss(); // Chiudi lo Snackbar quando l'azione "Chiudi" viene premuta
-                    });
-                    snackbar.show();
-                } else {
-                    Snackbar snackbar = Snackbar.make(v, R.string.error_deleting_post, Snackbar.LENGTH_INDEFINITE);
-                    snackbar.setAction(R.string.close, v1 -> {
-                        snackbar.dismiss(); // Chiudi lo Snackbar quando l'azione "Chiudi" viene premuta
-                    });
-                    snackbar.show();
-                }
-            });
+            AskDialogFragment dialogFragment = new AskDialogFragment();
+            dialogFragment.show(getChildFragmentManager(), "AskDialogFragment");
+
+            // Crea un bundle per passare il messaggio come argomento
+            Bundle args = new Bundle();
+            args.putString("message", getString(R.string.ask_dialog_question_delete));
+            dialogFragment.setArguments(args);
+
         });
 
         AtomicBoolean editOrSave = new AtomicBoolean(false);
@@ -228,6 +225,41 @@ public class BottomSheetPostUserDetailFragment extends BottomSheetDialogFragment
 
         NetworkInfo activeNetwork = cm.getActiveNetworkInfo();
         return activeNetwork != null && activeNetwork.isConnectedOrConnecting();
+    }
+
+    @Override
+    public void onDialogPositiveClick() {
+        Bundle args = getArguments();
+        if (args != null) {
+            String textPostUserId = args.getString("textPostUserId"); // Recupera il messaggio dal bundle
+
+            // Esegui le istruzioni per cancellare il post e gestire il risultato
+            userViewModel.userDeletePost(textPostUserId).observe(getViewLifecycleOwner(), result -> {
+                if (result) {
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                        Navigation.findNavController(getActivity().requireViewById(R.id.postUserDetailFragment)).navigate(R.id.fragment_account);
+                    }
+
+                    Snackbar snackbar = Snackbar.make(requireView(), R.string.post_deleted, Snackbar.LENGTH_INDEFINITE);
+                    snackbar.setAction(R.string.close, v1 -> {
+                        snackbar.dismiss(); // Chiudi lo Snackbar quando l'azione "Chiudi" viene premuta
+                    });
+                    snackbar.show();
+                } else {
+                    Snackbar snackbar = Snackbar.make(requireView(), R.string.error_deleting_post, Snackbar.LENGTH_INDEFINITE);
+                    snackbar.setAction(R.string.close, v1 -> {
+                        snackbar.dismiss(); // Chiudi lo Snackbar quando l'azione "Chiudi" viene premuta
+                    });
+                    snackbar.show();
+                }
+            });
+        }
+        Log.d(TAG, "onDialogPositiveClick: OK");
+    }
+
+    @Override
+    public void onDialogNegativeClick() {
+        Log.d(TAG, "onDialogNegativeClick: ANNULLA");
     }
 
 }

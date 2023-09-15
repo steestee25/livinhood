@@ -151,7 +151,7 @@
     <string name="poi_get_area">Get position</string>
     <string name="poi_address">Address of the POI</string>
     <string name="save_poi">Save POI</string>
-<!--    <string name="error_uploading_poi">An error occurred while uploading POI</string>-->
+    <!--    <string name="error_uploading_poi">An error occurred while uploading POI</string>-->
     <string name="error_uploading_poi">POI not uploaded. Check that image is not empty or try later</string>
     <string name="poi_saved">POI correctly uploaded</string>
 
@@ -162,7 +162,7 @@
     <string name="post_description">Description of the post</string>
     <string name="post_address">Address of the post</string>
     <string name="save_post">Save post</string>
-<!--    <string name="error_uploading_post">Post not uploaded. Check that image is not empty or try later</string>-->
+    <!--    <string name="error_uploading_post">Post not uploaded. Check that image is not empty or try later</string>-->
     <string name="error_uploading_post">Post not uploaded. You need to create a POI before</string>
     <string name="error_updating_post">Post not updated. Check that fields are not empty or try later</string>
     <string name="post_saved">Post correctly uploaded</string>
@@ -211,6 +211,13 @@
     <string name="no_report">There are no reports to show here</string>
     <string name="no_connection">Seems yuo are not connected to the Internet</string>
     <string name="report">report</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+
+    <!-- AskDialogFragment -->
+    <string name="ask_dialog_question_delete">Are you sure you want to delete the post?</string>
+    <string name="ask_dialog_cancel">Cancel</string>
+    <string name="ask_dialog_confirm">Confirm</string>
 
     <!-- Strings used for fragments for navigation -->
 
