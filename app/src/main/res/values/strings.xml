@@ -175,7 +175,7 @@
     <string name="report_description">Description of the report</string>
     <string name="report_address">Address of the report</string>
     <string name="save_report">Save report</string>
-    <string name="error_uploading_report">Report not uploaded. Check that image is not empty or try later</string>
+    <string name="error_uploading_report">Report not uploaded. You need to create a POI before</string>
     <string name="report_saved">Report correctly uploaded</string>
 
     <string name="missing_data">Fill out empty fields</string>

@@ -196,9 +196,6 @@ public class UserDataRemoteDataSource extends BaseUserDataRemoteDataSource {
         // upload image of the pointOfInterest
         imageUrl = uploadImage(chosenImage, collectionName);
 
-        Log.d(TAG, "addPost: PIPPO");
-        Log.d(TAG, "addPost: PIPPO"+imageUrl);
-
         if (imageUrl != null) {
             checkIfPOIExists(postFirestore.get("geohash").toString(), new POICheckCallback() {
                 @Override
@@ -215,6 +212,62 @@ public class UserDataRemoteDataSource extends BaseUserDataRemoteDataSource {
                                 .addOnFailureListener(e -> userResponseCallback.onFailureFromUploadingUserPost(false));
                     } else {
                         userResponseCallback.onFailureFromUploadingUserPost(false);
+                    }
+                }
+            });
+        }
+    }
+
+    @Override
+    public void addReport(Map<String, Object> reportFirestore, ImageView chosenImage) {
+        collectionName = "reports";
+
+        // upload image of the pointOfInterest
+        imageUrl = uploadImage(chosenImage, collectionName);
+
+        if (imageUrl != null) {
+            checkIfPOIExists(reportFirestore.get("geohash").toString(), new POICheckCallback() {
+                @Override
+                public void onPOIChecked(boolean exists) {
+                    if (exists) {
+                        // Add a new document with a generated ID
+                        DocumentReference newReportRef = db.collection(collectionName).document();
+
+                        reportFirestore.put("image", imageUrl);
+                        reportFirestore.put("reportId", newReportRef.getId());
+
+                        Log.d(TAG, "addReport: " + imageUrl);
+
+                        GeoPoint area = (GeoPoint) reportFirestore.get("area");
+
+                        Double lat = area.getLatitude();
+                        Double lon = area.getLongitude();
+
+
+                        newReportRef.set(reportFirestore)
+                                .addOnSuccessListener(aVoid -> {
+                                    userResponseCallback.onSuccessFromUploadingUserReport(true);
+
+                                    // Retrieve notification IDs asynchronously
+                                    getNotificationIds(lat, lon, new NotificationIdsCallback() {
+                                        @Override
+                                        public void onNotificationIdsReady(List<String> notificationIds) {
+                                            if (notificationIds != null) {
+                                                Log.d(TAG, "onNotificationIdsReady: " + notificationIds);
+
+                                                for (String notificationId : notificationIds) {
+                                                    Log.d(TAG, "dentro for: " + notificationId);
+                                                    sendNotification(notificationId, reportFirestore.get("name").toString(), reportFirestore.get("description").toString());
+                                                }
+                                            }
+                                        }
+                                    });
+
+
+                                })
+                                .addOnFailureListener(e -> userResponseCallback.onFailureFromUploadingUserReport(false));
+                    } else {
+                        userResponseCallback.onFailureFromUploadingUserReport(false);
                     }
                 }
             });
@@ -253,55 +306,6 @@ public class UserDataRemoteDataSource extends BaseUserDataRemoteDataSource {
                     callback.onPOIChecked(tmp);
                     Log.d(TAG, "checkIfPOIExists TMP: " + tmp);
                 });
-    }
-
-    @Override
-    public void addReport(Map<String, Object> reportFirestore, ImageView chosenImage) {
-        collectionName = "reports";
-
-        // upload image of the pointOfInterest
-        imageUrl = uploadImage(chosenImage, collectionName);
-
-        if (imageUrl != null) {
-            // Add a new document with a generated ID
-            DocumentReference newReportRef = db.collection(collectionName).document();
-
-            reportFirestore.put("image", imageUrl);
-            reportFirestore.put("reportId", newReportRef.getId());
-
-            Log.d(TAG, "addReport: " + imageUrl);
-
-            GeoPoint area = (GeoPoint) reportFirestore.get("area");
-
-            Double lat = area.getLatitude();
-            Double lon = area.getLongitude();
-
-
-            newReportRef.set(reportFirestore)
-                    .addOnSuccessListener(aVoid -> {
-                        userResponseCallback.onSuccessFromUploadingUserReport(true);
-
-                        // Retrieve notification IDs asynchronously
-                        getNotificationIds(lat, lon, new NotificationIdsCallback() {
-                            @Override
-                            public void onNotificationIdsReady(List<String> notificationIds) {
-                                if (notificationIds != null) {
-                                    Log.d(TAG, "onNotificationIdsReady: " + notificationIds);
-
-                                    for (String notificationId : notificationIds) {
-                                        Log.d(TAG, "dentro for: " + notificationId);
-                                        sendNotification(notificationId, reportFirestore.get("name").toString(), reportFirestore.get("description").toString());
-                                    }
-                                }
-                            }
-                        });
-
-
-                    })
-                    .addOnFailureListener(e -> userResponseCallback.onFailureFromUploadingUserReport(false));
-        } else {
-            userResponseCallback.onFailureFromUploadingUserReport(false);
-        }
     }
 
     @Override

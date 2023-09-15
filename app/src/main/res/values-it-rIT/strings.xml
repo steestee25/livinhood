@@ -76,7 +76,7 @@
     <string name="email_reset">Controlla la casella di posta per impostare nuovamente la password</string>
     <string name="close">Chiudi</string>
     <string name="missing_data">Riempi i campi vuoti</string>
-    <string name="error_uploading_report">Segnalazione caricata correttamente</string>
+    <string name="error_uploading_report">Segnalazione non caricata correttamente. Devi prima creare un POI</string>
     <string name="report_saved">Segnalazione caricata correttamente</string>
     <string name="report_address">Indirizzo della segnalazione</string>
     <string name="reports">Segnalazioni</string>
