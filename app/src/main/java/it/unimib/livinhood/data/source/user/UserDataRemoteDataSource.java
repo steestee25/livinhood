@@ -331,6 +331,25 @@ public class UserDataRemoteDataSource extends BaseUserDataRemoteDataSource {
                 });
     }
 
+    @Override
+    public void deletePost(String postId) {
+        db.collection("posts").document(postId)
+                .delete()
+                .addOnSuccessListener(new OnSuccessListener<Void>() {
+                    @Override
+                    public void onSuccess(Void aVoid) {
+                        userResponseCallback.onSuccesFromDeletingPost(true);
+                    }
+                })
+                .addOnFailureListener(new OnFailureListener() {
+                    @Override
+                    public void onFailure(@NonNull Exception e) {
+                        userResponseCallback.onSuccesFromDeletingPost(false);
+                    }
+                });
+
+    }
+
     private void getNotificationIds(Double lat, Double lon, NotificationIdsCallback callback) {
         // Find the center location based on the topic
         GeoLocation centerTmp = new GeoLocation(lat, lon);

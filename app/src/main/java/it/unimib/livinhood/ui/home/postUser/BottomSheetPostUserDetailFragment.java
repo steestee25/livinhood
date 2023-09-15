@@ -13,6 +13,7 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.navigation.Navigation;
 
 import com.google.android.gms.maps.CameraUpdateFactory;
 import com.google.android.gms.maps.GoogleMap;
@@ -46,6 +47,7 @@ public class BottomSheetPostUserDetailFragment extends BottomSheetDialogFragment
     private TextInputLayout textLayoutDescription;
     private TextInputEditText textEditDescription;
     private TextView textViewDate;
+    private ExtendedFloatingActionButton efabDelete;
     private ExtendedFloatingActionButton efabEdit;
 
     private String textLatitude;
@@ -100,6 +102,7 @@ public class BottomSheetPostUserDetailFragment extends BottomSheetDialogFragment
         textLayoutDescription = view.findViewById(R.id.text_input_description);
         textEditDescription = view.findViewById(R.id.text_input_edit_text_description);
         textViewDate = view.findViewById(R.id.chip_date);
+        efabDelete = view.findViewById(R.id.extended_fab_area_delete);
         efabEdit = view.findViewById(R.id.extended_fab_area_edit);
 
         Bundle bundle = getArguments();
@@ -121,6 +124,25 @@ public class BottomSheetPostUserDetailFragment extends BottomSheetDialogFragment
             textViewDate.setText(textDate);
 
         }
+
+        efabDelete.setOnClickListener(v -> {
+            userViewModel.userDeletePost(bundle.getString("textPostUserId")).observe(getViewLifecycleOwner(), result -> {
+                if (result) {
+                    Navigation.findNavController(view).navigate(R.id.fragment_account);
+                    Snackbar snackbar = Snackbar.make(v, R.string.post_deleted, Snackbar.LENGTH_INDEFINITE);
+                    snackbar.setAction(R.string.close, v1 -> {
+                        snackbar.dismiss(); // Chiudi lo Snackbar quando l'azione "Chiudi" viene premuta
+                    });
+                    snackbar.show();
+                } else {
+                    Snackbar snackbar = Snackbar.make(v, R.string.error_deleting_post, Snackbar.LENGTH_INDEFINITE);
+                    snackbar.setAction(R.string.close, v1 -> {
+                        snackbar.dismiss(); // Chiudi lo Snackbar quando l'azione "Chiudi" viene premuta
+                    });
+                    snackbar.show();
+                }
+            });
+        });
 
         AtomicBoolean editOrSave = new AtomicBoolean(false);
 

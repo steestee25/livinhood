@@ -22,4 +22,5 @@ public interface UserResponseCallback {
 
     void onFailureFromUpdatingUserPost(boolean hasBeenUpdated);
 
+    void onSuccesFromDeletingPost(boolean hasBeenDeleted);
 }

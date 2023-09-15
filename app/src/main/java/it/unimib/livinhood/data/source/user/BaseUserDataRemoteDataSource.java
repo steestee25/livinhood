@@ -34,4 +34,6 @@ public abstract class BaseUserDataRemoteDataSource {
     public abstract void addReport(Map<String, Object> reportFirestore, ImageView chosenImage);
 
     public abstract void updatePost(Map<String, Object> postFirestore);
+
+    public abstract void deletePost(String postId);
 }

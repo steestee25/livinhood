@@ -87,4 +87,6 @@
     <string name="post_updated">Post aggiornato correttamente</string>
     <string name="error_updating_post">Post non aggiornato. Controlla che i campi di testo non siano vuoi o prova dopo</string>
     <string name="missing_image">Carica un\'immage</string>
+    <string name="error_deleting_post">Post non eliminato. Prova più tardi</string>
+    <string name="post_deleted">Post eliminato correttamente</string>
 </resources>

@@ -30,4 +30,6 @@ public interface IUserRepository {
     MutableLiveData<Boolean> sendEmailToRestorePassowrd(String email);
 
     MutableLiveData<Boolean> updatePost(Map<String, Object> postFirestore);
+
+    MutableLiveData<Boolean> userDeletePost(String postId);
 }

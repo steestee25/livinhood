@@ -167,6 +167,8 @@
     <string name="error_updating_post">Post not updated. Check that fields are not empty or try later</string>
     <string name="post_saved">Post correctly uploaded</string>
     <string name="post_updated">Post correctly updated</string>
+    <string name="post_deleted">Post correctly deleted</string>
+    <string name="error_deleting_post">Post not deleted. Try later</string>
 
     <!-- AddReport -->
     <string name="reports">Reports</string>

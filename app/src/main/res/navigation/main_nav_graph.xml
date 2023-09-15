@@ -194,6 +194,9 @@
         <argument
             android:name="PostUser"
             app:argType="it.unimib.livinhood.model.post_user.PostUser" />
+        <action
+            android:id="@+id/action_postUserDetailFragment_to_fragment_account"
+            app:destination="@id/fragment_account" />
     </fragment>
 
 </navigation>

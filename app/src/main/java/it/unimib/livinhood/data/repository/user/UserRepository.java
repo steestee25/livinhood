@@ -39,6 +39,7 @@ public class UserRepository implements IUserRepository, UserResponseCallback, Po
     private final MutableLiveData<Boolean> userPostMutableLiveData;
     private final MutableLiveData<Boolean> userReportMutableLiveData;
     private final MutableLiveData<Boolean> userUpdatePostMutableLiveData;
+    private final MutableLiveData<Boolean> userDeletePostMutableLiveData;
 
     private final MutableLiveData<ArrayList> placesMutableLiveData;
 
@@ -58,6 +59,7 @@ public class UserRepository implements IUserRepository, UserResponseCallback, Po
         this.userFavoriteNewsMutableLiveData = new MutableLiveData<>();
         this.placesMutableLiveData = new MutableLiveData<>();
         this.userUpdatePostMutableLiveData = new MutableLiveData<Boolean>();
+        this.userDeletePostMutableLiveData = new MutableLiveData<Boolean>();
 
         this.userRemoteDataSource.setUserResponseCallback(this);
         this.userDataRemoteDataSource.setUserResponseCallback(this);
@@ -152,6 +154,12 @@ public class UserRepository implements IUserRepository, UserResponseCallback, Po
     }
 
     @Override
+    public MutableLiveData<Boolean> userDeletePost(String postId) {
+        userDataRemoteDataSource.deletePost(postId);
+        return userDeletePostMutableLiveData;
+    }
+
+    @Override
     public void onSuccessFromAuthentication(User user) {
         if (user != null) {
             userDataRemoteDataSource.saveUserData(user);
@@ -242,7 +250,13 @@ public class UserRepository implements IUserRepository, UserResponseCallback, Po
     public void onFailureFromUpdatingUserPost(boolean hasBeenUpdated) {
         userUpdatePostMutableLiveData.postValue(hasBeenUpdated);
     }
-        @Override
+
+    @Override
+    public void onSuccesFromDeletingPost(boolean hasBeenDeleted) {
+        userDeletePostMutableLiveData.postValue(hasBeenDeleted);
+    }
+
+    @Override
     public MutableLiveData<Boolean> sendEmailToRestorePassowrd(String email) {
         userRemoteDataSource.sendEmailToRestorePassowrd(email);
         return userForgotPasswordMutableLiveData;
