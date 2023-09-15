@@ -162,7 +162,8 @@
     <string name="post_description">Description of the post</string>
     <string name="post_address">Address of the post</string>
     <string name="save_post">Save post</string>
-    <string name="error_uploading_post">Post not uploaded. Check that image is not empty or try later</string>
+<!--    <string name="error_uploading_post">Post not uploaded. Check that image is not empty or try later</string>-->
+    <string name="error_uploading_post">Post not uploaded. You need to create a POI before</string>
     <string name="error_updating_post">Post not updated. Check that fields are not empty or try later</string>
     <string name="post_saved">Post correctly uploaded</string>
     <string name="post_updated">Post correctly updated</string>
@@ -178,6 +179,7 @@
     <string name="report_saved">Report correctly uploaded</string>
 
     <string name="missing_data">Fill out empty fields</string>
+    <string name="missing_image">Load an image</string>
 
     <!-- Button -->
     <string name="next">Next</string>

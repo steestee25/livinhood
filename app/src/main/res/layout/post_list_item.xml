@@ -55,7 +55,7 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/layout_image"
             tools:ignore="NotSibling"
-            android:textSize="20dp"
+            android:textSize="20sp"
             tools:text="@string/post_list_item_author" />
 
         <TextView
@@ -68,7 +68,7 @@
             app:layout_constraintEnd_toStartOf="@+id/imageview_see_details"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/textview_author_username"
-            android:textSize="20dp"
+            android:textSize="20sp"
             tools:text="@string/post_list_item_title" />
 
         <LinearLayout
@@ -102,7 +102,7 @@
             android:contentDescription="@string/content_description"
             android:focusable="true"
             android:padding="8dp"
-            android:src="@drawable/ic_baseline_favorite_border_24"
+            android:src="@drawable/ic_baseline_keyboard_arrow_right_24"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent" />
     </androidx.constraintlayout.widget.ConstraintLayout>

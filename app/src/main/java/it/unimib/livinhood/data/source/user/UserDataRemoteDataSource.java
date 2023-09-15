@@ -2,7 +2,6 @@ package it.unimib.livinhood.data.source.user;
 
 import static it.unimib.livinhood.util.Constants.FIREBASE_REALTIME_DATABASE;
 import static it.unimib.livinhood.util.Constants.FIREBASE_USERS_COLLECTION;
-import static it.unimib.livinhood.util.Constants.LAST_UPDATE;
 import static it.unimib.livinhood.util.Constants.NOTIFICATION_CONTENT;
 import static it.unimib.livinhood.util.Constants.NOTIFICATION_SERVER_API_KEY;
 import static it.unimib.livinhood.util.Constants.SHARED_PREFERENCES_CITY_OF_INTEREST;
@@ -57,7 +56,7 @@ import java.util.UUID;
 import java.util.concurrent.atomic.AtomicReference;
 
 import it.unimib.livinhood.data.service.SendNotificationApiService;
-import it.unimib.livinhood.model.Post;
+import it.unimib.livinhood.model.point_of_interest.PointOfInterest;
 import it.unimib.livinhood.model.user.User;
 import it.unimib.livinhood.util.FirestoreParser;
 import it.unimib.livinhood.util.ServiceLocator;
@@ -197,20 +196,63 @@ public class UserDataRemoteDataSource extends BaseUserDataRemoteDataSource {
         // upload image of the pointOfInterest
         imageUrl = uploadImage(chosenImage, collectionName);
 
+        Log.d(TAG, "addPost: PIPPO");
+        Log.d(TAG, "addPost: PIPPO"+imageUrl);
+
         if (imageUrl != null) {
-            // Add a new document with a generated ID
-            DocumentReference newPostRef = db.collection(collectionName).document();
+            checkIfPOIExists(postFirestore.get("geohash").toString(), new POICheckCallback() {
+                @Override
+                public void onPOIChecked(boolean exists) {
+                    if (exists) {
+                        DocumentReference newPostRef = db.collection(collectionName).document();
 
-            postFirestore.put("image", imageUrl);
-            postFirestore.put("postId", newPostRef.getId());
+                        postFirestore.put("image", imageUrl);
+                        postFirestore.put("postId", newPostRef.getId());
 
 
-            newPostRef.set(postFirestore)
-                    .addOnSuccessListener(aVoid -> userResponseCallback.onSuccessFromUploadingUserPost(true))
-                    .addOnFailureListener(e -> userResponseCallback.onFailureFromUploadingUserPost(false));
-        } else {
-            userResponseCallback.onFailureFromUploadingUserPost(false);
+                        newPostRef.set(postFirestore)
+                                .addOnSuccessListener(aVoid -> userResponseCallback.onSuccessFromUploadingUserPost(true))
+                                .addOnFailureListener(e -> userResponseCallback.onFailureFromUploadingUserPost(false));
+                    } else {
+                        userResponseCallback.onFailureFromUploadingUserPost(false);
+                    }
+                }
+            });
         }
+    }
+
+    public interface POICheckCallback {
+        void onPOIChecked(boolean exists);
+    }
+
+    private void checkIfPOIExists(String geohash, POICheckCallback callback) {
+        firestoreGetData.collection("pointOfInterests")
+                .orderBy("name", Query.Direction.ASCENDING)
+                .addSnapshotListener((queryDocumentSnapshots, e) -> {
+                    if (e != null) {
+                        // Errore nella lettura dei documenti da Firestore qui
+                        callback.onPOIChecked(false);
+                        return;
+                    }
+
+                    boolean tmp = false;
+
+                    // Se queryDocumentSnapshots non è nullo, itera sui documenti della collezione
+                    if (queryDocumentSnapshots != null) {
+                        for (QueryDocumentSnapshot document : queryDocumentSnapshots) {
+                            String jsonString = document.getData().toString();
+                            Log.d(TAG, jsonString);
+                            Log.d(TAG, "checkIfPOIExists: geohash " + geohash.substring(0, 6));
+                            if (jsonString.contains(geohash.substring(0, 6))) {
+                                tmp = true;
+                                break; // Possiamo uscire dal ciclo se troviamo un match
+                            }
+                        }
+                    }
+
+                    callback.onPOIChecked(tmp);
+                    Log.d(TAG, "checkIfPOIExists TMP: " + tmp);
+                });
     }
 
     @Override
@@ -234,10 +276,6 @@ public class UserDataRemoteDataSource extends BaseUserDataRemoteDataSource {
             Double lat = area.getLatitude();
             Double lon = area.getLongitude();
 
-//            Log.d(TAG, "addReport: "+area);
-//            Log.d(TAG, "addReport: "+lat);
-//            Log.d(TAG, "addReport: "+lon);
-
 
             newReportRef.set(reportFirestore)
                     .addOnSuccessListener(aVoid -> {
@@ -247,10 +285,10 @@ public class UserDataRemoteDataSource extends BaseUserDataRemoteDataSource {
                         getNotificationIds(lat, lon, new NotificationIdsCallback() {
                             @Override
                             public void onNotificationIdsReady(List<String> notificationIds) {
-                                if (notificationIds != null){
+                                if (notificationIds != null) {
                                     Log.d(TAG, "onNotificationIdsReady: " + notificationIds);
 
-                                    for (String notificationId: notificationIds) {
+                                    for (String notificationId : notificationIds) {
                                         Log.d(TAG, "dentro for: " + notificationId);
                                         sendNotification(notificationId, reportFirestore.get("name").toString(), reportFirestore.get("description").toString());
                                     }
@@ -268,7 +306,7 @@ public class UserDataRemoteDataSource extends BaseUserDataRemoteDataSource {
 
     @Override
     public void updatePost(Map<String, Object> postFirestore) {
-        Log.d(TAG, "updatePost: "+ postFirestore.get("id"));
+        Log.d(TAG, "updatePost: " + postFirestore.get("id"));
         DocumentReference userRef = db.collection("posts").document((String) postFirestore.get("id"));
 
         userRef
@@ -324,7 +362,7 @@ public class UserDataRemoteDataSource extends BaseUserDataRemoteDataSource {
                             String jsonString = document.getData().toString();
 //                            Log.d(TAG, "onEvent: "+jsonString);
                             String notificationId = FirestoreParser.parseReportToGetNotificationIdFirestoreData(jsonString);
-                            Log.d(TAG, "onEvent: "+notificationId);
+                            Log.d(TAG, "onEvent: " + notificationId);
                             notificationIdSet.add(notificationId);
                         }
 

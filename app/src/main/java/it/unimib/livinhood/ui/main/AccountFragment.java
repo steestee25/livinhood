@@ -46,6 +46,7 @@ import it.unimib.livinhood.data.repository.user.IUserRepository;
 import it.unimib.livinhood.model.Result;
 import it.unimib.livinhood.model.post_user.PostUser;
 import it.unimib.livinhood.model.report_user.ReportUser;
+import it.unimib.livinhood.ui.settings.PublishedPostsFragmentDirections;
 import it.unimib.livinhood.ui.welcome.UserViewModel;
 import it.unimib.livinhood.ui.welcome.UserViewModelFactory;
 import it.unimib.livinhood.util.Constants;
@@ -216,10 +217,13 @@ public class AccountFragment extends Fragment {
 
         adapter = new PostUserRecyclerViewAdapter(postList, requireActivity().getApplication(), new PostUserRecyclerViewAdapter.OnItemClickListener() {
             @Override
-            public void onPostItemClick(PostUser post) {
-                Snackbar snackbar = Snackbar
+            public void onPostItemClick(PostUser postUser) {
+                AccountFragmentDirections.ActionFragmentAccountToPostUserDetailFragment action =
+                        AccountFragmentDirections.actionFragmentAccountToPostUserDetailFragment(postUser);
+                Navigation.findNavController(view).navigate(action);
+                /*Snackbar snackbar = Snackbar
                         .make(getView(), post.getTitle(), Snackbar.LENGTH_LONG);
-                snackbar.show();
+                snackbar.show();*/
             }
 
             @Override

@@ -21,4 +21,5 @@ public interface UserResponseCallback {
     void onSuccessFromUpdatingUserPost(boolean hasBeenUpdated);
 
     void onFailureFromUpdatingUserPost(boolean hasBeenUpdated);
+
 }

@@ -182,52 +182,58 @@ public class AddPostFragment extends AddContentFragment {
             String descriptionTmp = String.valueOf(fragmentAddPostBinding.textInputEditTextPostDescription.getText()).trim();
 
             if (isConnected) {
-                if (!titleTmp.equals("") && !descriptionTmp.equals("")) {
-                    // Create a new Post
-                    Map<String, Object> postFirestore = new HashMap<>();
-                    postFirestore.put("address", addressFirestore);
-                    postFirestore.put("city", addressFirestore.get("city"));
-                    postFirestore.put("area", new GeoPoint(lat, lng));
+                if (chosenImage != null) {
+                    if (!titleTmp.equals("") && !descriptionTmp.equals("")) {
+                        // Create a new Post
+                        Map<String, Object> postFirestore = new HashMap<>();
+                        postFirestore.put("address", addressFirestore);
+                        postFirestore.put("city", addressFirestore.get("city"));
+                        postFirestore.put("area", new GeoPoint(lat, lng));
 
-                    String geohash = GeoFireUtils.getGeoHashForLocation(new GeoLocation(lat, lng));
-                    geohash = geohash.substring(0, 7);
-                    postFirestore.put("geohash", geohash);
+                        String geohash = GeoFireUtils.getGeoHashForLocation(new GeoLocation(lat, lng));
+                        geohash = geohash.substring(0, 7);
+                        postFirestore.put("geohash", geohash);
 
-                    String description = String.valueOf(fragmentAddPostBinding.textInputEditTextPostDescription.getText()).trim();
-                    description = description.substring(0, 1).toUpperCase() + description.substring(1);
-                    postFirestore.put("description", description);
+                        String description = String.valueOf(fragmentAddPostBinding.textInputEditTextPostDescription.getText()).trim();
+                        description = description.substring(0, 1).toUpperCase() + description.substring(1);
+                        postFirestore.put("description", description);
 
-                    String title = String.valueOf(fragmentAddPostBinding.textInputEditTextPostTitle.getText()).trim();
-                    title = title.substring(0, 1).toUpperCase() + title.substring(1);
-                    postFirestore.put("title", title);
+                        String title = String.valueOf(fragmentAddPostBinding.textInputEditTextPostTitle.getText()).trim();
+                        title = title.substring(0, 1).toUpperCase() + title.substring(1);
+                        postFirestore.put("title", title);
 
-                    Timestamp dateTime = Timestamp.now();
-                    postFirestore.put("publishedAt", dateTime);
-                    postFirestore.put("likeCount", 0);
+                        Timestamp dateTime = Timestamp.now();
+                        postFirestore.put("publishedAt", dateTime);
+                        postFirestore.put("likeCount", 0);
 
-                    postFirestore.put("postAuthor", getAuthor());
+                        postFirestore.put("postAuthor", getAuthor());
 
-                    postFirestore.put("postAuthorUsername", getAuthorUsername());
+                        postFirestore.put("postAuthorUsername", getAuthorUsername());
 
-                    userViewModel.userUploadPost(postFirestore, chosenImage).observe(getViewLifecycleOwner(), result -> {
-                        if (result) {
-                            Navigation.findNavController(view).navigate(R.id.fragment_account);
-                            Snackbar snackbar = Snackbar.make(v, R.string.post_saved, Snackbar.LENGTH_INDEFINITE);
-                            snackbar.setAction(R.string.close, v1 -> {
-                                snackbar.dismiss(); // Chiudi lo Snackbar quando l'azione "Chiudi" viene premuta
-                            });
-                            snackbar.show();
-                        } else {
-                            Snackbar snackbar = Snackbar.make(v, R.string.error_uploading_post, Snackbar.LENGTH_INDEFINITE);
-                            snackbar.setAction(R.string.close, v1 -> {
-                                snackbar.dismiss(); // Chiudi lo Snackbar quando l'azione "Chiudi" viene premuta
-                            });
-                            snackbar.show();
-                        }
-                    });
+                        userViewModel.userUploadPost(postFirestore, chosenImage).observe(getViewLifecycleOwner(), result -> {
+                            if (result) {
+                                Navigation.findNavController(view).navigate(R.id.fragment_account);
+                                Snackbar snackbar = Snackbar.make(v, R.string.post_saved, Snackbar.LENGTH_INDEFINITE);
+                                snackbar.setAction(R.string.close, v1 -> {
+                                    snackbar.dismiss(); // Chiudi lo Snackbar quando l'azione "Chiudi" viene premuta
+                                });
+                                snackbar.show();
+                            } else {
+                                Snackbar snackbar = Snackbar.make(v, R.string.error_uploading_post, Snackbar.LENGTH_INDEFINITE);
+                                snackbar.setAction(R.string.close, v1 -> {
+                                    snackbar.dismiss(); // Chiudi lo Snackbar quando l'azione "Chiudi" viene premuta
+                                });
+                                snackbar.show();
+                            }
+                        });
+                    } else {
+                        Snackbar snackbar = Snackbar
+                                .make(getView(), R.string.missing_data, Snackbar.LENGTH_LONG);
+                        snackbar.show();
+                    }
                 } else {
                     Snackbar snackbar = Snackbar
-                            .make(getView(), R.string.missing_data, Snackbar.LENGTH_LONG);
+                            .make(getView(), R.string.missing_image, Snackbar.LENGTH_LONG);
                     snackbar.show();
                 }
             } else {

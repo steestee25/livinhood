@@ -242,8 +242,7 @@ public class UserRepository implements IUserRepository, UserResponseCallback, Po
     public void onFailureFromUpdatingUserPost(boolean hasBeenUpdated) {
         userUpdatePostMutableLiveData.postValue(hasBeenUpdated);
     }
-
-    @Override
+        @Override
     public MutableLiveData<Boolean> sendEmailToRestorePassowrd(String email) {
         userRemoteDataSource.sendEmailToRestorePassowrd(email);
         return userForgotPasswordMutableLiveData;

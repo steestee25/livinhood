@@ -140,13 +140,13 @@ public class PostRecyclerViewAdapter extends RecyclerView.Adapter<RecyclerView.V
 
         private void setImageViewFavoritePost(boolean isFavorite) {
             if (isFavorite) {
-                imageViewFavoritePost.setImageDrawable(
+                /*imageViewFavoritePost.setImageDrawable(
                         AppCompatResources.getDrawable(application,
-                                R.drawable.ic_baseline_favorite_24));
+                                R.drawable.ic_baseline_favorite_24));*/
             } else {
-                imageViewFavoritePost.setImageDrawable(
+                /*imageViewFavoritePost.setImageDrawable(
                         AppCompatResources.getDrawable(application,
-                                R.drawable.ic_baseline_favorite_border_24));
+                                R.drawable.ic_baseline_favorite_border_24));*/
             }
         }
     }
