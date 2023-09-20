@@ -172,17 +172,24 @@ public class UserDataRemoteDataSource extends BaseUserDataRemoteDataSource {
 //        Log.d(TAG, "addPoi: DOPOURL"+imageUrl);
 
         if (imageUrl != null) {
-//            Log.d(TAG, "addPoi: DENTRO IF");
-            // Add a new document with a generated ID
-            DocumentReference newPOIRef = db.collection(collectionName).document();
+            checkIfPOIExists(poiFirestore.get("geohash").toString(), new POICheckCallback() {
+                @Override
+                public void onPOIChecked(boolean exists) {
+                    if (!exists) {
+                        DocumentReference newPOIRef = db.collection(collectionName).document();
 
-            poiFirestore.put("image", imageUrl);
-            poiFirestore.put("poiId", newPOIRef.getId());
+                        poiFirestore.put("image", imageUrl);
+                        poiFirestore.put("poiId", newPOIRef.getId());
 
 
-            newPOIRef.set(poiFirestore)
-                    .addOnSuccessListener(aVoid -> userResponseCallback.onSuccessFromUploadingUserPOI(true))
-                    .addOnFailureListener(e -> userResponseCallback.onFailureFromUploadingUserPOI(false));
+                        newPOIRef.set(poiFirestore)
+                                .addOnSuccessListener(aVoid -> userResponseCallback.onSuccessFromUploadingUserPOI(true))
+                                .addOnFailureListener(e -> userResponseCallback.onFailureFromUploadingUserPOI(false));
+                    } else {
+                        userResponseCallback.onFailureFromUploadingUserPOI(false);
+                    }
+                }
+            });
         } else {
 //            Log.d(TAG, "addPoi: FALSE");
             userResponseCallback.onSuccessFromUploadingUserPOI(false);
