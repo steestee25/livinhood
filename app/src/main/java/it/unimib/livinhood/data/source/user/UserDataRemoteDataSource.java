@@ -172,7 +172,7 @@ public class UserDataRemoteDataSource extends BaseUserDataRemoteDataSource {
 //        Log.d(TAG, "addPoi: DOPOURL"+imageUrl);
 
         if (imageUrl != null) {
-            checkIfPOIExists(poiFirestore.get("geohash").toString(), new POICheckCallback() {
+            checkIfPOIExists(poiFirestore.get("geohash").toString(), "poi", new POICheckCallback() {
                 @Override
                 public void onPOIChecked(boolean exists) {
                     if (!exists) {
@@ -204,7 +204,7 @@ public class UserDataRemoteDataSource extends BaseUserDataRemoteDataSource {
         imageUrl = uploadImage(chosenImage, collectionName);
 
         if (imageUrl != null) {
-            checkIfPOIExists(postFirestore.get("geohash").toString(), new POICheckCallback() {
+            checkIfPOIExists(postFirestore.get("geohash").toString(), "post", new POICheckCallback() {
                 @Override
                 public void onPOIChecked(boolean exists) {
                     if (exists) {
@@ -233,7 +233,7 @@ public class UserDataRemoteDataSource extends BaseUserDataRemoteDataSource {
         imageUrl = uploadImage(chosenImage, collectionName);
 
         if (imageUrl != null) {
-            checkIfPOIExists(reportFirestore.get("geohash").toString(), new POICheckCallback() {
+            checkIfPOIExists(reportFirestore.get("geohash").toString(), "report", new POICheckCallback() {
                 @Override
                 public void onPOIChecked(boolean exists) {
                     if (exists) {
@@ -285,7 +285,7 @@ public class UserDataRemoteDataSource extends BaseUserDataRemoteDataSource {
         void onPOIChecked(boolean exists);
     }
 
-    private void checkIfPOIExists(String geohash, POICheckCallback callback) {
+    private void checkIfPOIExists(String geohash, String type, POICheckCallback callback) {
         firestoreGetData.collection("pointOfInterests")
                 .orderBy("name", Query.Direction.ASCENDING)
                 .addSnapshotListener((queryDocumentSnapshots, e) -> {
@@ -303,10 +303,18 @@ public class UserDataRemoteDataSource extends BaseUserDataRemoteDataSource {
                             String jsonString = document.getData().toString();
                             Log.d(TAG, jsonString);
                             Log.d(TAG, "checkIfPOIExists: geohash " + geohash.substring(0, 6));
-                            if (jsonString.contains(geohash.substring(0, 6))) {
-                                tmp = true;
-                                break; // Possiamo uscire dal ciclo se troviamo un match
+                            if (type.equals("poi")){
+                                if (jsonString.contains(geohash)) {
+                                    tmp = true;
+                                    break; // Possiamo uscire dal ciclo se troviamo un match
+                                }
+                            }else {
+                                if (jsonString.contains(geohash.substring(0, 6))) {
+                                    tmp = true;
+                                    break; // Possiamo uscire dal ciclo se troviamo un match
+                                }
                             }
+
                         }
                     }
 

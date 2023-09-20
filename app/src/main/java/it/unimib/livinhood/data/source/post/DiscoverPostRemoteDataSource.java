@@ -43,7 +43,7 @@ public class DiscoverPostRemoteDataSource extends BaseDiscoverPostRemoteDataSour
         GeoLocation center =  new GeoLocation(Double.parseDouble(latitude), Double.parseDouble(longitude));
 
         // cerca post all'interno di 1km di raggio da center
-        final double radiusInM = 1 * 1000;
+        final double radiusInM = 1 * 100;
 
         // Each item in 'bounds' represents a startAt/endAt pair. We have to issue
         // a separate query for each pair. There can be up to 9 pairs of bounds
