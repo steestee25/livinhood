@@ -66,8 +66,8 @@ public class UserViewModel extends ViewModel {
     }
 
     // chiama metodo addPost(passando postFirestore e chosenImage)
-    public MutableLiveData<Boolean> userDeletePost(String postId) {
-        deletePost(postId);
+    public MutableLiveData<Boolean> userDeletePost(String postId, String url) {
+        deletePost(postId, url);
         return userDeletePostMutableLiveData;
     }
 
@@ -144,8 +144,8 @@ public class UserViewModel extends ViewModel {
         userPostMutableLiveData = userRepository.userUploadPost(postFirestore, chosenImage);
     }
 
-    public void deletePost(String postId) {
-        userDeletePostMutableLiveData = userRepository.userDeletePost(postId);
+    public void deletePost(String postId, String url) {
+        userDeletePostMutableLiveData = userRepository.userDeletePost(postId, url);
     }
 
     private void addReport(Map<String, Object> reportFirestore, ImageView chosenImage) {

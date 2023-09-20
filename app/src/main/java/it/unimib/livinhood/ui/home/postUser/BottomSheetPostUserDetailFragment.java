@@ -1,5 +1,6 @@
 package it.unimib.livinhood.ui.home.postUser;
 
+import android.app.Activity;
 import android.content.Context;
 import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
@@ -15,7 +16,9 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.navigation.NavController;
 import androidx.navigation.Navigation;
+import androidx.navigation.fragment.NavHostFragment;
 
 import com.google.android.gms.maps.CameraUpdateFactory;
 import com.google.android.gms.maps.GoogleMap;
@@ -231,14 +234,13 @@ public class BottomSheetPostUserDetailFragment extends BottomSheetDialogFragment
     public void onDialogPositiveClick() {
         Bundle args = getArguments();
         if (args != null) {
-            String textPostUserId = args.getString("textPostUserId"); // Recupera il messaggio dal bundle
+            // recupera il messaggio dal bundle
+            String textPostUserId = args.getString("textPostUserId");
+            String textPostUserUrl = args.getString("textPostUserUrl");
 
             // Esegui le istruzioni per cancellare il post e gestire il risultato
-            userViewModel.userDeletePost(textPostUserId).observe(getViewLifecycleOwner(), result -> {
+            userViewModel.userDeletePost(textPostUserId, textPostUserUrl).observe(getViewLifecycleOwner(), result -> {
                 if (result) {
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-                        Navigation.findNavController(getActivity().requireViewById(R.id.postUserDetailFragment)).navigate(R.id.fragment_account);
-                    }
 
                     Snackbar snackbar = Snackbar.make(requireView(), R.string.post_deleted, Snackbar.LENGTH_INDEFINITE);
                     snackbar.setAction(R.string.close, v1 -> {

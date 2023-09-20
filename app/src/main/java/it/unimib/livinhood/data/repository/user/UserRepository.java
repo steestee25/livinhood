@@ -154,8 +154,8 @@ public class UserRepository implements IUserRepository, UserResponseCallback, Po
     }
 
     @Override
-    public MutableLiveData<Boolean> userDeletePost(String postId) {
-        userDataRemoteDataSource.deletePost(postId);
+    public MutableLiveData<Boolean> userDeletePost(String postId, String url) {
+        userDataRemoteDataSource.deletePost(postId, url);
         return userDeletePostMutableLiveData;
     }
 

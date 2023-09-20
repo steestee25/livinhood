@@ -31,5 +31,5 @@ public interface IUserRepository {
 
     MutableLiveData<Boolean> updatePost(Map<String, Object> postFirestore);
 
-    MutableLiveData<Boolean> userDeletePost(String postId);
+    MutableLiveData<Boolean> userDeletePost(String postId, String url);
 }

@@ -14,7 +14,9 @@ import androidx.core.view.MenuProvider;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.Lifecycle;
 import androidx.navigation.NavBackStackEntry;
+import androidx.navigation.NavController;
 import androidx.navigation.Navigation;
+import androidx.navigation.fragment.NavHostFragment;
 
 import com.bumptech.glide.Glide;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
@@ -118,6 +120,7 @@ public class PostUserDetailFragment extends Fragment {
         BottomSheetPostUserDetailFragment bottomSheetFragment = new BottomSheetPostUserDetailFragment();
         Bundle args = new Bundle();
         args.putString("textPostUserId", String.valueOf(postUser.getFirestoreID()));
+        args.putString("textPostUserUrl", String.valueOf(postUser.getUrlToImage()));
 
         args.putString("textAuthorUsername", String.valueOf(postUser.getAuthorUsername()));
 

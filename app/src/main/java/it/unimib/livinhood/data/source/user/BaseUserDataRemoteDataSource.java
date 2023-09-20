@@ -35,5 +35,5 @@ public abstract class BaseUserDataRemoteDataSource {
 
     public abstract void updatePost(Map<String, Object> postFirestore);
 
-    public abstract void deletePost(String postId);
+    public abstract void deletePost(String postId, String url);
 }

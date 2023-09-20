@@ -332,12 +332,13 @@ public class UserDataRemoteDataSource extends BaseUserDataRemoteDataSource {
     }
 
     @Override
-    public void deletePost(String postId) {
+    public void deletePost(String postId, String url) {
         db.collection("posts").document(postId)
                 .delete()
                 .addOnSuccessListener(new OnSuccessListener<Void>() {
                     @Override
                     public void onSuccess(Void aVoid) {
+                        deleteImage(url);
                         userResponseCallback.onSuccesFromDeletingPost(true);
                     }
                 })
@@ -348,6 +349,30 @@ public class UserDataRemoteDataSource extends BaseUserDataRemoteDataSource {
                     }
                 });
 
+    }
+
+    private void deleteImage(String url) {
+        String img = url.substring(url.indexOf("2F") + 2, url.indexOf(".jpg"));
+        Log.d(TAG, "deleteImage: " + img);
+
+        FirebaseStorage storage = FirebaseStorage.getInstance();
+
+        // Create a storage reference from our app
+        StorageReference storageRef = storage.getReference();
+
+        // Create a reference to the file to delete
+        StorageReference desertRef = storageRef.child("posts/" + img + ".jpg");
+
+        // Delete the file
+        desertRef.delete().addOnSuccessListener(new OnSuccessListener<Void>() {
+            @Override
+            public void onSuccess(Void aVoid) {
+            }
+        }).addOnFailureListener(new OnFailureListener() {
+            @Override
+            public void onFailure(@NonNull Exception exception) {
+            }
+        });
     }
 
     private void getNotificationIds(Double lat, Double lon, NotificationIdsCallback callback) {
